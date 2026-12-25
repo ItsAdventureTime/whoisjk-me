@@ -1,6 +1,6 @@
 # Normal update and release workflow
 
-**Reviewed:** 2026-12-25
+**Reviewed:** 2026-12-26
 **Production target:** Cloudflare Workers via Workers Builds
 **Repository:** `ItsAdventureTime/whoisjk-me`
 **Production branch:** `main`
@@ -15,9 +15,8 @@ the push; they do not deploy production.
 1. Inspect the current Git status and diff before editing.
 2. Make the smallest coherent source, configuration, test, or documentation
    change.
-3. Preserve the existing Cloudflare adapter, rate limiter, validation,
-   security headers, and accessibility behavior unless the change explicitly
-   targets them.
+3. Preserve the Cloudflare adapter, security headers, reduced-motion behavior,
+   and accessibility unless the change explicitly targets them.
 4. Keep secrets, `.env*` files, generated output, dependencies, and agent
    metadata out of Git.
 
@@ -105,31 +104,15 @@ Monitor the result in Cloudflare Dashboard → Workers & Pages → `whoisjk-me` 
 
 ## 6. Verify production configuration
 
-The one-time Dashboard setup must include plaintext environment variables:
-
-- `TURNSTILE_SITE_KEY`
-- `CONTACT_FROM`
-
-It must also include encrypted Worker secrets:
-
-- `TURNSTILE_SECRET`
-- `CONTACT_TO`
-
-Before pushing, also configure `TURNSTILE_SITE_KEY` under **Settings** →
-**Builds** → **Build variables and secrets** so prerendering includes the public
-site key. Runtime variables alone do not populate the static homepage.
-
-The `EMAIL` binding delivers contact messages through Cloudflare Email Service;
-confirm `notify.whoisjk.me` is active in Cloudflare Email Service before the
-post-deploy contact-form test.
+The site needs no dashboard variables, secrets, or email service.
 
 The custom domain is configured at Workers & Pages → `whoisjk-me` →
 **Settings** → **Domains & Routes** → **Add** → **Custom Domain** with
 `whoisjk.me`.
 
-After a successful build, the HUMAN should verify the live homepage, responsive
-layout, navigation and focus behavior, reduced-motion behavior, and contact-form
-success/error handling at `https://whoisjk.me/`.
+After a successful build, check `https://whoisjk.me/` on a phone and a desktop:
+the games screen and its A button, the remote, the guide, the pause button, the
+reduced-motion version, and the five social links.
 
 For the complete one-time setup and rollback runbook, see
 [`CLOUDFLARE_WORKERS_DEPLOYMENT.md`](CLOUDFLARE_WORKERS_DEPLOYMENT.md).
