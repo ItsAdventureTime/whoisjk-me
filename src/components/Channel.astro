@@ -1,0 +1,9 @@
+---
+import { channels } from "../lib/channels";
+
+interface Props { id: string }
+const { id } = Astro.props;
+const channel = channels.find((entry) => entry.id === id);
+if (!channel) throw new Error(`Unknown channel: ${id}`);
+---
+<section id={id} class={`channel ${id}`} data-channel={channel.short ?? channel.name} aria-labelledby={`${id}-title`} tabindex="-1"><slot /></section>

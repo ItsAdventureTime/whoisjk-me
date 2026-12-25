@@ -1,0 +1,87 @@
+/** The set: which channel is on, the remote, the guide, and the tube cut between channels. */
+export function setUpRemote() {
+  const sections = [...document.querySelectorAll<HTMLElement>("[data-channel]")];
+  const number = document.querySelector<HTMLElement>("[data-number]");
+  const name = document.querySelector<HTMLElement>("[data-name]");
+  const down = document.querySelector<HTMLButtonElement>("[data-down]");
+  const up = document.querySelector<HTMLButtonElement>("[data-up]");
+  const open = document.querySelector<HTMLButtonElement>("[data-open]");
+  const guide = document.querySelector<HTMLDialogElement>("[data-guide]");
+  const motion = document.querySelector<HTMLButtonElement>("[data-motion]");
+  if (!number || !name || !down || !up || !open || !guide || !motion) return;
+  const root = document.documentElement;
+  let current = 0;
+  let running: ViewTransition | null = null;
+  let last = -Infinity;
+
+  const show = (index: number) => {
+    current = index;
+    const { dataset, id } = sections[index];
+    number.textContent = String(index + 1).padStart(2, "0");
+    name.textContent = dataset.channel ?? "";
+    down.disabled = index === 0;
+    up.disabled = index === sections.length - 1;
+    guide.querySelector("[aria-current]")?.removeAttribute("aria-current");
+    guide.querySelector(`a[href="#${id}"]`)?.setAttribute("aria-current", "true");
+  };
+
+  const tune = (index: number, focus = false) => {
+    const section = sections[index];
+    if (!section) return;
+    const go = () => {
+      section.scrollIntoView({ behavior: "instant" });
+      show(index);
+    };
+    history.replaceState(null, "", `#${section.id}`);
+    current = index;
+    // One cut at a time, and never a string of flashes: quick presses just jump.
+    running?.skipTransition();
+    const rested = performance.now() - last > 600;
+    last = performance.now();
+    const cut = rested && "startViewTransition" in document && !matchMedia("(prefers-reduced-motion: reduce)").matches && !root.classList.contains("still");
+    if (cut) {
+      const started = document.startViewTransition(go);
+      running = started;
+      started.ready.catch(() => {}); // Skipping a cut rejects this. That is expected.
+      started.finished.finally(() => { if (running === started) running = null; });
+    } else go();
+    if (focus) section.focus({ preventScroll: true });
+  };
+
+  const watcher = new IntersectionObserver((entries) => {
+    for (const entry of entries) if (entry.isIntersecting) show(sections.indexOf(entry.target as HTMLElement));
+  }, { rootMargin: "-50% 0px -50% 0px" });
+  sections.forEach((section) => watcher.observe(section));
+
+  down.addEventListener("click", () => tune(current - 1));
+  up.addEventListener("click", () => tune(current + 1));
+  // During a cut the buttons are a picture, so the page gets the click instead.
+  root.addEventListener("click", (event) => {
+    if (!running || event.target !== root) return;
+    for (const button of [down, open, up, motion]) {
+      const box = button.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) continue;
+      running.skipTransition();
+      button.click();
+      return;
+    }
+  });
+  open.addEventListener("click", () => guide.showModal());
+  guide.addEventListener("click", (event) => {
+    if (event.target === guide || (event.target as Element).closest("[data-close]")) guide.close();
+  });
+  document.addEventListener("click", (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const index = sections.findIndex((section) => `#${section.id}` === link.hash);
+    if (index < 0) return;
+    event.preventDefault();
+    if (guide.open) guide.close();
+    tune(index, true);
+  });
+  motion.addEventListener("click", () => {
+    const still = root.classList.toggle("still");
+    motion.setAttribute("aria-pressed", String(still));
+    document.dispatchEvent(new Event("motionchange"));
+  });
+}

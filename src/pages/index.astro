@@ -1,300 +1,52 @@
 ---
 import "../../app/globals.css";
-import Picture from "../components/Picture.astro";
-import { countries } from "../lib/countries";
+import "../../app/me.css";
+import "../../app/shows.css";
+import "../../app/films.css";
+import textFont from "../../app/fonts/atkinson-hyperlegible-next-latin.woff2?url";
+import Films from "../components/Films.astro";
+import Me from "../components/Me.astro";
+import Remote from "../components/Remote.astro";
+import Shows from "../components/Shows.astro";
 
 export const prerender = true;
 
-const turnstileSiteKey = process.env.TURNSTILE_SITE_KEY || import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "";
-
-const faith = [
-  {
-    when: "Childhood",
-    title: "Raised Catholic",
-    body: ["I grew up in the Roman Catholic Church. The round window in the mat stands for those years."],
-    picture: "window", dye: "marigold",
-  },
-  {
-    when: "2016",
-    title: "Born again",
-    body: ["In 2016 I became an evangelical born-again Christian. Evangelicals use “born again” for what happens when a person turns to Christ in faith and is made new. The seedling in the mat marks that year."],
-    picture: "seedling", dye: "straw",
-  },
-  {
-    when: "Around 2020",
-    title: "Deeper into theology",
-    body: ["Around 2020 I went deeper into theology. It is still on my reading list, next to psychology, science, philosophy, and history. The open book is for that reading."],
-    picture: "book", dye: "straw",
-  },
-  {
-    when: "2022 to 2023",
-    title: "Reformed",
-    body: [
-      "By 2022 to 2023 I had embraced Reformed theology and a Calvinist view of salvation. Put simply, that view says God saves sinners by grace, and the saving is his work from beginning to end.",
-      "The flower in the mat is a tulip. TULIP is the usual shorthand for the five points of Calvinism.",
-    ],
-    picture: "tulip", dye: "rose",
-  },
-] as const;
-
-const loop = [
-  ["See the whole system", "What is connected to what?"],
-  ["Make the boundaries visible", "Where does state live? What can fail?"],
-  ["Try the practical version", "Build a small thing and watch it behave."],
-  ["Leave a clearer trail", "Test, fix, explain, and make it reproducible."],
-];
-
-const strengths = [
-  ["Maximizer", "I keep asking how a good thing could get better."],
-  ["Connectedness", "I notice what ties people, ideas, and systems together."],
-  ["Input", "I collect books, notes, tools, questions, and anything worth coming back to."],
-  ["Belief", "Clear values help me make steadier decisions when things get complicated."],
-  ["Individualization", "I pay attention to what makes each person distinct."],
-];
-
-const nav = [
-  ["about", "About"],
-  ["faith", "Faith"],
-  ["teaching", "Teaching"],
-  ["systems", "Systems"],
-  ["games", "Games"],
-  ["strengths", "Strengths"],
-  ["details", "Details"],
-  ["contact", "Say hello"],
-];
-
-const siteUrl = "https://whoisjk.me";
-const pageTitle = "JK de Guzman | A personal field guide";
-const pageDescription = "Meet JK de Guzman from the Philippines: faith, teaching English, taking systems apart, childhood arcade games, books, and a way to say hello.";
+const title = "JK de Guzman | Six games, twelve shows, twelve films, one person";
+const description = "Hi, I'm JK, from the Philippines. My childhood games, my Reformed faith, the dots I like to connect, and the shows and films I love, one channel at a time.";
 ---
 <!doctype html>
 <html lang="en-US">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f2b21b" />
-    <meta name="description" content={pageDescription} />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href={siteUrl} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={siteUrl} />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={pageDescription} />
-    <meta property="og:site_name" content="whoisjk.me" />
-    <meta name="twitter:card" content="summary" />
-    <title>{pageTitle}</title>
+    <meta property="og:url" content="https://whoisjk.me/" />
+    <meta name="theme-color" content="#05060f" />
+    <link rel="canonical" href="https://whoisjk.me/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
   </head>
-  <body id="top">
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header">
-      <a class="brand" href="#top">JK de Guzman</a>
-      <nav aria-label="Primary navigation">
-        {nav.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
-      </nav>
-    </header>
-
-    <main id="main-content" tabindex="-1">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-mat">
-          <Picture id="hero-moth-1" class="moth moth-1" name="moth" dye="marigold" />
-          <Picture id="hero-moth-2" class="moth moth-2" name="moth" dye="marigold" />
-          <Picture id="hero-moth-3" class="moth moth-3" name="moth" dye="marigold" />
-          <Picture id="hero-maze" class="maze" name="maze" dye="straw" />
-          <Picture id="hero-tank" class="tank" name="tank" dye="rose" />
-          <Picture id="hero-jk" class="jk" name="jk" dye="straw" scale={4} />
-          <Picture id="hero-cross" class="cross" name="cross" dye="straw" scale={2} />
-          <Picture id="hero-tulip" class="tulip" name="tulip" dye="rose" scale={2} />
-        </div>
-        <div class="hero-copy">
-          <h1 id="hero-title">A person is a collection of connections.</h1>
-          <p>I’m JK. I teach, troubleshoot, read, build, and follow the threads between things.</p>
-          <a class="button" href="#about">Start with the basics</a>
-        </div>
-      </section>
-
-      <section id="about" class="field about" aria-labelledby="about-title">
-        <div class="wrap">
-          <h2 id="about-title">Hello, I’m JK.</h2>
-          <div class="about-copy">
-            <p class="lead">I’m Juan Karlo de Guzman, usually just JK. I’m from the Philippines.</p>
-            <p>I’m drawn to things with layers: a Linux system, a difficult paragraph, a church tradition, or a person’s particular way of seeing the world. I like taking things apart carefully, learning what each piece does, and putting them back together so they are clearer and more useful.</p>
-            <p>I’m an only child and comfortable with quiet. After a lot of social energy, I usually need some of it. I still care about people. I also like the space a good question creates.</p>
-          </div>
-          <dl class="facts">
-            <div><dt>Home</dt><dd>Philippines</dd></div>
-            <div><dt>Languages</dt><dd>English, Filipino, and a lot of Taglish</dd></div>
-            <div><dt>Birthday</dt><dd>November 21</dd></div>
-            <div><dt>Zodiac</dt><dd>Scorpio, and Dragon in the Chinese zodiac</dd></div>
-          </dl>
-        </div>
-      </section>
-
-      <section id="faith" class="field faith" aria-labelledby="faith-title">
-        <div class="wrap">
-          <h2 id="faith-title">How I came to believe what I believe</h2>
-          <ol class="faith-story">
-            {faith.map(({ when, title, body, picture, dye }, index) => (
-              <li>
-                <div class="faith-picture"><Picture id={`faith-${index}`} name={picture} dye={dye} scale={2} /></div>
-                <div class="faith-copy">
-                  <h3>{title}</h3>
-                  <p class="faith-when">{when}</p>
-                  {body.map((text) => <p>{text}</p>)}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section id="teaching" class="field teaching" aria-labelledby="teaching-title">
-        <div class="wrap">
-          <h2 id="teaching-title">I teach for the moment a learner can finally say the thing.</h2>
-          <p>I’ve taught English online since 2019. My lessons are practical and conversational. We work on pronunciation, clear writing, and the confidence to say what you mean.</p>
-          <Picture id="talk" class="talk" name="talk" dye="magenta" scale={2} />
-          <Picture id="reply" class="reply" name="reply" dye="indigo" scale={2} />
-        </div>
-      </section>
-
-      <section id="systems" class="field systems" aria-labelledby="systems-title">
-        <div class="wrap">
-          <div>
-            <h2 id="systems-title">I got tired of things just working.</h2>
-            <Picture id="screen" class="under-heading" name="screen" dye="straw" scale={2} />
-          </div>
-          <div class="systems-copy">
-            <p class="lead">I want to know why they work, what depends on what, and what happens when they break.</p>
-            <p>It started with Windows 95, the Registry, batch files, and hardware. Then came PHP, HTML, and MySQL. These days it is Linux, browsers, phones, networks, containers, and the satisfying moment when the logs explain what happened.</p>
-            <p>I was an Apple fanboy from 2013 onward. It was polished and reliable, and more and more closed. In May 2026 I moved to a Nothing Phone (3) and CMF Buds Pro 2. A Mac mini is still home base. Next I want a laptop and a mini PC running CachyOS and Fedora Kinoite with KDE. I like Podman, Termius, and any tool that shows me its layers.</p>
-          </div>
-          <div class="loop">
-            <h3>How I learn almost anything</h3>
-            <ol>
-              {loop.map(([step, question]) => <li><strong>{step}</strong><span>{question}</span></li>)}
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <section id="games" class="field games" aria-labelledby="games-title">
-        <div class="wrap" data-game>
-          <div class="games-copy">
-            <h2 id="games-title">I grew up on Battle City, <span class="nowrap">Pac-Man,</span> and Galaga.</h2>
-            <p>This mat borrows one idea from each: walls you can break, a maze to clear, and a formation that dives at you. The drawings and rules are original.</p>
-            <p id="game-help">Collect every seed. Arrow keys move, Space fires, and Escape pauses. The buttons do the same.</p>
-          </div>
-          <div class="game">
-            <canvas width="660" height="840" tabindex="0" role="application" aria-label="Playable mat" aria-describedby="game-help"></canvas>
-            <div class="game-bar">
-              <button class="button" type="button" data-game-toggle>Play</button>
-              <p data-game-score></p>
-            </div>
-            <noscript><p>The game needs JavaScript. The rest of the page works without it, except the form.</p></noscript>
-            <p class="game-message" role="status" data-game-message></p>
-            <div class="game-pad" role="group" aria-label="Game controls">
-              <button type="button" data-game-move="left">Left</button>
-              <button type="button" data-game-move="up">Up</button>
-              <button type="button" data-game-move="down">Down</button>
-              <button type="button" data-game-move="right">Right</button>
-              <button type="button" data-game-fire>Fire</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="strengths" class="strengths" aria-labelledby="strengths-title">
-        <div class="field strengths-head">
-          <div class="wrap">
-            <h2 id="strengths-title">Five strengths, as a shorthand and not a box</h2>
-            <p>These are my top five CliftonStrengths. I recognize myself in all of them.</p>
-          </div>
-        </div>
-        <ul>
-          {strengths.map(([name, text]) => <li><div class="wrap"><h3>{name}</h3><p>{text}</p></div></li>)}
-        </ul>
-      </section>
-
-      <section id="details" class="field details" aria-labelledby="details-title">
-        <div class="wrap">
-          <h2 id="details-title">Small details</h2>
-          <Picture id="pen" class="pen" name="pen" dye="straw" scale={2} />
-          <Picture id="cap" class="pen" name="cap" dye="marigold" scale={2} />
-          <Picture id="pad" class="pad" name="pad" dye="rose" scale={2} />
-          <div class="details-list">
-            <h3>On the desk</h3>
-            <p>I’m left-handed, and I usually carry a black 0.4 or 0.5 mm gel pen. A Kindle Oasis stays nearby, and so does a paper pad.</p>
-            <h3>In my head</h3>
-            <p>I keep coming back to physics, mathematics, computer science, and neuroscience. I like books with hidden structure.</p>
-            <h3>On screen</h3>
-            <p><cite>Interstellar</cite>, <cite>Dark</cite>, <cite>Touch</cite>, <cite>Inception</cite>, and <cite>Angels &amp; Demons</cite>.</p>
-            <h3>Down the rabbit hole</h3>
-            <p>Privacy tools, browser engines, hardware comparisons, rounded type, careful spacing, and anything from the Netscape years.</p>
-          </div>
-          <p class="belief">I believe AI should assist people, not erase the value of human work.</p>
-        </div>
-      </section>
-
-      <section id="contact" class="field contact" aria-labelledby="contact-title">
-        <div class="wrap">
-          <div class="contact-intro">
-            <h2 id="contact-title">Say hello</h2>
-            <p class="lead">Tell me what’s on your mind.</p>
-            <p id="reply-note">Email and mobile are optional, but I need one of them to reply.</p>
-            <p>I use what you share only to read your message and answer it. Please leave out passwords, payment details, government IDs, and private medical information.</p>
-            <Picture id="letter" class="under-heading" name="letter" dye="magenta" scale={2} />
-          </div>
-          <form class="contact-form" action="/api/contact" method="post" data-contact-form>
-            <p class="form-key">Fields marked * are required.</p>
-            <label for="contact-name">Name or nickname *</label>
-            <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="80" />
-            <label for="contact-country">Country or territory *</label>
-            <select id="contact-country" name="country" autocomplete="country" required>
-              <option value="">Select your country or territory</option>
-              {countries.map(({ code, name }) => <option value={code}>{name}</option>)}
-            </select>
-            <label for="contact-email">Email (optional)</label>
-            <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="reply-note" />
-            <label for="contact-mobile">Mobile number (optional)</label>
-            <input id="contact-mobile" name="mobile" type="tel" autocomplete="tel" maxlength="32" aria-describedby="reply-note" />
-            <label for="contact-message">Message *</label>
-            <textarea id="contact-message" name="message" rows="6" required maxlength="5000"></textarea>
-            <div class="turnstile" data-turnstile data-sitekey={turnstileSiteKey}></div>
-            <input name="startedAt" type="hidden" data-contact-started />
-            <input class="contact-trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <noscript><p>The security check needs JavaScript, so this form cannot send without it.</p></noscript>
-            <button class="button" type="submit">Send message</button>
-            <p class="contact-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" data-contact-status></p>
-          </form>
-        </div>
-      </section>
+  <body>
+    <a class="skip" href="#about">Skip to content</a>
+    <main>
+      <Me />
+      <Shows />
+      <Films />
     </main>
-
-    <footer class="site-footer">
-      <div class="wrap">
-        <p>The pictures on this page borrow from the banig, a handwoven mat from the Philippines.</p>
-        <p>© 2026 Juan Karlo de Guzman</p>
-        <a href="#top">Back to top</a>
-      </div>
-    </footer>
-
+    <Remote />
     <script>
-      import { setUpContactForm } from "../scripts/contact-form";
-      import { setUpGame } from "../scripts/mat-game";
+      import { setUpRemote } from "../scripts/remote";
+      import { setUpStage } from "../scripts/stage";
 
-      const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
-      const game = document.querySelector<HTMLElement>("[data-game]");
-      if (form) setUpContactForm(form);
-      if (game) setUpGame(game);
-
-      const links = new Map([...document.querySelectorAll<HTMLAnchorElement>(".site-header nav a")].map((link) => [link.hash.slice(1), link]));
-      // A thin line across the middle of the window decides which subject is current.
-      const observer = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
-        const link = links.get(target.id);
-        if (isIntersecting) link?.setAttribute("aria-current", "location");
-        else link?.removeAttribute("aria-current");
-      }), { rootMargin: "-50% 0px -50% 0px" });
-      document.querySelectorAll("main section[id]").forEach((section) => observer.observe(section));
+      const canvas = document.querySelector<HTMLCanvasElement>("[data-stage]");
+      const button = document.querySelector<HTMLButtonElement>("[data-press]");
+      const score = document.querySelector<HTMLElement>("[data-score]");
+      if (canvas && button && score) setUpStage(canvas, button, score);
+      setUpRemote();
     </script>
   </body>
 </html>

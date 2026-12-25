@@ -1,0 +1,29 @@
+---
+import { groups, numberOf } from "../lib/channels";
+---
+<nav class="remote" aria-label="Channels">
+  <button type="button" data-down aria-label="Previous channel" disabled><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11 8 5l6 6" /></svg></button>
+  <button class="readout" type="button" data-open aria-haspopup="dialog">
+    <span class="osd"><span data-number>01</span> <span data-name>Six games</span></span>
+    <span class="hint">Open the guide</span>
+  </button>
+  <button type="button" data-up aria-label="Next channel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2 5 6 6 6-6" /></svg></button>
+  <button type="button" data-motion aria-pressed="false" aria-label="Pause motion"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pause" d="M5 3v10M11 3v10" /><path class="play" d="m5 3 8 5-8 5z" /></svg></button>
+</nav>
+
+<dialog class="guide" data-guide aria-labelledby="guide-title">
+  <div class="guide-body">
+    <div class="guide-head">
+      <h2 id="guide-title">Pick a channel</h2>
+      <button type="button" data-close>Close</button>
+    </div>
+    {groups.map(({ label, channels }) => (
+      <section>
+        <h3>{label}</h3>
+        <ul>
+          {channels.map(({ id, name }) => <li><a href={`#${id}`}><b>{String(numberOf(id)).padStart(2, "0")}</b> {name}</a></li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
+</dialog>

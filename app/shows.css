@@ -1,0 +1,229 @@
+/* 08 All twelve shows: the listings channel */
+#shows { --focus: #ffe14d; align-content: start; gap: 2rem; padding: 3.5rem 0 7rem; background: #0b1c8c; }
+.listing-head { display: grid; gap: 1rem 4rem; padding: 0 var(--gutter); }
+#shows h2 { max-width: 14ch; font: 900 clamp(2.5rem, 6.4vw, 5.5rem)/0.95 "Franklin", sans-serif; letter-spacing: -0.035em; color: #ffe14d; }
+.listing-head p { max-width: 46ch; }
+.listings { border-top: 3px solid #050e4a; }
+.listings a { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: 0 1rem; align-items: center; min-height: 3.5rem; padding: 0.5rem var(--gutter); background: #1b37c4; border-top: 2px solid #5877f5; border-bottom: 3px solid #050e4a; text-decoration: none; }
+.listings li:nth-child(even) a { background: #1a2ea3; }
+.listings b { color: #ffe14d; font-size: 1.25rem; }
+.listings strong { font-size: clamp(1.125rem, 2vw, 1.5rem); line-height: 1.2; }
+.listings span:last-child { display: none; }
+.listings a:hover, .listings a:focus-visible { background: #ffe14d; color: #050e4a; }
+.listings a:hover b, .listings a:focus-visible b { color: inherit; }
+@media (min-width: 60rem) {
+  .listing-head { grid-template-columns: 1.4fr 1fr; align-items: end; }
+  .listings { display: grid; grid-template: repeat(6, 1fr) / 1fr 1fr; grid-auto-flow: column; }
+  .listings a { height: 100%; min-height: 4.5rem; }
+  .listings li:nth-child(n + 7) a { border-left: 3px solid #050e4a; }
+}
+
+/* Stranger Things: the painted alphabet and its bulbs, and the cold place under it */
+#stranger-things { grid-template-rows: auto 1fr; background: #07101c; }
+.alphabet { width: 100%; padding: 1rem 0 1.5rem; background: repeating-linear-gradient(90deg, transparent 0 46px, rgb(60 34 18 / 0.35) 46px 50px), #c9a06a; border-bottom: 14px solid #4a2a17; }
+.alphabet text { font: 400 50px "Marker", sans-serif; text-anchor: middle; fill: #1d130c; }
+.alphabet .wire { fill: none; stroke: #20331f; stroke-width: 3; }
+.alphabet .halo { opacity: 0; }
+.alphabet .lit .halo { opacity: 0.55; }
+.below { display: grid; gap: 1.25rem 4rem; align-content: center; padding: 2.5rem var(--gutter) 7rem; }
+.below h3 { font: 400 clamp(3rem, 9.5vw, 9rem)/0.88 "Gloock", serif; letter-spacing: -0.02em; color: #ff4236; }
+.below p { max-width: 52ch; }
+@media (min-width: 60rem) { .alphabet { max-height: 52svh; } .below { grid-template-columns: 1fr 1fr; padding-bottom: 5rem; } .below h3 { grid-column: 1 / -1; padding-bottom: 0.14em; color: #2a0708; -webkit-text-stroke: clamp(1.5px, 0.22vw, 3.5px) #ff4236; } }
+
+/* Dark: three years in one knot, the page mirrored around it */
+#dark { justify-items: center; align-content: center; gap: 1rem; padding: 3rem var(--gutter) 7rem; background: #101413; color: #e6e9e4; }
+#dark h3 { margin-right: -0.42em; font: 200 clamp(4rem, 15vw, 11rem)/1 "Josefin", sans-serif; letter-spacing: 0.42em; text-transform: uppercase; }
+.then, .now { display: grid; gap: 1.25rem; justify-items: center; text-align: center; }
+.then p, .now p { max-width: 44ch; }
+.knot { width: min(100%, 34rem); }
+.knot circle { fill: none; stroke: #f5c518; stroke-width: 5; }
+.knot .inner { stroke-width: 1.5; stroke: #8a7a3a; }
+.knot text { fill: #fff; font: 400 40px "Josefin", sans-serif; text-anchor: middle; }
+.turning { transform-origin: 300px 300px; }
+@media (min-width: 60rem) {
+  #dark { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr); gap: 3vw; align-items: center; }
+  #dark .knot { width: 100%; max-height: 82svh; }
+  #dark h3 { font-size: clamp(3.5rem, 6.4vw, 7rem); letter-spacing: 0.12em; margin-right: -0.12em; }
+  .then { align-self: start; justify-items: start; text-align: left; }
+  .now { align-self: end; justify-items: end; text-align: right; }
+}
+
+/* Avatar: four elements, one person in the middle */
+#airbender { --focus: #1d1a14; grid-template: 1fr 1fr / 1fr 1fr; }
+.element { width: 100%; height: 100%; min-height: 0; position: absolute; inset: 0; width: 50%; height: 50%; }
+.element path { fill: none; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.water { background: #14507f; } .water path { stroke: #58b4e0; }
+.earth { left: 50%; background: #35532a; } .earth path { stroke: #7fa653; stroke-linecap: butt; stroke-width: 6; }
+.fire { top: 50%; background: #7d1a12; } .fire path { fill: #e2582a; stroke: none; }
+.air { left: 50%; top: 50%; background: #d08a1d; } .air path { stroke: #ffe0a0; }
+.medallion { z-index: 1; grid-area: 1 / 1 / -1 / -1; place-self: center; display: grid; gap: 1rem; align-content: center; justify-items: center; width: calc(100% - 2.5rem); margin: 7rem 0; padding: 2.5rem 1.5rem; border: 6px solid #1d1a14; border-radius: 2.5rem; outline: 3px solid #f4ecd8; outline-offset: -14px; background: #f4ecd8; color: #1d1a14; text-align: center; }
+.medallion h3 { max-width: 12ch; font: 700 clamp(2.25rem, 4.6vw, 4rem)/0.95 "Almendra", serif; }
+.medallion p { max-width: 40ch; }
+@media (min-width: 60rem) { .medallion { width: min(46rem, 88svh); aspect-ratio: 1; margin: 3rem 0; padding: 4.5rem; border-radius: 50%; } }
+
+/* Designated Survivor: the line of succession, struck through down to one name */
+#designated-survivor { background: #0c1b33; font-family: var(--text); }
+.order { padding: 3rem var(--gutter) 1rem; background: #081223; }
+.order li { font: 400 clamp(0.9375rem, 1.7vw, 1.25rem)/1.75 "Domine", serif; color: #a9b6cc; }
+.order span { background: linear-gradient(#c33a3a, #c33a3a) 0 55% / 100% 2px no-repeat; }
+.order .sworn { margin-top: 0.75rem; padding: 1rem 1.25rem; background: #d9b45b; color: #081223; font-size: clamp(1.375rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.2; }
+.oath { display: grid; gap: 1.5rem; align-content: center; padding: 2.5rem var(--gutter) 7rem; }
+.oath h3 { font: 700 clamp(2.75rem, 5.6vw, 5.25rem)/0.98 "Domine", serif; letter-spacing: -0.035em; }
+.oath p { max-width: 50ch; }
+@media (min-width: 60rem) { #designated-survivor { grid-template-columns: 1fr 1.35fr; } .order { display: grid; align-content: center; } .oath { padding-left: 6vw; } }
+
+/* House of Cards: stone light, a stack of cards, and an aside to the viewer */
+#house-of-cards { --focus: #0f1012; align-items: end; padding: 3rem var(--gutter) 7rem; gap: 2rem; background: linear-gradient(#c5cace 0 78%, #8d9499 78%); color: #0f1012; }
+.cards { width: 100%; max-height: 56svh; }
+.cards .face { fill: #fdfdfd; stroke: #0f1012; stroke-width: 2; }
+.cards .back { fill: #8f1420; stroke: #0f1012; stroke-width: 2; }
+.cards .ace rect { fill: #fdfdfd; stroke: #0f1012; stroke-width: 2; }
+.cards .ace path { fill: #0f1012; }
+.motive { display: grid; gap: 1rem; align-self: start; }
+.motive h3 { font: 700 clamp(2.5rem, 6vw, 5.5rem)/0.95 "Cinzel", serif; letter-spacing: -0.03em; }
+.motive p { max-width: 44ch; }
+.aside { max-width: 34ch; padding: 1.5rem; background: #0f1012; color: #fff; font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.4; }
+@media (min-width: 60rem) {
+  #house-of-cards { grid-template: auto auto / 1fr 1.1fr; column-gap: 5vw; }
+  .motive { grid-area: 1 / 1; padding-top: 4svh; }
+  .aside { grid-area: 2 / 1; padding: 2rem; }
+  .cards { grid-area: 1 / 2 / 3 / 3; max-height: 82svh; }
+}
+
+/* The Newsroom: a live frame, a lower third, and a ticker */
+#newsroom { grid-template-rows: 1fr auto auto; background: #0d3a78; font-family: "Franklin", sans-serif; font-weight: 500; }
+.desk { display: grid; gap: 1.5rem; align-content: center; padding: 3rem var(--gutter); }
+.desk h3 { font-size: clamp(3rem, 11vw, 10.5rem); font-weight: 900; line-height: 0.86; letter-spacing: -0.04em; }
+.desk p { max-width: 52ch; font-size: 1.1875rem; }
+.lower-third { margin-right: var(--gutter); background: #fff; color: #0b1526; }
+.lower-third b { display: block; width: fit-content; padding: 0.625rem 1.5rem 0.625rem var(--gutter); background: #c8102e; color: #fff; font-size: 1.25rem; font-weight: 800; line-height: 1.2; }
+.lower-third p { max-width: 64rem; padding: 1.125rem 1.5rem 1.25rem var(--gutter); font-size: clamp(1.125rem, 1.9vw, 1.625rem); line-height: 1.4; }
+.ticker { display: flex; overflow: hidden; margin-top: 1.5rem; padding: 0.75rem 0 5.5rem; background: #061f45; white-space: nowrap; }
+.ticker ul { display: flex; flex: none; }
+.ticker li { padding-inline: 1.5rem; border-right: 3px solid #c8102e; line-height: 1.3; }
+
+/* The Morning Show: one bright dot in a field of dots */
+#morning-show { --focus: #3b0f22; align-items: center; background: #ff8f6b; color: #3b0f22; }
+.dot-field { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.625rem; padding: 2rem var(--gutter) 0; }
+.dot-field i { aspect-ratio: 1; border-radius: 50%; background: #d4553f; }
+.dot-field i:nth-child(n + 25) { background: #b53a3f; }
+.dot-field i:nth-child(n + 33) { background: #8d2440; }
+.dot-field i:nth-child(n + 41) { background: #5f1737; }
+.dot-field .sun { background: #ffe27a; transform: scale(1.5); }
+.anchor { display: grid; gap: 1.25rem; padding: 2rem var(--gutter) 7rem; }
+.anchor h3 { font: 600 clamp(2.75rem, 5.6vw, 5.25rem)/0.95 "Lexend", sans-serif; letter-spacing: -0.04em; }
+.anchor p { max-width: 50ch; }
+@media (min-width: 60rem) { #morning-show { grid-template-columns: 1.1fr 1fr; } .dot-field { gap: 1.1vw; padding: 3rem 0 3rem var(--gutter); } .anchor { padding-left: 4vw; } }
+
+/* Silicon Valley: a toy campus that keeps getting built */
+#silicon-valley { --focus: #0f3324; grid-template-rows: auto 1fr; background: #d7f0ff; color: #0f3324; }
+.pitch { display: grid; gap: 1rem 4rem; padding: 3.5rem var(--gutter) 1.5rem; }
+.pitch h3 { font: 800 clamp(3.25rem, 10vw, 9.5rem)/0.86 "Rubik", sans-serif; letter-spacing: -0.04em; color: #15703f; }
+.pitch p { max-width: 52ch; }
+.campus { align-self: end; overflow: visible; width: 100%; height: 100%; min-height: 15rem; max-height: 60svh; }
+.campus .lawn { fill: #a9dca0; }
+@media (min-width: 60rem) and (max-height: 50rem) { .campus { margin-top: 3.5rem; } }
+@media (min-width: 60rem) { .pitch { grid-template-columns: 1fr 1fr; } .pitch h3 { grid-column: 1 / -1; } }
+
+/* The Wonder Years: three frames of home movie, with the story inside them */
+#wonder-years { --focus: #fbe9c0; background: #1d1512; color: #fdf3dc; }
+.film { display: grid; gap: 0.75rem; padding: 3.5rem 0.75rem 7rem; }
+.film::before, .film::after { content: ""; position: absolute; left: 0; right: 0; height: 1.25rem; background: linear-gradient(90deg, transparent 22%, #f3e2b8 22% 78%, transparent 78%) 0 0 / 3rem 100%; }
+.film::before { top: 1.125rem; } .film::after { bottom: 4.875rem; }
+.shot { position: relative; display: grid; grid-template-rows: minmax(9rem, 1fr) auto; overflow: clip; border-radius: 1rem; }
+.shot svg { width: 100%; height: 100%; overflow: visible; }
+.shot p { position: relative; z-index: 1; background: inherit; padding: 1.5rem clamp(1.25rem, 2vw, 2rem) 2rem; max-width: 52ch; }
+.opening { grid-template-rows: minmax(21rem, 1fr); }
+.opening svg { position: absolute; inset: auto 0 0; height: 70%; }
+.opening h3 { position: relative; align-self: start; padding: 1.5rem; font: 400 clamp(3rem, 6.6vw, 7rem)/0.95 "Yellowtail", cursive; color: #1f3d41; }
+.shot:not(.opening) { grid-template-rows: minmax(0, 1fr) auto; }
+.shot:not(.opening) svg { min-height: 12rem; }
+.opening { background: #8fc7c4; }
+.summer { background: #c98b3c; color: #1d1512; } .den { background: #5b3a2c; }
+@media (min-width: 60rem) { .film { grid-template-columns: 1.25fr 1fr 1fr; padding-bottom: 6.5rem; } .film::after { bottom: 4.5rem; } }
+
+/* Pete & Pete: two flannel shirts, one big and one little */
+#pete-and-pete { --focus: #1c1a17; grid-template-rows: auto auto auto; align-content: center; justify-items: start; padding: 3rem var(--gutter) 8rem; background: linear-gradient(90deg, #f0c419 50%, #35a7a1 50%); color: #1c1a17; }
+#pete-and-pete h3 { justify-self: center; margin-bottom: 1.5rem; padding: 1.25rem 1.5rem; background: #fff; font: 400 clamp(2.125rem, 8vw, 7.5rem)/0.95 "Bowlby", sans-serif; letter-spacing: -0.03em; text-align: center; }
+#pete-and-pete h3 span { display: block; margin-bottom: 0.5rem; font-size: 0.32em; letter-spacing: 0; }
+.big, .little { --c: #c22f23; border: clamp(1.25rem, 3vw, 2.5rem) solid; border-image: none; padding: 1.5rem; background: linear-gradient(#fff, #fff) padding-box, repeating-linear-gradient(90deg, rgb(20 10 8 / 0.55) 0 8px, transparent 8px 26px, rgb(255 255 255 / 0.5) 26px 28px, transparent 28px 40px) border-box, repeating-linear-gradient(rgb(20 10 8 / 0.55) 0 8px, transparent 8px 26px, rgb(255 255 255 / 0.5) 26px 28px, transparent 28px 40px) border-box, linear-gradient(var(--c), var(--c)) border-box; border-color: transparent; }
+.big { width: min(100%, 44rem); font-size: clamp(1.1875rem, 1.9vw, 1.5rem); line-height: 1.5; }
+.little { --c: #2b6fc2; justify-self: end; width: min(82%, 25rem); margin-top: -0.75rem; }
+@media (min-width: 60rem) { #pete-and-pete { grid-template-columns: 1.4fr 1fr; align-items: end; column-gap: 3vw; } #pete-and-pete h3 { grid-column: 1 / -1; } .little { margin: 0; } }
+
+/* All That: slime orange on purple, stickers on top */
+#all-that { --focus: #fff; align-content: center; justify-items: center; gap: 1rem; padding: 2rem var(--gutter) 8rem; background: radial-gradient(circle, #7a3be0 5px, transparent 6px) 0 0 / 34px 34px, #4a169e; }
+.splat { position: relative; display: grid; place-items: center; width: min(100%, 60rem); aspect-ratio: 600 / 400; }
+.splat svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: #ff7a00; }
+.splat h3 { position: relative; font: 400 clamp(3.75rem, 14vw, 12rem)/0.8 "Titan", sans-serif; color: #1a0738; text-align: center; transform: rotate(-5deg); }
+.sticker { max-width: 30rem; padding: 1.5rem; border-radius: 1.25rem; color: #1a0738; font-size: 1.1875rem; }
+.sticker.one { background: #b8f000; transform: rotate(-1.5deg); }
+.sticker.two { background: #ffe500; transform: rotate(1.5deg); }
+@media (min-width: 60rem) {
+  #all-that { grid-template-columns: 1fr 1fr; }
+  .splat { grid-column: 1 / -1; aspect-ratio: auto; height: 54svh; }
+  .sticker { padding: 2rem; font-size: 1.3125rem; }
+  .sticker.one { justify-self: end; } .sticker.two { justify-self: start; margin-top: 2.5rem; }
+}
+
+.whole { white-space: nowrap; }
+/* Beavis and Butt-Head: the television, seen from behind the couch */
+#beavis { align-content: end; justify-items: center; background: linear-gradient(#6b7a4a 0 72%, #4d3a2a 72%); }
+.set { display: grid; gap: 1rem; width: min(calc(100% - 2rem), 66rem); margin-top: 2.5rem; padding: 1.125rem; border-radius: 1rem; background: #1d1a18; }
+.tube { display: grid; gap: 1.125rem; align-content: center; padding: clamp(1.5rem, 4vw, 3.5rem); border-radius: 2rem / 1.5rem; background: #f6e600; color: #14110f; }
+.tube h3 { font: 900 clamp(3.25rem, 9.6vw, 8.5rem)/0.82 "Londrina", sans-serif; letter-spacing: -0.02em; text-transform: uppercase; }
+.tube p { max-width: 58ch; }
+.knobs { display: flex; gap: 1rem; justify-content: end; padding: 0 0.5rem; }
+.knobs i { width: 2.25rem; height: 2.25rem; border-radius: 50%; background: linear-gradient(#1d1a18, #1d1a18) 50% 0 / 4px 50% no-repeat, #a7a39c; }
+.couch { width: 100%; height: clamp(8rem, 22svh, 14rem); }
+@media (min-width: 60rem) { .set { grid-template-columns: 1fr auto; margin-bottom: -2.5rem; padding-bottom: 3.5rem; } .knobs { flex-direction: column; justify-content: start; padding: 1rem 0.5rem; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lit .halo { animation: bulb 8.4s linear infinite; animation-delay: calc(var(--turn) * 0.9s); }
+  .turn-0 { --turn: 0; } .turn-1 { --turn: 1; } .turn-2 { --turn: 2; } .turn-3 { --turn: 3; } .turn-4 { --turn: 4; } .turn-5 { --turn: 5; } .turn-6 { --turn: 6; }
+  .ticker ul { animation: crawl 34s linear infinite; }
+  .fire path { animation: flicker 1.8s ease-in-out infinite alternate; transform-origin: 50% 100%; transform-box: fill-box; }
+  .fire path:nth-child(2) { animation-delay: -0.7s; } .fire path:nth-child(3) { animation-delay: -1.2s; }
+  .splat svg { animation: wobble 3.6s ease-in-out infinite alternate; }
+  .tube { animation: video 9s steps(1) infinite; }
+  @supports (animation-timeline: view()) {
+    #shows { view-timeline: --listings; }
+    .listings li { transform-origin: 50% 0; animation: flap both var(--even); animation-timeline: --listings; animation-range: entry calc(44% + var(--i) * 6%) entry calc(66% + var(--i) * 6%); }
+    .listings li:nth-child(6n + 1) { --i: 0; } .listings li:nth-child(6n + 2) { --i: 1; } .listings li:nth-child(6n + 3) { --i: 2; } .listings li:nth-child(6n + 4) { --i: 3; } .listings li:nth-child(6n + 5) { --i: 4; } .listings li:nth-child(6n + 6) { --i: 5; }
+    #pete-and-pete { view-timeline: --petes; }
+    .big, .little { animation: brothers both var(--even); animation-timeline: --petes; animation-range: entry 40% entry 96%; }
+    .big { --from: -60vw; } .little { --from: 60vw; }
+    .water path { animation: tide both var(--even); animation-timeline: view(); }
+    .turning { animation: turn both var(--even); animation-timeline: view(); }
+    .order { view-timeline: --order; }
+    .order span { animation: strike both var(--even); animation-timeline: --order; animation-range: entry 30% contain 0%; }
+    .cards { view-timeline: --cards; }
+    .tier { animation: stack both var(--out); animation-timeline: --cards; animation-range: entry 10% entry 60%; }
+    .tier-1 { animation-range: entry 35% entry 85%; } .tier-2 { animation-range: entry 60% cover 50%; }
+    .lower-third { animation: slide both var(--out); animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    .dot-field { view-timeline: --dots-field; }
+    .dot-field .sun { animation: sunrise both var(--even); animation-timeline: --dots-field; animation-range: entry 40% contain 60%; }
+    .campus { view-timeline: --campus; }
+    .block { transform-box: fill-box; transform-origin: 50% 100%; animation: build both var(--even); animation-timeline: --campus; animation-range: entry calc(15% + var(--i) * 5%) entry calc(45% + var(--i) * 5%); }
+    .block:nth-of-type(1) { --i: 0; } .block:nth-of-type(2) { --i: 1; } .block:nth-of-type(3) { --i: 2; } .block:nth-of-type(4) { --i: 3; } .block:nth-of-type(5) { --i: 4; } .block:nth-of-type(6) { --i: 5; } .block:nth-of-type(7) { --i: 6; } .block:nth-of-type(8) { --i: 7; } .block:nth-of-type(9) { --i: 8; } .block:nth-of-type(10) { --i: 9; } .block:nth-of-type(11) { --i: 10; }
+    .film { view-timeline: --film; }
+    .film::before, .film::after { animation: reel both var(--even); animation-timeline: --film; }
+    .shot svg { animation: gate both var(--even); animation-timeline: --film; }
+  }
+}
+@keyframes bulb { 0%, 9% { opacity: 0.6; } 13%, 100% { opacity: 0; } }
+@keyframes crawl { to { transform: translateX(-100%); } }
+@keyframes flicker { from { transform: scaleY(0.88); } to { transform: scaleY(1.08) skewX(3deg); } }
+@keyframes wobble { to { transform: scale(0.96, 1.04) rotate(1.5deg); } }
+@keyframes video { 0% { background-color: #f6e600; } 33% { background-color: #ff9ad5; } 66% { background-color: #7be0ff; } }
+@keyframes tide { from { transform: translateX(-20px); } to { transform: translateX(20px); } }
+@keyframes turn { from { transform: rotate(-60deg); } to { transform: rotate(60deg); } }
+@keyframes strike { from { background-size: 0 2px; } }
+@keyframes stack { from { transform: translateY(60px); opacity: 0; } }
+@keyframes slide { from { transform: translateX(-12%); } }
+@keyframes sunrise { from { transform: translateY(180%) scale(1); } }
+@keyframes build { from { transform: scaleY(0.12); } }
+@keyframes reel { to { background-position: -24rem 0; } }
+@keyframes gate { from { transform: translateX(4%); } to { transform: translateX(-4%); } }
+@keyframes flap { from { transform: perspective(40rem) rotateX(-80deg); } }
+@keyframes brothers { from { transform: translateX(var(--from)); } }

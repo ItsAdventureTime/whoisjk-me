@@ -1,6 +1,5 @@
 # Retired example: production deploys through Cloudflare Workers Builds.
-# Configure Turnstile and contact delivery in the Cloudflare Dashboard; do not add
-# provider credentials to this legacy Quadlet.
+# The site needs no provider credentials. Do not add any to this legacy Quadlet.
 
 [Unit]
 Description=whoisjk.me Astro application
