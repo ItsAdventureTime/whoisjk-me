@@ -1,0 +1,26 @@
+---
+import { motifPath, type Dye, type Motif } from "../lib/weave";
+
+interface Props {
+  id: string;
+  name: Motif;
+  dye: Dye;
+  scale?: 1 | 2 | 3 | 4;
+  class?: string;
+}
+const { id, name, dye, scale = 1, class: className } = Astro.props;
+const { cols, rows, d } = motifPath(name);
+// The strips are drawn at page-cell size, so a picture at scale 2 still shows single cells.
+const width = cols * scale;
+const height = rows * scale;
+---
+<svg class:list={["picture", `cols-${width}`, className]} viewBox={`0 0 ${width} ${height}`} aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id={`${id}-shape`}><path transform={`scale(${scale})`} d={d} /></clipPath>
+    <pattern id={`${id}-strips`} width="2" height="2" patternUnits="userSpaceOnUse">
+      <path class="strip-edge" d="M0 0h.09v1H0zM.91 0H1v1H.91zM1 1h.09v1H1zM1.91 1H2v1h-.09zM1 0h1v.09H1zM1 .91h1V1H1zM0 1h1v.09H0zM0 1.91h1V2H0z" />
+    </pattern>
+  </defs>
+  <path class={`dye-${dye}`} transform={`scale(${scale})`} d={d} />
+  <rect width={width} height={height} fill={`url(#${id}-strips)`} clip-path={`url(#${id}-shape)`} />
+</svg>

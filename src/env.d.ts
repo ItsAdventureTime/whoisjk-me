@@ -27,7 +27,8 @@ type ContactEnvironment = Omit<Env, "CONTACT_RATE_LIMITER" | "EMAIL"> & {
 };
 
 interface Turnstile {
-  reset: () => void;
+  render: (container: HTMLElement, options: Record<string, unknown>) => string | null | undefined;
+  reset: (widgetId?: string) => void;
 }
 
 interface Window {

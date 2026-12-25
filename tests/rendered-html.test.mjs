@@ -120,114 +120,111 @@ test("contact delivery handles configuration, optional reply addresses, and diag
   await expectDiagnostic(503, "SUBMISSION_ERROR: Error");
 });
 
-test("Turnstile ready clears pending status and preserves submission outcomes", async () => {
-  const source = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
-  const listener = source.match(/document\.addEventListener\("whoisjk:turnstile-ready", \(\) => \{[\s\S]*?\n\s*\}\);/);
-  assert.ok(listener);
-  for (const [status, message] of [
-    ["is-pending", "Loading secure check…"],
-    ["is-pending", "Secure check is still loading. Please wait a moment."],
-    ["is-pending", "Complete the secure check before sending."],
-    ["is-success", "Thanks. Your message is on its way."],
-    ["is-error", "I couldn’t send your message. Reference 263c5a7c."],
-    ["is-error", "We could not verify your submission. Please try again."],
-  ]) {
-    const contactStatus = { textContent: message, className: `contact-status ${status}` };
-    contactStatus.classList = { contains: (name) => contactStatus.className.split(/\s+/).includes(name) };
-    let state = "loading";
-    const document = new EventTarget();
-    runInNewContext(listener[0], {
-      document, contactStatus,
-      setTurnstileState: (value) => { state = value; },
-      announceContactStatus: (className, text) => {
-        contactStatus.className = `contact-status ${className}`;
-        contactStatus.textContent = text;
-      },
-    });
-    document.dispatchEvent(new Event("whoisjk:turnstile-ready"));
-    assert.equal(state, "ready");
-    assert.equal(contactStatus.textContent, status === "is-pending" ? "" : message);
-    assert.equal(contactStatus.className.trim(), status === "is-pending" ? "contact-status" : `contact-status ${status}`);
+const plain = async (path) => stripTypeScriptTypes(await readFile(new URL(path, import.meta.url), "utf8")).replace(/^export /gm, "");
+
+test("the playable mat can be cleared, lost, and paused", async () => {
+  const load = runInNewContext(`${await plain("../src/lib/mat-game.ts")}\n({ createGame, move, fire, tick });`);
+  const { createGame, move, fire, tick } = load;
+
+  const game = createGame();
+  move(game, "left");
+  assert.equal(game.player.x, 5, "nothing moves before play starts");
+  game.status = "playing";
+  const seeds = game.seeds;
+  move(game, "left");
+  assert.equal(game.player.x, 4);
+  assert.equal(game.seeds, seeds - 1);
+  move(game, "down");
+  assert.equal(game.player.y, 13, "the edge stops the player");
+
+  // Bricks break and steel does not.
+  const wall = createGame();
+  Object.assign(wall, { status: "playing" });
+  Object.assign(wall.player, { x: 4, y: 13, facing: "up" });
+  assert.equal(wall.grid[12][4], "b");
+  fire(wall);
+  tick(wall);
+  assert.equal(wall.grid[12][4], " ");
+  Object.assign(wall.player, { x: 1 });
+  fire(wall);
+  tick(wall);
+  assert.equal(wall.grid[12][1], "#");
+
+  // Every seed can be reached once the bricks are open.
+  const reach = createGame();
+  const seen = new Set();
+  const queue = [[5, 13]];
+  while (queue.length) {
+    const [x, y] = queue.pop();
+    if (y < 3 || seen.has(`${x},${y}`) || !reach.grid[y]?.[x] || reach.grid[y][x] === "#") continue;
+    seen.add(`${x},${y}`);
+    queue.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
+  }
+  reach.grid.forEach((line, y) => line.forEach((cell, x) => {
+    if (cell === ".") assert.ok(seen.has(`${x},${y}`), `seed ${x},${y} is walled in`);
+  }));
+
+  const last = createGame();
+  last.status = "playing";
+  last.seeds = 1;
+  move(last, "left");
+  assert.equal(last.status, "won");
+
+  const idle = createGame();
+  idle.status = "playing";
+  for (let step = 0; step < 5000 && idle.status === "playing"; step += 1) tick(idle);
+  assert.equal(idle.status, "lost", "moths reach a player who stands still");
+  assert.equal(idle.lives, 0);
+});
+
+test("weave paths cover exactly the stamped cells", async () => {
+  const { motifPath, motifs } = runInNewContext(`${await plain("../src/lib/weave.ts")}\n({ motifPath, motifs });`);
+  for (const [name, rows] of Object.entries(motifs)) {
+    assert.equal(new Set(rows.map((row) => row.length)).size, 1, `${name} has uneven rows`);
+    const path = motifPath(name);
+    const drawn = [...path.d.matchAll(/h(\d+)v1/g)].reduce((sum, [, run]) => sum + Number(run), 0);
+    assert.equal(drawn, rows.join("").split("#").length - 1, name);
   }
 });
 
 test("builds the personal site as a complete static document", async () => {
   const html = await readFile(new URL("../dist/client/index.html", import.meta.url), "utf8");
-  assert.match(html, /<title>JK de Guzman \| A personal field guide<\/title>/i);
-  assert.match(html, /A person is a <em>collection<\/em> of connections\./i);
-  assert.match(html, /Language/i);
-  assert.match(html, /Systems/i);
-  assert.match(html, /CliftonStrengths/i);
-  assert.match(html, /November 21 · Scorpio/i);
-  assert.match(html, /world-canvas/i);
-  assert.match(html, /signal-visual/i);
-  assert.match(html, /readable-zone/i);
-  assert.match(html, /<script type="module" src="\/_astro\/[^\"]+\.js"><\/script>/i);
-  assert.doesNotMatch(html, / style=/i);
-  assert.match(html, /Nothing Phone \(3\)/i);
-  assert.match(html, /CMF Buds Pro 2/i);
-  assert.match(html, /Fedora Kinoite/i);
-  assert.match(html, /Windows 95/i);
-  assert.match(html, /taught English online since 2019/i);
-  assert.match(html, /Podman/i);
-  assert.match(html, /contact-form/i);
-  assert.match(html, /data-action="turnstile-spin-v2"/i);
-  assert.match(html, /challenges\.cloudflare\.com\/turnstile\/v0\/api\.js/i);
-  assert.match(html, /Country or territory/i);
-  assert.match(html, /Want a reply\? Leave an email or mobile number/i);
-  assert.match(html, /stack-trace-step/i);
-  assert.match(html, /Philippines/i);
-  assert.doesNotMatch(html, /private-words-removed/i);
-  const emailPattern = /\b[\w.%+-]+@[\w.-]+\.[A-Z]{2,}\b/i;
-  assert.doesNotMatch(html, emailPattern);
-  assert.doesNotMatch(html, /mailto:/i);
-  assert.match(html, /Skip to content/i);
-  assert.match(html, /<html lang="en-US">/i);
-  assert.match(html, /aria-label="Primary navigation"/i);
-  assert.match(html, /href="#strengths"/i);
-  assert.match(html, /href="#details"/i);
-  assert.match(html, /001 \/ 008/i);
-  assert.match(html, /data-callback="whoisjkTurnstileReady"/i);
-  assert.match(html, /data-expired-callback="whoisjkTurnstileExpired"/i);
-  assert.match(html, /data-error-callback="whoisjkTurnstileError"/i);
-  assert.doesNotMatch(html, /No funnel|No pitch deck|Build a life with enough substance|No single <span>lane/i);
-  assert.doesNotMatch(html, /codex-preview|Your site is taking shape|SkeletonPreview/i);
+  assert.match(html, /<html lang="en-US">/);
+  assert.match(html, /<title>JK de Guzman \| A personal field guide<\/title>/);
+  assert.match(html, /A person is a collection of connections\./);
+  assert.match(html, /Skip to content/);
+  assert.match(html, /aria-label="Primary navigation"/);
+  for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), `missing #${id}`);
+  assert.equal(html.match(/<h1/g).length, 1);
+  for (const fact of ["Philippines", "November 21", "Scorpio", "Dragon", "Raised Catholic", "2016", "Around 2020", "2022 to 2023", "Reformed", "Calvinist",
+    "taught English online since 2019", "Windows 95", "Nothing Phone (3)", "CMF Buds Pro 2", "Fedora Kinoite", "Podman", "Battle City", "Pac-Man", "Galaga",
+    "CliftonStrengths", "Maximizer", "Connectedness", "Input", "Belief", "Individualization", "Country or territory"]) {
+    assert.ok(html.includes(fact), `missing: ${fact}`);
+  }
 
+  // Privacy and voice.
+  const emailPattern = /\b[\w.%+-]+@[\w.-]+\.[A-Z]{2,}\b/i;
+  assert.doesNotMatch(html, /private-words-removed/i);
+  assert.doesNotMatch(html, emailPattern);
+  assert.doesNotMatch(html, /mailto:|iamjk/i);
+  assert.doesNotMatch(html, /[\u2013\u2014]/, "public copy uses no en or em dashes");
+
+  // The Content Security Policy blocks inline scripts and handlers.
+  for (const [tag] of html.matchAll(/<script[^>]*>/g)) assert.match(tag, / src="\/_astro\/[^"]+\.js"/);
+  assert.doesNotMatch(html, / style=| on[a-z]+="/i);
+
+  assert.match(html, /data-turnstile/);
+  assert.match(html, /name="website"/);
+  assert.match(html, /name="startedAt"/);
+  assert.match(html, /action="\/api\/contact"/);
+  assert.match(html, /aria-live="polite"/);
+
+  const form = await readFile(new URL("../src/scripts/contact-form.ts", import.meta.url), "utf8");
+  assert.match(form, /turnstile\/v0\/api\.js\?render=explicit/);
+  assert.match(form, /action: "turnstile-spin-v2"/);
   const source = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
-  assert.match(source, /requestAnimationFrame/i);
-  assert.match(source, /import \{ gsap \} from "gsap"/i);
-  assert.match(source, /import \{ ScrollTrigger \} from "gsap\/ScrollTrigger"/i);
-  assert.match(source, /gsap\.matchMedia\(\)/i);
-  assert.match(source, /gsap\.registerPlugin\(ScrollTrigger\)/i);
-  assert.match(source, /whoisjkTurnstileExpired/i);
-  assert.match(source, /__whoisjkTurnstileState/i);
-  const sandboxScript = await readFile(new URL("../scripts/sandbox-node.sh", import.meta.url), "utf8");
-  assert.doesNotMatch(`${source}\n${sandboxScript}\n${html}`, /iamjk/i);
-  assert.match(source, /prefers-reduced-motion/i);
-  assert.match(source, /DETAIL/);
-  assert.match(source, /const focusY = height \* 0\.46/);
-  assert.match(source, /bounds\.top <= focusY && bounds\.bottom >= focusY/);
-  assert.match(source, /const nearestIndex = focusIndex >= 0 \? focusIndex : visibleIndex/);
-  assert.match(source, /let sectionStateDirty = true/);
-  assert.match(source, /if \(sections\.length === 0 \|\| !sectionStateDirty\) return/);
-  assert.match(source, /sectionStateDirty = true/);
-  assert.match(source, /const maxPixelRatio = width < 700 \? 1\.5 : 2/);
-  assert.match(source, /let pageVisible = !document\.hidden/);
-  assert.match(source, /if \(!pageVisible \|\| animationFrameId !== 0 \|\| motionQuery\.matches\) return/);
-  assert.match(source, /if \(motionQuery\.matches\) return/);
-  assert.match(source, /motionQuery\.addEventListener\("change"/);
-  assert.match(source, /document\.addEventListener\("visibilitychange"/);
-  assert.match(source, /data-world-readout="ABOUT"/);
-  assert.match(source, /data-world-detail="A LITTLE CONTEXT"/);
-  assert.match(source, /const readoutNumber = section\?\.dataset\.worldIndex/);
-  assert.match(source, /const readoutTitle = section\?\.dataset\.worldReadout/);
-  assert.match(source, /turnstileSiteKey/);
   assert.match(source, /TURNSTILE_SITE_KEY/);
-  assert.doesNotMatch(source, /0x4AAAAAAEzVojpAMktzsIsI/);
-  assert.match(html, /whoisjk\.me \/ a personal field guide/i);
-  assert.match(source, /\/api\/contact/);
-  assert.match(source, /Content-Type.*application.json/);
-  assert.doesNotMatch(source, /TURNSTILE_SECRET_VALUE/);
+  assert.doesNotMatch(`${source}${form}`, /0x4AAAAAA|is:inline/);
 
   const endpoint = await readFile(new URL("../src/pages/api/contact.ts", import.meta.url), "utf8");
   assert.match(endpoint, /siteverify/);
@@ -265,22 +262,10 @@ test("builds the personal site as a complete static document", async () => {
 
   const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
-  assert.match(css, /--accent:\s*#c8844a/i);
-  assert.match(css, /fallback-orbit/i);
-  assert.match(css, /trace-flow/i);
-  assert.match(css, /\.contact-form/);
-  assert.match(css, /\.cf-turnstile/);
   assert.match(css, /min-height:\s*44px/);
-  assert.match(css, /\.scroll-progress/);
   assert.match(css, /min-height:\s*48px/);
-  assert.doesNotMatch(css, /@keyframes scene-wave[^}]*margin-left:/i);
-  assert.match(css, /\.process-list li:last-child\s*\{\s*border-bottom:\s*0/i);
-  assert.doesNotMatch(css, /\.card-number\s*\{[^}]*margin-bottom:\s*auto/i);
-  assert.match(css, /\.card-arrow\s*\{[^}]*margin-top:\s*auto/i);
-  assert.doesNotMatch(css, /box-shadow|backdrop-filter|shadowBlur|filter:\s*blur/i);
-  assert.doesNotMatch(css, /@keyframes scene-device-float[^}]*translate:\s/i);
-  assert.match(css, /\.world-readout\s*\{\s*display:\s*none/i);
-  assert.doesNotMatch(css, /violet|purple|8052ff|7543ff|9b68ff/i);
+  assert.match(css, /:focus-visible/);
+  assert.doesNotMatch(css, /box-shadow|backdrop-filter|filter:\s*blur|url\(["']?https?:/i);
 
   const caddy = await readFile(new URL("../deploy/Caddyfile.example", import.meta.url), "utf8");
   assert.match(caddy, /header_up Host \{host\}/i);
@@ -319,7 +304,5 @@ test("builds the personal site as a complete static document", async () => {
   assert.doesNotMatch(`${readme}\n${security}`, /removed@example\.com|removed@example\.com/);
 
   const favicon = await readFile(new URL("../public/favicon.svg", import.meta.url), "utf8");
-  assert.match(favicon, /#050505/i);
-  assert.match(favicon, /#F4F2EF/i);
-  assert.doesNotMatch(favicon, /68C4FF|0C79D8|2E9EFF/i);
+  assert.match(favicon, /#0b4a3a/i);
 });
