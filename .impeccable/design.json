@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T16:16:32Z",
+  "title": "Design System: whoisjk.me",
+  "extensions": {
+    "colorMeta": {
+      "straw": {
+        "role": "primary",
+        "displayName": "Straw",
+        "canonical": "#f0dc94",
+        "tonalRamp": [
+          "oklch(15% 0.033 94.4)",
+          "oklch(26% 0.056 94.4)",
+          "oklch(38% 0.080 94.4)",
+          "oklch(50% 0.094 94.4)",
+          "oklch(62% 0.094 94.4)",
+          "oklch(74% 0.075 94.4)",
+          "oklch(85% 0.047 94.4)",
+          "oklch(95% 0.019 94.4)"
+        ]
+      },
+      "green": {
+        "role": "primary",
+        "displayName": "Leaf Green",
+        "canonical": "#0b4a3a",
+        "tonalRamp": [
+          "oklch(15% 0.023 170.9)",
+          "oklch(26% 0.040 170.9)",
+          "oklch(38% 0.057 170.9)",
+          "oklch(50% 0.067 170.9)",
+          "oklch(62% 0.067 170.9)",
+          "oklch(74% 0.053 170.9)",
+          "oklch(85% 0.033 170.9)",
+          "oklch(95% 0.013 170.9)"
+        ]
+      },
+      "magenta": {
+        "role": "secondary",
+        "displayName": "Magenta",
+        "canonical": "#b0124f",
+        "tonalRamp": [
+          "oklch(15% 0.066 6.7)",
+          "oklch(26% 0.113 6.7)",
+          "oklch(38% 0.160 6.7)",
+          "oklch(50% 0.188 6.7)",
+          "oklch(62% 0.188 6.7)",
+          "oklch(74% 0.151 6.7)",
+          "oklch(85% 0.094 6.7)",
+          "oklch(95% 0.038 6.7)"
+        ]
+      },
+      "rose": {
+        "role": "tertiary",
+        "displayName": "Rose",
+        "canonical": "#f27a9b",
+        "tonalRamp": [
+          "oklch(15% 0.053 4.1)",
+          "oklch(26% 0.090 4.1)",
+          "oklch(38% 0.128 4.1)",
+          "oklch(50% 0.150 4.1)",
+          "oklch(62% 0.150 4.1)",
+          "oklch(74% 0.120 4.1)",
+          "oklch(85% 0.075 4.1)",
+          "oklch(95% 0.030 4.1)"
+        ]
+      },
+      "marigold": {
+        "role": "secondary",
+        "displayName": "Marigold",
+        "canonical": "#f2b21b",
+        "tonalRamp": [
+          "oklch(15% 0.056 81.5)",
+          "oklch(26% 0.096 81.5)",
+          "oklch(38% 0.136 81.5)",
+          "oklch(50% 0.161 81.5)",
+          "oklch(62% 0.161 81.5)",
+          "oklch(74% 0.128 81.5)",
+          "oklch(85% 0.080 81.5)",
+          "oklch(95% 0.032 81.5)"
+        ]
+      },
+      "indigo": {
+        "role": "secondary",
+        "displayName": "Indigo",
+        "canonical": "#1c2f6e",
+        "tonalRamp": [
+          "oklch(15% 0.039 267.3)",
+          "oklch(26% 0.067 267.3)",
+          "oklch(38% 0.095 267.3)",
+          "oklch(50% 0.112 267.3)",
+          "oklch(62% 0.112 267.3)",
+          "oklch(74% 0.090 267.3)",
+          "oklch(85% 0.056 267.3)",
+          "oklch(95% 0.022 267.3)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#14211c",
+        "tonalRamp": [
+          "oklch(15% 0.007 168.6)",
+          "oklch(26% 0.012 168.6)",
+          "oklch(38% 0.018 168.6)",
+          "oklch(50% 0.021 168.6)",
+          "oklch(62% 0.021 168.6)",
+          "oklch(74% 0.016 168.6)",
+          "oklch(85% 0.010 168.6)",
+          "oklch(95% 0.004 168.6)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0.0)",
+          "oklch(26% 0.000 0.0)",
+          "oklch(38% 0.000 0.0)",
+          "oklch(50% 0.000 0.0)",
+          "oklch(62% 0.000 0.0)",
+          "oklch(74% 0.000 0.0)",
+          "oklch(85% 0.000 0.0)",
+          "oklch(95% 0.000 0.0)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#fffaf0",
+        "tonalRamp": [
+          "oklch(15% 0.005 84.6)",
+          "oklch(26% 0.009 84.6)",
+          "oklch(38% 0.012 84.6)",
+          "oklch(50% 0.014 84.6)",
+          "oklch(62% 0.014 84.6)",
+          "oklch(74% 0.011 84.6)",
+          "oklch(85% 0.007 84.6)",
+          "oklch(95% 0.003 84.6)"
+        ]
+      },
+      "error": {
+        "role": "neutral",
+        "displayName": "Deep Error",
+        "canonical": "#8f0c3e",
+        "tonalRamp": [
+          "oklch(15% 0.057 7.1)",
+          "oklch(26% 0.097 7.1)",
+          "oklch(38% 0.137 7.1)",
+          "oklch(50% 0.162 7.1)",
+          "oklch(62% 0.162 7.1)",
+          "oklch(74% 0.129 7.1)",
+          "oklch(85% 0.081 7.1)",
+          "oklch(95% 0.032 7.1)"
+        ]
+      },
+      "disabled": {
+        "role": "neutral",
+        "displayName": "Disabled Brown",
+        "canonical": "#6a5d57",
+        "tonalRamp": [
+          "oklch(15% 0.007 46.4)",
+          "oklch(26% 0.012 46.4)",
+          "oklch(38% 0.016 46.4)",
+          "oklch(50% 0.019 46.4)",
+          "oklch(62% 0.019 46.4)",
+          "oklch(74% 0.016 46.4)",
+          "oklch(85% 0.010 46.4)",
+          "oklch(95% 0.004 46.4)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero sentence, sized in cells."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One heading per subject."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Subheadings."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The first paragraph in About, Systems and Contact."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text, at most 62ch wide."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels and the game score."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "weave",
+        "value": "1s steps(30) both",
+        "purpose": "Weaves the hero mat in once, from top to bottom. Off under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "small-phone",
+        "value": "24rem",
+        "query": "max-width: 24rem"
+      },
+      {
+        "name": "single-column",
+        "value": "59.99rem",
+        "query": "max-width: 59.99rem"
+      },
+      {
+        "name": "sticky-header",
+        "value": "60rem",
+        "query": "min-width: 60rem"
+      },
+      {
+        "name": "pen-hidden",
+        "value": "79.99rem",
+        "query": "max-width: 79.99rem"
+      }
+    ],
+    "cell": {
+      "fallback": "14px",
+      "wide": "clamp(9px, round(down, min(100vw / 96, (100svh - 52px) / 60), 1px), 24px)",
+      "narrow": "clamp(7px, round(down, min(100vw / 44, 100svh / 84), 1px), 14px)"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on the green hero mat.",
+      "html": "<a class=\"ds-btn\" href=\"#about\">Start with the basics</a>",
+      "css": ".ds-btn{display:inline-flex;min-height:48px;align-items:center;justify-content:center;padding:0.6rem 1.4rem;border:0;border-radius:0;font:600 1.125rem/1.2 var(--display);text-decoration:none;cursor:pointer;background:var(--marigold);color:var(--ink)}.ds-btn:hover{background:#fff}.ds-btn:active{translate:0 2px}.ds-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-btn:active{translate:none}}"
+    },
+    {
+      "name": "Magenta Button",
+      "kind": "button",
+      "refersTo": "button-magenta",
+      "description": "Actions on straw: send a message or start the game.",
+      "html": "<button class=\"ds-btn-magenta\" type=\"button\">Send message</button>",
+      "css": ".ds-btn-magenta{display:inline-flex;min-height:48px;align-items:center;justify-content:center;padding:0.6rem 1.4rem;border:0;border-radius:0;font:600 1.125rem/1.2 var(--display);text-decoration:none;cursor:pointer;background:var(--magenta);color:#fff}.ds-btn-magenta:hover{background:var(--ink)}.ds-btn-magenta:active{translate:0 2px}.ds-btn-magenta:disabled{background:#6a5d57;cursor:progress}.ds-btn-magenta:focus-visible{outline:3px solid var(--ink);outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-btn-magenta:active{translate:none}}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A label above a square cream field.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-name\">Name or nickname *</label><input class=\"ds-input\" id=\"ds-name\" type=\"text\" required></div>",
+      "css": ".ds-field{padding:1.5rem;background:var(--straw)}.ds-label{display:block;margin-bottom:0.35rem;color:var(--ink);font:500 1.125rem/1.3 var(--display)}.ds-input{box-sizing:border-box;width:100%;min-height:48px;padding:0.65rem 0.8rem;border:2px solid var(--ink);border-radius:0;background:#fffaf0;color:var(--ink);font:400 1.125rem/1.6 var(--text);caret-color:var(--magenta)}.ds-input:user-invalid{border-color:var(--magenta)}.ds-input:focus-visible{outline:3px solid var(--ink);outline-offset:3px}"
+    },
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "refersTo": "site-header",
+      "description": "The marigold bar. The current subject has a 3px underline.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Example navigation\"><a class=\"ds-nav-link\" href=\"#about\" aria-current=\"location\">About</a><a class=\"ds-nav-link\" href=\"#faith\">Faith</a><a class=\"ds-nav-link\" href=\"#contact\">Say hello</a></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;gap:0 1.25rem;padding:0.25rem 1.25rem;background:var(--marigold)}.ds-nav-link{display:inline-flex;min-height:44px;align-items:center;color:var(--ink);font:500 1.0625rem/1.6 var(--display);text-decoration:none;text-underline-offset:0.2em}.ds-nav-link:hover,.ds-nav-link[aria-current]{text-decoration:underline;text-decoration-thickness:3px}.ds-nav-link:focus-visible{outline:3px solid var(--ink);outline-offset:3px}"
+    },
+    {
+      "name": "Field Seam",
+      "kind": "custom",
+      "description": "A field that starts with two woven rows in its own dye and the dye above it.",
+      "html": "<div class=\"ds-seam\"><div class=\"ds-seam-rows\"></div><p class=\"ds-seam-text\">Hello, I’m JK.</p></div>",
+      "css": ".ds-seam{background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Cpath fill='%2304120d' fill-opacity='.07' d='M0 0h.09v1H0zM.91 0H1v1H.91zM1 1h.09v1H1zM1.91 1H2v1h-.09zM1 0h1v.09H1zM1 .91h1V1H1zM0 1h1v.09H0zM0 1.91h1V2H0z'/%3E%3C/svg%3E\") 0 0 / 28px 28px,var(--straw);color:var(--ink)}.ds-seam-rows{height:28px;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Cpath fill='%2304120d' fill-opacity='.07' d='M0 0h.09v1H0zM.91 0H1v1H.91zM1 1h.09v1H1zM1.91 1H2v1h-.09zM1 0h1v.09H1zM1 .91h1V1H1zM0 1h1v.09H0zM0 1.91h1V2H0z'/%3E%3C/svg%3E\") 0 0 / 28px 28px,repeating-conic-gradient(var(--green) 0 25%,var(--straw) 0 50%) 0 0/28px 28px}.ds-seam-text{margin:0;padding:2rem;font:600 2.25rem/1.08 var(--display)}"
+    },
+    {
+      "name": "Woven Picture",
+      "kind": "custom",
+      "description": "The letter from the contact field, drawn at two cells per map square.",
+      "html": "<svg class=\"ds-picture\" viewBox=\"0 0 26 16\" width=\"364\" height=\"224\" aria-hidden=\"true\"><defs><clipPath id=\"ds-letter-shape\"><path transform=\"scale(2)\" d=\"M0 0h13v1h-13zM0 1h2v1h-2zM11 1h2v1h-2zM0 2h1v1h-1zM2 2h2v1h-2zM9 2h2v1h-2zM12 2h1v1h-1zM0 3h1v1h-1zM4 3h2v1h-2zM7 3h2v1h-2zM12 3h1v1h-1zM0 4h1v1h-1zM6 4h1v1h-1zM12 4h1v1h-1zM0 5h1v1h-1zM12 5h1v1h-1zM0 6h1v1h-1zM12 6h1v1h-1zM0 7h13v1h-13z\"/></clipPath><pattern id=\"ds-letter-strips\" width=\"2\" height=\"2\" patternUnits=\"userSpaceOnUse\"><path fill=\"#04120d\" fill-opacity=\".32\" d=\"M0 0h.09v1H0zM.91 0H1v1H.91zM1 1h.09v1H1zM1.91 1H2v1h-.09zM1 0h1v.09H1zM1 .91h1V1H1zM0 1h1v.09H0zM0 1.91h1V2H0z\"/></pattern></defs><path fill=\"var(--magenta)\" transform=\"scale(2)\" d=\"M0 0h13v1h-13zM0 1h2v1h-2zM11 1h2v1h-2zM0 2h1v1h-1zM2 2h2v1h-2zM9 2h2v1h-2zM12 2h1v1h-1zM0 3h1v1h-1zM4 3h2v1h-2zM7 3h2v1h-2zM12 3h1v1h-1zM0 4h1v1h-1zM6 4h1v1h-1zM12 4h1v1h-1zM0 5h1v1h-1zM12 5h1v1h-1zM0 6h1v1h-1zM12 6h1v1h-1zM0 7h13v1h-13z\"/><rect width=\"26\" height=\"16\" fill=\"url(#ds-letter-strips)\" clip-path=\"url(#ds-letter-shape)\"/></svg>",
+      "css": ".ds-picture{display:block;max-width:100%;height:auto}"
+    },
+    {
+      "name": "Faith Mat",
+      "kind": "custom",
+      "description": "The only indigo ground with marigold borders. This shows its last entry.",
+      "html": "<div class=\"ds-faith\"><svg class=\"ds-picture\" viewBox=\"0 0 18 24\" width=\"252\" height=\"336\" aria-hidden=\"true\"><defs><clipPath id=\"ds-tulip-shape\"><path transform=\"scale(2)\" d=\"M0 0h1v1h-1zM4 0h1v1h-1zM8 0h1v1h-1zM0 1h2v1h-2zM3 1h3v1h-3zM7 1h2v1h-2zM0 2h9v1h-9zM0 3h9v1h-9zM0 4h9v1h-9zM1 5h7v1h-7zM3 6h3v1h-3zM4 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM8 8h1v1h-1zM0 9h2v1h-2zM4 9h1v1h-1zM7 9h2v1h-2zM1 10h2v1h-2zM4 10h1v1h-1zM6 10h2v1h-2zM2 11h5v1h-5z\"/></clipPath><pattern id=\"ds-tulip-strips\" width=\"2\" height=\"2\" patternUnits=\"userSpaceOnUse\"><path fill=\"#04120d\" fill-opacity=\".32\" d=\"M0 0h.09v1H0zM.91 0H1v1H.91zM1 1h.09v1H1zM1.91 1H2v1h-.09zM1 0h1v.09H1zM1 .91h1V1H1zM0 1h1v.09H0zM0 1.91h1V2H0z\"/></pattern></defs><path fill=\"var(--rose)\" transform=\"scale(2)\" d=\"M0 0h1v1h-1zM4 0h1v1h-1zM8 0h1v1h-1zM0 1h2v1h-2zM3 1h3v1h-3zM7 1h2v1h-2zM0 2h9v1h-9zM0 3h9v1h-9zM0 4h9v1h-9zM1 5h7v1h-7zM3 6h3v1h-3zM4 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM8 8h1v1h-1zM0 9h2v1h-2zM4 9h1v1h-1zM7 9h2v1h-2zM1 10h2v1h-2zM4 10h1v1h-1zM6 10h2v1h-2zM2 11h5v1h-5z\"/><rect width=\"18\" height=\"24\" fill=\"url(#ds-tulip-strips)\" clip-path=\"url(#ds-tulip-shape)\"/></svg></div>",
+      "css": ".ds-faith{display:grid;justify-items:center;box-sizing:border-box;width:448px;height:406px;padding-block:35px;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Cpath fill='%2304120d' fill-opacity='.26' d='M0 0h.09v1H0zM.91 0H1v1H.91zM1 1h.09v1H1zM1.91 1H2v1h-.09zM1 0h1v.09H1zM1 .91h1V1H1zM0 1h1v.09H0zM0 1.91h1V2H0z'/%3E%3C/svg%3E\") 0 0 / 28px 28px,repeating-linear-gradient(var(--marigold) 0 14px,transparent 0 28px) 0 0/14px 100% no-repeat,repeating-linear-gradient(transparent 0 14px,var(--marigold) 0 28px) 100% 0/14px 100% no-repeat,var(--indigo)}.ds-picture{display:block}"
+    },
+    {
+      "name": "Game Pad",
+      "kind": "button",
+      "refersTo": "game-pad-button",
+      "description": "Labeled controls under the playable mat.",
+      "html": "<div class=\"ds-pad\" role=\"group\" aria-label=\"Game controls\"><button class=\"ds-pad-btn\" type=\"button\">Left</button><button class=\"ds-pad-btn\" type=\"button\">Up</button><button class=\"ds-pad-btn\" type=\"button\">Down</button><button class=\"ds-pad-btn\" type=\"button\">Right</button><button class=\"ds-pad-btn\" type=\"button\">Fire</button></div>",
+      "css": ".ds-pad{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;max-width:462px}.ds-pad-btn{min-height:52px;padding:0;border:0;border-radius:0;background:var(--green);color:#fff;font:500 1rem/1 var(--display);cursor:pointer;touch-action:none;user-select:none}.ds-pad-btn:active{background:var(--magenta)}.ds-pad-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Banig",
+    "overview": "A banig is a handwoven palm mat from the Philippines. This site is built like one. Dyed strips cross over and under, whole-width fields of color follow each other down the page, and every picture is made from the same small square. That square is also a pixel, which is how the arcade games JK grew up on can live on the same mat as his faith.\n\nThe page is flat and saturated. Rounded Fredoka headings sit against hard square cells, and Atkinson Hyperlegible Next carries the reading. Each subject gets its own dye and its own address in the navigation. The weave stays quiet behind the words.\n\nThe source of truth is `app/globals.css` for tokens and layout, `src/lib/weave.ts` for the pictures, and `src/lib/mat-game.ts` with `src/scripts/mat-game.ts` for the playable mat. PRODUCT.md holds the purpose and the facts that may be published.",
+    "keyCharacteristics": [
+      "One cell size sets the mats, seams, pictures and game board at any viewport.",
+      "Flat dyes laid as whole-width fields.",
+      "Square corners everywhere. The letters are the only rounded thing.",
+      "Pictures are woven from text maps. There are no photographs, icon sets or image files in the page.",
+      "One entrance animation, in the hero."
+    ],
+    "rules": [
+      {
+        "name": "The Faith Mat Rule",
+        "body": "An indigo ground with marigold borders belongs to the faith mat. Details may use an indigo field with marigold headings, but no other panel gets the bordered treatment, and the game board stays green.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tulip Rule",
+        "body": "The tulip belongs to the faith story, and the hero may introduce it. No game enemy may share its rose dye or its three-pointed outline.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Weaves Rule",
+        "body": "Use `--weave-light` (edges at 7% opacity) on straw and marigold, and `--weave-dark` (edges at 26%) on green, magenta and indigo. Text never sits on a stronger weave than these.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Cell Rule",
+        "body": "Every mat, seam, picture and game piece is a whole number of `--cell`. A picture may double, triple or quadruple. It never scales by a fraction.",
+        "section": "layout"
+      }
+    ],
+    "dos": [
+      "Do size new mats, seams and pictures in whole `--cell` units.",
+      "Do draw a new picture as a text map in `weave.ts` and give it one dye.",
+      "Do put ink on straw and marigold, and white on green, magenta and indigo.",
+      "Do write public copy in first person and American English, with short sentences and concrete details.",
+      "Do keep every primary control at least 44px tall and usable from the keyboard.",
+      "Do say in words anything that a color or picture also signals.",
+      "Do keep fonts, styles and pictures on the same origin. The Content Security Policy blocks inline scripts and style elements.",
+      "Do check 320, 390, 768, 960, 1280 and 1440px widths after a layout change, with reduced motion and keyboard focus."
+    ],
+    "donts": [
+      "Don't use the tulip, its rose dye or its three-pointed outline for a game enemy, and don't let play make a joke of the faith story.",
+      "Don't put marigold borders on another indigo panel. That pairing marks the faith mat.",
+      "Don't scale a picture by a fraction or draw one with smooth curves.",
+      "Don't add shadows, blur, glow, rounded corners or shaded gradients.",
+      "Don't set text on rose or across the rose strips in Strengths.",
+      "Don't make anything flash, start the game by itself or hide text until an animation ends.",
+      "Don't use em dashes or en dashes, résumé language or sales language in public copy.",
+      "Don't publish an age or birth year, a city or street, an email address or `mailto:` link, health or family care details, or unverified credentials. The Philippines, November 21, Scorpio and Dragon are allowed.",
+      "Don't invent facts, scripture choices, childhood memories or reasons for a change of conviction."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "6f2d7db1aeb8377d45a516a1fed29f27440025edb983239311063a5bed42d4fc"
+  }
+}

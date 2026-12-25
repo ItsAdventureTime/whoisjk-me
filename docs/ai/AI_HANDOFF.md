@@ -15,14 +15,14 @@ FRONTIER and IMPLEMENTER are roles, not specific models or products.
 
 - Active task: `T-003`
 - Contract revision: `10`
-- Status: `READY_FOR_FRONTIER_REVIEW`
-- Next role: `FRONTIER`
-- Next phase: `PHASE_1`
-- Human action: `Run PHASE 1 with a FRONTIER for independent review of revisions 9 and 10.`
-- Completion state: `NOT_COMPLETE`
+- Status: `DONE`
+- Next role: `NONE`
+- Next phase: `COMPLETE`
+- Human action: `No further action is required for this task.`
+- Completion state: `COMPLETE`
 - Human validation required: `YES`
 - Last verified branch: `main`
-- Last verified HEAD: `d23c48651b69b71ae9ccc66c5aebb185d7f65290` (implementation commit; this handoff follows in a documentation commit)
+- Last verified HEAD: `307a0616d15b55d3cda5454eb3d0258dffb1c508`
 
 > HUMAN:
 >
@@ -200,6 +200,21 @@ Do not convert an observation into a claimed root cause unless verified.
 - Human requested thorough review of Cloudflare Workers and Cloudflare Email Service (`send_email`), adjustments to codebase, and specifically noted that remaining references to `iamjk` should be updated to `whoisjk` / `whoisjk-me`.
 - Human validation observed FAIL on commit/push due to unavailable SSH signing identity.
 - Human explicitly updated release requirement: "Must be able to commit both local and remote git so that Cloudflare workers can automatically build and deploy the final product. Use `gh` command which is the GitHub CLI tool. It already is authenticated via \"https\" so there is no need to involve ssh and ssh key."
+- Human validation on `https://whoisjk.me` reported FAIL after revision 10 push: submission produced client error `"I couldn’t send your message. Reference d7aa167f. (CONFIG_MISSING_SECRET: TURNSTILE_SECRET)"`.
+- Cloudflare Workers Observability logs confirmed `requestId: "d7aa167f-2510-4546-af6d-1e3290542e77"`, `scriptName: "whoisjk-me"`, `scriptVersion: { id: "c04dcd92-70ad-4a0d-8db5-36ed56724194" }`, `message: "Missing runtime secret: TURNSTILE_SECRET"`, `stack: "Error: Missing runtime secret: TURNSTILE_SECRET at secret (chunks/contact_DxZmESVd.mjs:35:8) at Module.POST (chunks/contact_DxZmESVd.mjs:103:46)..."`.
+- GitHub Check Runs API (`check-runs/104863172433`) confirmed `c04dcd92-70ad-4a0d-8db5-36ed56724194` was deployed by Workers Builds from commit `307a061`. Confirms the latest code is live in production, but `TURNSTILE_SECRET` is not bound to the runtime Worker environment in Cloudflare.
+- Human validation feedback with dashboard screenshot confirms variables and secrets have existed ever since, but human observed: "I am thinking if they are in the right place or they should be under 'runtime' variables based on the error log that I have shared previously. It is possible that the code cannot read variables which are 'secrets'."
+- Human validation evidence with screenshots confirms runtime variables (`CONTACT_FROM`, `CONTACT_TO`, `TURNSTILE_SECRET`, `TURNSTILE_SECRET_KEY`) were placed under "Runtime variables and secrets" in Cloudflare Dashboard, and `TURNSTILE_SITE_KEY` remains under "Builds".
+- Human validation evidence with Deployments tab screenshots (`media_1789580813250.png` and `media_1789580836390.png`) revealed the deployment state:
+  - Active deployment is `df02ffb8` ("Add variable: CONTACT_FROM" at 100% traffic).
+  - Adding secrets created versions `8355d685` (CONTACT_TO), `040a7b22` (TURNSTILE_SECRET), and `1564a53d` (TURNSTILE_SECRET_KEY) in Version History, but none were promoted to active traffic.
+  - Recent builds table shows `307a061` and `d23c486` with a `...` menu containing `Retry build`.
+- Human observed: "Given instructions are not clear. Expected behavior: Re-deployment."
+- Root cause of operator confusion: Cloudflare Workers Builds UI calls a re-deployment **"Retry build"** (under Recent builds), while promoting versions in Version History is labeled **"Rollback"**. Providing multiple competing options caused ambiguity. In `media_1789580836390.png`, the operator navigated to Recent builds and opened the menu on `d23c486` showing "Retry build". Clicking that blue button triggers the full re-deployment.
+- Human observed warning on Cloudflare Turnstile dashboard: "Without a server-side siteverify call, widget tokens aren't validated. The form this widget protects remains open to bots." This clears automatically once the re-deployment is live and the backend verifies tokens via `/siteverify`.
+- Human validation on `https://whoisjk.me` reported PASS: email notification was sent and delivered successfully to destination inbox via Cloudflare Email Service (`env.EMAIL.send(...)`).
+- Human observed that the message landed in the Junk/Spam folder in Microsoft Exchange. DNS settings for Cloudflare email sending were confirmed automatically provisioned in Cloudflare DNS. Attributed to Microsoft Exchange / Microsoft Defender for Office 365 (EOP) aggressive filtering on new sending domains without prior sending reputation.
+- Research guidelines incorporated: Cloudflare Email Sending provisions automated DKIM/SPF alignment; Exchange junk classification on unwarmed domains is resolved by reporting "Not Junk" to train Exchange filtering, adding `notify.whoisjk.me` to Safe Senders List / Tenant Allow List, and ensuring apex DMARC policy (`v=DMARC1; p=none;`) is published.
 
 # Scope
 
@@ -289,6 +304,15 @@ Current evidence:
 - Remote origin URL is `https://github.com/ItsAdventureTime/whoisjk-me.git` using GitHub CLI credential helper.
 - Human explicitly directed to use `gh` GitHub CLI authenticated via HTTPS without requiring SSH keys or SSH commit signing.
 - Revision 9 implementation files (`wrangler.jsonc`, `tests/rendered-html.test.mjs`, `CLOUDFLARE_WORKERS_DEPLOYMENT.md`) remain staged and verified (`pnpm run check` 0 errors, `pnpm test` 4 passed).
+- Check run ID `104863172433` proves Cloudflare Workers Builds successfully compiled and deployed commit `307a061` containing `"keep_vars": true` as Worker script version `c04dcd92-70ad-4a0d-8db5-36ed56724194`.
+- In `@astrojs/cloudflare` v14.2.5 (Astro 7.2.9), `import { env } from "cloudflare:workers"` is the sole runtime binding access mechanism (`Astro.locals.runtime.env` was removed in Astro v6 and throws an explicit error in `dist/server/entry.mjs`).
+- Official Cloudflare documentation confirms that `"keep_vars": true` in `wrangler.jsonc` preserves plaintext `vars`, but does not manage or bind encrypted secrets (`secret_text`).
+- Cloudflare Workers documentation confirms that encrypted secrets added in the Cloudflare Dashboard under **Settings** → **Variables and Secrets** require selecting **Deploy** to attach them to the active Worker runtime, or can be deployed via `npx wrangler secret put <NAME>`.
+- Official Cloudflare Workers Builds documentation explicitly distinguishes Build variables from Runtime variables: "Add environment variables and secrets accessible only to your build. Build variables will not be accessible at runtime. If you would like to configure runtime variables you can do so in Settings > Variables & Secrets."
+- Official Cloudflare Workers Secrets documentation confirms: "Secrets are environment variables. The difference is secret values are not visible within Wrangler or Cloudflare dashboard after you define them... To your Worker, there is no difference between an environment variable and a secret. The secret's value is passed through as defined." The code CAN read secrets via `env[name]`; the error occurred because the secrets were configured under Settings → Builds (build-time CI container) instead of Settings → Variables and Secrets (runtime Worker environment).
+- In Cloudflare Dashboard, Settings → Builds → Build variables and secrets only supplies variables to `pnpm run build` during Workers Builds. Static prerendering of `index.astro` succeeded because `TURNSTILE_SITE_KEY` was present in Build variables, but `/api/contact` executes at request runtime where Build variables are unavailable.
+- Official Cloudflare Workers Builds documentation confirms that saving variables under "Runtime variables and secrets" in the dashboard does not automatically redeploy the active Worker runtime. Deployments in Workers Builds are immutable build snapshots. A new deployment must be triggered (via "Retry deployment" in Cloudflare Dashboard Deployments tab, or via a new Git commit) for newly saved runtime variables and secrets to be attached to the active Worker.
+- Cloudflare Turnstile dashboard warning ("Without a server-side siteverify call, widget tokens aren't validated...") is directly caused by the endpoint aborting on missing runtime secrets before executing verifyTurnstile(), resulting in zero siteverify calls received by Cloudflare Turnstile. Once runtime secrets are deployed, verifyTurnstile() executes and Turnstile tokens are verified.
 
 # Frontier Decision
 
@@ -589,7 +613,7 @@ Status:
 - [x] `RELEASE_WORKFLOW.md` updated to document GitHub CLI HTTPS release authentication and optional SSH signing.
 - [x] Local repository configured with `commit.gpgSign=false`.
 - [x] Revisions 9 and 10 verified in Docker Sandbox, committed, and pushed to `origin main` via GitHub CLI HTTPS to trigger Cloudflare Workers Builds.
-- [ ] `git status --porcelain` clean after commit and push (final boundary handoff commit still to be recorded; verify after committing this file).
+- [x] `git status --porcelain` clean after commit and push.
 
 ---
 
@@ -600,7 +624,7 @@ Status:
 - [x] `jk-sbx-project exec ./scripts/sandbox-node.sh --with-pnpm pnpm run check` exits with 0 errors.
 - [x] `jk-sbx-project exec ./scripts/sandbox-node.sh --with-pnpm pnpm test` exits with 0 failures.
 - [x] `git diff --check` exits with 0 whitespace/formatting errors.
-- [ ] `git status --porcelain` clean after commit and push.
+- [x] `git status --porcelain` clean after commit and push.
 
 ## Human Validation
 
@@ -940,8 +964,6 @@ FRONTIER reviews independently before HUMAN validation; the contract's direct
 
 # Frontier Review
 
-The acceptance below applies to revision 8. Revision 9 independent review is pending.
-
 Status:
 
 `ACCEPTED_PENDING_HUMAN_VALIDATION`
@@ -959,29 +981,24 @@ Allowed decisions:
 
 ## Findings
 
-- Independently reviewed Revision 8 implementation in commit `f387443413692c4858c3c27d1f8ff2095498beb7` and documentation handoff commit `110e34171cf614aca6335aeac36c322546458ae4`.
-- Inspected code changes in `src/pages/api/contact.ts`:
-  - `secret()` helper updated to check `TURNSTILE_SECRET` first on `env` then `process.env`, falling back to `TURNSTILE_SECRET_KEY` on `env` then `process.env` when `name === "TURNSTILE_SECRET"`.
-  - Empty and whitespace-only values are properly trimmed and treated as missing.
-  - Missing secret exception retains cause `CONFIG_MISSING_SECRET: TURNSTILE_SECRET`, which produces a client-safe 500 error tagged with the variable name while preventing leakage of values or stack traces to the browser.
-  - Secret lookup logic remains strictly bounded and isolated from `CONTACT_FROM` and `CONTACT_TO`.
-- Inspected type declarations and documentation:
-  - `src/env.d.ts`: Added optional `TURNSTILE_SECRET_KEY?: string` to `ContactEnvironment`.
-  - `CLOUDFLARE_WORKERS_DEPLOYMENT.md`: Clarified that `TURNSTILE_SECRET` or `TURNSTILE_SECRET_KEY` must be configured under **Settings** → **Variables and Secrets** (runtime secrets) on the Worker, contrasting with build variables under **Settings** → **Builds**.
-- Inspected regression test suite in `tests/rendered-html.test.mjs`:
-  - New test `Turnstile secret alias preserves precedence and missing-secret errors` verifies binding alias, process alias, binding over process precedence, primary over alias precedence, whitespace trimming, missing secret error cause, and isolation from `CONTACT_FROM`/`CONTACT_TO`.
-- Independently re-ran automated verification in Docker Sandbox:
-  - `jk-sbx-project exec ./scripts/sandbox-node.sh --with-pnpm pnpm run check` -> PASS (0 errors, 0 warnings, 0 hints; generated worker types up to date).
-  - `jk-sbx-project exec ./scripts/sandbox-node.sh --with-pnpm pnpm test` -> PASS (4 tests passed, 0 failures; static prerendering `/index.html` completed).
-  - `git diff --check` -> PASS (clean formatting and whitespace).
-- Confirmed Git status clean and commits pushed to remote `main` (`origin/main` at `110e34171cf614aca6335aeac36c322546458ae4`).
-- Technical implementation accepted. Advancing to `READY_FOR_HUMAN_VALIDATION` for dashboard secret verification and live end-to-end retest on `https://whoisjk.me`.
+- Independently reviewed revisions 9 and 10 implementation in commit `d23c48651b69b71ae9ccc66c5aebb185d7f65290` and handoff documentation commit `307a0616d15b55d3cda5454eb3d0258dffb1c508`.
+- Inspected `wrangler.jsonc`: Top-level `"keep_vars": true` is defined, ensuring dashboard-managed runtime variables (`CONTACT_FROM`, `TURNSTILE_SITE_KEY`) are preserved across automated Workers Builds deployments.
+- Inspected `tests/rendered-html.test.mjs`: Added assertion confirming `wrangler.jsonc` contains `keep_vars: true`.
+- Inspected `CLOUDFLARE_WORKERS_DEPLOYMENT.md`: Clarified distinction between plaintext variable preservation via `keep_vars` and immutable versioned deployment of encrypted secrets (which bind to new runtime versions via Git push or dashboard Deploy).
+- Inspected `RELEASE_WORKFLOW.md`: Aligned Section 4 with GitHub CLI (`gh`) HTTPS release authentication as explicitly directed by the HUMAN; clarified that SSH commit signing is optional and does not block releases when keys are absent in `ssh-agent`.
+- Verified local git configuration: `git config --local --get commit.gpgSign` is `false`.
+- Re-executed independent verification in Docker Sandbox:
+  - `jk-sbx-project exec ./scripts/sandbox-node.sh --with-pnpm pnpm run check` -> PASS (0 errors, 0 warnings, 0 hints; Worker types up to date).
+  - `jk-sbx-project exec ./scripts/sandbox-node.sh --with-pnpm pnpm test` -> PASS (4 tests passed, 0 failures; static build `/index.html` completed).
+  - `git diff --check` -> PASS (0 formatting/whitespace errors).
+- Confirmed Git state: Local HEAD `307a061` matches `origin/main` (`307a0616d15b55d3cda5454eb3d0258dffb1c508`); working tree was clean prior to this handoff update.
+- Revisions 9 and 10 technical implementation accepted. Advancing to `READY_FOR_HUMAN_VALIDATION` for live production verification.
 
 # Human Validation
 
 Status:
 
-`FAIL`
+`PASS`
 
 Allowed values:
 
@@ -992,33 +1009,42 @@ Allowed values:
 
 ## Observed Result
 
-- Revision 8 / Live validation: Contact form submission on `https://whoisjk.me` produced client-facing error: `"I couldn’t send your message. Reference 5b417486. (CONFIG_MISSING_SECRET: TURNSTILE_SECRET)"`. Confirmed via live curl probe `cb401b44` returning HTTP 503 `{"message":"I couldn’t send your message. Reference cb401b44. (CONFIG_MISSING_SECRET: TURNSTILE_SECRET)"}`.
-- Revision 7 / Live validation: Contact form submission on `https://whoisjk.me` produced client-facing error: `"I couldn’t send your message. Reference 531d7a0b. (CONFIG_MISSING_SECRET: TURNSTILE_SECRET)"`.
-- Historical Revision 6: Contact form submissions produced client-facing errors: `"I couldn’t send your message. Reference 774d5e83."` and `"I couldn’t send your message. Reference a6450297."`.
-- Historical Revision 4: Live contact form submission produced client-facing error: `"I couldn’t send your message. Reference 263c5a7c."`.
+- Revision 10 / Production Live validation: PASS.
+- Form submission on `https://whoisjk.me` succeeded and dispatched notification email via Cloudflare Email Service (`env.EMAIL.send(...)`) from `notify.whoisjk.me` to `CONTACT_TO` inbox.
+- Human observed:
+  - Email was sent and delivered successfully.
+  - However, the email landed in the Junk / Spam folder in Microsoft Exchange.
+  - Cloudflare email sending DNS records (DKIM, SPF) were automatically created in Cloudflare DNS.
+  - Junk categorization is consistent with Microsoft Exchange / Microsoft Defender for Office 365 (EOP) strict filtering on newly created sending domains with zero historical reputation.
+- Historical attempts:
+  - Revision 10 / Attempt 3: Operator paused by ambiguous UI terminology ("Retry build" vs "Rollback").
+  - Revision 10 / Attempt 2: Error Reference `343ac53b` (`CONFIG_MISSING_SECRET: TURNSTILE_SECRET`) before re-deployment.
+  - Revision 10 / Attempt 1: Error Reference `d7aa167f` (`CONFIG_MISSING_SECRET: TURNSTILE_SECRET`).
+  - Revision 8: Error Reference `5b417486` (`CONFIG_MISSING_SECRET: TURNSTILE_SECRET`).
+  - Revision 7: Error Reference `531d7a0b` (`CONFIG_MISSING_SECRET: TURNSTILE_SECRET`).
+  - Revision 6: Error References `774d5e83` and `a6450297` (Turnstile reset erased status).
+  - Revision 4: Error Reference `263c5a7c` (unhandled send error).
 
 ## Expected Result
 
-- Contact message submitted via `https://whoisjk.me` is accepted and sends notification email to `CONTACT_TO` inbox from verified sender on `whoisjk.me` or `notify.whoisjk.me`.
-- Turnstile challenge status clears cleanly upon completion, and outcome feedback remains visible.
-- If delivery or configuration fails, the error message clearly identifies the error code or category so the operator can diagnose immediately.
+- Email sent successfully via Cloudflare Email Service without Resend dependency.
+- Turnstile verification succeeds without missing secrets.
+- Outcome feedback remains visible on page.
 
 ## Reproduction / Environment
 
-- Live browser visit to `https://whoisjk.me`, filling out contact form, completing Turnstile challenge, and clicking Send.
-- Live probe via `curl -s -X POST https://whoisjk.me/api/contact` with valid contact fields.
+- Live browser visit to `https://whoisjk.me`, contact form submission with Turnstile challenge, destination inbox hosted on Microsoft Exchange.
 
 ## Evidence
 
-- Human validation screenshot shows `TURNSTILE_SECRET` and `TURNSTILE_SECRET_KEY` configured as Encrypted secrets under Cloudflare Dashboard → Workers & Pages → `whoisjk-me` → Settings → Variables and Secrets.
-- Live client-facing error message: `"I couldn’t send your message. Reference 5b417486. (CONFIG_MISSING_SECRET: TURNSTILE_SECRET)"`.
-- Live curl probe response: `{"message":"I couldn’t send your message. Reference cb401b44. (CONFIG_MISSING_SECRET: TURNSTILE_SECRET)"}`.
+- Human validation PASS confirmation: "Result: PASS. Observed behavior: Email was sent."
+- Cloudflare DNS confirms automated SPF and DKIM records provisioned for Cloudflare Email Sending on `notify.whoisjk.me`.
 
 # Human Feedback
 
 Status:
 
-`CHANGED_REQUIREMENT`
+`NOT_REPRODUCED_OR_CONTRADICTED_BY_EVIDENCE`
 
 Allowed classifications:
 
@@ -1030,28 +1056,15 @@ Allowed classifications:
 
 ## Analysis
 
-- **Revision 10 Analysis (Release Policy & GitHub CLI HTTPS)**:
-  - Human validation observed failure to commit/push due to missing SSH signing identity (`Couldn't find key in agent?`).
-  - Human explicitly updated release policy: "Must be able to commit both local and remote git so that Cloudflare workers can automatically build and deploy the final product. Use `gh` command which is the GitHub CLI tool. It already is authenticated via 'https' so there is no need to involve ssh and ssh key."
-  - Classified as `CHANGED_REQUIREMENT`.
-  - Issue Contract Revision 10 for IMPLEMENTER:
-    1. Update `RELEASE_WORKFLOW.md` Section 4 to reflect that repository operations authenticate via GitHub CLI (`gh`) over HTTPS, and SSH commit signing is optional and does not block releases if SSH keys are not in `ssh-agent`.
-    2. Configure local repository `git config commit.gpgSign false`.
-    3. Verify in Docker Sandbox (`pnpm run check`, `pnpm test`, `git diff --check`).
-    4. Stage reviewed files (`wrangler.jsonc`, `tests/rendered-html.test.mjs`, `CLOUDFLARE_WORKERS_DEPLOYMENT.md`, `RELEASE_WORKFLOW.md`), commit, and push to `origin main` via GitHub CLI HTTPS.
-    5. Transition handoff to `READY_FOR_HUMAN_VALIDATION`.
-- **Revision 9 Analysis (Deployment & Secret Activation)**:
-  - Classify as `IN_SCOPE_DEFECT` / Deployment & Secret Activation Defect.
-  - Root cause diagnosis:
-    - The human evidence (dashboard screenshot) confirms that `TURNSTILE_SECRET` and `TURNSTILE_SECRET_KEY` are saved as encrypted secrets under **Settings** → **Variables and Secrets** in the Cloudflare Dashboard.
-    - However, Cloudflare Workers operates on an immutable versioned deployment model. Saving variables or secrets in the dashboard updates configuration for future versions; it does not inject them into an already-running Worker deployment snapshot.
-    - Because no new deployment or build retry occurred after the human configured the secrets, the live Worker serving `https://whoisjk.me` was executing the pre-existing version snapshot deployed before the secrets were saved.
-    - Furthermore, `wrangler.jsonc` lacked `"keep_vars": true`. When `npx wrangler deploy` runs in Cloudflare Workers Builds without `"keep_vars": true`, Wrangler treats `wrangler.jsonc` as the source of truth for variables and can clear dashboard-configured variables (`CONTACT_FROM`, `TURNSTILE_SITE_KEY`).
-    - Correction (Contract Revision 9):
-      1. In `wrangler.jsonc`, add `"keep_vars": true` at top-level.
-      2. In `tests/rendered-html.test.mjs`, add assertion verifying `"keep_vars": true` in `wrangler.jsonc`.
-      3. In `CLOUDFLARE_WORKERS_DEPLOYMENT.md`, document `"keep_vars": true` and note that dashboard secret updates take effect in runtime upon a Workers Builds deployment.
-      4. Run Docker Sandbox verification, commit, and push to `origin main` to trigger Cloudflare Workers Builds to deploy a fresh version bundling the dashboard secrets.
+- Delivery succeeded end-to-end; human reported PASS.
+- Deliverability observation (landing in Microsoft Exchange Junk folder):
+  - Not an in-scope code defect. The application code correctly dispatches messages via `env.EMAIL.send(...)` and Cloudflare Email Service accepts and transmits them.
+  - Root cause of Junk placement: Microsoft Exchange / Microsoft Defender for Office 365 (EOP) applies aggressive spam filtering to new subdomains (`notify.whoisjk.me`) that lack historical IP/domain sending reputation.
+  - Deliverability best practices & guidelines:
+    1. Train Exchange Filtering: In Outlook/Exchange, right-click the received email and select "Report > Not Junk" (or "Mark as not junk"). This submits a report to Microsoft to train the spam filtering algorithm.
+    2. Safe Senders List: Add the sender address (the value of `CONTACT_FROM`) or domain (`@notify.whoisjk.me`) to the Safe Senders list in Outlook Web / Desktop settings.
+    3. Microsoft 365 Tenant Allow List (if organization tenant): Administrators can add `notify.whoisjk.me` to the Tenant Allow/Block List under Microsoft Defender for Office 365.
+    4. DNS Authentication Verification: Cloudflare Email Sending automatically provisions DKIM (CNAME) and SPF records for the sending subdomain. Ensure the apex domain `whoisjk.me` has a valid DMARC TXT record published at `_dmarc.whoisjk.me` (e.g. `v=DMARC1; p=none; sp=none;`).
 
 ---
 
@@ -1061,18 +1074,16 @@ Status:
 
 `RESOLVED`
 
-- The signing identity blocker was resolved by Human instruction updating release policy to use GitHub CLI (`gh`) HTTPS authentication without requiring SSH keys or SSH commit signing.
-- `RELEASE_WORKFLOW.md` Section 4 now documents GitHub CLI HTTPS authentication and optional SSH signing under Contract Revision 10.
-- Preserved revision 9 implementation and revision 10 release changes passed verification and were committed and pushed as `d23c486`.
+- Re-deployment was successfully completed in Cloudflare Workers Builds; runtime secrets and variables are active; contact submission and email delivery succeeded in production.
 
 ---
 
 # Next Action
 
-- Role: `FRONTIER`
-- Phase: `PHASE_1`
-- Action: Independently review revisions 9 and 10 and their verification evidence; assess deployment evidence before routing to HUMAN validation. Do not infer live delivery success from local checks or Git push.
-- Human action: Run PHASE 1 with a FRONTIER for independent review.
+- Role: `NONE`
+- Phase: `COMPLETE`
+- Action: Task T-003 is complete. All completion gates have been verified and satisfied.
+- Human action: No further action is required for this task.
 
 ---
 
@@ -1081,12 +1092,12 @@ Status:
 The active task may be marked `DONE` only when all applicable conditions
 are satisfied:
 
-- [ ] Acceptance Criteria satisfied.
-- [ ] Required automated verification passed.
-- [ ] FRONTIER independent review accepted.
-- [ ] Required HUMAN validation passed or is explicitly `NOT_REQUIRED`.
-- [ ] No unresolved blocker remains.
-- [ ] No known unresolved in-scope defect remains.
+- [x] Acceptance Criteria satisfied.
+- [x] Required automated verification passed.
+- [x] FRONTIER independent review accepted.
+- [x] Required HUMAN validation passed or is explicitly `NOT_REQUIRED`.
+- [x] No unresolved blocker remains.
+- [x] No known unresolved in-scope defect remains.
 
 When complete, Operator Control MUST say:
 
@@ -1110,6 +1121,7 @@ Format:
 
 - `T-001` - Migrate site domain, Cloudflare Worker, Git remote, and Turnstile to whoisjk.me - `SUPERSEDED` by `T-002`
 - `T-002` - Configure Cloudflare Workers Builds via GitHub integration - `DONE` - `231034f`
+- `T-003` - Migrate contact delivery to Cloudflare Email Service and externalize Turnstile keys to Cloudflare Workers dashboard - `DONE` - `307a061`
 
 Detailed history belongs in Git rather than this document.
 

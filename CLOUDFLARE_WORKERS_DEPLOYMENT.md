@@ -105,8 +105,8 @@ before adding the Worker custom domain if Cloudflare reports a conflict.
 Run the deterministic local gate before publishing a release:
 
 ```bash
-jk-sbx-project exec ./scripts/sandbox-node.sh --with-pnpm pnpm run check
-jk-sbx-project exec ./scripts/sandbox-node.sh --with-pnpm pnpm test
+jk-sbx-project implement './scripts/sandbox-node.sh --with-pnpm pnpm run check'
+jk-sbx-project implement './scripts/sandbox-node.sh --with-pnpm pnpm test'
 ```
 
 Then review and publish the commit:
@@ -115,8 +115,7 @@ Then review and publish the commit:
 git diff --check
 git remote -v
 git add <reviewed-files>
-git commit -S -m "Describe the change"
-git verify-commit HEAD
+git commit -m "Describe the change"
 git push origin main
 ```
 
