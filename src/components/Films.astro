@@ -1,14 +1,12 @@
 ---
 import { groups } from "../lib/channels";
 import Channel from "./Channel.astro";
+import Logo from "./Logo.astro";
+import Photo from "./Photo.astro";
 
 const program = groups[2].channels.slice(1);
-const keys = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
-const cameras = ["Lobby", "Server room", "Parking lot", "Desk 14", "Stairwell"];
-const columns = Array.from({ length: 44 }, (_, index) => {
-  const angle = (index / 44) * Math.PI * 2;
-  return [500 + Math.cos(angle) * 440, 330 + Math.sin(angle) * 280].map(Math.round);
-});
+const feeds = ["servers", "cctv", "control", "newsroom", "capitol-night", "computers"];
+const marks = [5, 6, 7, 8, 9];
 const socials = [
   ["Facebook", "https://www.facebook.com/trustjkbro", "M14 8h3V4h-3c-3 0-5 2-5 5v2H6v4h3v8h4v-8h3l1-4h-4V9c0-.6.4-1 1-1z"],
   ["Instagram", "https://www.instagram.com/trustjkbro/", "M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.2-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"],
@@ -18,47 +16,57 @@ const socials = [
 ] as const;
 ---
 <Channel id="films">
-  <div class="canopy">
-    <h2 id="films-title">Now showing: twelve films I'd watch again tonight</h2>
+  <div class="cinema">
+    <div class="projection">
+      <h2 id="films-title">Twelve films I'd watch again tonight</h2>
+      <ol class="program">
+        {program.map(({ id, name, years }) => <li><a href={`#${id}`}><strong>{name}</strong> <span>{years}</span></a></li>)}
+      </ol>
+    </div>
+    <Photo name="films" class="seats" alt="Rows of red velvet seats in an empty cinema." />
   </div>
-  <ol class="program">
-    {program.map(({ id, name, years }) => <li><a href={`#${id}`}><strong>{name}</strong> <span>{years}</span></a></li>)}
-  </ol>
   <p class="doors">Same deal as the shows: the story first, then where I come in. Sit anywhere.</p>
 </Channel>
 
 <Channel id="pirates">
-  <svg class="flag" viewBox="0 0 900 520" aria-hidden="true">
-    <path class="cloth" d="M0 40c150-60 260 50 430 10S740-10 900 40v420c-160-50-290 20-470 50S150 420 0 480z" />
-    <g fill="none" stroke="#f3efe4" stroke-width="16" stroke-linecap="round"><path d="M260 420C360 350 520 330 640 150M640 420C540 350 380 330 260 150" /></g>
-    <g fill="#f3efe4"><path d="M340 130h196l24 24v196H340z" /><path d="M236 118h44v30h-44zM620 118h44v30h-44zM236 418h44v30h-44zM620 418h44v30h-44z" /></g>
-    <path fill="#111" d="M382 130h118v62H382z" /><path fill="#f3efe4" d="M466 140h20v42h-20z" />
-    <circle cx="410" cy="262" r="23" fill="#111" /><circle cx="490" cy="262" r="23" fill="#111" /><path fill="#111" d="m450 284 13 24h-26zM396 324h108v10H396z" />
-  </svg>
-  <h3 id="pirates-title">Pirates of Silicon Valley</h3>
-  <div class="camps">
+  <div class="mast">
+    <Photo tall name="flag" class="fill" alt="A torn pirate flag flying from a pole, with a gull on top." />
+    <h3 id="pirates-title">Pirates of Silicon Valley</h3>
+  </div>
+  <div class="camp left">
+    <Photo name="apple2" sizes="(min-width: 60rem) 50vw, 100vw" alt="An Apple II computer from 1977 with its monitor and two disk drives." />
     <p>Two young men, Steve and Bill, race to put a computer in every home, and both of them borrow ideas on the way. TNT first aired it in June 1999, with Noah Wyle as Steve Jobs and Anthony Michael Hall as Bill Gates.</p>
+  </div>
+  <div class="camp right">
+    <Photo name="altair" sizes="(min-width: 60rem) 50vw, 100vw" alt="An Altair 8800 in a museum case, a box of switches and red lights." />
     <p>I've lived in both camps. I started on Windows 95 and moved to Apple in 2013. Now I'm eyeing Linux, so I suppose I sail under my own flag. You're allowed to change ships.</p>
   </div>
 </Channel>
 
 <Channel id="jobs">
-  <div class="act">
-    <svg aria-hidden="true" viewBox="0 0 220 240"><path fill="#d8cfb8" d="M30 20h160v190H30z" /><path fill="#bfb59c" d="M30 176h160v34H30z" /><path fill="#25302c" d="M50 38h120v88H50z" /><path fill="#e8f2ea" d="M60 50h100v7H60zM70 72h52v5H70zM70 84h38v5H70zM112 82h5v10h-5z" /><path fill="#5d5747" d="M118 148h52v6h-52z" /></svg>
-    <h3 id="jobs-title">All the films about Steve Jobs</h3>
+  <div class="act first">
+    <Photo name="mac" sizes="(min-width: 60rem) 55vw, 100vw" alt="An original Macintosh from 1984 with its keyboard and mouse." />
+    <div>
+      <h3 id="jobs-title">All the films about Steve Jobs</h3>
+      <p>Yes, all of them. This one, <cite>Jobs</cite> (2013), has Ashton Kutcher and runs from college to the iPod.</p>
+      <Logo name="jobs" alt="Jobs, the title of the 2013 film" />
+    </div>
   </div>
-  <div class="act">
-    <svg aria-hidden="true" viewBox="0 0 220 240"><path fill="#1b1b1d" d="M22 62 118 40l80 28v116l-82 34-94-30z" /><path fill="#2e2e31" d="m22 62 96-22 80 28-82 30z" /><path fill="#101011" d="m116 98 82-30v116l-82 34z" /><path fill="#55555a" d="m36 96 62 18v8L36 104z" /></svg>
-    <p>Yes, all of them. <cite>Jobs</cite> (2013) has Ashton Kutcher and runs from college to the iPod. <cite>Steve Jobs</cite> (2015) has Michael Fassbender, a script by Aaron Sorkin, and one bold idea: tell a whole life backstage, just before three product launches.</p>
+  <div class="act second">
+    <Photo name="next" sizes="(min-width: 60rem) 45vw, 100vw" alt="A NeXTcube computer, a plain black cube." />
+    <div>
+      <Logo name="steve-jobs" alt="steve jobs, the title of the 2015 film" />
+      <p><cite>Steve Jobs</cite> (2015) has Michael Fassbender, a script by Aaron Sorkin, and one bold idea: tell a whole life backstage, just before three product launches. They're the three machines you're scrolling past.</p>
+    </div>
   </div>
-  <div class="act">
-    <svg aria-hidden="true" viewBox="0 0 220 240"><path fill="#0f9bb0" d="M110 22c54 0 86 40 86 96 0 50-30 92-86 92s-86-42-86-92c0-56 32-96 86-96z" /><path fill="#dff4f6" d="M48 52h124v96H48z" /><path fill="#1c2b30" d="M58 62h104v76H58z" /><path fill="#bfe9ef" d="M80 166h60v8H80z" /><circle cx="84" cy="190" r="5" fill="#bfe9ef" /><circle cx="136" cy="190" r="5" fill="#bfe9ef" /></svg>
+  <div class="act third">
+    <Photo name="imac" sizes="(min-width: 60rem) 60vw, 100vw" alt="The first iMac, in translucent Bondi blue." />
     <p>I love keynotes, so I love what comes before one: the nerves, the last fix, the argument about a single word. If you've got something to show people, rehearse it one more time. Then walk out there.</p>
   </div>
 </Channel>
 
 <Channel id="antitrust">
-  {cameras.map((name, index) => <div class={`feed feed-${index}`} aria-hidden="true"><span>{name}</span></div>)}
+  <div class="feeds" aria-hidden="true">{feeds.map((name, index) => <div class="feed"><Photo name={name} sizes="(min-width: 60rem) 34vw, 50vw" widths={[640]} /><span>Cam {index + 1}</span></div>)}</div>
   <div class="monitor">
     <h3 id="antitrust-title">Antitrust</h3>
     <p>Milo, a gifted young programmer, lands a dream job at a giant software company called NURV. Then he starts to wonder where all that brilliant code comes from. Ryan Phillippe and Tim Robbins star in this 2001 thriller.</p>
@@ -67,28 +75,21 @@ const socials = [
 </Channel>
 
 <Channel id="blackberry">
-  <div class="handset">
-    <i class="led" aria-hidden="true"></i>
-    <div class="display">
-      <h3 id="blackberry-title">BlackBerry</h3>
-      <p>Two engineers from Waterloo, Ontario, put email in your pocket, and for a while nobody could put their phone down. Then the iPhone showed up. Matt Johnson directed this 2023 film and plays one of the founders.</p>
-      <p>I compare phones for fun, so this is my kind of tragedy. Something can be loved by millions and still stop listening. Stay curious, even about the thing you're already good at.</p>
-    </div>
-    <div class="keys" aria-hidden="true">{keys.map((row) => <div>{[...row].map((key) => <kbd>{key}</kbd>)}</div>)}</div>
+  <div class="handset"><Photo name="blackberry" sizes="(min-width: 60rem) 45vw, 80vw" alt="A BlackBerry Bold 9900 with its full keyboard, standing on a charging pod." /><i class="led" aria-hidden="true"></i></div>
+  <div class="inbox">
+    <h3 id="blackberry-title"><Logo name="blackberry" alt="BlackBerry" /></h3>
+    <p>Two engineers from Waterloo, Ontario, put email in your pocket, and for a while nobody could put their phone down. Then the iPhone showed up. Matt Johnson directed this 2023 film and plays one of the founders.</p>
+    <p>I compare phones for fun, so this is my kind of tragedy. Something can be loved by millions and still stop listening. Stay curious, even about the thing you're already good at.</p>
   </div>
 </Channel>
 
 <Channel id="tschick">
-  <svg class="road" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <path fill="#e3b23c" d="M0 0h1000v700H0z" /><path fill="#7fae52" d="M0 0h420L250 260 0 330zM1000 240 760 420l240 120zM0 520l300-60 160 240H0z" /><path fill="#c99322" d="m600 0 400 0v160L720 240z" />
-    <path class="asphalt" d="M-40 560C140 600 200 420 340 350S560 340 680 260 880 120 1060 90" />
-    <path class="lane" d="M-40 560C140 600 200 420 340 350S560 340 680 260 880 120 1060 90" />
-    <g class="car"><path fill="#4aa3d8" d="M-34-16h68v22h-68z" /><path fill="#4aa3d8" d="M-24-32h44l8 16h-56z" /><path fill="#e9f5fb" d="M-19-28h17v11h-22zM3-28h14l6 11H3z" /><circle cx="-19" cy="7" r="9" fill="#1c1c1c" /><circle cx="19" cy="7" r="9" fill="#1c1c1c" /></g>
-  </svg>
+  <Photo tall name="tschick" class="fill" alt="A country road in Brandenburg running under two old trees." />
   <div class="town-sign">
     <h3 id="tschick-title">Tschick</h3>
     <p class="exit">Berlin</p>
   </div>
+  <div class="drive"><Photo name="lada" sizes="(min-width: 60rem) 42vw, 90vw" alt="A blue Lada Niva parked by the road." /></div>
   <div class="postcard">
     <p>Two teenage outsiders, one stolen Lada, and no map worth trusting. Fatih Akın turned Wolfgang Herrndorf's novel into this 2016 road movie across eastern Germany. In English it's called <cite>Goodbye Berlin</cite>.</p>
     <p>I need quiet after too much company, but the right friend makes a long road feel short. Say yes to one small adventure this month. A legal one.</p>
@@ -96,7 +97,12 @@ const socials = [
 </Channel>
 
 <Channel id="stand-by-me">
-  <h3 id="stand-by-me-title">Stand by Me</h3>
+  <div class="walk">
+    <div class="trestle">
+      <Photo tall name="stand-by-me" class="fill" alt="An old wooden railroad bridge running straight into a pine forest." />
+      <h3 id="stand-by-me-title">Stand by Me</h3>
+    </div>
+  </div>
   <div class="track">
     <p>Castle Rock, Oregon, 1959. Four boys follow the railroad to find a missing boy, and they come home older. Rob Reiner directed it in 1986 from a Stephen King story called <cite>The Body</cite>.</p>
     <p>Here's a dot worth connecting: when the Duffer Brothers were casting Stranger Things, they had boys read lines from this film. One favorite of mine helped build another.</p>
@@ -105,90 +111,66 @@ const socials = [
 </Channel>
 
 <Channel id="crater">
-  <svg class="stars" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff">{Array.from({ length: 90 }, (_, index) => <circle cx={Math.round((Math.abs(Math.sin(index * 12.9898) * 43758.5453) % 1) * 1200)} cy={Math.round((Math.abs(Math.sin(index * 78.233) * 24634.6345) % 1) * 760)} r={index % 7 === 0 ? 2.4 : 1.2} />)}</g></svg>
-  <svg class="globe" viewBox="780 90 200 200" aria-hidden="true"><circle cx="880" cy="190" r="92" fill="#2f7fd1" /><path fill="#57b36a" d="M822 150c26-26 58-16 60 6s-34 20-30 44-34 10-44-10 2-28 14-40zM900 214c22-12 50-4 52 18s-30 40-44 26-26-34-8-44z" /><path fill="#fff" d="M850 108c20-10 50-10 66 0-20 8-46 10-66 0zM806 232c30 8 60 6 84 18-26 6-62 4-84-18z" /></svg>
-  <div class="moon" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="orbit" aria-hidden="true">
-    <svg class="rover" viewBox="276 392 170 118"><path fill="#e8eaee" d="M300 440h120l16 34H284z" /><path fill="#f0a63a" d="M284 474h152v12H284z" /><path fill="#2a3340" d="M390 446h24l10 22h-34z" /><g fill="#2a3340"><circle cx="304" cy="492" r="14" /><circle cx="360" cy="492" r="14" /><circle cx="416" cy="492" r="14" /></g><path stroke="#e8eaee" stroke-width="4" d="M318 440v-34" /><circle cx="318" cy="402" r="7" fill="#f0a63a" /></svg>
-  </div>
+  <Photo name="earthrise" class="earthrise" sizes="(min-width: 60rem) 34vw, 70vw" alt="Earth, half in shadow, photographed from lunar orbit." />
+  <h3 id="crater-title">Crater</h3>
+  <Photo name="crater" class="moonscape" sizes="110vw" alt="The Apollo 17 rover parked on the gray surface of the moon." />
   <div class="surface">
-    <h3 id="crater-title">Crater</h3>
     <p>Caleb grew up in a mining colony on the moon. Before he's sent away for good, he and his friends take a rover to find the crater his father told him about. Disney+ released it in May 2023, pulled it seven weeks later, and it came back as a digital release that September.</p>
     <p>So the film about seeing something before it's gone was gone. I keep notes and books and tools for exactly that reason. Go see the thing. Bring your friends. Save a copy.</p>
   </div>
 </Channel>
 
 <Channel id="goldfinch">
-  <div class="gallery-wall">
-    <svg class="painting" viewBox="0 0 340 460" aria-hidden="true">
-      <path fill="#4b3320" d="M0 0h340v460H0z" /><path fill="#8c6a3c" d="M14 14h312v432H14z" /><path fill="#f3ebd6" d="M34 34h272v392H34z" /><path fill="#e4d8ba" d="M34 34h272L34 250z" />
-      <path fill="#7f8f8c" d="M92 300h168v66H92z" /><path fill="#a9b7b2" d="M92 300h168v12H92z" />
-      <g fill="none" stroke="#a98a4a" stroke-width="6"><path d="M82 284c44-22 144-22 188 0" /><path d="M82 340c44 22 144 22 188 0" /></g>
-      <g class="bird">
-        <path fill="#1f1a17" d="m130 226-46 76 20 8 48-60z" /><path fill="#f3ead9" d="m90 292-5 9 19 8 5-8z" />
-        <path fill="#b98a5c" d="M124 222c-4-42 24-76 66-76 30 0 42 26 38 58-4 36-32 58-60 56-24-2-42-14-44-38z" />
-        <path fill="#dfc49a" d="M200 158c24 8 30 32 24 56-8 26-30 44-54 46 24-22 36-60 30-102z" />
-        <path fill="#231d19" d="M130 202c12-26 44-28 54-6 0 32-28 56-72 78 6-24 10-48 18-72z" /><path fill="#f2bd1d" d="M137 214c14-9 32-11 46-8l-5 16c-16-2-32 3-48 16z" />
-        <circle cx="210" cy="130" r="35" fill="#f6eedd" />
-        <path fill="#1d1815" d="M184 152c-16-22-8-54 24-58 18-2 30 6 34 18l-22 8c-12-4-20 4-20 16 0 14 6 26-2 34-8-2-10-10-14-18z" />
-        <path fill="#c5261c" d="M240 108c10 12 11 32 2 44-10 7-22 3-25-8-2-12-2-20 3-26z" />
-        <path fill="#d8bf95" d="m244 118 32 15-33 9z" /><circle cx="229" cy="123" r="5" fill="#120e0c" /><circle cx="231" cy="121" r="1.6" fill="#fff" />
-        <path fill="none" stroke="#7d5a3a" stroke-width="5" stroke-linecap="round" d="m166 258-4 12m-10 1h20m16-20-2 16m-10 1h20" />
-      </g>
-      <path class="chain" fill="none" stroke="#6b5a34" stroke-width="3" stroke-dasharray="5 4" d="M186 270c22 30 44 60 34 118" />
-    </svg>
-    <div class="label">
-      <h3 id="goldfinch-title">The Goldfinch</h3>
-      <p>Theo is thirteen when a bomb goes off in a museum. He walks out with a small painting, Carel Fabritius's <cite>The Goldfinch</cite> from 1654, and carries that secret for years. The 2019 film comes from Donna Tartt's novel.</p>
-      <p>I read psychology and theology, and this story sits right between them: guilt, loss, and the hope that something good can be carried out of the smoke. If you're carrying something heavy, you don't have to carry it in secret.</p>
-    </div>
+  <div class="painting"><Photo name="goldfinch" sizes="(min-width: 60rem) 50vw, 100vw" alt="The Goldfinch by Carel Fabritius, 1654: a small bird chained to its feeding box against a pale wall." /></div>
+  <div class="label">
+    <h3 id="goldfinch-title">The Goldfinch</h3>
+    <p>Theo is thirteen when a bomb goes off in a museum. He walks out with a small painting, Carel Fabritius's <cite>The Goldfinch</cite> from 1654, and carries that secret for years. The 2019 film comes from Donna Tartt's novel.</p>
+    <p>I read psychology and theology, and this story sits right between them: guilt, loss, and the hope that something good can be carried out of the smoke. If you're carrying something heavy, you don't have to carry it in secret.</p>
   </div>
 </Channel>
 
 <Channel id="harry-potter">
-  <div class="candles" aria-hidden="true">{Array.from({ length: 14 }, () => <i></i>)}</div>
-  <div class="parchment">
-    <h3 id="harry-potter-title">Harry Potter</h3>
-    <p>A boy in a cupboard under the stairs gets a letter, and it changes where he belongs. Eight films, from 2001 to 2011, follow him through J.&nbsp;K. Rowling's books. HBO began telling it again as a series on Christmas Day 2026.</p>
-    <p>The initials on the cover are J.&nbsp;K. too. I take no credit. What I'll defend is the library: again and again, the day is saved by a friend who did the reading. Do the reading. Then share your notes.</p>
-    <svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><path fill="#7a1420" d="M50 4c10 0 13 7 22 9s15 5 17 14 8 13 7 23-7 13-9 22-5 15-14 17-13 8-23 7-13-7-22-9-15-5-17-14-8-13-7-23 7-13 9-22 5-15 14-17 13-7 23-7z" /><circle cx="50" cy="50" r="31" fill="none" stroke="#a83040" stroke-width="3" /><path fill="#e7b9b4" d="M54 28 34 56h13l-3 18 22-30H52z" /></svg>
+  <div class="express">
+    <Photo tall name="harry-potter" class="fill" alt="A black steam engine pulling red carriages below the Glenfinnan Viaduct in Scotland." />
+    <h3 id="harry-potter-title"><Logo name="harry-potter" alt="Harry Potter" /></h3>
+  </div>
+  <div class="great-hall">
+    <Photo name="hall" class="fill" alt="The dining hall of Christ Church in Oxford, with long tables, portraits, and a high timber roof." />
+    <div class="candles" aria-hidden="true">{Array.from({ length: 4 }, () => <Photo name="candle" sizes="22rem" widths={[480]} />)}</div>
+    <div class="feast">
+      <p>A boy in a cupboard under the stairs gets a letter, and it changes where he belongs. Eight films tell it, from 2001 to 2011. That steam train still runs past Glenfinnan, and this hall in Oxford gave the films the idea for theirs.</p>
+      <p>What I'll defend is the library. Again and again, the day is saved by a friend who did the reading. Do the reading. Then share your notes.</p>
+    </div>
   </div>
 </Channel>
 
 <Channel id="jack">
-  <div class="door" aria-hidden="true">
-    {[5, 6, 7, 8, 9].map((age, index) => <i class={`mark at-${index}`}>age {age}</i>)}
-    <i class="mark fast">Jack, age 10</i>
-  </div>
+  <Photo tall name="jack" class="fill" alt="A small wooden treehouse high in a bare tree against a blue sky." />
+  <h3 id="jack-title"><Logo name="jack" alt="Jack" /></h3>
+  <div class="marks" aria-hidden="true">{marks.map((age, index) => <i class={`mark at-${index}`}>age {age}</i>)}<i class="mark fast">Jack, age 10</i></div>
   <div class="treehouse">
-    <h3 id="jack-title">Jack</h3>
     <p>Jack grows four times faster than everyone else, so at ten he looks forty, and then he goes to school for the first time. Robin Williams plays him, and Francis Ford Coppola directed it in 1996.</p>
     <p>Everybody I teach learns at a different speed. I notice that sort of thing, and a strengths test even gave it a name: Individualization. So here's the part I'd pin on the fridge. You're not late. You're on your own clock.</p>
   </div>
 </Channel>
 
 <Channel id="peter-pan">
-  <svg class="london" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-    <g fill="#fff6cf">{Array.from({ length: 46 }, (_, index) => [(index * 263) % 1200, (index * 71) % 520, index]).filter(([x, y]) => x > 520 || y > 470).map(([x, y, index]) => <circle cx={x} cy={y} r={index % 5 === 0 ? 3 : 1.6} />)}</g>
-    <path class="flight" pathLength="1" d="M250 660C330 420 520 560 620 400S740 170 880 120" />
-    <path class="star" fill="#ffd75e" d="m880 70 12 38 38 12-38 12-12 38-12-38-38-12 38-12z" />
-    <path fill="#0a1531" d="M0 640h90v-60h30v60h120V560l60-50 60 50v80h110v-90h24v90h140V430h16v-60l20-50 20 50v60h16v210h120v-70h34v70h120V590l50-40 50 40v50h120v160H0z" />
-    <path fill="#ffd75e" d="M282 590h36v44h-36z" /><circle cx="670" cy="468" r="24" fill="#ffd75e" /><path fill="none" stroke="#0a1531" stroke-width="4" stroke-linecap="round" d="M670 452v16l11 8" />
-    <g fill="#fff3c4"><g transform="translate(528 470) rotate(-28) scale(1.25)"><circle cx="31" cy="-7" r="7.5" /><path d="M26-1C14-5 2-1-10 8l-22 7 2 6 24-5C6 20 20 12 28 4z" /><path d="m21-1 25-11 3 4L26 6zM12 5 6 21l5 1L20 8zM-6 8l-22-4-2 5 22 6z" /></g><g transform="translate(738 214) rotate(-48) scale(1.1)"><circle cx="31" cy="-7" r="7.5" /><path d="M26-1C14-5 2-1-10 8l-22 7 2 6 24-5C6 20 20 12 28 4z" /><path d="m21-1 25-11 3 4L26 6zM12 5 6 21l5 1L20 8zM-6 8l-22-4-2 5 22 6z" /></g><g transform="translate(806 156) rotate(-32) scale(0.8)"><circle cx="31" cy="-7" r="7.5" /><path d="M26-1C14-5 2-1-10 8l-22 7 2 6 24-5C6 20 20 12 28 4z" /><path d="m21-1 25-11 3 4L26 6zM12 5 6 21l5 1L20 8zM-6 8l-22-4-2 5 22 6z" /></g></g>
-  </svg>
+  <div class="flight">
+    <div class="night">
+      <Photo name="moon" class="clouds" />
+      <Photo name="london" class="thames" sizes="180vh" alt="The Houses of Parliament and Big Ben across the Thames at dusk." />
+      <h3 id="peter-pan-title">Peter Pan</h3>
+    </div>
+  </div>
   <div class="nursery">
-    <h3 id="peter-pan-title">Peter Pan</h3>
     <p>The Darling children fly out of a London window to a place where nobody has to grow up. In P. J. Hogan's 2003 film, Jeremy Sumpter is Peter, and Jason Isaacs is both Captain Hook and the children's father.</p>
     <p>I did grow up. I just kept the games, the stories, and the habit of asking what if. You can be responsible and still leave the window open.</p>
   </div>
 </Channel>
 
 <Channel id="angels">
-  <svg class="square" viewBox="0 0 1000 660" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-    <ellipse cx="500" cy="330" rx="470" ry="308" /><ellipse cx="500" cy="330" rx="408" ry="252" />
-    <g class="columns">{columns.map(([x, y]) => <circle cx={x} cy={y} r="9" />)}</g>
-    <path d="M500 78v504M92 330h816M212 152l576 356M788 152 212 508" />
-  </svg>
+  <div class="square"><Photo name="angels" class="fill" alt="Saint Peter's Square in Rome from the top of the dome." /></div>
+  <Photo name="angel" class="statue" sizes="(min-width: 60rem) 33vw, 100vw" alt="A stone angel on the Ponte Sant'Angelo in Rome." />
   <div class="obelisk">
     <h3 id="angels-title">Angels & Demons</h3>
     <p>Robert Langdon has one night in Rome to follow old clues from church to church, before a stolen canister of antimatter destroys the Vatican. Ron Howard directed it in 2009, from Dan Brown's novel.</p>
@@ -197,6 +179,7 @@ const socials = [
 </Channel>
 
 <Channel id="find-me">
+  <Photo name="find-me" class="fill" alt="A leaning coconut palm over the sea in the Philippines, just after sunset." />
   <div class="sign-off">
     <h2 id="find-me-title">That's me. Now, how about you?</h2>
     <p>If something here sounded like you, come say hello. Tell me your favorite show, argue with my film list, or send me a game I forgot. I'm <strong>@trustjkbro</strong> in all five places.</p>
@@ -207,4 +190,5 @@ const socials = [
     ))}
   </ul>
   <p class="again"><a href="#top">Start again from the games</a></p>
+  <p class="fine-print">© 2026 Juan Karlo de Guzman for the words and the design. This is a personal fan page with no ads and nothing for sale, and nobody listed here sponsors or endorses it. Show, film, and product names and logos are trademarks and copyrights of their owners. The photographs aren't stills from the shows or films. Each one is openly licensed or in the public domain. <a href="/credits/">See every photo, logo, and license</a></p>
 </Channel>

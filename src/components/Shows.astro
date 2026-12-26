@@ -1,201 +1,158 @@
 ---
 import { groups, numberOf } from "../lib/channels";
 import Channel from "./Channel.astro";
+import Logo from "./Logo.astro";
+import Photo from "./Photo.astro";
 
 const listings = groups[1].channels.slice(1);
-
-// The painted wall: three rows of letters, each under its own bulb.
-const bulbs = ["#ff5a4d", "#ffd23f", "#4dc3ff", "#5fe07a", "#ff8bd1"];
-const wall = ["ABCDEFGH", "IJKLMNOPQ", "RSTUVWXYZ"].flatMap((row, line) => [...row].map((letter, index) => ({
-  letter,
-  x: 70 + index * (760 / (row.length - 1)),
-  y: 58 + line * 118 + Math.round(Math.sin((index / (row.length - 1)) * Math.PI) * 16),
-})));
-const message = "FRIENDS";
-
-const succession = ["Vice President", "Speaker of the House", "President pro tempore", "State", "Treasury", "Defense", "Attorney General", "Interior", "Agriculture", "Commerce", "Labor", "Health and Human Services"];
-
-// Isometric blocks: left foot x, y, footprint, height, colors for top, left, right.
-const campus = [
-  [300, 250, 60, 120, "#7fd18b", "#2e8b57", "#1f6b41"], [420, 262, 44, 70, "#ffd166", "#e09f1f", "#b87c0c"], [180, 262, 50, 84, "#ff9b85", "#d95d45", "#a8402b"],
-  [560, 250, 70, 168, "#9bd0ff", "#3f86c9", "#28639c"], [70, 300, 46, 46, "#ffd166", "#e09f1f", "#b87c0c"], [700, 290, 54, 96, "#ff9b85", "#d95d45", "#a8402b"],
-  [360, 322, 52, 42, "#9bd0ff", "#3f86c9", "#28639c"], [240, 330, 40, 60, "#7fd18b", "#2e8b57", "#1f6b41"], [500, 334, 48, 52, "#7fd18b", "#2e8b57", "#1f6b41"], [840, 262, 44, 60, "#7fd18b", "#2e8b57", "#1f6b41"], [620, 346, 40, 34, "#ffd166", "#e09f1f", "#b87c0c"],
-] as const;
-
-const ticker = ["JK takes his notes with a 0.4 mm pen", "Only child asks for five quiet minutes", "Local man compares two phones, again", "Forecast: a good night to stay in and read"];
+/** The picture on each monitor of the listings wall. */
+const preview: Record<string, string> = {
+  "airbender": "fire", "designated-survivor": "oval", "house-of-cards": "capitol", "wonder-years": "wagon", "pete-and-pete": "pete", "all-that": "lights",
+};
+const ticker = ["Juan Karlo takes his notes with a 0.4 mm pen", "Only child asks for five quiet minutes", "Local man compares two phones, again", "Forecast: a good night to stay in and read"];
 ---
 <Channel id="shows">
+  <Photo name="shows" class="antiques" alt="A wall of wooden television sets from the early days of TV, several of them switched on." />
   <div class="listing-head">
     <h2 id="shows-title">Tonight, my twelve favorite shows</h2>
     <p>I'll tell you what each one is about, then where I come in. Pick one, or keep scrolling and let them play in order.</p>
   </div>
-  <ol class="listings">
+  <ol class="monitors">
     {listings.map(({ id, name, by, years }) => (
-      <li><a href={`#${id}`}><b>{numberOf(id)}</b><strong>{name}</strong><span>{by}</span><span>{years}</span></a></li>
+      <li><a href={`#${id}`}><Photo name={preview[id] ?? id} sizes="(min-width: 60rem) 25vw, 50vw" widths={[480, 800]} /><strong><b>{numberOf(id)}</b> {name}</strong><span>{by}, {years}</span></a></li>
     ))}
   </ol>
 </Channel>
 
 <Channel id="stranger-things">
-  <svg class="alphabet" viewBox="0 0 900 370" aria-hidden="true">
-    {[0, 1, 2].map((row) => <path class="wire" d={`M0 ${20 + row * 118}Q450 ${64 + row * 118} 900 ${20 + row * 118}`} />)}
-    {wall.map(({ letter, x, y }, index) => {
-      const turn = message.indexOf(letter);
-      return (
-        <g class:list={[turn >= 0 && `lit turn-${turn}`]}>
-          <circle class="halo" cx={x} cy={y - 14} r="26" fill={bulbs[index % 5]} />
-          <ellipse cx={x} cy={y - 14} rx="7" ry="10" fill={bulbs[index % 5]} />
-          <text x={x} y={y + 50}>{letter}</text>
-        </g>
-      );
-    })}
-  </svg>
-  <div class="below">
-    <h3 id="stranger-things-title">Stranger Things</h3>
-    <p>Hawkins, Indiana, in the 1980s. A boy vanishes, a girl with strange powers turns up, and his friends get on their bikes to find him. The Duffer Brothers made five seasons for Netflix, and the last one ended in December 2025.</p>
-    <p>I'm an only child. I love good company, and then I need quiet, so I know what a full basement is worth. If somebody has saved you a seat like that, tell them it mattered.</p>
+  <div class="descent">
+    <div class="woods">
+      <Photo tall name="stranger-things" class="fill" alt="Dark tree trunks in thick fog, with a branch of dead orange leaves." />
+      <div class="upside" aria-hidden="true"><Photo tall name="stranger-things" class="fill" /></div>
+      <h3 id="stranger-things-title"><Logo name="stranger-things" alt="Stranger Things" class="upper" /><Logo name="stranger-things" alt="" class="lower" /></h3>
+    </div>
+  </div>
+  <div class="basement">
+    <Photo name="bulbs" class="fill" />
+    <div>
+      <p>Hawkins, Indiana, in the 1980s. A boy vanishes, a girl with strange powers turns up, and his friends get on their bikes to find him. The Duffer Brothers made five seasons for Netflix, and the last one ended in December 2025.</p>
+      <p>I'm an only child. I love good company, and then I need quiet, so I know what a full basement is worth. If somebody has saved you a seat like that, tell them it mattered.</p>
+    </div>
   </div>
 </Channel>
 
 <Channel id="dark">
-  <div class="then"><h3 id="dark-title">Dark</h3><p>Winden, Germany. A child disappears, and four families learn that past, present, and future are tied in a single knot. Baran bo Odar and Jantje Friese told it in German, in three seasons, from 2017 to 2020.</p></div>
-  <svg class="knot" viewBox="0 0 600 600" aria-hidden="true">
-    <g class="turning">
-      {[0, 120, 240].map((angle) => <g transform={`rotate(${angle} 300 300)`}><circle cx="300" cy="205" r="150" /><circle class="inner" cx="300" cy="205" r="128" /></g>)}
-    </g>
-    <text x="300" y="134">1986</text><text x="168" y="410">1953</text><text x="432" y="410">2019</text>
-  </svg>
-  <div class="now"><p>This show asks you to keep the whole map in your head, and I'm happy to try. Connecting things is what I do for fun anyway.</p><p>If you're lost by episode five, good. Everybody is. Keep going.</p></div>
+  <div class="mirror" aria-hidden="true"><Photo name="dark" sizes="60vw" /><Photo name="dark" sizes="60vw" /></div>
+  <h3 id="dark-title"><Logo name="dark" alt="Dark" /></h3>
+  <div class="loop">
+    <p>Winden, Germany. A child disappears, and four families learn that past, present, and future are tied in a single knot. Baran bo Odar and Jantje Friese told it in German, in three seasons, from 2017 to 2020.</p>
+    <p>This show asks you to keep the whole map in your head, and I'm happy to try. Connecting things is what I do for fun anyway. If you're lost by episode five, good. Everybody is. Keep going.</p>
+  </div>
 </Channel>
 
 <Channel id="airbender">
-  <svg class="element water" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{[20, 60, 100, 140, 180].map((y) => <path d={`M-40 ${y}c20-26 40-26 60 0s40 26 60 0 40-26 60 0 40 26 60 0 40-26 60 0`} />)}</svg>
-  <svg class="element earth" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{[0, 40, 80, 120, 160].map((y, row) => <path d={`M${row % 2 ? -30 : 0} ${y + 36}h50v-30h-50zM${row % 2 ? 30 : 60} ${y + 36}h50v-30h-50zM${row % 2 ? 90 : 120} ${y + 36}h50v-30h-50zM${row % 2 ? 150 : 180} ${y + 36}h50v-30h-50z`} />)}</svg>
-  <svg class="element fire" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{[30, 100, 170].map((x, index) => <path d={`M${x} 210c-40-30-34-70-8-${96 + index * 14} 2 20 10 26 16 28 4-26 0-44-6-60 40 30 52 90 34 ${128 + index * 14}z`} />)}</svg>
-  <svg class="element air" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{[[60, 60], [150, 100], [60, 160]].map(([x, y]) => <path d={`M${x} ${y}a8 8 0 1 1 10 10 20 20 0 1 1 16-26 34 34 0 1 1-46 38`} />)}</svg>
-  <div class="medallion">
-    <h3 id="airbender-title">Avatar: The Last Airbender</h3>
+  <div class="elements" aria-hidden="true">{["water", "earth", "fire", "air"].map((name) => <Photo name={name} class={name} sizes="(min-width: 60rem) 60vw, 100vw" />)}</div>
+  <div class="scroll">
+    <h3 id="airbender-title"><Logo name="airbender" alt="Avatar: The Last Airbender" /></h3>
     <p>Four nations, four elements, and one boy who has to learn them all. Netflix's live-action version began in 2024, its second season arrived in June 2026, and the last one is due in 2027.</p>
     <p>Aang doesn't start out ready. He learns. I teach, so I love that. Nobody masters everything at once, and you don't have to either. Pick your element and begin.</p>
   </div>
 </Channel>
 
 <Channel id="designated-survivor">
-  <div class="order">
-    <ol>
-      {succession.map((office) => <li><span>{office}</span></li>)}
-      <li class="sworn">Housing and Urban Development</li>
-    </ol>
-  </div>
+  <Photo tall name="oval" class="fill" alt="The empty Oval Office, seen from behind the president's desk." />
   <div class="oath">
-    <h3 id="designated-survivor-title">Designated Survivor</h3>
+    <h3 id="designated-survivor-title"><Logo name="designated-survivor" alt="Designated Survivor" /></h3>
     <p>During the State of the Union, one cabinet member waits somewhere else, just in case. Then the Capitol explodes, and Tom Kirkman, the housing secretary, is president. ABC aired two seasons. Netflix made the third.</p>
     <p>Kirkman never asked for that chair. He sits in it anyway and tries to do right. Belief is one of my top five strengths, and it works the same way on a normal Tuesday: when everything is loud, know what you won't trade.</p>
   </div>
 </Channel>
 
 <Channel id="house-of-cards">
-  <svg class="cards" viewBox="-70 0 710 520" aria-hidden="true">
-    <defs>
-      <path id="spade" d="M0-26c10 14 26 20 26 34 0 12-14 16-22 8 0 8 4 12 8 16h-24c4-4 8-8 8-16-8 8-22 4-22-8 0-14 16-20 26-34z" />
-    </defs>
-    {[[3, 500], [2, 342], [1, 184]].map(([count, y], row) => (
-      <g class={`tier tier-${row}`}>
-        {Array.from({ length: count }, (_, index) => {
-          const x = 320 + (index - (count - 1) / 2) * 190;
-          return <g transform={`translate(${x} ${y})`}><path class="face" d="M-78 0-6-150l14 4L-62 4z" /><path class="back" d="M78 0 6-150l-14 4L62 4z" /></g>;
-        })}
-        {row < 2 && <rect class="back" x={320 - (count - 1) * 95 - 10} y={y - 158} width={(count - 1) * 190 + 20} height="8" />}
-      </g>
-    ))}
-    <g class="ace" transform="translate(-8 432) rotate(-14)"><rect x="-46" y="-66" width="92" height="132" rx="8" /><use href="#spade" /></g>
-  </svg>
-  <div class="motive">
-    <h3 id="house-of-cards-title">House of Cards</h3>
-    <p>Washington, where every favor has a price. Netflix released the whole first season on one day in February 2013. It's built on Michael Dobbs's novel and the British series that came before it.</p>
+  <div class="timelapse">
+    <div class="hill">
+      <Photo tall name="capitol" class="fill" alt="The United States Capitol at dusk." />
+      <Photo tall name="capitol-night" class="fill nightfall" />
+      <h3 id="house-of-cards-title"><Logo name="house-of-cards" alt="House of Cards" /></h3>
+    </div>
   </div>
-  <p class="aside">And now a word to you, directly. I love a strong speaker, and this show knows the danger in one. Learn to hold a room. Then make sure you mean it.</p>
+  <div class="motive">
+    <p>Washington, where every favor has a price. Netflix released the whole first season on one day in February 2013. It's built on Michael Dobbs's novel and the British series that came before it.</p>
+    <p class="aside">And now a word to you, directly. I love a strong speaker, and this show knows the danger in one. Learn to hold a room. Then make sure you mean it.</p>
+  </div>
 </Channel>
 
 <Channel id="newsroom">
+  <Photo tall name="newsroom" class="fill" alt="A television news studio seen from behind the cameras, with a lit desk in the distance." />
   <div class="desk">
-    <h3 id="newsroom-title">The Newsroom</h3>
+    <h3 id="newsroom-title"><small>The</small> Newsroom</h3>
     <p>ACN is a made-up cable channel. Its anchor, Will McAvoy, and his team decide to do the news properly, even when it costs them viewers. Aaron Sorkin wrote it for HBO, in 25 episodes from 2012 to 2014.</p>
   </div>
   <div class="lower-third">
-    <b>JK, in the studio</b>
+    <b>Juan Karlo, in the studio</b>
     <p>People who care about getting it right, talking very fast. I teach English online. We go slower, but we want the same thing: words that say what you mean. Check it first, say it plainly, and you're already ahead of most of the internet.</p>
   </div>
   <div class="ticker"><ul>{ticker.map((item) => <li>{item}</li>)}</ul><ul aria-hidden="true">{ticker.map((item) => <li>{item}</li>)}</ul></div>
 </Channel>
 
 <Channel id="morning-show">
-  <div class="dot-field" aria-hidden="true">{Array.from({ length: 48 }, (_, index) => <i class:list={[index === 18 && "sun"]}></i>)}</div>
+  <div class="daybreak"><Photo tall name="morning-show" class="fill" alt="The sun coming up over the Manhattan skyline and the Hudson River." /></div>
   <div class="anchor">
-    <h3 id="morning-show-title">The Morning Show</h3>
+    <h3 id="morning-show-title"><Logo name="morning-show" alt="The Morning Show" /></h3>
     <p>Before sunrise, a New York studio gets ready to smile at millions of people. Then one host is fired for sexual misconduct, and everyone left has to decide who they are. Apple TV started it in 2019, and the fifth and final season starts on March 31, 2027.</p>
-    <p>I teach through a screen, so I think about this one: the person on camera and the person in the hallway should know each other. Be the same dot in both places, even when the pattern wants you to line up.</p>
+    <p>I teach through a screen, so I think about this one: the person on camera and the person in the hallway should know each other. Be the same in both places, even when everybody wants you to line up.</p>
   </div>
 </Channel>
 
 <Channel id="silicon-valley">
+  <div class="flyover">
+    <Photo tall name="silicon-valley" class="fill" alt="Apple Park in Cupertino from the air, a glass ring around a wood." />
+    <h3 id="silicon-valley-title"><Logo name="silicon-valley" alt="Silicon Valley" /></h3>
+  </div>
   <div class="pitch">
-    <h3 id="silicon-valley-title">Silicon Valley</h3>
     <p>Richard Hendricks writes a brilliant compression algorithm, starts a company called Pied Piper, and discovers that the code was the easy part. HBO ran it for six seasons, from 2014 to 2019.</p>
     <p>I came up on batch files, PHP, and MySQL, so I speak some of the language. Got something you want to make? Build the small version first. It'll tell you what the big one needs.</p>
   </div>
-  <svg class="campus" viewBox="0 0 960 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path class="lawn" d="M0 250 480 130l480 120v150H0z" />
-    {[...campus].sort((a, b) => a[1] - b[1]).map(([x, y, w, h, top, left, right]) => (
-      <g class="block">
-        <path fill={left} d={`M${x} ${y}l${w} ${w / 2}v-${h}l-${w}-${w / 2}z`} />
-        <path fill={right} d={`M${x + w} ${y + w / 2}l${w}-${w / 2}v-${h}l-${w} ${w / 2}z`} />
-        <path fill={top} d={`M${x} ${y - h}l${w}-${w / 2} ${w} ${w / 2}-${w} ${w / 2}z`} />
-      </g>
-    ))}
-  </svg>
 </Channel>
 
 <Channel id="wonder-years">
-  <div class="film">
-    <div class="shot opening">
-      <svg viewBox="30 30 202 140" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path fill="#6f9a4e" d="M-600 130h1440v600H-600z" /><path fill="#f3e2b8" d="M50 80h110v60H50z" /><path fill="#b5533c" d="m40 82 65-40 65 40z" /><path fill="#7b4a35" d="M95 105h20v35H95z" /><path fill="#8fc7c4" d="M62 96h22v18H62zM126 96h22v18h-22z" /><path fill="#456b3c" d="M196 76a26 30 0 1 0 1 0z" /><path fill="#5d3b28" d="M193 118h7v26h-7z" /></svg>
-      <h3 id="wonder-years-title">The Wonder Years</h3>
+  <h3 id="wonder-years-title"><Logo name="wonder-years" alt="The Wonder Years" /></h3>
+  <div class="reel">
+    <div class="film">
+      <Photo name="wagon" sizes="(min-width: 60rem) 45vw, 90vw" alt="A red 1961 station wagon parked in front of a wooden house." />
+      <Photo name="bike" sizes="(min-width: 60rem) 45vw, 90vw" alt="A 1968 Schwinn Sting-Ray bicycle with a banana seat." />
+      <Photo name="den" sizes="(min-width: 60rem) 45vw, 90vw" alt="A living room furnished with things from the 1960s, with a television in the corner." />
     </div>
-    <div class="shot summer">
-      <svg viewBox="34 40 174 124" aria-hidden="true"><path fill="#eab45e" d="M-600-600h1440v740H-600z" /><g fill="none" stroke="#2f5d62" stroke-width="6"><circle cx="75" cy="122" r="28" /><circle cx="167" cy="122" r="28" /><path stroke="#b5402f" d="m75 122 24-46h48l20 46M99 76l24 46h-48M123 122l28-52M151 70h14M88 74h22" /></g></svg>
-      <p>Kevin Arnold grows up in an American suburb in the late 1960s and early 1970s, while his older self tells us what it all meant. ABC aired six seasons, until 1993.</p>
-    </div>
-    <div class="shot den">
-      <svg viewBox="28 0 184 172" aria-hidden="true"><path fill="#8a5a3c" d="M40 34h160v112H40z" /><path fill="#1d2a30" d="M52 44h108v84H52z" /><circle cx="106" cy="112" r="46" fill="#cfd4cf" clip-path="inset(0 0 30px 0)" /><path fill="#1d2a30" d="M52 128h108v18H52z" /><path fill="#f3e2b8" d="M172 52h16v8h-16zM172 68h16v8h-16z" /><path stroke="#8a5a3c" stroke-width="4" d="M60 146v20M180 146v20M120 34 96 8M120 34l26-24" /></svg>
-      <p>I get sentimental about small things too, like an old browser window or a game cartridge. You may be living in your good old days right now. Look around while you're in them.</p>
-    </div>
+  </div>
+  <div class="narrator">
+    <p>Kevin Arnold grows up in an American suburb in the late 1960s and early 1970s, while his older self tells us what it all meant. ABC aired six seasons, until 1993.</p>
+    <p>I get sentimental about small things too, like an old browser window or a game cartridge. You may be living in your good old days right now. Look around while you're in them.</p>
   </div>
 </Channel>
 
 <Channel id="pete-and-pete">
-  <h3 id="pete-and-pete-title"><span>The Adventures of</span> Pete & Pete</h3>
+  <Photo tall name="flannel" class="fill" />
+  <h3 id="pete-and-pete-title"><Logo name="pete-and-pete" alt="The Adventures of Pete & Pete" /></h3>
+  <Photo name="pete" class="street" sizes="(min-width: 60rem) 34vw, 80vw" alt="A quiet street of small houses under an orange autumn tree." />
   <p class="big">Two brothers, both named Pete, live in a town where ordinary life is slightly magic. Will McRobb and Chris Viscardi began it in 1989 as shorts, a minute long at most, between Nickelodeon shows. It grew into a series that ran from 1993 to 1996.</p>
   <p class="little">I don't have a brother, let alone one with my name. But I'm all for treating one small street like the whole world. Stay a little weird. It keeps the ordinary days interesting.</p>
 </Channel>
 
 <Channel id="all-that">
-  <div class="splat">
-    <svg viewBox="0 0 600 440" preserveAspectRatio="none" aria-hidden="true"><path d="M92 214C28 206 4 150 48 134c36-13 62 22 84 4 26-22-34-70 10-98 40-25 66 34 100 32 42-2 38-74 92-70 50 4 26 68 66 84 38 15 82-54 122-22 42 34-30 68-14 98 14 26 88 10 86 58-2 46-70 30-84 58-14 30 46 60 14 92-34 33-66-28-100-20-40 9-26 86-82 86-50 0-34-60-70-70-40-11-70 58-114 34-46-26 12-70-6-98-13-20-42-20-60-88z" /></svg>
-    <h3 id="all-that-title">All That</h3>
-  </div>
+  <Photo tall name="lights" class="fill" alt="A concert stage throwing purple and yellow beams over a crowd." />
+  <h3 id="all-that-title">All That</h3>
+  <div class="goo"><Photo name="slime" sizes="(min-width: 60rem) 30vw, 70vw" alt="Bright green slime stretching down from somebody's fingers." /></div>
   <p class="sticker one">Kids doing sketch comedy for kids. Nickelodeon first showed it in April 1994, with a young cast playing every ridiculous character and a musical guest each week.</p>
   <p class="sticker two">It already knew what teaching taught me: people learn faster when they're laughing. Say the wrong word, laugh, and say it again. That second try is where it sticks.</p>
 </Channel>
 
 <Channel id="beavis">
   <div class="set">
-    <div class="tube">
-      <h3 id="beavis-title">Beavis and <span class="whole">Butt-Head</span></h3>
-      <p>Two teenagers, one couch, and an endless run of music videos they have opinions about. Mike Judge made it for MTV in 1993, and new episodes were still arriving in 2026, now on Comedy Central. Yes, the same Mike Judge who later <span class="whole">co-created</span> Silicon Valley.</p>
-      <p>That's the payoff for connecting dots. The dumbest show on my list and one of the smartest share a creator. So don't judge a mind by its first joke, and that includes yours.</p>
-    </div>
-    <div class="knobs" aria-hidden="true"><i></i><i></i></div>
+    <Photo name="beavis" sizes="(min-width: 60rem) 60vw, 100vw" alt="An old portable television on a carpet, its screen glowing white." />
+    <h3 id="beavis-title"><Logo name="beavis" alt="Beavis and Butt-Head" /></h3>
   </div>
-  <svg class="couch" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><path fill="#7a2f1d" d="M60 220V70q0-40 44-40h344q44 0 52 26 8-26 52-26h344q44 0 44 40v150z" /><path fill="#5c2114" d="M0 220V120q0-34 40-34t44 34v100zM1000 220V120q0-34-40-34t-44 34v100zM494 220V60h12v160z" /></svg>
+  <div class="couch">
+    <p>Two teenagers, one couch, and an endless run of music videos they have opinions about. Mike Judge made it for MTV in 1993, and new episodes were still arriving in 2026, now on Comedy Central. Yes, the same Mike Judge who later co-created Silicon Valley.</p>
+    <p>That's the payoff for connecting dots. The dumbest show on my list and one of the smartest share a creator. So don't judge a mind by its first joke, and that includes yours.</p>
+  </div>
 </Channel>

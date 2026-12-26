@@ -1,0 +1,33 @@
+---
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+
+const files = import.meta.glob<{ default: ImageMetadata }>("../photos/*.jpg", { eager: true });
+
+interface Props {
+  /** File name in src/photos, without the extension. Its credit lives in src/photos/credits.json. */
+  name: string;
+  /** Leave empty when the text beside the photo already says what it shows. */
+  alt?: string;
+  class?: string;
+  sizes?: string;
+  widths?: number[];
+  /** For a wide photo that fills a phone screen: phones get the middle of it, three wide by four high. */
+  tall?: boolean;
+}
+const { name, alt = "", class: className, sizes = "100vw", widths = [640, 1080, 1760], tall = false } = Astro.props;
+const file = files[`../photos/${name}.jpg`]?.default;
+if (!file) throw new Error(`Unknown photo: ${name}`);
+
+const [avif, webp] = await Promise.all((["avif", "webp"] as const).map((format) => getImage({ src: file, format, quality: 46, widths })));
+// Without the crop, a phone would download a wide file, show a quarter of it, and blow that up.
+const height = Math.min(1280, file.height);
+const crop = tall && (await getImage({ src: file, format: "avif", quality: 50, width: Math.round(height * 0.75), height, fit: "cover" }));
+// Phones pack three pixels into one. Two are plenty for a photograph, so they are offered a smaller file.
+const fit = `(max-width: 40rem) 62vw, ${sizes}`;
+---
+<picture class:list={["photo", className]}>
+  {crop && <source media="(max-width: 40rem)" srcset={crop.src} type="image/avif" />}
+  <source srcset={avif.srcSet.attribute} type="image/avif" sizes={fit} />
+  <img src={webp.src} srcset={webp.srcSet.attribute} sizes={fit} alt={alt} width={file.width} height={file.height} loading="lazy" decoding="async" />
+</picture>

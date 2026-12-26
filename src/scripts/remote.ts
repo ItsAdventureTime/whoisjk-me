@@ -21,15 +21,37 @@ export function setUpRemote() {
     name.textContent = dataset.channel ?? "";
     down.disabled = index === 0;
     up.disabled = index === sections.length - 1;
+    // Fetch the neighbors early, so the next press never opens on an empty screen.
+    if (index) for (const near of [sections[index - 1], sections[index + 1]]) near?.querySelectorAll("img").forEach((img) => { img.loading = "eager"; });
+    // Loops run only on the channel you're watching.
+    sections.forEach((section) => section.classList.toggle("on", section.id === id));
     guide.querySelector("[aria-current]")?.removeAttribute("aria-current");
     guide.querySelector(`a[href="#${id}"]`)?.setAttribute("aria-current", "true");
+  };
+
+  // Skipped channels only have a guessed height, so a far jump measures them all first.
+  // That also loads their typefaces, which can nudge the page once more. Then it lands again,
+  // unless the visitor has already moved on.
+  const land = (index: number, far: boolean) => {
+    const settle = () => sections[index].scrollIntoView({ behavior: "instant" });
+    if (far && !root.classList.contains("measured")) {
+      root.classList.add("measured");
+      const moved = new AbortController();
+      for (const type of ["wheel", "touchstart", "keydown"]) addEventListener(type, () => moved.abort(), { signal: moved.signal, passive: true });
+      requestAnimationFrame(() => document.fonts.ready.then(() => {
+        if (!moved.signal.aborted && current === index) settle();
+        moved.abort();
+      }));
+    }
+    settle();
   };
 
   const tune = (index: number, focus = false) => {
     const section = sections[index];
     if (!section) return;
+    const next = index === current + 1;
     const go = () => {
-      section.scrollIntoView({ behavior: "instant" });
+      land(index, !next);
       show(index);
     };
     history.replaceState(null, "", `#${section.id}`);
@@ -40,7 +62,14 @@ export function setUpRemote() {
     last = performance.now();
     const cut = rested && "startViewTransition" in document && !matchMedia("(prefers-reduced-motion: reduce)").matches && !root.classList.contains("still");
     if (cut) {
-      const started = document.startViewTransition(go);
+      const photo = section.querySelector<HTMLImageElement>(".photo img");
+      const started = document.startViewTransition(async () => {
+        go();
+        if (!photo) return;
+        // The old channel stays up for a moment while the new picture arrives.
+        photo.loading = "eager";
+        await Promise.race([photo.decode().catch(() => {}), new Promise((done) => setTimeout(done, 250))]);
+      });
       running = started;
       started.ready.catch(() => {}); // Skipping a cut rejects this. That is expected.
       started.finished.finally(() => { if (running === started) running = null; });
@@ -79,6 +108,11 @@ export function setUpRemote() {
     if (guide.open) guide.close();
     tune(index, true);
   });
+  const linked = sections.findIndex((section) => `#${section.id}` === location.hash);
+  if (linked > 0) {
+    show(linked);
+    land(linked, true);
+  }
   motion.addEventListener("click", () => {
     const still = root.classList.toggle("still");
     motion.setAttribute("aria-pressed", String(still));

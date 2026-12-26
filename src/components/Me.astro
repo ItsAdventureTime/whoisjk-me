@@ -1,9 +1,10 @@
 ---
 import Channel from "./Channel.astro";
+import Photo from "./Photo.astro";
 
 const menu = [["about", "Who I am"], ["faith", "What I believe"], ["dots", "How I think"], ["teaching", "What I teach"], ["computers", "My computers"], ["shows", "Twelve shows"], ["films", "Twelve films"], ["find-me", "Find me"]];
 
-const bars = [
+const facts = [
   "From the Philippines",
   "Born on November 21. Scorpio. Year of the Dragon.",
   "English, Filipino, and a lot of Taglish",
@@ -36,13 +37,19 @@ const strengths = [
   ["Individualization", "I look for what makes each person different."],
 ];
 
+const machines = [
+  ["Then", ["Windows 95", "Batch files", "PHP, HTML, MySQL"]],
+  ["Now", ["Mac mini", "Nothing Phone (3)", "CMF Buds Pro 2", "Podman and Termius"]],
+  ["Next", ["CachyOS", "Fedora Kinoite with KDE"]],
+] as const;
+
 const dots = [[90, 430, "Games"], [250, 170, "Computers"], [430, 380, "Teaching"], [600, 120, "Faith"], [760, 340, "Stories"], [910, 130, "People"]] as const;
 ---
 <Channel id="top">
-  <canvas data-stage role="img" aria-label="Six childhood games sharing one level: a ship under a formation of moths, a yellow muncher in a maze corridor, a tank shooting at brick letters that spell JK, a runner jumping, a circus rider leaping a ring of fire, and two karate fighters."></canvas>
+  <canvas data-stage role="img" aria-label="Six childhood games sharing one level: a ship under a formation of moths, a yellow muncher in a maze corridor, a tank shooting at brick letters that spell Juan Karlo, a runner jumping, a circus rider leaping a ring of fire, and two karate fighters."></canvas>
   <div class="title-screen">
     <div class="hello">
-      <h1 id="top-title">Hi, I'm JK.</h1>
+      <h1 id="top-title">Hi, I'm Juan Karlo.</h1>
       <p>Battle City, Pac-Man, Galaga, Super Mario, Circus Charlie, and Karateka. I grew up with all six on a Family Computer, so of course they get the first screen.</p>
       <div class="press">
         <button type="button" data-press aria-label="A, press to play" aria-describedby="press-hint">A</button>
@@ -56,29 +63,30 @@ const dots = [[90, 430, "Games"], [250, 170, "Computers"], [430, 380, "Teaching"
 </Channel>
 
 <Channel id="about">
-  <ul class="bars">{bars.map((bar) => <li><span>{bar}</span></li>)}</ul>
-  <div class="under-bars">
-    <h2 id="about-title">Juan Karlo, but JK is fine.</h2>
-    <p>This isn't a résumé. It's more like sitting beside me while I flip through channels and tell you why I stopped on each one. Take your time, skip what you like, and don't be surprised if we have a favorite in common.</p>
+  <div class="arrival">
+    <div class="shore">
+      <Photo tall name="hello" class="tube-view" alt="A fishing boat resting on a beach in the Philippines at sunset, with coconut palms behind it." />
+      <h2 id="about-title">Juan Karlo <span>de Guzman</span></h2>
+    </div>
+  </div>
+  <div class="ashore">
+    <p>Juan Karlo is fine. This isn't a résumé. It's more like sitting beside me while I flip through channels and tell you why I stopped on each one. Take your time, skip what you like, and don't be surprised if we have a favorite in common.</p>
+    <ul class="facts">{facts.map((fact) => <li>{fact}</li>)}</ul>
   </div>
 </Channel>
 
 <Channel id="faith">
-  <div class="nave" aria-hidden="true">
-    {[0, 1, 2].map((index) => (
-      <svg viewBox="0 0 100 260">
-        <linearGradient id={`ray-${index}`} x2="0" y2="1"><stop offset="0.1" stop-color="#fff" stop-opacity="0" /><stop offset="0.4" stop-color="#fff" stop-opacity="0.95" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
-        <path class="glass" d="M4 260V54C4 26 26 4 50 4s46 22 46 50v206z" /><path class="lead" d="M50 4v256M4 60h92M4 110h92M4 160h92M4 210h92M27 12v248M73 12v248" /><path class="frame" d="M4 260V54C4 26 26 4 50 4s46 22 46 50v206z" />
-        <path class="ray" fill={`url(#ray-${index})`} d="M4 640V54C4 26 26 4 50 4s46 22 46 50v586z" />
-      </svg>
-    ))}
-  </div>
-  <div class="sermon">
+  <div class="church">
+    <Photo tall name="faith" class="fill" alt="Inside a plain Dutch Reformed church from 1632: white walls, tall clear windows, and brass chandeliers." />
     <h2 id="faith-title">Grace, from beginning to end</h2>
-    <p>In the 1500s the Reformers went back to Scripture and preached that God saves sinners by grace alone, through faith alone, in Christ alone. John Calvin taught it in Geneva. Years after he died, the Synod of Dort met from 1618 to 1619 to answer people who disputed it, and English speakers now remember that answer by the name of a flower.</p>
+  </div>
+  <p class="sermon">In the 1500s the Reformers went back to Scripture and preached that God saves sinners by grace alone, through faith alone, in Christ alone. John Calvin taught it in Geneva. Years after he died, the Synod of Dort met from 1618 to 1619 to answer people who disputed it, and English speakers now remember that answer by the name of a flower.</p>
+  <div class="bloom">
+    <Photo tall name="tulips" class="fill" alt="A field of red tulips under a blue sky." />
+    <div class="petals" aria-hidden="true">{[..."TULIP"].map((letter) => <b><span>{letter}</span></b>)}</div>
   </div>
   <ol class="tulip">
-    {tulip.map(([name, line]) => <li><b aria-hidden="true">{name[0]}</b><h3>{name}</h3><p>{line}</p></li>)}
+    {tulip.map(([name, line]) => <li><h3>{name}</h3><p>{line}</p></li>)}
   </ol>
   <div class="pew">
     <dl class="hymn-board">
@@ -93,12 +101,16 @@ const dots = [[90, 430, "Games"], [250, 170, "Computers"], [430, 380, "Teaching"
 </Channel>
 
 <Channel id="dots">
-  <div class="slide">
-    <h2 id="dots-title">You can't connect the dots looking forward.</h2>
-    <p>Steve Jobs said that to a graduating class at Stanford in 2005. You only see the line when you look back, he told them, so you have to trust that the dots will connect.</p>
+  <div class="stage-left">
+    <Photo name="keynote" class="speaker" alt="Steve Jobs in a black turtleneck, speaking on a dark stage in 2007." />
+    <div class="quote">
+      <h2 id="dots-title">You can't connect the dots looking forward.</h2>
+      <p>Steve Jobs said that to a graduating class at Stanford in 2005. You only see the line when you look back, he told them, so you have to trust that the dots will connect.</p>
+    </div>
   </div>
   <div class="constellation">
     <div class="pinned">
+      <Photo name="dots" class="fill" />
       <svg viewBox="0 0 1000 560" role="img" aria-label="Six dots joined by one line: games, computers, teaching, faith, stories, people.">
         <path class="thread" pathLength="1" d="M90 430 250 170 430 380 600 120 760 340 910 130" />
         {dots.map(([x, y, label]) => (
@@ -115,61 +127,48 @@ const dots = [[90, 430, "Games"], [250, 170, "Computers"], [430, 380, "Teaching"
 </Channel>
 
 <Channel id="teaching">
-  <h2 id="teaching-title" aria-label="confidence"><span>con</span><span>fi</span><span>dence</span></h2>
-  <p class="sound"><span>/ˈkɑnfədəns/</span> <i>noun</i></p>
-  <ol class="senses">
-    <li>What shows up when you stop translating in your head and just talk. Usually it arrives after the mistakes and not before them.</li>
-    <li>What I've been helping people find since 2019, teaching English online. We have real conversations, work on the sounds that trip you up, and write sentences that say what you mean.</li>
-  </ol>
-  <p class="usage">You don't need a perfect accent. You need one more try, and somebody patient on the other end.</p>
+  <Photo name="teaching" class="booth" />
+  <div class="voice" aria-hidden="true">{Array.from({ length: 24 }, () => <i></i>)}</div>
+  <div class="entry">
+    <h2 id="teaching-title" aria-label="confidence"><span>con</span><span>fi</span><span>dence</span></h2>
+    <p class="sound"><span>/ˈkɑnfədəns/</span> <i>noun</i></p>
+    <ol class="senses">
+      <li>What shows up when you stop translating in your head and just talk. Usually it arrives after the mistakes and not before them.</li>
+      <li>What I've been helping people find since 2019, teaching English online. We have real conversations, work on the sounds that trip you up, and write sentences that say what you mean.</li>
+    </ol>
+    <p class="usage">You don't need a perfect accent. You need one more try, and somebody patient on the other end.</p>
+  </div>
 </Channel>
 
 <Channel id="computers">
-  <div class="window notes">
-    <p class="bar" aria-hidden="true">start.txt</p>
-    <div>
+  <div class="museum">
+    <Photo name="computers" sizes="(min-width: 60rem) 62vw, 100vw" alt="A beige computer running Windows 95, with its tower, keyboard, mouse, and an inkjet printer on a desk." />
+    <div class="bench">
       <h2 id="computers-title">I like to see the parts.</h2>
       <p>Windows 95 put a Start button in front of millions of people. It put the Registry, batch files, and the inside of the case in front of me. PHP, HTML, and MySQL came next.</p>
       <p>I've used Apple since 2013, and it's good. But I got tired of things just working. In May 2026 I moved to a Nothing Phone (3), and Linux is next for the desk.</p>
     </div>
   </div>
-  <div class="window registry">
-    <p class="bar" aria-hidden="true">Registry of JK</p>
-    <ul>
-      <li>Then<ul><li>Windows 95</li><li>Batch files</li><li>PHP, HTML, MySQL</li></ul></li>
-      <li>Now<ul><li>Mac mini</li><li>Nothing Phone (3)</li><li>CMF Buds Pro 2</li><li>Podman and Termius</li></ul></li>
-      <li>Next<ul><li>CachyOS</li><li>Fedora Kinoite with KDE</li></ul></li>
-    </ul>
-  </div>
-  <div class="window prompt">
-    <p class="bar" aria-hidden="true">learn.bat</p>
-    <div>
-      <ol>
-        <li>See the whole system.</li>
-        <li>Find where the parts meet.</li>
-        <li>Try the practical version.</li>
-        <li>Leave a clearer trail for the next person.</li>
-      </ol>
-      <p>Break something small, then fix it. You'll remember it longer than any tutorial.</p>
-    </div>
-  </div>
-  <div class="taskbar" aria-hidden="true"><b>Start</b><span>start.txt</span><span>Registry of JK</span><span>learn.bat</span></div>
+  <div class="ports"><Photo name="ports" sizes="130vw" alt="A close look at the colored sockets on the edge of a motherboard." /></div>
+  <dl class="machines">
+    {machines.map(([when, list]) => <div><dt>{when}</dt>{list.map((item) => <dd>{item}</dd>)}</div>)}
+  </dl>
+  <p class="advice">Break something small, then fix it. You'll remember it longer than any tutorial.</p>
 </Channel>
 
 <Channel id="habits">
-  <div class="pad">
+  <Photo name="habits" class="pen" sizes="(min-width: 60rem) 50vw, 100vw" alt="A hand writing in a spiral notebook with a pen." />
+  <div class="notes">
     <h2 id="habits-title">The small stuff counts</h2>
     <dl>
       {strengths.map(([name, line]) => <div><dt>{name}<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M198 5C150 9 90 2 2 8" /></svg></dt><dd>{line}</dd></div>)}
     </dl>
-    <p>Those five came from CliftonStrengths. They're a useful shorthand, not a box.</p>
-    <p class="margin">Written left-handed. Black gel pen, 0.4 or 0.5 mm.</p>
+    <p>Those five came from CliftonStrengths. They're a useful shorthand, not a box. I'm left-handed, by the way, and loyal to a black gel pen, 0.4 or 0.5 mm.</p>
   </div>
-  <div class="reader">
-    <div>
-      <p>On my Kindle Oasis, theology sits next to psychology, science, philosophy, and history. Physics, math, computer science, and neuroscience keep sneaking in.</p>
-      <p>I miss the web of the Netscape years, I follow browser engines, and I'll compare two phones nobody asked me to compare.</p>
-      <p>Whatever your odd little interest is, keep it. It's probably the most interesting thing about you.</p>
-    </div>
+  <div class="reading">
+    <p>On my Kindle Oasis, theology sits next to psychology, science, philosophy, and history. Physics, math, computer science, and neuroscience keep sneaking in.</p>
+    <p>I miss the web of the Netscape years, I follow browser engines, and I'll compare two phones nobody asked me to compare.</p>
+    <p>Whatever your odd little interest is, keep it. It's probably the most interesting thing about you.</p>
   </div>
+  <Photo name="kindle" class="kindle" sizes="(min-width: 60rem) 58vw, 100vw" alt="Somebody reading a Kindle outside in the sun." />
 </Channel>

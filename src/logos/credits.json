@@ -1,0 +1,108 @@
+{
+  "stranger-things": {
+    "title": "Stranger Things logo",
+    "by": "Netflix",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Stranger_Things_logo.svg",
+    "edits": "file size reduced"
+  },
+  "dark": {
+    "title": "Dark TV Series Logo",
+    "by": "Netflix",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Dark_TV_Series_Logo.svg",
+    "edits": "file size reduced, shown in white"
+  },
+  "airbender": {
+    "title": "Avatar The Last Airbender logo",
+    "by": "Viacom International Inc.",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Avatar_The_Last_Airbender_logo.svg",
+    "edits": "file size reduced, network badge cropped"
+  },
+  "designated-survivor": {
+    "title": "Designated Survivor (TV series) main title logo",
+    "by": "Kinberg Genre, The Mark Gordon Company, ABC Studios",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Designated_Survivor_(TV_series)_main_title_logo.svg",
+    "edits": "file size reduced, shown in white"
+  },
+  "house-of-cards": {
+    "title": "House of Cards logo",
+    "by": "Unknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:House_of_Cards_logo.svg",
+    "edits": "file size reduced, background removed"
+  },
+  "morning-show": {
+    "title": "The Morning Show",
+    "by": "Original: Apple Inc. Vector:  Limmidy",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Morning_Show.svg",
+    "edits": "file size reduced"
+  },
+  "silicon-valley": {
+    "title": "Silicon Valley logo",
+    "by": "HBO television network",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Silicon_Valley_logo.png",
+    "edits": "resized"
+  },
+  "wonder-years": {
+    "title": "The Wonder Years (1988 TV series) logo",
+    "by": "20th Television",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Wonder_Years_(1988_TV_series)_logo.svg",
+    "edits": "file size reduced, blue lightened"
+  },
+  "pete-and-pete": {
+    "title": "Logo of The Adventures of Pete & Pete",
+    "by": "Viacom International Inc.",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_of_The_Adventures_of_Pete_%26_Pete.png",
+    "edits": "resized"
+  },
+  "beavis": {
+    "title": "Beavis and Butthead Current Logo",
+    "by": "Unknown author",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Beavis_and_Butthead_Current_Logo.svg",
+    "edits": "file size reduced"
+  },
+  "jobs": {
+    "title": "Jobs movie logo",
+    "by": "Endgame Entertainment, Five Star Feature Films",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Jobs_movie_logo.jpg",
+    "edits": "dark background removed"
+  },
+  "steve-jobs": {
+    "title": "Steve Jobs 2015 film Logo",
+    "by": "Rayukk",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Steve_Jobs_2015_film_Logo.png",
+    "edits": "resized"
+  },
+  "blackberry": {
+    "title": "Blackberry Logo",
+    "by": "Research In Motion",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Blackberry_Logo.svg",
+    "edits": "file size reduced"
+  },
+  "harry-potter": {
+    "title": "Harry Potter logo",
+    "by": "Warner Bros.",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Harry_Potter_logo.svg",
+    "edits": "file size reduced"
+  },
+  "jack": {
+    "title": "Jack logo",
+    "by": "Hollywood Pictures / American Zoetrope",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Jack_logo.png",
+    "edits": "resized"
+  }
+}

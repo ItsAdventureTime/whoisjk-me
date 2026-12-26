@@ -54,7 +54,8 @@ test("builds the personal site as a complete static document", async () => {
   const html = await read("../dist/client/index.html");
   const { channels } = await evaluate("../src/lib/channels.ts", "channels");
   assert.match(html, /<html lang="en-US">/);
-  assert.match(html, /<title>JK de Guzman \| /);
+  assert.match(html, /<title>Juan Karlo de Guzman \| /);
+  assert.doesNotMatch(html, /\bJK\b/, "the name is Juan Karlo");
   assert.equal(html.match(/<h1/g).length, 1);
   assert.match(html, /Skip to content/);
 
@@ -84,6 +85,18 @@ test("builds the personal site as a complete static document", async () => {
   assert.doesNotMatch(html, /\b[\w.%+-]+@[\w.-]+\.[A-Z]{2,}\b/i);
   assert.doesNotMatch(html, /mailto:|iamjk/i);
   assert.doesNotMatch(html, /[\u2013\u2014]/, "public copy uses no en or em dashes");
+
+  // Every photo and logo on the page has a credit, and the notice points there.
+  const credits = await read("../dist/client/credits/index.html");
+  assert.match(html, /© 2026 Juan Karlo de Guzman[^]*href="\/credits\/"/);
+  for (const folder of ["photos", "logos"]) {
+    const listed = JSON.parse(await read(`../src/${folder}/credits.json`));
+    const files = (await readdir(new URL(`../src/${folder}/`, import.meta.url))).filter((name) => name !== "credits.json").map((name) => name.replace(/\.\w+$/, ""));
+    assert.deepEqual(Object.keys(listed).sort(), files.sort(), `${folder} and credits.json differ`);
+    for (const { source, license } of Object.values(listed)) assert.ok(license && credits.includes(source.replaceAll("&", "&amp;")), `no credit for ${source}`);
+  }
+  for (const [tag] of html.matchAll(/<img[^>]*>/g)) assert.match(tag, /width="\d+"[^>]*height="\d+"[^>]*/, `no size: ${tag}`);
+  for (const [tag] of html.matchAll(/<img[^>]*>/g)) assert.match(tag, / alt(=|\s|>)/, `no alt: ${tag}`);
 
   // The Content Security Policy blocks inline scripts, handlers, and styles.
   for (const [tag] of html.matchAll(/<script[^>]*>/g)) assert.match(tag, / src="\/_astro\/[^"]+\.js"/);
@@ -123,7 +136,7 @@ test("security headers, motion, and deployment files stay in step", async () => 
 
   // A minifier that folds the timeline into the shorthand silently kills every scroll animation.
   const assets = await readdir(new URL("../dist/client/_astro/", import.meta.url));
-  const built = await read(`../dist/client/_astro/${assets.find((name) => name.endsWith(".css"))}`);
+  const built = (await Promise.all(assets.filter((name) => name.endsWith(".css")).map((name) => read(`../dist/client/_astro/${name}`)))).join("");
   assert.ok(built.match(/animation-timeline:/g).length > 20);
   assert.doesNotMatch(built, /url\("?data:/);
   assert.doesNotMatch(built, /animation:[^;}]* (?:view\(|--)/);

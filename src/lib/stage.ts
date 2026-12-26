@@ -1,7 +1,19 @@
 /** Six games on one level. This file has the rules; src/scripts/stage.ts draws them. */
-const letters = ["..###.#...#", "...#..#..##", "...#..#.##.", "...#..###..", "#..#..#.##.", "####..#..##", ".##...#...#"];
+const letters = [
+  "....#.#.#.###.##...",
+  "....#.#.#.#.#.#.#..",
+  "....#.#.#.###.#.#..",
+  "..#.#.#.#.#.#.#.#..",
+  "..###.###.#.#.#.#..",
+  "...................",
+  "#.#.###.##..#...###",
+  "#.#.#.#.#.#.#...#.#",
+  "##..###.##..#...#.#",
+  "#.#.#.#.#.#.#...#.#",
+  "#.#.#.#.#.#.###.###",
+];
 
-export const cell = 6;
+export const cell = 4;
 export const wallWidth = letters[0].length * cell;
 export const wallHeight = letters.length * cell;
 /** Ticks in one jump, and the distance between two obstacles. */

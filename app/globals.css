@@ -5,19 +5,9 @@
 @font-face { font-family: "Andika"; font-weight: 400; font-display: swap; src: url("./fonts/andika.woff2") format("woff2"); }
 @font-face { font-family: "Jersey"; font-weight: 400; font-display: swap; src: url("./fonts/jersey.woff2") format("woff2"); }
 @font-face { font-family: "Shantell"; font-weight: 400 700; font-display: swap; src: url("./fonts/shantell.woff2") format("woff2"); }
-@font-face { font-family: "Marker"; font-weight: 400; font-display: swap; src: url("./fonts/marker.woff2") format("woff2"); }
-@font-face { font-family: "Gloock"; font-weight: 400; font-display: swap; src: url("./fonts/gloock.woff2") format("woff2"); }
-@font-face { font-family: "Josefin"; font-weight: 200 400; font-display: swap; src: url("./fonts/josefin.woff2") format("woff2"); }
-@font-face { font-family: "Almendra"; font-weight: 700; font-display: swap; src: url("./fonts/almendra.woff2") format("woff2"); }
-@font-face { font-family: "Domine"; font-weight: 400 700; font-display: swap; src: url("./fonts/domine.woff2") format("woff2"); }
 @font-face { font-family: "Cinzel"; font-weight: 700; font-display: swap; src: url("./fonts/cinzel.woff2") format("woff2"); }
 @font-face { font-family: "Franklin"; font-weight: 500 900; font-display: swap; src: url("./fonts/franklin.woff2") format("woff2"); }
-@font-face { font-family: "Lexend"; font-weight: 600; font-display: swap; src: url("./fonts/lexend.woff2") format("woff2"); }
-@font-face { font-family: "Rubik"; font-weight: 800; font-display: swap; src: url("./fonts/rubik.woff2") format("woff2"); }
-@font-face { font-family: "Yellowtail"; font-weight: 400; font-display: swap; src: url("./fonts/yellowtail.woff2") format("woff2"); }
-@font-face { font-family: "Bowlby"; font-weight: 400; font-display: swap; src: url("./fonts/bowlby.woff2") format("woff2"); }
 @font-face { font-family: "Titan"; font-weight: 400; font-display: swap; src: url("./fonts/titan.woff2") format("woff2"); }
-@font-face { font-family: "Londrina"; font-weight: 900; font-display: swap; src: url("./fonts/londrina.woff2") format("woff2"); }
 @font-face { font-family: "Pirata"; font-weight: 400; font-display: swap; src: url("./fonts/pirata.woff2") format("woff2"); }
 @font-face { font-family: "Saira"; font-weight: 500; font-display: swap; src: url("./fonts/saira.woff2") format("woff2"); }
 @font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("./fonts/barlow.woff2") format("woff2"); }
@@ -25,7 +15,6 @@
 @font-face { font-family: "Rokkitt"; font-weight: 700 900; font-display: swap; src: url("./fonts/rokkitt.woff2") format("woff2"); }
 @font-face { font-family: "Oxanium"; font-weight: 700; font-display: swap; src: url("./fonts/oxanium.woff2") format("woff2"); }
 @font-face { font-family: "Sorts"; font-weight: 400; font-display: swap; src: url("./fonts/sorts.woff2") format("woff2"); }
-@font-face { font-family: "Metamorphous"; font-weight: 400; font-display: swap; src: url("./fonts/metamorphous.woff2") format("woff2"); }
 @font-face { font-family: "Schoolbell"; font-weight: 400; font-display: swap; src: url("./fonts/schoolbell.woff2") format("woff2"); }
 @font-face { font-family: "Fondamento"; font-weight: 400; font-display: swap; src: url("./fonts/fondamento.woff2") format("woff2"); }
 
@@ -55,14 +44,18 @@ h1, h2, h3 { line-height: 1.05; font-weight: 400; text-wrap: balance; }
 p { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.2em; }
 button { font: inherit; color: inherit; cursor: pointer; }
-svg { display: block; }
+svg, .photo, .photo img, .logo { display: block; }
+.photo { overflow: clip; }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+.fill { position: absolute; inset: 0; }
 ::selection { background: var(--phosphor); color: #05060f; }
 :focus-visible { outline: 3px solid var(--focus, var(--phosphor)); outline-offset: 3px; }
 .channel:focus { outline: none; }
 
-/* A channel fills the frame. Off-screen channels cost nothing until they are close. */
+/* A channel fills the frame. The browser skips the ones you haven't reached, fonts included,
+   until a jump needs their real heights. */
 .channel { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; min-height: 100svh; overflow: clip; }
-.channel:not(#top) { content-visibility: auto; contain-intrinsic-size: auto 100vw auto 100vh; }
+html:not(.measured) .channel:not(#top) { content-visibility: auto; contain-intrinsic-size: auto 100vw auto 100vh; }
 
 .skip { position: absolute; z-index: 20; left: 1rem; top: -6rem; padding: 0.75rem 1rem; background: var(--phosphor); color: #05060f; font-weight: 700; }
 .skip:focus { top: 1rem; }
@@ -122,8 +115,7 @@ svg { display: block; }
 
 /* One switch stops every loop. */
 /* Only the loops: a paused scroll animation would leave its picture half drawn. */
-.still :is(.halo, .ticker ul, .fire path, .splat svg, .tube, .canopy, .led, .candles i, .star, .bird, .feed-4),
-.still .prompt li:last-child::after { animation-play-state: paused; }
+.still :is(.voice i, .ticker ul, .set > .photo, .led), .channel:not(.on) :is(.voice i, .ticker ul, .set > .photo, .led) { animation-play-state: paused; }
 
 /* 01 Six games */
 #top { grid-template-rows: auto 1fr; background: var(--screen); }

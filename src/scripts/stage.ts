@@ -124,10 +124,8 @@ export function setUpStage(canvas: HTMLCanvasElement, button: HTMLButtonElement,
       const y = wallTop + row * cell;
       box("#c8501e", x, y, cell, cell);
       box("#f0a070", x, y, cell, 1);
-      box("#5a1e0a", x, y + 2, cell, 1);
-      box("#5a1e0a", x, y + 5, cell, 1);
-      box("#5a1e0a", x + 2, y, 1, 2);
-      box("#5a1e0a", x + 4, y + 3, 1, 2);
+      box("#5a1e0a", x, y + 3, cell, 1);
+      box("#5a1e0a", x + (row % 2 ? 1 : 3), y, 1, 3);
     }));
     for (let side = 0; side < 2; side += 1) {
       for (let col = 0; col * 10 < width / 2; col += 1) {
@@ -137,10 +135,12 @@ export function setUpStage(canvas: HTMLCanvasElement, button: HTMLButtonElement,
     }
     const tankX = wallLeft + stage.tank.x - 5;
     draw("tank", tankX, tankTop);
-    label(["BATTLE", "CITY"], wallLeft - 21, tankTop - 1);
+    // On a phone the space beside the letters is only as wide as this name.
+    if (wallLeft < 36) label(["BATTLE", "CITY"], 14, wallTop + 2);
+    else label(["BATTLE", "CITY"], wallLeft - 21, tankTop - 1);
     if (stage.shell) box("#fcfcfc", wallLeft + stage.shell.x - 1, wallTop + wallHeight - stage.shell.y, 2, 3);
 
-    // The ground: things JK cares about pass in the distance.
+    // The ground: things Juan Karlo cares about pass in the distance.
     box("#231a4a", 0, horizon, width, floorHeight);
     const scenery: Sprite[] = ["chapel", "computer", "book", "tv", "stage"];
     const spread = Math.max(200, width + 40);
