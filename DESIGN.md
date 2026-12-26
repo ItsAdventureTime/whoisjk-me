@@ -1,6 +1,6 @@
 ---
 name: whoisjk.me
-description: One family TV with thirty-five channels, where every part of Juan Karlo's life gets its own picture and the set around it stays the same.
+description: One family TV with thirty-eight channels, where every part of Juan Karlo's life gets its own picture and the set around it stays the same.
 colors:
   screen: "#05060f"
   phosphor: "#7dff8a"
@@ -99,7 +99,7 @@ components:
 
 ## Overview
 
-**Creative North Star: "One set, thirty-five channels"**
+**Creative North Star: "One set, thirty-eight channels"**
 
 Design Read: the autobiography of one person, for people who want to know him, in the visual language of a family TV. Dials: ENERGY 3, RHYTHM 3, MOTION 3. The identity motif is the set itself: the remote, the tile lettering, and the cut between channels.
 
@@ -111,7 +111,7 @@ There is no shared card, section header, or page accent. A new channel starts fr
 
 **Key Characteristics:**
 
-- 35 channels on one page, in a fixed running order
+- 38 channels on one page, in a fixed running order
 - Pictures from edge to edge at every size, with large text on them along one side
 - One line per channel that holds the point, for people who scan
 - Two pinned strips that move sideways as the visitor scrolls: TULIP on 03 and past, present, future on 04
@@ -139,7 +139,7 @@ Colors listed are the main ground. "Scroll" means the motion follows scroll posi
 | No. | Channel | Ground | Title | Picture and layout | Signature motion |
 | --- | --- | --- | --- | --- | --- |
 | 01 | Nine games | `#05060f` | Jersey, white and gold | Pixel canvas on one of three machines, three machine buttons with a photograph each, the full name, the A button, a cartridge menu | Loop: the games play at once and answer the A button. The Family Computer tank lights up the WELCOME sign |
-| 02 | Hello | `#100d16` | Atkinson 800 | A Philippine city street, the name across the bottom left, facts on the right | Scroll: day turns to night and the lights come on |
+| 02 | Hello | `#100d16` | Atkinson 800 | A Philippine city street with the name across it, then a porch with a plastic chair and six painted signboards | Scroll: one jeepney crosses behind the name and another in front of it, day turns to night, somebody drags the chair over, and the signs swing into place |
 | 03 | Faith | `#14100b` | Cinzel for titles, Garamond for text, Hebrew for one line, Petit, Franklin, Plex | The father embracing his son in Rembrandt's painting, a page of Greek, a wrapped gift, five solas, a timeline, four stops, three hard questions, the Synod of Dort, TULIP on a strip, a Bach manuscript | Scroll: the light comes up, a checklist ticks itself off, one line runs through the years, pictures change inside a stop, five panels pass by sideways, the staff is ruled |
 | 04 | Connecting dots | `#000000` | Hanken 600 | A keynote, a strip with past, present, and future, the Acropolis in ruins and in a painting of its best days, then four Greek cities from Acts | Scroll: one line runs through every dot, then the ruins become the city |
 | 05 | Teaching | `#12241d` | Andika | A blackboard lesson, one very large word, then an empty classroom with five snapshots: chalk, notebooks, whiteboard, test, class record | Scroll: the word is sounded out in three parts, and the snapshots drop into place |
@@ -159,7 +159,7 @@ Colors listed are the main ground. "Scroll" means the motion follows scroll posi
 | 19 | Pete & Pete | `#2f6b2a` | Logo | A house with a front lawn, an ice cream truck, one big note and one little | Scroll: the truck rolls by and the little note drops in |
 | 20 | All That | `#2a0204` | Luckiest, red on a yellow oval | A red stage curtain, a burger from the sketch, two stickers | Scroll: the logo bursts in and the burger bounces up |
 | 21 | Beavis and Butt-Head | `#120c1f` | Logo | The episode card with an invented title, then a couch beside the story | Scroll: the card snaps in the way the show's own does |
-| 22 | All twelve films | `#0a0304` | Rokkitt 800 | A film camera behind a clapperboard with the title on it, then a strip of film with one frame for each title | Scroll: the clapper closes and the strip runs past |
+| 22 | All fifteen films | `#0a0304` | Rokkitt 800 | A film camera behind a clapperboard with the title on it, then a strip of film with one frame for each title | Scroll: the clapper closes and the strip runs past |
 | 23 | Pirates of Silicon Valley | `#04140a` | Orbitron 800, white and slanted | A Macintosh against a Windows PC, then an Apple II and an Altair, half a window each | Scroll: the title races in and the two machines close on each other |
 | 24 | The Steve Jobs films | `#ffffff` | Logos and Hanken 600 | Macintosh, NeXT, and iMac, one per screen | Scroll: each machine makes its own entrance |
 | 25 | Antitrust | `#04101f` | Michroma, white and orange | A satellite dish, a page of C, network cables, Linux, and an upload bar | Scroll: the title types itself, the code runs, and the bar fills |
@@ -168,11 +168,14 @@ Colors listed are the main ground. "Scroll" means the motion follows scroll posi
 | 28 | Stand by Me | `#101b33` | Alfa, uppercase | A ridge at sunset, a wooden railroad bridge, a campfire, two boys in silhouette, and a treehouse | Scroll: the title sinks behind the hill, then you walk out onto the trestle |
 | 29 | Crater | `#06080b` | Montserrat 500, spaced capitals | Words in the black sky, Earth in a ring of blue light, a lunar rover, and the title along the ground | Scroll: Earth rises |
 | 30 | The Goldfinch | `#0f0c09` | Rock Salt, ochre | A dark gallery with the painting at full height | Scroll: one light finds the bird, the title is brushed on |
-| 31 | Harry Potter | `#0d0a08` | Logo, in parchment gold | Hogwarts by day and by night, the Great Hall, wands, broomsticks, and the train | Scroll: night falls on the castle and the broom flies past |
-| 32 | Jack | `#13251a` | Logo | A treehouse, a clock, and four ages on one line | Scroll: the clock runs four times too fast |
-| 33 | Peter Pan | `#05060c` | Marcellus, gold | A nursery window, stars, cloud tops, an island, and a ship | Scroll: a fairy light leads you out of the window, over the clouds, to the island |
-| 34 | Angels & Demons | `#0d1312` | Cormorant 600, red ampersand | Saint Peter's Square, papyrus, a page from the Vatican archives, Galileo's book, and the four altars of science | Scroll: the title turns over like an ambigram, and the altars light up in turn |
-| 35 | Connect with me | `#170d0a` | Atkinson 800 | A city street after dark, five network buttons, then the closing credits | Scroll: the picture settles |
+| 31 | Interstellar | `#03050a` | Logo, white | A dust storm, Saturn, and a black hole in one window, a glacier, then a tunnel of bookshelves around the text | Scroll: the dust falls away, Saturn passes, and the black hole grows. The shelves run past, and STAY lights up in Morse code |
+| 32 | Inception | `#0b1418` | Archivo Black, red | A Paris street, then a rainy city, a hotel hallway, and a snowy mountain inside each other, then a spinning top beside the text | Scroll: the street folds over itself, and each dream opens inside the last one. Loop: the top wobbles |
+| 33 | Tenet | `#e7e6e1` | Logo, printed twice | One concert hall in red and the same hall upside down in blue, five Latin words as a grid, a carved stone, wind turbines | Scroll: the logo arrives from both ends, the rows slide in from opposite sides, and TENET stays when the other letters step back |
+| 34 | Harry Potter | `#0d0a08` | Logo, in parchment gold | Hogwarts by day and by night, the Great Hall, wands, broomsticks, and the train | Scroll: night falls on the castle and the broom flies past |
+| 35 | Jack | `#13251a` | Logo | A treehouse, a clock, and four ages on one line | Scroll: the clock runs four times too fast |
+| 36 | Peter Pan | `#05060c` | Marcellus, gold | A nursery window, stars, cloud tops, an island, and a ship | Scroll: a fairy light leads you out of the window, over the clouds, to the island |
+| 37 | Angels & Demons | `#0d1312` | Cormorant 600, red ampersand | Saint Peter's Square, papyrus, a page from the Vatican archives, Galileo's book, and the four altars of science | Scroll: the title turns over like an ambigram, and the altars light up in turn |
+| 38 | Connect with me | `#170d0a` | Atkinson 800 | A city street after dark, five network buttons, then the closing credits | Scroll: the picture settles |
 
 The page at `/credits/` is not a channel. It is a plain dark page with one list for photographs and one for logos, and each entry names the author, the license, the source, and the edits.
 
@@ -212,7 +215,7 @@ The set uses few colors. The channels use many, and those stay inside their own 
 **Set Font:** Press Start (with monospace)
 **Text Font:** Atkinson (with sans-serif)
 
-The site ships 25 self-hosted font files. Atkinson Hyperlegible Next sets most running text and is the only preloaded face. Press Start is the voice of the set and of the small labels on channel 01. The other 23 belong to channels, and most weigh under 4 KB.
+The site ships 26 self-hosted font files. Atkinson Hyperlegible Next sets most running text and is the only preloaded face. Press Start is the voice of the set and of the small labels on channel 01. The other 24 belong to channels, and most weigh under 4 KB.
 
 ### Hierarchy
 
@@ -251,11 +254,13 @@ Every channel is at least 100svh tall. It may grow taller when its text needs th
 
 **The World Rule.** Most channels are a `.world`: a `.scene` whose photograph fills the window and stays put, and `.words` in the same grid cell, on top of it. The picture runs to all four edges at every size. Nothing important sits as a small block in the center.
 
-On a desktop `.words` is a grid of twelve columns with a gutter of `clamp(3rem, 5vw, 8rem)`. The title takes the top left and the text the bottom left, and the subject of the photograph keeps the right. `.right` mirrors that. A channel can set its own places: 10 and 17 lay the text in columns along the bottom, and 02 puts the facts on the right. On 29 the words are up in the sky and the title fills the ground.
+On a desktop `.words` is a grid of twelve columns with a gutter of `clamp(3rem, 5vw, 8rem)`. The title takes the top left and the text the bottom left, and the subject of the photograph keeps the right. `.right` mirrors that. A channel can set its own places: 10 and 17 lay the text in columns along the bottom, and 02 puts the facts on the right, on painted boards. On 29 the words are up in the sky and the title fills the ground.
 
-On a phone the title starts at `--drop`, low enough that the picture is seen first. The words then scroll up over the picture on their own shade. Three channels turn that around: 22, 29, and 33 start with the title and end on the picture or the rest of the story.
+On a phone the title starts at `--drop`, low enough that the picture is seen first. The words then scroll up over the picture on their own shade. Three channels turn that around: 22, 29, and 36 start with the title and end on the picture or the rest of the story.
 
-`.hold` makes a channel 170svh tall on desktops and keeps the words still while the picture changes. Channels 02, 09, 13, 14, 25, and 32 use it, and so do scenes on 03, 07, 28, and 31. Inside a held scene, `.frames` stacks two or three photographs that fade into each other. It switches off in windows less than 38rem high.
+`.hold` makes a channel 170svh tall on desktops and keeps the words still while the picture changes. Channels 09, 13, 14, 25, and 35 use it, and so do scenes on 03, 07, 28, 31, and 34. Inside a held scene, `.frames` stacks two or three photographs that fade into each other. It switches off in windows less than 38rem high.
+
+Channels 02, 31, 32, and 33 open on a sticky window inside a taller block, from 260 to 460svh tall. The block carries a named view timeline (`--street`, `--voyage`, `--fold`, `--descent`, `--pincer`), and every layer in the window has its own range on it. That is how one window holds a whole trip. Each block has a second part that scrolls past normally, so the visitor is never pinned for the length of a channel.
 
 `.reel` pins a window and moves a row of full-width panels past it while the visitor scrolls down. Set the number of panels in `--panels`. TULIP has five, and the timeline on 04 has three. With reduced motion, or without scroll timelines, the panels stack.
 
@@ -295,11 +300,11 @@ The remote sits above the channels at `z-index: 10`. The guide is a modal `dialo
 
 The set uses a 6px radius on the remote and on the guide's close button. Everything inside the remote is square and divided by 2px lines.
 
-Channels take their corners from the object they show. The town sign on 27 has the rounded corners of a real one. The stickers on 20 are soft. Photographs run to the edge and have square corners, except the prints, notes, and film frames that are objects themselves. The network buttons on 35 have 12px corners.
+Channels take their corners from the object they show. The town sign on 27 has the rounded corners of a real one. The stickers on 20 are soft. Photographs run to the edge and have square corners, except the prints, notes, and film frames that are objects themselves. The network buttons on 38 have 12px corners.
 
 ### Photographs
 
-`Photo.astro` prints every photograph as AVIF in up to four widths, 640 to 2400 pixels, and one WebP file for browsers without AVIF. The AVIF quality is 46. Pass a lower `quality` for stars, leaves, or engraved lines, which weigh the most and hide compression well: the engraving on 03, the motherboard on 06, and the city lights on 13 are at 34, and the star field on 33 is at 32. The source files are 1920 to 2560 pixels wide. Set `sizes` to the width the photo takes up, or the browser fetches a file that is too small and the picture looks soft. Count the zoom in: a photo that a motion scales by 1.2 needs a file 1.2 times as wide. A wide photo that fills a phone screen takes the `tall` prop. Phones then get the middle of it, cropped three by four, so the picture stays sharp. When the subject sits off center, use `tall="left"` or `tall="right"`, and move `object-position` in the 40rem block of the stylesheet.
+`Photo.astro` prints every photograph as AVIF in up to four widths, 640 to 2400 pixels, and one WebP file for browsers without AVIF. The AVIF quality is 46. Pass a lower `quality` for stars, leaves, or engraved lines, which weigh the most and hide compression well: the engraving on 03, the motherboard on 06, and the city lights on 13 are at 34, and the star field on 31 and 36 is at 32. The source files are 1920 to 2560 pixels wide. Set `sizes` to the width the photo takes up, or the browser fetches a file that is too small and the picture looks soft. Count the zoom in: a photo that a motion scales by 1.2 needs a file 1.2 times as wide. A wide photo that fills a phone screen takes the `tall` prop. Phones then get the middle of it, cropped three by four, so the picture stays sharp. When the subject sits off center, use `tall="left"` or `tall="right"`, and move `object-position` in the 40rem block of the stylesheet.
 
 **The Real Photograph Rule.** Every channel after the first uses real photographs of real places and things. The picture is taken from the world of the title: a cave for Dark, a trestle for Stand by Me. Channels 03 and 04 also use old paintings, because no camera was there. It is never a still, a poster, or character art.
 
@@ -307,9 +312,11 @@ Channels take their corners from the object they show. The town sign on 27 has t
 
 **The Credit Rule.** Every photograph and logo has an entry in its `credits.json`, and a test fails without one. Edits beyond resizing are listed there.
 
+**The Cutout Rule.** An object without a background is a WebP with transparency: the chair and the jeepneys on 02, Saturn and the black hole on 31, the top on 32. Use one only when it moves in front of or behind something else. License plates, route signs, and faces a reader could recognize are blurred.
+
 ### Logos
 
-`Logo.astro` prints a title logo from `src/logos/`. A logo is used only when an openly licensed or public domain file exists. It may be recolored in one flat color, or lose its background, so it can be read on the photograph. It is never redrawn. The closing credits under channel 35 carry the copyright and trademark notices and link to the credits page.
+`Logo.astro` prints a title logo from `src/logos/`. A logo is used only when an openly licensed or public domain file exists. It may be recolored in one flat color, or lose its background, so it can be read on the photograph. It is never redrawn. The closing credits under channel 38 carry the copyright and trademark notices and link to the credits page.
 
 The 01 sprites are character grids in `src/lib/sprites.ts`, painted at a whole-number scale so every pixel is the same size. They are original drawings of the six Family Computer games. The MS-DOS palace and The Sims house are drawn in `src/scripts/worlds.ts`.
 
@@ -337,8 +344,8 @@ Each part of the set changes channel its own way, as a view transition. `cutTo()
 | Cut | Channels | What it looks like |
 | --- | --- | --- |
 | Tube | 08 to 21, the shows | The old picture collapses to a line in 0.16s and the new one opens from it in 0.26s |
-| Film | 22 to 34, the films | One frame is pulled out of the gate and the next one drops in |
-| Camera | 01 to 07 and 35 | You walk through the old picture into the new one |
+| Film | 22 to 37, the films | One frame is pulled out of the gate and the next one drops in |
+| Camera | 01 to 07 and 38 | You walk through the old picture into the new one |
 
 The film and camera cuts run backward when you go back. The remote stays out of every cut, and its readout rolls like a counter. A press within 600ms of the last one jumps with no cut, which prevents a string of flashes.
 
@@ -352,11 +359,11 @@ Channel 08 is one television. Its glass is a list of photographs that sits over 
 
 ### Network buttons
 
-Channel 35 only. Five black tiles, each with the whole mark at 3.5rem on phones and 4.5rem on desktops, and the network's name under it. The marks follow each company's brand guide: Facebook's white f in a blue circle, Instagram's glyph in its own gradient, Telegram's white plane on its blue gradient, and X and Threads in white. Nothing recolors, outlines, or crowds them, and at least half a mark of space separates the mark from the name. The outlines come from Simple Icons. They stand in one row on a desktop, and in rows of three and two on a phone. The handle is never written on the page. The closing credits below them name every owner.
+Channel 38 only. Five black tiles, each with the whole mark at 3.5rem on phones and 4.5rem on desktops, and the network's name under it. The marks follow each company's brand guide: Facebook's white f in a blue circle, Instagram's glyph in its own gradient, Telegram's white plane on its blue gradient, and X and Threads in white. Nothing recolors, outlines, or crowds them, and at least half a mark of space separates the mark from the name. The outlines come from Simple Icons. They stand in one row on a desktop, and in rows of three and two on a phone. The handle is never written on the page. The closing credits below them name every owner.
 
 ### Closing credits
 
-The footer reads like the end of a film: a role on the left, a name on the right. It holds the copyright line, the link to the photo credits, the ESV notice in the publisher's exact words, the owners of the games, shows, and films, and a line that none of them is involved.
+The footer reads like the end of a film: a role on the left, a name on the right. It holds the copyright line, the license of the code, the link to the photo credits, the ESV notice in the publisher's exact words, the owners of the games, shows, and films, and a line that none of them is involved.
 
 ## Motion
 
@@ -367,7 +374,7 @@ The visitor moves the picture by reading. Almost everything runs on native scrol
 Every channel is a set you look into, and three things in it move at different speeds. The picture is furthest away: it arrives late, and on the way out it sinks into the dark while the next channel slides over it. The title is closer and the text is closest. Both rise into place from below, the text with the longest way to go, and on the way out they pull ahead of the picture. `app/motion.css` holds all of this and loads last, on top of what each channel already does. On a phone the same moves are about half as long.
 
 - **The floor.** Nine photographs have a real floor: a street, a lawn, a railroad bridge, a field of canola. A second copy of the photograph, class `ground`, is cut at the horizon and hinged there, and it tips toward the visitor during the scroll. The hinge never moves, so there is no seam. Each channel sets its own `--horizon`.
-- **The air.** `src/scripts/air.ts` draws dust in a beam of light, spores over the woods on 09, embers above the campfire on 28, and pixie dust on 33. Each scene has its own color, speed, and amount. A scene stops drawing when it leaves the screen, and a phone gets half as many specks.
+- **The air.** `src/scripts/air.ts` draws dust in a beam of light, spores over the woods on 09, embers above the campfire on 28, dust on 31, rain and snow on 32, and pixie dust on 36. Each scene has its own color, speed, and amount. A scene stops drawing when it leaves the screen, and a phone gets half as many specks.
 - **The camera.** With a mouse, the picture leans up to 15 pixels away from the pointer, and things in front of it lean the other way. Prints in a list turn toward the pointer like a photo in the hand. `src/scripts/camera.ts` does both.
 - **The titles.** A plain title comes up word by word from behind its own line, once. Logos keep the entrance their channel gives them.
 
@@ -429,4 +436,4 @@ Loops run only on the channel being watched, which carries the class `on`. The c
 - Don't edit the face, body, or actions of a real person in a photograph. Cropping is fine.
 - Don't use the readout size for anything a visitor needs to read in a channel.
 - Don't add a loop that the pause button cannot stop.
-- Don't add a contact form. Channel 35 has social links only.
+- Don't add a contact form. Channel 38 has social links only.

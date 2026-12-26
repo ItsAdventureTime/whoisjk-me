@@ -24,7 +24,7 @@ rg -n -i 'mailto:|[[:alnum:]._%+-]+@[[:alnum:].-]+\.[[:alpha:]]{2,}' src app pub
 rg -n -i 'mailto:|[[:alnum:]._%+-]+@[[:alnum:].-]+\.[[:alpha:]]{2,}' dist/client
 ```
 
-A clean scan catches email-shaped text only. Read new copy yourself for everything else on the list. Package names with a version, such as `pnpm@11`, do not match because the pattern needs a letter ending.
+A clean scan catches email-shaped text only. Read new copy yourself for everything else on the list. The test also looks for each line of `private-words.txt`, a file Git ignores. Keep private words there and never in a test or a document, because this repository is public. Package names with a version, such as `pnpm@11`, do not match because the pattern needs a letter ending.
 
 ## What the site collects
 

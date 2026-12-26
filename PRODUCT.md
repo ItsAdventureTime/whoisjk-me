@@ -65,7 +65,7 @@ A personal website, closer to an autobiography than to a profile. It is not a fa
 - Games on a Family Computer: Battle City, Pac-Man, Galaga, Super Mario, Circus Charlie, Karateka. As a teenager: Prince of Persia 1 and 2 on MS-DOS, and The Sims.
 - Angels & Demons is the first book Juan Karlo ever finished.
 - Shows: Stranger Things, Dark, Avatar: The Last Airbender (Netflix), Designated Survivor, Touch, House of Cards, The Newsroom, The Morning Show, Silicon Valley, The Wonder Years, The Adventures of Pete & Pete, All That, Beavis and Butt-Head.
-- Films: Pirates of Silicon Valley, the films about Steve Jobs, Antitrust, BlackBerry, Tschick, Stand by Me, Crater, The Goldfinch, the eight Harry Potter films (never the HBO series), Jack (1996), Peter Pan (2003), Angels & Demons.
+- Films: Pirates of Silicon Valley, the films about Steve Jobs, Antitrust, BlackBerry, Tschick, Stand by Me, Crater, The Goldfinch, Interstellar, Inception, Tenet, the eight Harry Potter films (never the HBO series), Jack (1996), Peter Pan (2003), Angels & Demons.
 - Social: Facebook, Instagram, Telegram, X, and Threads. The addresses are in `Films.astro`.
 - Absent, never to be invented: photographs of him or his own things, testimonials, reasons for his changes of conviction, when or with whom he watched anything, and what a title did for him. Tie a title to a fact on this list.
 

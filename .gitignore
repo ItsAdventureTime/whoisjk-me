@@ -24,6 +24,9 @@ coverage/
 id_rsa*
 id_ed25519*
 
+# Words that must never be on the page. The test reads them from here.
+private-words.txt
+
 # Details of the retired server. The file may still exist on this machine.
 .deploy-vps.conf
 
