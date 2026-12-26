@@ -78,7 +78,7 @@ export function setUpAir() {
     scrolled = y;
   };
   const update = () => {
-    const run = live.size > 0 && !document.hidden && !calm.matches && !document.documentElement.classList.contains("still");
+    const run = live.size > 0 && !document.hidden && !calm.matches && !document.documentElement.matches(".still, .light");
     if (run && !frame) {
       before = performance.now();
       scrolled = scrollY;
@@ -132,10 +132,10 @@ export function setUpAir() {
     scene.append(canvas);
     // Only a real change of size counts. A phone also reports a resize each time its address bar slides away.
     const resized = new ResizeObserver(() => {
-      if (canvas.clientWidth !== wide || canvas.clientHeight !== high) fit(canvas.clientWidth, canvas.clientHeight);
+      if (live.has(draw) && (canvas.clientWidth !== wide || canvas.clientHeight !== high)) fit(canvas.clientWidth, canvas.clientHeight);
     });
     new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
+      if (entry.isIntersecting && !document.documentElement.classList.contains("light")) {
         speck ??= dot(air.color);
         fit(canvas.clientWidth, canvas.clientHeight);
         resized.observe(canvas);
@@ -150,5 +150,12 @@ export function setUpAir() {
     }).observe(canvas);
   }
   document.addEventListener("visibilitychange", update);
-  document.addEventListener("motionchange", update);
+  document.addEventListener("motionchange", () => {
+    // A device that can't keep up gets clean air, and the canvases give their memory back.
+    if (document.documentElement.classList.contains("light")) {
+      live.clear();
+      for (const canvas of document.querySelectorAll<HTMLCanvasElement>(".specks")) canvas.width = canvas.height = 0;
+    }
+    update();
+  });
 }

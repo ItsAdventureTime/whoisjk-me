@@ -371,11 +371,11 @@ The visitor moves the picture by reading. Almost everything runs on native scrol
 
 ### Depth
 
-Every channel is a set you look into, and three things in it move at different speeds. The picture is furthest away: it arrives late, and on the way out it sinks into the dark while the next channel slides over it. The title is closer and the text is closest. Both rise into place from below, the text with the longest way to go, and on the way out they pull ahead of the picture. `app/motion.css` holds all of this and loads last, on top of what each channel already does. On a phone the same moves are about half as long.
+Every channel is a set you look into, and three things in it move at different speeds. The picture is furthest away: it arrives late, and on the way out it sinks into the dark while the next channel slides over it. The title is closer and the text is closest. Both rise into place from below, the text with the longest way to go, and on the way out they pull ahead of the picture. `app/motion.css` holds all of this and loads last, on top of what each channel already does. On a phone the text stays put, because a moving block of text costs about 10 MB of graphics memory for each channel. The title comes down from above there, so it never crosses the text.
 
-- **The floor.** Nine photographs have a real floor: a street, a lawn, a railroad bridge, a field of canola. A second copy of the photograph, class `ground`, is cut at the horizon and hinged there, and it tips toward the visitor during the scroll. The hinge never moves, so there is no seam. Each channel sets its own `--horizon`. At 40rem and below the copy is left out, which saves a full-size layer.
+- **The floor.** Nine photographs have a real floor: a street, a lawn, a railroad bridge, a field of canola. A second copy of the photograph, class `ground`, is cut at the horizon and hinged there, and it tips toward the visitor during the scroll. The hinge never moves, so there is no seam. Each channel sets its own `--horizon`. Below 60rem the copy is left out, which saves a full-size layer.
 - **The air.** `src/scripts/air.ts` draws dust in a beam of light, spores over the woods on 09, embers above the campfire on 28, dust on 31, rain and snow on 32, and pixie dust on 36. Each scene has its own color, speed, and amount. All scenes share one clock at 30 frames a second. A scene that leaves the screen stops and gives its canvas memory back, one canvas holds at most half a million pixels, and a phone gets half as many specks.
-- **The camera.** With a mouse, the picture leans up to 15 pixels away from the pointer, and things in front of it lean the other way. Prints in a list turn toward the pointer like a photo in the hand. `src/scripts/camera.ts` does both.
+- **The camera.** With a mouse, the picture leans up to 15 pixels away from the pointer, and things in front of it lean the other way. Prints in a list turn toward the pointer like a photo in the hand. The camera holds still while the page scrolls. `src/scripts/camera.ts` does all of this.
 - **The titles.** A plain title comes up word by word from behind its own line, once. Logos keep the entrance their channel gives them.
 
 ### Signature motions
@@ -392,12 +392,16 @@ Loops run only on the channel being watched, which carries the class `on`. The c
 
 ### Keeping it light
 
-A phone has little memory for pictures, and a hot phone slows down. These rules follow the web.dev guides on [animation](https://web.dev/articles/animations-guide) and [`content-visibility`](https://web.dev/articles/content-visibility).
+A phone has little memory for pictures, and a hot phone slows down. Safari on an iPhone closes a page that uses too much of it. These rules follow the web.dev guides on [animation](https://web.dev/articles/animations-guide) and [`content-visibility`](https://web.dev/articles/content-visibility).
 
-- A moving photo gets no `filter`, `mask`, or blend mode if there is another way. A gradient in the background color does the work of a mask. The few that are left are on 02, 03, 09, 31, 32, 35, 36, and 37.
+- `src/scripts/ease.ts` puts `light` on the root element when a device has 3 GB of memory or less, asks for less data, or stutters while scrolling: 15 frames slower than 50 ms out of 90. The dust, the floor, the camera, and the moving text then stop. The pictures still travel, and nothing a visitor reads goes away.
+- Every element that moves is a layer in graphics memory: its width times its height, times the square of the pixel density, times 4 bytes. A phone screen is about 12 MB. Count the layers before you add a full-screen one.
+
+- A moving photo gets no `filter`, `mask`, or blend mode if there is another way. A gradient in the background color does the work of a mask. The few that are left are on 02, 08, 09, 32, 35, and 37. The cloud tops on 36 and the dust on 31 fade out inside their own files.
 - A large picture is wiped in with `wipe-frame` on the frame and `wipe-back` on the picture. They move in opposite directions, so the picture seems to stand still. Give both the same timeline and range.
 - `transform-origin` stays out of keyframes, since it takes the whole motion off the fast path.
 - The browser skips channels that are off screen. A long jump draws them all once to learn their heights, and then they are skipped again.
+- Lines that draw themselves are repainted at every step, so a phone gets 40 steps.
 - `will-change` isn't used. Each layer it makes costs memory for as long as it's there.
 
 ### Named Rules
@@ -416,7 +420,7 @@ A phone has little memory for pictures, and a hot phone slows down. These rules 
 - Set `animation-timeline` after the `animation` shorthand, because the shorthand resets it.
 - Channels use `overflow: clip`. With `overflow: hidden` the channel becomes a scroll container, and view timelines inside it follow the channel in place of the page.
 - Every `.world` carries the timeline `--world`. Things in its scene are sticky, so `view()` on them would never move. Refer to `--world` from them.
-- Channels after the first have `content-visibility: auto`, which keeps the first load small. Their heights are guesses until they are drawn, so a jump past the next channel puts `measured` on the root element. That lifts the rule, and the jump lands exactly. Its typefaces then load and can shift the page, so `land()` in `remote.ts` lands once more when they are ready.
+- Channels after the first have `content-visibility: auto`, which keeps the first load small. Their heights are guesses until they are drawn, and `globals.css` gives a closer guess for the six longest. A jump past the next channel puts `measured` on the root element. That lifts the rule, and the jump lands exactly. Its typefaces then load and can shift the page, so `land()` in `remote.ts` lands once more when they are ready.
 - During a cut the old channel stays up for at most 250ms while the new photograph decodes. The neighbors of the current channel load early.
 - Put `mix-blend-mode` on the element that is animated or positioned. On a child, it blends inside that element's own layer and shows a black box.
 - Class names are global across `me.css`, `shows.css`, `films.css`, and `motion.css`. Search all four, plus `globals.css` and the classes that `air.ts` and `camera.ts` add, before adding a name. The same goes for keyframes, timeline names, and SVG ids.

@@ -134,6 +134,14 @@ svg, .photo, .photo img, .logo { display: block; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 html:not(.measured) .channel:not(#top) { content-visibility: auto; contain-intrinsic-size: auto 100vw auto 100vh; }
+/* The channels that hold still while you scroll are many screens tall. A fair guess keeps the page from jumping in Safari when you scroll back up. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    html:not(.measured) :is(#about, #peter-pan, #tenet):not(#top) { contain-intrinsic-height: auto 480vh; }
+    html:not(.measured) :is(#interstellar, #inception):not(#top) { contain-intrinsic-height: auto 760vh; }
+    html:not(.measured) #faith:not(#top) { contain-intrinsic-height: auto 2000vh; }
+  }
+}
 
 .skip { position: absolute; z-index: 20; left: 1rem; top: -6rem; padding: 0.75rem 1rem; background: var(--phosphor); color: #05060f; font-weight: 700; }
 .skip:focus { top: 1rem; }

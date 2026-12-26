@@ -132,7 +132,7 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Montegut_Bywater_April_2012_Oldsmobile_Station_Wagon_3.jpg",
-    "edits": "resized"
+    "edits": "warmed, resized"
   },
   "bike": {
     "title": "Schwinn StingRay OrangeKrate 5speed 1968",
@@ -140,7 +140,7 @@
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Schwinn_StingRay_OrangeKrate_5speed_1968.jpg",
-    "edits": "resized"
+    "edits": "warmed, resized"
   },
   "den": {
     "title": "Living room with 1960s objects",
@@ -148,7 +148,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Living_room_with_1960s_objects.jpg",
-    "edits": "resized"
+    "edits": "warmed, resized"
   },
   "beavis": {
     "title": "Vintage Rank-Arena television set (Model C1210) (25065374823)",
@@ -552,7 +552,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Aerials_Ethiopia_2009-08-27_15-11-51.JPG",
-    "edits": "resized"
+    "edits": "top faded out, resized"
   },
   "clouds": {
     "title": "2021-10-05 13 33 05 Cumulonimbus clouds over northern Arizona, viewed from an airplane heading for Los Angeles International Airport",
@@ -1203,7 +1203,7 @@
     "by": "George Everett Marsh Jr., NOAA",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Dust_Storm_Texas_1935.jpg",
-    "edits": "cropped, darkened, toned, resized"
+    "edits": "cropped, darkened, toned, top faded out, resized"
   },
   "saturn": {
     "title": "Cassini's 'Last Dance': a final portrait at Saturn",

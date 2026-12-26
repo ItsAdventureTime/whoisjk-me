@@ -30,7 +30,8 @@ const webp = await getImage({ src: file, format: "webp", quality: 70, width: Mat
 const height = Math.min(1440, size.height);
 const crop = tall && (await getImage({ src: file, format: "avif", quality: quality + 2, width: Math.round(height * 0.75), height, fit: "cover", position: tall === true ? "center" : tall }));
 // Phones pack three pixels into one. Two are plenty for a photograph, so they are offered a smaller file.
-const fit = `(max-width: 40rem) 62vw, ${sizes}`;
+// A tablet has a sharp screen and little memory, so it gets the size in between.
+const fit = `(max-width: 40rem) 62vw, ${sizes === "100vw" ? "(max-width: 64rem) 78vw, " : ""}${sizes}`;
 ---
 <picture class:list={["photo", className]}>
   {crop && <source media="(max-width: 40rem)" srcset={crop.src} type="image/avif" />}

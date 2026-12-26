@@ -6,8 +6,9 @@
 .telly-set { position: relative; width: 100%; }
 .telly .cabinet { width: 100%; mask: linear-gradient(transparent, #000 14% 84%, transparent), linear-gradient(90deg, #000 86%, transparent); mask-composite: intersect; }
 .tube { position: absolute; left: 20.1%; top: 18.1%; width: 61.7%; height: 48.9%; overflow: clip; border-radius: 34% / 38%; rotate: 1.6deg; background: #0b0f12; }
-.tube li { position: absolute; inset: 0; opacity: 0; }
-.tube li.live { opacity: 1; }
+/* Hidden, not only see-through, so twelve pictures nobody sees take no memory. */
+.tube li { position: absolute; inset: 0; visibility: hidden; }
+.tube li.live { visibility: visible; }
 .tube .photo { height: 100%; }
 /* The show's own title in the corner of the picture, where a network puts its mark. */
 .tube .bug { position: absolute; z-index: 1; right: 13%; bottom: 13%; width: auto; max-width: 34%; height: auto; max-height: 20%; color: #fff; font: 900 clamp(0.875rem, 1.5vw, 1.75rem)/1 "Franklin", sans-serif; }
@@ -154,7 +155,7 @@
 .film { position: relative; display: flex; gap: 1rem; width: max-content; height: 100%; padding: 2.25rem 1rem; background: #080504; }
 .film::before, .film::after { content: ""; position: absolute; left: 0; right: 0; height: 1.125rem; background: linear-gradient(90deg, transparent 25%, #f6e6c4 25% 75%, transparent 75%) 0 0 / 2.75rem 100%; }
 .film::before { top: 0.5625rem; } .film::after { bottom: 0.5625rem; }
-.film .photo { width: 118vw; height: 62svh; border-radius: 0.875rem; filter: sepia(0.42) saturate(1.45) contrast(0.92) brightness(1.06); }
+.film .photo { width: 118vw; height: 62svh; border-radius: 0.875rem; }
 @media (max-width: 59.99rem) { .film { height: auto; } }
 @media (min-width: 60rem) {
   #wonder-years { --scrim: linear-gradient(90deg, var(--g96), var(--g84) 46%, transparent 74%); }

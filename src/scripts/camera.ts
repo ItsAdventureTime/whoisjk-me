@@ -4,7 +4,7 @@ const sets = ".scene, .canola, .ridge, .painting, .easel, .title-card, .landing,
 const props = ".earth-up, .dial, .wires, .source, .slate, .oasis, .town-sign, .drive, .truck, .burger, .seat, .totem";
 const prints = ".route li, .strengths li, .parts li, .supplies li, .celluloid a";
 
-const paused = () => document.documentElement.classList.contains("still");
+const paused = () => document.documentElement.matches(".still, .light");
 
 /** Wraps every word of a plain title, so the words can come up one after the other. The text itself doesn't change. */
 function split(title: HTMLElement) {
@@ -42,13 +42,19 @@ export function setUpCamera() {
   // Only what is on screen moves, and only until it has caught up with the mouse.
   const live = new Map<Element, [HTMLElement, number][]>();
   let [x, y, toX, toY, frame] = [0, 0, 0, 0, 0];
+  // While the page scrolls, the pictures already move. The camera waits its turn, so the two never compete for a frame.
+  let scrolling = 0;
   const place = () => {
     for (const layers of live.values()) for (const [layer, depth] of layers) layer.style.translate = `${(x * depth).toFixed(2)}px ${(y * depth * 0.6).toFixed(2)}px`;
   };
-  const follow = () => {
+  const follow = (now: number) => {
+    if (now - scrolling < 120) {
+      frame = requestAnimationFrame(follow);
+      return;
+    }
     x += (toX - x) * 0.075;
     y += (toY - y) * 0.075;
-    const there = Math.abs(toX - x) + Math.abs(toY - y) < 0.002;
+    const there = Math.abs(toX - x) + Math.abs(toY - y) < 0.01;
     place();
     frame = there ? 0 : requestAnimationFrame(follow);
   };
@@ -68,7 +74,12 @@ export function setUpCamera() {
 
   for (const print of document.querySelectorAll(prints)) print.classList.add("tilts");
   let held: HTMLElement | null = null;
+  let box: DOMRect | undefined;
   const letGo = () => { if (held) held.style.transform = ""; held = null; };
+  addEventListener("scroll", () => {
+    scrolling = performance.now();
+    box = undefined;
+  }, { passive: true });
 
   addEventListener("pointermove", (event) => {
     if (event.pointerType !== "mouse" || paused()) return;
@@ -79,8 +90,10 @@ export function setUpCamera() {
     const photo = print?.querySelector<HTMLElement>(".photo") ?? null;
     if (photo !== held) letGo();
     if (!print || !photo) return;
+    // Measuring makes the browser lay out the page, so it happens once for each print and not for each move of the mouse.
+    if (held !== photo) box = undefined;
     held = photo;
-    const box = print.getBoundingClientRect();
+    box ??= print.getBoundingClientRect();
     const across = (event.clientX - box.left) / box.width - 0.5;
     const down = (event.clientY - box.top) / box.height - 0.5;
     photo.style.transform = `rotateY(${(across * 16).toFixed(1)}deg) rotateX(${(down * -12).toFixed(1)}deg)`;

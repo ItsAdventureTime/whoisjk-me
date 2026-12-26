@@ -44,6 +44,7 @@ const description = "Hi, I'm Juan Karlo, from the Philippines. The games I grew 
     <script>
       import { setUpAir } from "../scripts/air";
       import { setUpCamera } from "../scripts/camera";
+      import { setUpEase } from "../scripts/ease";
       import { setUpLounge } from "../scripts/lounge";
       import { setUpRemote } from "../scripts/remote";
       import { setUpStage } from "../scripts/stage";
@@ -55,6 +56,7 @@ const description = "Hi, I'm Juan Karlo, from the Philippines. The games I grew 
       if (canvas && button && score) setUpStage(canvas, button, score, machines);
       const lounge = document.querySelector<HTMLElement>("[data-lounge]");
       if (lounge) setUpLounge(lounge);
+      setUpEase();
       setUpRemote();
       setUpCamera();
       setUpAir();
