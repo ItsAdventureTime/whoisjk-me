@@ -173,7 +173,7 @@ html:not(.measured) .channel:not(#top) { content-visibility: auto; contain-intri
   .title-screen { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); padding-bottom: 5.5rem; }
   .cartridge { grid-template: repeat(4, auto) / auto auto; grid-auto-flow: column; gap: 0 1rem; white-space: nowrap; }
 }
-@media (min-width: 60rem) and (max-width: 80rem) { .title-screen { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 2rem; } .cartridge { font-size: 0.6875rem; } }
+@media (min-width: 60rem) and (max-width: 80rem) { .title-screen { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 2rem; } #top h1 span { font-size: clamp(3rem, 5.4vw, 4.25rem); } .cartridge { font-size: 0.6875rem; } }
 
 /* The trailer player: empty until a button is pressed. */
 .player { width: min(64rem, 100vw - 2rem); max-width: none; padding: 0; border: 2px solid #3b3f55; border-radius: 6px; background: var(--screen); color: #fff; }

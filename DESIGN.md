@@ -214,7 +214,7 @@ The site ships 21 self-hosted font files. Atkinson Hyperlegible Next sets most r
 ### Hierarchy
 
 - **Channel title** (face and size per channel, usually a `clamp()`, from about 2.5rem on phones to between 3.25rem and 5.5rem on desktops. Two words that act as pictures go higher: "confidence" on 05 and the five letters on 03): the largest type on its channel. Channel 01 has the only `h1`. The other channels about Juan Karlo and the two listings use `h2`. Each show and film uses `h3`.
-- **Game title** (Jersey 400, 1): "Hi, I'm Juan Karlo de Guzman" on channel 01. The name is white on black at 4.25rem on desktops, on one line. Press Start was dropped here because the name was hard to read in it.
+- **Game title** (Jersey 400, 1): "Hi, I'm Juan Karlo de Guzman" on channel 01. The name is white on black at 4.25rem on desktops, on one line. Between 60rem and 80rem it scales down to as little as 3rem, so it stays clear of the list beside it. Press Start was dropped here because the name was hard to read in it.
 - **Lead** (600, `clamp(1.375rem, 2vw, 1.75rem)`, 1.3): the first line of a story. It says what the title is about, or the one thing to take away.
 - **Body** (400, 1.125rem, 1.6): running text. Channels raise it to 1.1875rem or a fluid size when the frame has room.
 - **Guide title** (400, `clamp(0.95rem, 2.4vw, 1.5rem)`, 1.4): tile lettering at the top of the guide.
