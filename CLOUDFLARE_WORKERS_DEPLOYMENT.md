@@ -51,14 +51,9 @@ For an existing Worker, use Workers & Pages → `whoisjk-me` → **Settings** �
 
 ## Variables and secrets
 
-The site needs none. The contact form was removed on 2026-12-26, so these
-leftovers in the dashboard are safe to delete:
-
-- `TURNSTILE_SITE_KEY`, under both **Variables and Secrets** and **Builds**
-- `TURNSTILE_SECRET` or `TURNSTILE_SECRET_KEY`
-- `CONTACT_FROM` and `CONTACT_TO`
-- the Turnstile widget for `whoisjk.me`
-- the Email Service sending domain, if nothing else uses it
+The site needs none. The contact form was removed on 2026-12-26, and Juan Karlo
+deleted its Turnstile variables, its Turnstile widget, and its email sending
+setup from the dashboard. Do not add them again.
 
 ## Custom domain
 

@@ -8,19 +8,21 @@ The page is a family TV with 34 channels. Every section fills the screen with it
 
 - Astro 7.2.9 with the Cloudflare Workers adapter. Both pages are prerendered.
 - TypeScript 6.0.3, Wrangler 4.127.1, pnpm 11.15.1, Node 24.18.0 or later.
-- There is no form, database, analytics, tracker, animation library, or remote font. Visitors reach Juan Karlo through his social profiles.
+- There is no form, database, analytics, tracker, animation library, or remote font. Visitors reach Juan Karlo through five social links.
 
 | Path | What it holds |
 | --- | --- |
 | `src/pages/index.astro` | Metadata and the order of the parts |
 | `src/pages/credits.astro` | The credits page, built from the two credit lists |
-| `src/lib/channels.ts` | The list of channels: id, name, and group |
+| `src/lib/channels.ts` | The list of channels: id, name, group, years, and trailers |
 | `src/components/Me.astro` | The games screen, the introduction, faith, dots, teaching, computers, and habits |
 | `src/components/Shows.astro` | The show listings and the twelve shows |
 | `src/components/Films.astro` | The film board, the twelve films, and the social links |
 | `src/components/Photo.astro`, `src/photos/` | Photographs, and `credits.json` with their sources and licenses |
 | `src/components/Logo.astro`, `src/logos/` | Title logos, and their `credits.json` |
+| `src/components/More.astro` | The network, the years, and the trailer button of a title, read from `channels.ts` |
 | `src/components/Remote.astro`, `src/scripts/remote.ts` | The remote, the guide, and the pause button |
+| `src/scripts/player.ts` | The trailer player, which loads YouTube only after a press |
 | `src/lib/stage.ts` | The rules of the games screen, with no browser code |
 | `src/lib/sprites.ts` | Its pixel art |
 | `src/scripts/stage.ts` | Its drawing |
@@ -37,7 +39,7 @@ The page is a family TV with 34 channels. Every section fills the screen with it
 4. If you change a title, check its row in `scripts/fetch-fonts.py`. Most title typefaces are cut to the letters of that title, so a new letter needs a new download:
 
 ```bash
-python3 scripts/fetch-fonts.py cinzel
+python3 scripts/fetch-fonts.py podkova
 ```
 
 ## Run the checks
@@ -85,12 +87,16 @@ The facts about all 24 titles were checked on the web on December 26, 2026. Thre
 Astro turns each photograph into AVIF and WebP files in several widths during the build, so visitors download only the size they need. To add one:
 
 1. Pick a file with an open license or in the public domain. Read its page, because some files carry a watermark or a doubtful license.
-2. Save it as a JPEG, at most 1920 pixels wide, in `src/photos/`.
+2. Save it as a JPEG, up to 2560 pixels wide, in `src/photos/`. Start from the original file, never from a thumbnail.
 3. Add its title, author, license, and source to `src/photos/credits.json`. A test fails when a picture has no credit.
 4. Place it with `<Photo name="..." />`, and set `sizes` to the width it really takes up. Add `tall` when a wide photo fills a phone screen, so phones get a sharp portrait crop.
 
-Do not add film stills, posters, clips, or character art. A copyright notice does not make that allowed.
+Do not add film stills, posters, or character art. A line such as "no copyright infringement intended" gives no permission. To show the real thing, link the official trailer.
+
+## Trailers
+
+A title's trailers sit in its row in `src/lib/channels.ts`: the YouTube video id, the channel that uploaded it, and an optional button label. Use only uploads from the studio, the network, the distributor, or a licensed trailer channel. Four titles have none, because no official upload turned up: The Wonder Years, Pirates of Silicon Valley, Jack, and Peter Pan.
 
 ## Fonts
 
-All nineteen typefaces are self-hosted and licensed under the SIL Open Font License 1.1. A channel's typeface loads when the visitor gets near that channel.
+All typefaces are self-hosted and licensed under the SIL Open Font License 1.1. A channel's typeface loads when the visitor gets near that channel.

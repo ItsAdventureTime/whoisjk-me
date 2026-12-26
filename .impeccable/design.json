@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-26T00:02:36Z",
+  "generatedAt": "2026-12-26T02:00:19Z",
   "title": "Design System: whoisjk.me",
   "extensions": {
     "colorMeta": {
@@ -143,7 +143,7 @@
     "typographyMeta": {
       "game-title": {
         "displayName": "Game Title",
-        "purpose": "The h1 on channel 01."
+        "purpose": "The h1 on channel 01, with the full name in white."
       },
       "guide-title": {
         "displayName": "Guide Title",
@@ -164,6 +164,10 @@
       "hint": {
         "displayName": "Hint",
         "purpose": "The small line under the readout."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The first line of a story, for visitors who scan."
       }
     },
     "shadows": [],
@@ -192,6 +196,11 @@
         "name": "set-hover",
         "value": "background-color 0.15s",
         "purpose": "Hover on remote buttons."
+      },
+      {
+        "name": "typed",
+        "value": "steps(9)",
+        "purpose": "The title on channel 24 types itself. Always used as var(--typed)."
       }
     ],
     "breakpoints": [
@@ -206,14 +215,6 @@
       {
         "name": "desktop",
         "value": "60rem"
-      },
-      {
-        "name": "large-root",
-        "value": "110rem"
-      },
-      {
-        "name": "largest-root",
-        "value": "140rem and 70rem tall"
       }
     ]
   },
@@ -265,18 +266,27 @@
       "css": ".ds-monitor{position:relative;display:grid;align-content:end;box-sizing:border-box;width:18rem;aspect-ratio:4/3;padding:1rem 1.25rem;background:linear-gradient(transparent 20%,rgb(0 0 0/.88)),#3a4a44;color:#fff3df;font-family:\"Atkinson\",sans-serif;text-decoration:none}.ds-monitor strong{font-size:1.5rem;line-height:1.15}.ds-monitor b{color:#ffcf7a}.ds-monitor span{font-size:1rem;line-height:1.35}.ds-monitor:focus-visible{outline:3px solid #ffcf7a;outline-offset:-5px}"
     },
     {
-      "name": "Social link",
+      "name": "Network button",
       "kind": "nav",
-      "description": "Channel 34 only. A full-width link to one social profile, over the last photograph.",
-      "html": "<a class=\"ds-social\" href=\"https://x.com/trustjkbro\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill-rule=\"evenodd\" d=\"M3 3h5.5l4.2 5.8L17.8 3H20l-6.3 7.3L21 21h-5.5l-4.6-6.3L5.4 21H3.2l6.7-7.8zm3.2 1.7L16.4 19.3h1.5L7.7 4.7z\"/></svg><strong>X</strong><span>@trustjkbro</span></a>",
-      "css": ".ds-social{display:grid;grid-template-columns:2rem 1fr auto;gap:1rem;align-items:center;box-sizing:border-box;min-height:4.5rem;padding:.75rem 1.25rem;border-top:1px solid #8a5b3c;background:#170d0a;color:#fff;font-family:\"Atkinson\",sans-serif;font-size:1.5rem;line-height:1.2;text-decoration:none;transition:background-color .2s,color .2s}.ds-social svg{width:2rem;height:2rem;fill:currentColor;transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-social span{font-size:1.0625rem}.ds-social:hover{background:#ffd9a0;color:#170d0a}.ds-social:hover svg{transform:translateX(.5rem)}.ds-social:focus-visible{outline:3px solid #ffd9a0;outline-offset:-5px}"
+      "description": "Channel 34 only. One of five large buttons in the network's own color, with its mark and name.",
+      "html": "<a class=\"ds-social\" href=\"https://x.com/\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z\"/></svg><span>X</span></a>",
+      "css": ".ds-social{display:flex;align-items:center;gap:.875rem;box-sizing:border-box;width:13rem;min-height:4.25rem;padding:.75rem 1.25rem;border:2px solid #8a5b3c;border-radius:12px;background:#000;color:#fff;font:700 1.375rem/1 \"Atkinson\",sans-serif;text-decoration:none;transition:transform .2s cubic-bezier(.16,1,.3,1)}.ds-social svg{width:1.875rem;height:1.875rem;fill:currentColor}.ds-social:hover{transform:translateY(-4px)}.ds-social:focus-visible{outline:3px solid #ffd9a0;outline-offset:3px}"
+    },
+    {
+      "name": "Trailer button",
+      "kind": "button",
+      "description": "Under the text of a title. Opens the official trailer in a dialog, and is a plain YouTube link without scripts.",
+      "html": "<a class=\"ds-trailer\" href=\"https://www.youtube.com/\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m4 2 10 6-10 6z\"/></svg><span>Watch the trailer<small>Netflix on YouTube</small></span></a>",
+      "css": ".ds-trailer{display:flex;width:fit-content;align-items:center;gap:.75rem;min-height:3.25rem;padding:.375rem 1.125rem .375rem .875rem;border:2px solid currentColor;border-radius:6px;background:#05060f;color:#fff;font:700 1rem/1.2 \"Atkinson\",sans-serif;text-decoration:none}.ds-trailer svg{width:1.25rem;height:1.25rem;fill:currentColor}.ds-trailer small{display:block;font-size:.8125rem;font-weight:400}.ds-trailer:hover{background:#fff;color:#05060f}.ds-trailer:focus-visible{outline:3px solid #7dff8a;outline-offset:3px}"
     }
   ],
   "narrative": {
     "northStar": "One set, thirty-four channels",
-    "overview": "The visitor's screen is the family TV with a Family Computer plugged in. Each part of Juan Karlo's life is a channel that fills the whole frame. A channel has its own ground, lettering, and layout, and it borrows none of them from the channel beside it.\n\nThe set is the constant. It is a dark plate with green tile lettering that names the channel, a remote, a guide, and a cut where the picture collapses to a line. The set looks the same over a daylit church and over green slime, so a visitor always knows how to leave.\n\nThere is no shared card, section header, or page accent. A new channel starts from its subject. Consistency comes from the set, the text face, and the rules below.",
+    "overview": "The visitor's screen is the family TV with a Family Computer plugged in. Each part of Juan Karlo's life is a channel with its own ground, lettering, and motion, and it borrows none of them from the channel beside it. On a phone its picture fills the screen. On a desktop the ground fills the screen, and the picture sits in a frame on a 72rem page. The set is the constant. It is a dark plate with green tile lettering that names the channel, a remote, a guide, and a cut where the picture collapses to a line. The set looks the same over a daylit church and over green slime, so a visitor always knows how to leave. There is no shared card, section header, or page accent. A new channel starts from its subject. Consistency comes from the set, the text face, and the rules below.",
     "keyCharacteristics": [
-      "34 full-frame channels on one page, in a fixed running order",
+      "34 channels on one page, in a fixed running order",
+      "Full-screen pictures on phones, framed pictures at a calm size on desktops",
+      "One line per channel that holds the point, for people who scan",
       "One remote and one guide, unchanged on every channel",
       "Real photographs on every channel but the first, which is a pixel canvas",
       "The title's own logo where an openly licensed file exists, and a close typeface where it doesn't",
@@ -285,7 +295,7 @@
     "rules": [
       {
         "name": "The Flood Rule",
-        "body": "A channel commits to its ground across the whole frame. It is not a tinted strip on a neutral page.",
+        "body": "A channel commits to its ground across the whole screen, on a desktop too, where the picture is smaller than the ground. It is not a tinted strip on a neutral page.",
         "section": "colors"
       },
       {
@@ -295,8 +305,13 @@
       },
       {
         "name": "The Readable Ground Rule",
-        "body": "Body text meets 4.5:1 against the ground it sits on. Text over a photograph gets help first: a dark gradient, a glow behind the logo, or a solid plate. Channels 09, 30, and 26 show one of each. Check the brightest part of the picture at both ends of the scroll, because the picture moves under the text.",
+        "body": "Body text meets 4.5:1 against the ground it sits on. Text over a photograph gets help first: a dark gradient, a glow behind the logo, or a solid plate. Channels 09, 30, and 19 show one of each. Check the brightest part of the picture at both ends of the scroll, because the picture moves under the text.",
         "section": "colors"
+      },
+      {
+        "name": "The Real Lettering Rule",
+        "body": "A title uses its own logo when an openly licensed file exists. If not, it uses the open face closest to the lettering on its poster or title card, in that title's own colors. Look at the real poster before choosing. A face that only suits the mood is wrong.",
+        "section": "typography"
       },
       {
         "name": "The Cut Letters Rule",
@@ -305,12 +320,17 @@
       },
       {
         "name": "The Reuse Rule",
-        "body": "Two channels may use the same face when they are far apart and it does a different job. Atkinson, Hanken, Fell, Franklin, and Rokkitt do this today.",
+        "body": "Two channels may use the same face when they are far apart and it does a different job. Atkinson, Hanken, Fell, and Jersey do this today.",
         "section": "typography"
       },
       {
+        "name": "The Framed Scene Rule",
+        "body": "From 60rem, a scene with the class `frame` is `--scene` tall (`clamp(20rem, 56svh, 32rem)`), as wide as the page, with 6px corners. A visitor who lands on a channel sees the picture, the title, and the start of the text in one look. The class `long` marks a tall scroll wrapper. It has its height only on phones, where the picture stays pinned while it changes. Channel 04 is the one scene that stays pinned on desktops.",
+        "section": "layout"
+      },
+      {
         "name": "The Real Photograph Rule",
-        "body": "Every channel after the first uses real photographs of real places and things. The picture is taken from the world of the title: a cave for Dark, a trestle for Stand by Me. It is never a still, a poster, a clip, or character art.",
+        "body": "Every channel after the first uses real photographs of real places and things. The picture is taken from the world of the title: a cave for Dark, a trestle for Stand by Me. It is never a still, a poster, or character art. The real footage is one press away, in the official trailer.",
         "section": "shapes"
       },
       {
@@ -325,7 +345,7 @@
       },
       {
         "name": "The Landing Rule",
-        "body": "The remote and the guide drop a visitor at the top of a channel. At that point the title is already readable and clear of the remote, so a title never starts its scroll motion from nothing at `contain 0%`.",
+        "body": "The remote and the guide drop a visitor at the top of a channel. At that point the title is already readable and clear of the remote, so a title never starts its scroll motion from nothing at `contain 0%`. A desktop frame has almost finished its `contain` range when a visitor lands on it. Something that should leave the picture uses the `exit` range there.",
         "section": "motion"
       },
       {
@@ -340,7 +360,8 @@
       }
     ],
     "dos": [
-      "Do flood the frame with one committed ground, or with a split that is the idea of the channel.",
+      "Do flood the screen with one committed ground, or with a split that is the idea of the channel.",
+      "Do check every change at a normal laptop window, about 1440 by 800, and on a large monitor. Nothing on a desktop should be wider than the page or make a visitor lean back.",
       "Do keep the remote, tile lettering, and tube cut the same on every channel.",
       "Do give the context of a show or film before Juan Karlo's connection to it.",
       "Do leave `alt` empty on a photograph that only sets the mood, and describe one that carries meaning.",
@@ -350,7 +371,8 @@
     "donts": [
       "Don't repeat a neighbor's skeleton with new colors.",
       "Don't put one retro skin over the whole site. Tile lettering belongs to the set and to channel 01.",
-      "Don't use stills, posters, clips, or character art from any title. A copyright notice doesn't make that allowed.",
+      "Don't use stills, posters, copied clips, or character art from any title. A copyright notice doesn't make that allowed. Link the official trailer.",
+      "Don't write the social handle on the page.",
       "Don't edit the face, body, or actions of a real person in a photograph. Cropping is fine.",
       "Don't use the readout size for anything a visitor needs to read in a channel.",
       "Don't add a loop that the pause button cannot stop.",
@@ -360,6 +382,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "cd5c29d7a537e88eb15b817f2067aa5bfd6cc2966fb056812b7b1d88b4bda58c"
+    "digest": "028b9a567c3b83a52e7a7bf5587697ed5ecdb11cb83238aa084651413df2d25f"
   }
 }

@@ -116,7 +116,7 @@ The custom domain is configured at Workers & Pages → `whoisjk-me` →
 
 After a successful build, check `https://whoisjk.me/` on a phone and a desktop:
 the games screen and its A button, the remote, the guide, the pause button, the
-reduced-motion version, the photographs, the five social links, and
+reduced-motion version, the photographs, one trailer, the five social links, and
 `https://whoisjk.me/credits/`.
 
 For the complete one-time setup and rollback runbook, see

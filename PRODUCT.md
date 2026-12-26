@@ -28,12 +28,13 @@ A personal field guide. The professional portfolio lives at onekarlo.com. This s
 
 ## Capabilities and Constraints
 
-- A strict Content Security Policy: same-origin scripts, styles, fonts, and images, and nothing else.
+- A strict Content Security Policy: same-origin scripts, styles, fonts, and images. The one outside address is the YouTube player for trailers.
 - No database, analytics, trackers, forms, or remote fonts.
-- Social links are plain links. No embedded widgets.
+- Social links are plain links, shown as large buttons with the name, logo, and color of each network. The handle is never written on the page.
+- Official trailers load from YouTube only when a visitor presses the button.
 - Everything except the games screen is photorealistic. It uses real photographs with an open license or in the public domain.
 - A title uses its real logo when Wikimedia Commons lists that logo as public domain or freely licensed. Otherwise it uses the closest open typeface.
-- Every photo and logo is credited on `/credits/`. No film stills, posters, clips, character art, or long quotations. A copyright notice does not replace permission.
+- Every photo and logo is credited on `/credits/`. No film stills, posters, copied clips, character art, or long quotations. A copyright notice does not replace permission.
 - Never publish: age or birth year, a city or street, any email address or `mailto:` link, health or family-care details, unverified credentials.
 - Allowed: Philippines, November 21, Scorpio, Dragon.
 
@@ -43,7 +44,8 @@ A personal field guide. The professional portfolio lives at onekarlo.com. This s
 - Voice: first person, American English, natural and conversational, encouraging, concrete. No em or en dashes in public copy. No résumé or sales language.
 - The first screen is the only drawn one. It fuses six games Juan Karlo played on a Family Computer: Battle City, Pac-Man, Galaga, Super Mario, Circus Charlie, and Karateka. There is no separate games section.
 - Every section has its own layout and design, on phones and on desktops. Every favorite show and film has its own section that reflects that title.
-- Copy gives the context first and then connects it to Juan Karlo.
+- Copy gives the context first and then connects it to Juan Karlo. Most visitors scan, so each channel opens with one line that holds the point, and short paragraphs follow.
+- The first screen welcomes people and shows the full name, Juan Karlo de Guzman, in letters anyone can read.
 - The faith section reflects Reformed theology and Calvinist soteriology. The dots section takes after a Steve Jobs keynote.
 
 ## Evidence on Hand
@@ -58,7 +60,7 @@ A personal field guide. The professional portfolio lives at onekarlo.com. This s
 - Games on a Family Computer: Battle City, Pac-Man, Galaga, Super Mario, Circus Charlie, Karateka.
 - Shows: Stranger Things, Dark, Avatar: The Last Airbender (Netflix), Designated Survivor, House of Cards, The Newsroom, The Morning Show, Silicon Valley, The Wonder Years, The Adventures of Pete & Pete, All That, Beavis and Butt-Head.
 - Films: Pirates of Silicon Valley, the films about Steve Jobs, Antitrust, BlackBerry, Tschick, Stand by Me, Crater, The Goldfinch, the eight Harry Potter films (never the HBO series), Jack (1996), Peter Pan (2003), Angels & Demons.
-- Social: @trustjkbro on Facebook, Instagram, X, Telegram, and Threads.
+- Social: Facebook, Instagram, Telegram, X, and Threads. The addresses are in `Films.astro`.
 - Absent, never to be invented: photographs of him or his own things, testimonials, scripture Juan Karlo has not named, reasons for his changes of conviction, when or with whom he watched anything, and what a title did for him. Tie a title to a fact on this list.
 
 ## Product Principles
