@@ -206,7 +206,7 @@ html:not(.measured) .channel:not(#top) { content-visibility: auto; contain-intri
 
 /* One switch stops every loop. */
 /* Only the loops: a paused scroll animation would leave its picture half drawn. */
-.still :is(.ticker ul, .led), .channel:not(.on) :is(.ticker ul, .led) { animation-play-state: paused; }
+.still :is(.ticker ul, .led), .channel:not(.on) :is(.ticker ul, .led, .pages p) { animation-play-state: paused; }
 
 /* 01 Nine games on three machines */
 #top { grid-template-rows: auto auto 1fr; background: var(--screen); }

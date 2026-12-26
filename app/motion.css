@@ -70,6 +70,14 @@
       .world > .words > :is(h2, h3, h4) { --below: 4svh; --above: -9svh; }
       .world > .words > .text { --below: 8svh; --above: -4svh; }
       .ground { --tip: 14deg; }
+      /* These channels are barely taller than a phone, so a change that only runs while they fill the screen is over in one flick. Start it sooner or end it later. */
+      :is(#house-of-cards, .castle) .nightfall { animation-range: contain 0% exit 30%; }
+      .upside { animation-range: contain 0% exit 20%; }
+      .source span { animation-range: entry calc(40% + var(--line) * 5%) entry calc(52% + var(--line) * 5%); }
+      .fate path { animation-range: entry 40% contain 40%; }
+      .fate g:nth-of-type(1) { animation-range: entry 45% entry 60%; } .fate g:nth-of-type(2) { animation-range: entry 57% entry 72%; }
+      .fate g:nth-of-type(3) { animation-range: entry 69% entry 84%; } .fate g:nth-of-type(4) { animation-range: entry 81% entry 96%; }
+      .fate g:nth-of-type(5) { animation-range: entry 93% entry 108%; }
     }
   }
 }
@@ -85,4 +93,4 @@
 @keyframes open-window { from { clip-path: inset(22% 16% 0); } to { clip-path: inset(0); } }
 
 /* The pause button also stops the pictures. Someone who gets dizzy shouldn't have to look for a setting. */
-.still :is(.scene, .ground, .photo img), .still :is(.route, .altars, .celluloid) li, .still :is(.strengths li, .act) > .photo, .still .props figure, .still .world > .words > :is(h2, h3, h4, .text) { animation: none !important; }
+.still :is(.scene, .ground, .photo img), .still :is(.route, .altars, .celluloid) li, .still :is(.strengths li, .act) > .photo, .still .props figure, .still .pages p, .still .world > .words > :is(h2, h3, h4, .text) { animation: none !important; }

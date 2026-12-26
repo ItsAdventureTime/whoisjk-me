@@ -144,7 +144,7 @@ Colors listed are the main ground. "Scroll" means the motion follows scroll posi
 | 04 | Connecting dots | `#000000` | Hanken 600 | A keynote, a strip with past, present, and future, the Acropolis in ruins and in a painting of its best days, then four Greek cities from Acts | Scroll: one line runs through every dot, then the ruins become the city |
 | 05 | Teaching | `#12241d` | Andika | A blackboard lesson, one very large word, then an empty classroom with five snapshots: chalk, notebooks, whiteboard, test, class record | Scroll: the word is sounded out in three parts, and the snapshots drop into place |
 | 06 | Computers | `#e9e7e2` | Plex 600 | Inside a PC, then seven parts laid out on a workbench, then three columns: then, now, next | Scroll: each part drops onto the bench |
-| 07 | Small things | `#f4f1ea` | Young Serif | Five tall strengths in the four CliftonStrengths colors, two photographs of a hand with a pen, a drawn Kindle Oasis among books and readers | Scroll: the strengths rise, the pen scribbles, and the Kindle turns its page |
+| 07 | Small things | `#f4f1ea` | Young Serif | Five tall strengths in the four CliftonStrengths colors, two photographs of a hand with a pen, a drawn Kindle Oasis among books and readers | Scroll: the strengths rise, and the pen scribbles. Loop: the Kindle turns a page every 3.5 seconds |
 | 08 | All thirteen shows | `#171009` | Franklin 900 | A photograph of an old TV beside the list of shows. The glass shows a set, the cast, or a place from the show, with its title in the corner | The set tunes to the show a visitor points at. On a phone it follows the scroll |
 | 09 | Stranger Things | `#05070c` | Logo, whole, with a red glow | Foggy woods with colored Christmas lights | Scroll: the lights blink in turn, and the woods flip upside down |
 | 10 | Dark | `#050605` | Logo | One cave photo, mirrored down the middle | Scroll: the halves fold together |
@@ -388,6 +388,8 @@ Loops run only on the channel being watched, which carries the class `on`. The c
 **The Landing Rule.** The remote and the guide drop a visitor at the top of a channel. The title and the text have to be in place and readable there, so an entrance ends by `entry 100%`. While the channel fills the window, only the picture moves. Words may move again once the channel is on its way out.
 
 **The Finished Picture Rule.** The CSS outside the motion query shows the finished state. Keyframes say where a thing comes from. A browser without scroll timelines, or a visitor who asked for less motion, then sees a complete picture.
+
+**The Reading Time Rule.** Scrolling never swaps one word for another, because the visitor sets that speed and may flick past five of them. Words that take turns run on a clock and stay still for at least two seconds each, as on the Kindle on 07. Pictures may follow the scroll, but give a change to a whole picture at least 120 pixels of it. Check this on a phone, where a channel is often barely taller than the screen.
 
 **The Loop Register Rule.** Anything new that moves by itself or with the scroll is added to a `.still` selector in the same change: loops in `globals.css`, depth in `motion.css`. A script checks for `.still` before it moves something. Otherwise the pause button misses it.
 

@@ -155,6 +155,11 @@ test("security headers and motion rules stay in step", async () => {
   assert.match(await read("../app/motion.css"), /\.still :is\(\.scene, \.ground, \.photo img\)/);
   for (const name of ["air", "camera", "remote"]) assert.match(await read(`../src/scripts/${name}.ts`), /prefers-reduced-motion: reduce/, `${name}.ts ignores reduced motion`);
 
+  // The Kindle turns its pages by the clock. Tied to the scroll, one flick skipped five of them.
+  const me = await read("../app/me.css");
+  assert.match(me, /\.pages p \{[^}]*animation: turn [\d.]+s/);
+  assert.doesNotMatch(me, /\.pages p[^{]*\{[^}]*animation-timeline/);
+
   // A minifier that folds the timeline into the shorthand silently kills every scroll animation.
   const assets = await readdir(new URL("../dist/client/_astro/", import.meta.url));
   const built = (await Promise.all(assets.filter((name) => name.endsWith(".css")).map((name) => read(`../dist/client/_astro/${name}`)))).join("");
