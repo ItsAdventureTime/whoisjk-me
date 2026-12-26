@@ -3,7 +3,7 @@ import Channel from "./Channel.astro";
 import Photo from "./Photo.astro";
 import Verse from "./Verse.astro";
 
-const menu = [["about", "Who I am"], ["faith", "What I believe"], ["dots", "How I think"], ["teaching", "What I teach"], ["computers", "My computers"], ["shows", "Thirteen shows"], ["films", "Twelve films"], ["find-me", "Connect with me"]];
+const menu = [["about", "Who I am"], ["faith", "What I believe"], ["dots", "How I think"], ["teaching", "What I teach"], ["computers", "My computers"], ["shows", "Thirteen shows"], ["films", "Fifteen films"], ["find-me", "Connect with me"]];
 
 /** The three machines under the first screen. Each one changes the picture above it. */
 const consoles = [
@@ -151,19 +151,25 @@ const machines = [
   </div>
 </Channel>
 
-<Channel id="about" class="world hold">
-  <div class="scene">
-    <Photo tall name="city" alt="Jeepneys driving down a busy city street in the Philippines." />
-    <Photo tall name="city" class="ground" />
-    <Photo tall name="city-night" class="lights-on" />
-  </div>
-  <div class="words">
-    <h2 id="about-title">Juan Karlo <span>de Guzman</span></h2>
-    <div class="text">
-      <p class="lead">Call me Juan Karlo. Pull up a chair.</p>
-      <p>This isn't a résumé. It's more like flipping through channels with a friend. Skip what you like. We may share a favorite.</p>
-      <ul class="facts">{facts.map((fact) => <li>{fact}</li>)}</ul>
+<Channel id="about">
+  <div class="arrival">
+    <div class="street">
+      <Photo tall name="city" class="fill avenue" alt="Jeepneys driving down a busy city street in the Philippines." />
+      <Photo tall name="city" class="fill ground" />
+      <Photo tall name="city-night" class="fill lights-on" />
+      <div class="ride far"><Photo name="jeepney-red" sizes="(min-width: 60rem) 44vw, 86vw" widths={[640, 1280]} /></div>
+      <h2 id="about-title"><span>Juan Karlo</span> <span>de Guzman</span></h2>
+      <div class="ride near"><Photo name="jeepney" sizes="(min-width: 60rem) 62vw, 130vw" widths={[640, 1280]} alt="A blue and yellow jeepney with chrome horses on its hood." /></div>
     </div>
+  </div>
+  <div class="porch">
+    <Photo name="city-night" class="fill afar" sizes="40vw" widths={[640]} />
+    <div class="seat"><Photo name="chair" sizes="(min-width: 60rem) 36vw, 70vw" widths={[640, 1145]} alt="A white plastic chair, the kind you'll find outside almost any house in the Philippines." /></div>
+    <div class="text">
+      <p class="lead">Call me Juan Karlo. <span>Pull up a chair.</span></p>
+      <p>This isn't a résumé. It's more like flipping through channels with a friend. Skip what you like. We may share a favorite.</p>
+    </div>
+    <ul class="signs">{facts.map((fact) => <li><p>{fact}</p></li>)}</ul>
   </div>
 </Channel>
 

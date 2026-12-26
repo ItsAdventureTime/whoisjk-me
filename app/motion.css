@@ -51,6 +51,7 @@
     .ground { --tip: 19deg; animation: tip-forward both var(--even); animation-timeline: --world; animation-range: entry 40% exit 60%; }
     /* The office switches its lights on and tips its floor at the same time. */
     #designated-survivor .ground { animation: tip-forward both var(--even), power-up both var(--even); animation-timeline: --world, --world; animation-range: entry 40% exit 60%, entry 45% entry 100%; }
+    .street > .ground { --tip: 9deg; animation-timeline: --street; }
     .canola > .ground { animation-timeline: --canola; }
     .tracks .ground { --tip: 13deg; }
 
@@ -93,4 +94,6 @@
 @keyframes open-window { from { clip-path: inset(22% 16% 0); } to { clip-path: inset(0); } }
 
 /* The pause button also stops the pictures. Someone who gets dizzy shouldn't have to look for a setting. */
-.still :is(.scene, .ground, .photo img), .still :is(.route, .altars, .celluloid) li, .still :is(.strengths li, .act) > .photo, .still .props figure, .still .pages p, .still .world > .words > :is(h2, h3, h4, .text) { animation: none !important; }
+.still :is(.scene, .ground, .photo img), .still :is(.ride, .seat, .seat .photo, .afar, .signs li, #about h2 span, .duststorm, .saturn, .gargantua, .icefield p, .shelf > div, .overhead, .half .photo, .square-words p, .stone, .tide .lead, #inception h3), .still :is(.route, .altars, .celluloid) li, .still :is(.strengths li, .act) > .photo, .still .props figure, .still .pages p, .still .world > .words > :is(h2, h3, h4, .text) { animation: none !important; }
+/* The three dreams sit one inside the other. Paused, they fade instead of flying at you. */
+@supports (animation-timeline: view()) { .still .dream-one { animation: none; } .still .dream-two { animation-name: fall; animation-range: contain 28% contain 33%; } .still .dream-three { animation-name: fall; animation-range: contain 64% contain 69%; } }

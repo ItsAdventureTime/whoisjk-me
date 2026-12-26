@@ -8,7 +8,7 @@ import Photo from "./Photo.astro";
 const program = groups[2].channels.slice(1);
 /** One frame for each film on the strip. */
 const frame: Record<string, string> = {
-  pirates: "altair", jobs: "next", antitrust: "uplink", blackberry: "blackberry", tschick: "canola", "stand-by-me": "stand-by-me", crater: "earthrise", goldfinch: "goldfinch", "harry-potter": "harry-potter", jack: "clockwork", "peter-pan": "galleon", angels: "angels",
+  pirates: "altair", jobs: "next", antitrust: "uplink", blackberry: "blackberry", tschick: "canola", "stand-by-me": "stand-by-me", crater: "earthrise", goldfinch: "goldfinch", interstellar: "black-hole", inception: "paris", tenet: "linnahall", "harry-potter": "harry-potter", jack: "clockwork", "peter-pan": "galleon", angels: "angels",
 };
 /** A few lines of my own, plain C, for the Antitrust screen. It says what the film's friends set out to do. */
 const source = ["#include <stdio.h>", "/* share.c: everybody gets a copy */", "", "int main(void) {", "    struct friend *f;", "", "    for (f = everyone(); f; f = f->next) {", "        upload(f, \"source.tar.gz\");", "        printf(\"sent to %s\\n\", f->name);", "    }", "", "    return open_to_all;", "}"];
@@ -37,10 +37,10 @@ const socials = [
       <div class="slate">
         <div class="sticks" aria-hidden="true"><i></i><i></i></div>
         <div class="board">
-          <h2 id="films-title">Twelve films I'd watch again tonight</h2>
+          <h2 id="films-title">Fifteen films I'd watch again tonight</h2>
           <dl>
             <div><dt>Roll</dt><dd>1</dd></div>
-            <div><dt>Scenes</dt><dd>1 to 12</dd></div>
+            <div><dt>Scenes</dt><dd>1 to 15</dd></div>
             <div><dt>Take</dt><dd>I lost count</dd></div>
           </dl>
         </div>
@@ -219,6 +219,95 @@ const socials = [
       <p>I read psychology and theology, and this story sits right between them. If you're carrying something heavy, you don't have to carry it in secret.</p>
       <More id="goldfinch" />
     </div>
+  </div>
+</Channel>
+
+<Channel id="interstellar">
+  <div class="voyage">
+    <div class="cosmos">
+      <Photo tall name="stars" quality={32} class="fill" />
+      <Photo name="black-hole" class="gargantua" sizes="(min-width: 60rem) 90vw, 170vw" widths={[1080, 1840]} alt="A black hole with a ring of glowing gas bent around it, drawn by a NASA computer." />
+      <Photo name="saturn" class="saturn" sizes="(min-width: 60rem) 90vw, 170vw" widths={[1080, 1840]} alt="Saturn and its rings, photographed by the Cassini spacecraft." />
+      <Photo tall="right" name="dust" class="fill duststorm" alt="A wall of dust rolling over a few houses in Texas in 1935." />
+      <h3 id="interstellar-title"><Logo name="interstellar" alt="Interstellar" /></h3>
+    </div>
+  </div>
+  <div class="icefield">
+    <Photo name="glacier" class="fill" alt="Svínafellsjökull, a glacier in Iceland, behind a dark lake." />
+    <p class="lead">They spend a few hours on one planet. Back on the ship, 23 years go by.</p>
+    <p>They really filmed on this glacier in Iceland. It plays the ice planet.</p>
+  </div>
+  <div class="world library hold">
+    <div class="scene">
+      <div class="tesseract" aria-hidden="true">{["left", "right", "over", "under"].map((side) => <div class={`shelf ${side}`}><div>{[0, 1, 2].map(() => <Photo name="bookshelf" sizes="60vw" widths={[960]} />)}</div></div>)}</div>
+      <p class="morse" aria-hidden="true">{["...", "-", ".-", "-.--"].map((letter) => <b>{[...letter].map((beat) => <i class={beat === "-" ? "dash" : "dit"} />)}</b>)}</p>
+    </div>
+    <div class="words">
+      <div class="text">
+        <p class="lead">A father leaves to save the world. He promises his daughter he'll come back.</p>
+        <p>Christopher Nolan directed it, and the physicist Kip Thorne kept an eye on the science. Near the black hole, time runs slow.</p>
+        <p>I read physics, so I came for the black hole. I stayed for the bookshelf. Somebody keeps sending her a message, and it only makes sense looking back. That's my kind of dots.</p>
+        <p>There's one word in Morse code between these books. Go on, work it out.</p>
+        <More id="interstellar" />
+      </div>
+    </div>
+  </div>
+</Channel>
+
+<Channel id="inception">
+  <div class="folding">
+    <div class="boulevard">
+      <Photo tall name="paris" class="fill" alt="A street in Paris with stone apartment houses and parked cars." />
+      <div class="overhead" aria-hidden="true"><Photo tall name="paris" /></div>
+      <h3 id="inception-title">Inception</h3>
+    </div>
+  </div>
+  <div class="descent">
+    <div class="dream">
+      <Photo tall name="dream-rain" class="fill level dream-one" alt="A wide city street at night in heavy rain." />
+      <Photo tall name="dream-hotel" class="fill level dream-two" alt="A dim hotel hallway with green wallpaper and a door at the end." />
+      <Photo tall name="dream-snow" class="fill level dream-three" alt="Snowy mountains behind branches heavy with snow." />
+      <ol class="depths">
+        <li><b>One dream down</b><span>A city in the rain. You get a week.</span></li>
+        <li><b>Two dreams down</b><span>A hotel. You get six months.</span></li>
+        <li><b>Three dreams down</b><span>A fortress in the snow. You get ten years.</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="tabletop">
+    <div class="totem"><Photo name="top" sizes="(min-width: 60rem) 34vw, 62vw" widths={[480, 728]} alt="A small metal spinning top." /></div>
+    <div class="text">
+      <p class="lead">The job is to plant one idea, and leave before he notices.</p>
+      <p>Dom Cobb steals secrets out of people's dreams. This time he has to leave something behind, three dreams down, and each dream runs longer than the one above it.</p>
+      <p>That's teaching, if you ask me. I can't put an idea in anyone's head. I can set the scene, ask the right question, and let the answer be theirs.</p>
+      <p class="lead">Did the top fall? You tell me.</p>
+      <More id="inception" />
+    </div>
+  </div>
+</Channel>
+
+<Channel id="tenet">
+  <div class="inversion">
+    <div class="pivot">
+      <div class="half forward"><Photo tall name="linnahall" alt="Two rows of lamp posts leading up to Linnahall, a concrete concert hall in Tallinn." /></div>
+      <div class="half backward" aria-hidden="true"><Photo tall name="linnahall" /></div>
+      <h3 id="tenet-title"><Logo name="tenet" alt="Tenet" /><Logo name="tenet" alt="" /></h3>
+    </div>
+  </div>
+  <div class="palindrome">
+    <div class="square-words" aria-hidden="true">{["SATOR", "AREPO", "TENET", "OPERA", "ROTAS"].map((word) => <p>{[...word].map((letter) => <span>{letter}</span>)}</p>)}</div>
+    <div class="text">
+      <p class="lead">Some things here move backward. So does the title.</p>
+      <p>John David Washington plays a spy with no name. The film calls him the Protagonist. Somebody in the future has started a war with the past, and some of the bullets fly back into the gun.</p>
+      <p>I teach English, so a word game gets me every time. These five are an old Latin square. They read the same across, down, and backward, and all five are hiding in the film.</p>
+      <More id="tenet" />
+    </div>
+    <Photo name="sator" class="stone" sizes="(min-width: 60rem) 24vw, 60vw" widths={[480, 960]} alt="The same five words carved into an old stone in Oppède, France." />
+  </div>
+  <div class="tide">
+    <Photo name="turbines" class="fill ahead" alt="A row of wind turbines standing in the sea off Denmark." />
+    <Photo name="turbines" class="fill astern" />
+    <p class="lead">Find all five. Then watch it again.</p>
   </div>
 </Channel>
 

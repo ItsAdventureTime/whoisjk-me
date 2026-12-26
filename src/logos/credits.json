@@ -104,5 +104,19 @@
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Jack_logo.png",
     "edits": "resized"
+  },
+  "interstellar": {
+    "title": "Interstellar film logo",
+    "by": "Paramount Pictures / Warner Bros. Pictures",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Interstellar_film_logo.png",
+    "edits": "enlarged, edges sharpened"
+  },
+  "tenet": {
+    "title": "Tenet logo",
+    "by": "Warner Bros. Pictures, vector version by Logovectorizer",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Tenet_logo.svg",
+    "edits": "recolored white"
   }
 }

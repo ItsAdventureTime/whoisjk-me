@@ -2,10 +2,10 @@
 import type { ImageMetadata } from "astro";
 import { getImage } from "astro:assets";
 
-const files = import.meta.glob<{ default: ImageMetadata }>("../photos/*.jpg", { eager: true });
+const files = import.meta.glob<{ default: ImageMetadata }>("../photos/*.{jpg,webp}", { eager: true });
 
 interface Props {
-  /** File name in src/photos, without the extension. Its credit lives in src/photos/credits.json. */
+  /** File name in src/photos, without the extension. A WebP there is a cutout with nothing behind it. Its credit lives in src/photos/credits.json. */
   name: string;
   /** Leave empty when the text beside the photo already says what it shows. */
   alt?: string;
@@ -18,7 +18,7 @@ interface Props {
   quality?: number;
 }
 const { name, alt = "", class: className, sizes = "100vw", widths = [640, 1080, 1600, 2400], tall = false, quality = 46 } = Astro.props;
-const file = files[`../photos/${name}.jpg`]?.default;
+const file = (files[`../photos/${name}.jpg`] ?? files[`../photos/${name}.webp`])?.default;
 if (!file) throw new Error(`Unknown photo: ${name}`);
 // Reading a size from the import itself makes Astro publish the untouched original too, 70 MB of files nobody downloads.
 const size: ImageMetadata = (file as ImageMetadata & { clone?: ImageMetadata }).clone ?? file;

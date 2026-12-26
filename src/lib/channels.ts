@@ -44,7 +44,7 @@ export const groups: { label: string; channels: Channel[] }[] = [
   {
     label: "Films",
     channels: [
-      { id: "films", name: "All twelve films", short: "Twelve films" },
+      { id: "films", name: "All fifteen films", short: "Fifteen films" },
       { id: "pirates", name: "Pirates of Silicon Valley", short: "Pirates", years: "1999" },
       { id: "jobs", name: "The Steve Jobs films", short: "Jobs films", years: "2013, 2015" },
       { id: "antitrust", name: "Antitrust", years: "2001" },
@@ -53,6 +53,9 @@ export const groups: { label: string; channels: Channel[] }[] = [
       { id: "stand-by-me", name: "Stand by Me", years: "1986" },
       { id: "crater", name: "Crater", years: "2023" },
       { id: "goldfinch", name: "The Goldfinch", years: "2019" },
+      { id: "interstellar", name: "Interstellar", years: "2014" },
+      { id: "inception", name: "Inception", years: "2010" },
+      { id: "tenet", name: "Tenet", years: "2020" },
       { id: "harry-potter", name: "Harry Potter", years: "2001 to 2011" },
       { id: "jack", name: "Jack", years: "1996" },
       { id: "peter-pan", name: "Peter Pan", years: "2003" },

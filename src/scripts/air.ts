@@ -16,6 +16,9 @@ const motes: Air = { color: "255 224 168", count: 70, size: 5, drift: [5, -7], s
 const chalk: Air = { color: "240 244 240", count: 60, size: 4, drift: [3, 9], sway: 10, glint: 0.5 };
 const pollen: Air = { color: "255 246 176", count: 60, size: 6, drift: [22, -4], sway: 18, glint: 0.6 };
 const scenes: [string, Air][] = [
+  [".street", { color: "255 214 150", count: 60, size: 5, drift: [26, -5], sway: 12, glint: 0.6 }],
+  // Street lights a long way off, out of focus.
+  [".porch", { color: "255 190 104", count: 34, size: 26, drift: [4, -5], sway: 30, glint: 0.7 }],
   [".grace > .scene", motes],
   ["#faith-childhood > .scene", { ...motes, color: "255 190 96", drift: [2, -16] }],
   [".keynote > .scene", { ...motes, color: "170 196 255", count: 50 }],
@@ -28,6 +31,10 @@ const scenes: [string, Air][] = [
   [".campfire", { color: "255 138 40", count: 70, size: 5, drift: [8, -74], sway: 22, glint: 0.9 }],
   ["#crater > .scene", { color: "214 226 238", count: 50, size: 3, drift: [-7, 2], sway: 4, glint: 0.3 }],
   [".painting", motes],
+  [".cosmos", { color: "232 208 164", count: 120, size: 4, drift: [-34, 5], sway: 12, glint: 0.4 }],
+  [".library > .scene", motes],
+  // Rain in the first dream, snow in the last: both only fall.
+  [".dream", { color: "214 228 236", count: 130, size: 4, drift: [-14, 120], sway: 8, glint: 0.3 }],
   ["#jack > .scene", pollen],
   [".sky", { color: "255 226 138", count: 90, size: 6, drift: [10, 20], sway: 20, glint: 1 }],
 ];

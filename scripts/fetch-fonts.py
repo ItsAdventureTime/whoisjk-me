@@ -48,6 +48,7 @@ FACES = {
     "montserrat": ("Montserrat:wght@500", "Crater CRATER"),
     "rock-salt": ("Rock Salt", "The Goldfinch THE GOLDFINCH"),
     "marcellus": ("Marcellus SC", "Peter Pan 2022 to 2023 Reformed, and a Calvinist"),
+    "archivo": ("Archivo Black", "Inception INCEPTION"),
     "cormorant": ("Cormorant SC:wght@600", "Angels & Demons"),
 }
 

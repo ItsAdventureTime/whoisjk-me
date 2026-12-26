@@ -10,6 +10,7 @@
 @font-face { font-family: "Young"; font-weight: 400; font-display: swap; src: url("./fonts/young.woff2") format("woff2"); }
 @font-face { font-family: "Petit"; font-weight: 400; font-display: swap; src: url("./fonts/petit.woff2") format("woff2"); }
 @font-face { font-family: "Franklin"; font-weight: 900; font-display: swap; src: url("./fonts/franklin.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 400; font-display: swap; src: url("./fonts/archivo.woff2") format("woff2"); }
 @font-face { font-family: "Rokkitt"; font-weight: 700 800; font-display: swap; src: url("./fonts/rokkitt.woff2") format("woff2"); }
 @font-face { font-family: "Schoolbell"; font-weight: 400; font-display: swap; src: url("./fonts/schoolbell.woff2") format("woff2"); }
 @font-face { font-family: "Overpass"; font-weight: 700; font-display: swap; src: url("./fonts/overpass.woff2") format("woff2"); }
@@ -206,7 +207,7 @@ html:not(.measured) .channel:not(#top) { content-visibility: auto; contain-intri
 
 /* One switch stops every loop. */
 /* Only the loops: a paused scroll animation would leave its picture half drawn. */
-.still :is(.ticker ul, .led), .channel:not(.on) :is(.ticker ul, .led, .pages p) { animation-play-state: paused; }
+.still :is(.ticker ul, .led), .channel:not(.on) :is(.ticker ul, .led, .pages p, .ride img, .totem img) { animation-play-state: paused; }
 
 /* 01 Nine games on three machines */
 #top { grid-template-rows: auto auto 1fr; background: var(--screen); }

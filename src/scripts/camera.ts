@@ -1,7 +1,7 @@
 /** The camera: it leans with the mouse, turns a print toward it, and lets each title rise when you get there. */
-const sets = ".scene, .canola, .ridge, .painting, .easel, .title-card, .landing, .sky, .mentor, .daybreak, .cutting-room";
+const sets = ".scene, .canola, .ridge, .painting, .easel, .title-card, .landing, .sky, .mentor, .daybreak, .cutting-room, .street, .cosmos, .icefield, .boulevard, .dream, .tide";
 /** Things that stand in front of the picture, so they move the other way. */
-const props = ".earth-up, .dial, .wires, .source, .slate, .oasis, .town-sign, .drive, .truck, .burger";
+const props = ".earth-up, .dial, .wires, .source, .slate, .oasis, .town-sign, .drive, .truck, .burger, .seat, .totem";
 const prints = ".route li, .strengths li, .parts li, .supplies li, .celluloid a";
 
 const paused = () => document.documentElement.classList.contains("still");

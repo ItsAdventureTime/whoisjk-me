@@ -1,15 +1,48 @@
-/* 02 Hello: the city by day, and the same streets when the lights come on */
-#about { --focus: #ffd9a0; --ground: #100d16; }
-#about h2 { font: 800 clamp(3.75rem, 15.5vw, 5.5rem)/0.82 var(--text); letter-spacing: -0.04em; }
-#about h2 span { display: block; margin-top: 0.24em; font-size: 0.34em; font-weight: 300; letter-spacing: -0.02em; line-height: 1; }
-#about .text { padding-top: 1.75rem; }
-#about .lead { color: #ffd9a0; }
-.facts li { padding: 0.7rem 0; border-top: 1px solid #6a5a78; line-height: 1.35; }
+/* 02 Hello: a street you drive up while the day turns to night, then a plastic chair on the porch and six painted signboards */
+#about { --focus: #ffd9a0; background: #100d16; }
+.arrival { position: relative; }
+.street { position: relative; height: 100vh; height: 100svh; overflow: clip; background: #100d16; }
+.street::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(transparent 30%, rgb(16 13 22 / 0.6) 58%, rgb(16 13 22 / 0.94) 88%); }
+.street > .fill img { transform-origin: 50% 42%; }
+.street > .lights-on { opacity: 0; }
+#about h2 { position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); bottom: 15svh; font: 800 clamp(3.75rem, 15.5vw, 5.5rem)/0.86 var(--text); letter-spacing: -0.04em; text-shadow: 0 0.02em 0.2em rgb(16 13 22 / 0.6); }
+#about h2 span { display: block; width: fit-content; }
+#about h2 span + span { margin-top: 0.2em; font-size: 0.5em; font-weight: 300; letter-spacing: -0.02em; line-height: 1; }
+/* Two jeepneys: a red one crosses the street behind the name, then a blue one passes in front of it. They only drive, so without motion they stay home. */
+.ride { position: absolute; display: none; left: 0; }
+.ride .photo { overflow: visible; }
+.ride.near { z-index: 4; bottom: 3svh; width: min(128vw, 118svh); }
+.ride.far { z-index: 2; bottom: 27svh; width: min(88vw, 62svh); }
+.ride.far .photo { transform: scaleX(-1); }
+.porch { position: relative; display: grid; gap: 2.5rem; padding: 6svh var(--gutter) 9rem; overflow: clip; background: linear-gradient(#100d16, #21172a 45%, #35221f); }
+.porch > .afar { opacity: 0.6; mask: linear-gradient(transparent, #000 22%, transparent 94%); }
+.afar img { filter: blur(9px) brightness(0.55) saturate(1.2); }
+.seat { position: relative; justify-self: center; width: min(62vw, 21rem); }
+.seat::before { content: ""; position: absolute; left: -22%; right: -22%; bottom: -5%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 200 130 / 0.42), transparent); }
+.seat .photo { overflow: visible; mask: linear-gradient(#000 94%, transparent); }
+.porch > .text { position: relative; }
+#about .lead { font-size: clamp(2.25rem, 10vw, 3.25rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+#about .lead span { display: block; color: #ffd9a0; }
+/* The boards jeepneys carry in the window, painted by hand, each in its own colors. */
+.signs { position: relative; display: grid; gap: 1.5rem; }
+.signs li { --in: -70vw; --tilt: -2.5deg; }
+.signs li:nth-child(even) { --in: 70vw; --tilt: 2deg; justify-self: end; }
+.signs p { --paint: #ffd23f; --ink: #1b1408; width: fit-content; max-width: 17ch; padding: 0.7em 0.85em; border-radius: 4px; background: var(--paint); box-shadow: inset 0 0 0 3px var(--paint), inset 0 0 0 5px var(--ink); color: var(--ink); font-size: clamp(1.5rem, 6.6vw, 2rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; rotate: var(--tilt); }
+.signs li:nth-child(2) p { --paint: #c3201c; --ink: #fff; } .signs li:nth-child(3) p { --paint: #f6f1e4; --ink: #14328f; }
+.signs li:nth-child(4) p { --paint: #1a45ad; --ink: #fff; } .signs li:nth-child(5) p { --paint: #0b6b3a; --ink: #fff3b8; } .signs li:nth-child(6) p { --paint: #f28a1c; --ink: #1b1408; }
 @media (min-width: 60rem) {
-  #about .words { --scrim: linear-gradient(0deg, var(--g96), var(--g84) 30%, transparent 78%), linear-gradient(270deg, var(--g84), var(--g60) 34%, transparent 58%); align-items: end; }
-  #about h2 { grid-area: 1 / 1 / 3 / 8; align-self: end; font-size: clamp(5rem, 10vw, 13rem); }
-  #about .text { grid-area: 1 / 8 / 3 / 13; align-self: end; padding: 0 0 3.5rem; }
-  .facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; font-size: max(1.1875rem, 0.92em); }
+  .street::before { background: linear-gradient(transparent 26%, rgb(16 13 22 / 0.5) 60%, rgb(16 13 22 / 0.94) 96%); }
+  #about h2 { bottom: 9svh; font-size: clamp(6rem, min(14.5vw, 30svh), 20rem); line-height: 0.8; }
+  #about h2 span + span { font-size: 0.42em; }
+  .ride.near { bottom: -4svh; width: min(66vw, 120svh); }
+  .ride.far { bottom: 24svh; width: min(46vw, 78svh); }
+  .porch { grid-template-columns: 5fr 7fr; gap: 0 6vw; padding-block: 0 16svh; }
+  .seat { position: sticky; top: 17svh; align-self: start; grid-area: 1 / 1 / 3 / 2; width: min(34vw, 50svh); margin-top: 17svh; }
+  .porch > .text { grid-column: 2; align-content: center; min-height: 88svh; gap: 2rem; }
+  #about .lead { font-size: clamp(3.5rem, 6.6vw, 9rem); line-height: 0.92; }
+  .porch > .text p:last-child { max-width: 34ch; font-size: 1.25em; }
+  .signs { grid-column: 2; gap: clamp(1.5rem, 5svh, 3.5rem); }
+  .signs p { font-size: clamp(1.75rem, min(3vw, 5.6svh), 3.75rem); }
 }
 
 /* 03 Faith: a father and a son, a letter, a gift, five lines, a road with four stops and three questions, a synod, five letters, and Bach.
@@ -401,8 +434,23 @@
   .pages p:nth-child(5) { --page: 4; } .pages p:nth-child(6) { --page: 5; } .pages p:nth-child(7) { --page: 6; }
 
   @supports (animation-timeline: view()) {
-    .lights-on { animation: appear both var(--even); animation-timeline: --world; animation-range: contain 5% contain 70%; }
-    .facts li { animation: slide-up both var(--out); animation-timeline: view(); animation-range: entry 0% entry 140%; }
+    .arrival { height: 280svh; view-timeline: --street; }
+    .street { position: sticky; top: 0; }
+    .street > .fill:not(.lights-on) img { animation: drive-up both var(--even); animation-timeline: --street; animation-range: entry 0% exit 100%; }
+    .street > .lights-on { animation: appear both var(--even); animation-timeline: --street; animation-range: contain 50% contain 72%; }
+    .street > .lights-on img { animation: roll-by both var(--even); animation-timeline: --street; animation-range: contain 46% exit 100%; }
+    #about h2 span { --shift: -5vw; animation: slip both var(--even); animation-timeline: --street; }
+    #about h2 span + span { --shift: 12vw; --end: 0vw; }
+    .ride { display: block; transform: translateX(-140%); }
+    .ride.near { animation: drive-through both var(--even); animation-timeline: --street; animation-range: contain 24% contain 68%; }
+    .ride.far { animation: cross-street both var(--even); animation-timeline: --street; animation-range: entry 70% contain 38%; }
+    .porch { view-timeline: --porch; }
+    .porch > .afar { animation: float-by both var(--even); animation-timeline: --porch; --by: 7svh; }
+    .afar img { animation: lean both var(--even); animation-timeline: --porch; }
+    .seat { animation: drag-in both var(--even); animation-timeline: --porch; animation-range: entry 10% entry 105%; transform-origin: 40% 100%; }
+    .seat .photo { --by: 2.5rem; animation: float-by both var(--even); animation-timeline: --porch; }
+    #about .lead span { animation: slide-over both var(--out); animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    .signs li { animation: hang-up both var(--even); animation-timeline: view(); }
     /* Every picture on this page keeps travelling a little for as long as it's on screen, so nothing ever looks frozen. */
     :is(.leaf, .stop, .question, .desk-side, .lesson, .reader) .scene img { animation: travel both var(--even); animation-timeline: --world; }
     .grace .scene .photo { animation: come-home both var(--even); animation-timeline: --world; animation-range: entry 10% entry 100%; }
@@ -454,7 +502,18 @@
     .scribble path:nth-of-type(2) { animation-range: entry 90% contain 90%; }
     #find-me .scene img { animation: settle both var(--even); animation-timeline: --world; animation-range: entry 0% entry 100%; }
   }
+  .ride img { animation: idle 0.42s var(--even) infinite; }
 }
+@keyframes drive-up { from { transform: scale(1.02); } to { transform: scale(1.75); } }
+@keyframes idle { 0%, 100% { transform: none; } 40% { transform: translateY(0.35%) rotate(0.12deg); } 70% { transform: translateY(-0.2%) rotate(-0.08deg); } }
+@keyframes slip { from { transform: translateX(var(--shift)); } to { transform: translateX(var(--end, calc(var(--shift) * -1))); } }
+@keyframes drive-through { from { transform: translateX(-110%) scale(0.78); } to { transform: translateX(118vw) scale(1.12); } }
+@keyframes cross-street { from { transform: translateX(104vw); } to { transform: translateX(-105%); } }
+@keyframes roll-by { from { transform: scale(1.36) translateX(9%); } to { transform: scale(1.14) translateX(-5%); } }
+/* Somebody pulls the chair across the floor: it tips, scrapes, and lands on all four legs. */
+@keyframes drag-in { 0% { transform: translateX(-90vw) rotate(-20deg); } 62% { transform: translateX(3vw) rotate(9deg); } 80% { transform: translateX(-1vw) rotate(-4deg); } 92% { transform: rotate(1.5deg); } 100% { transform: none; } }
+@keyframes slide-over { from { transform: translateX(28vw); } to { transform: none; } }
+@keyframes hang-up { 0% { transform: translateX(var(--in)) rotate(calc(var(--tilt) * 5)); } 34% { transform: translateX(0) rotate(0deg); } 100% { transform: translateX(calc(var(--in) * -0.09)) translateY(-1.5rem) rotate(calc(var(--tilt) * -1)); } }
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 @keyframes settle { from { transform: scale(1.25); } to { transform: scale(1.02); } }
 @keyframes slide-up { from { opacity: 0; transform: translateY(2rem); } }

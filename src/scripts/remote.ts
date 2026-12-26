@@ -91,9 +91,15 @@ export function setUpRemote() {
   };
 
   const watcher = new IntersectionObserver((entries) => {
-    for (const entry of entries) if (entry.isIntersecting) show(sections.indexOf(entry.target as HTMLElement));
+    for (const entry of entries) {
+      // The closing credits belong to the last channel, also when the End key skips past it.
+      const at = sections.indexOf(entry.target as HTMLElement);
+      if (entry.isIntersecting) show(at < 0 ? sections.length - 1 : at);
+    }
   }, { rootMargin: "-50% 0px -50% 0px" });
   sections.forEach((section) => watcher.observe(section));
+  const credits = document.querySelector("footer");
+  if (credits) watcher.observe(credits);
 
   down.addEventListener("click", () => tune(current - 1));
   up.addEventListener("click", () => tune(current + 1));

@@ -64,7 +64,7 @@ test("builds the personal site as a complete static document", async () => {
   assert.match(html, /Skip to content/);
 
   // Every channel exists once, in order, with a heading, and the guide lists it.
-  assert.equal(channels.length, 35);
+  assert.equal(channels.length, 38);
   assert.deepEqual([...html.matchAll(/<section id="([^"]+)"/g)].map(([, id]) => id), Array.from(channels, ({ id }) => id));
   const guide = html.slice(html.indexOf("<dialog"));
   for (const { id } of channels) {
@@ -100,10 +100,17 @@ test("builds the personal site as a complete static document", async () => {
   assert.ok(years.every((id, index) => index === 0 || html.indexOf(`id="${id}"`) > html.indexOf(`id="${years[index - 1]}"`)));
 
   // Privacy and voice.
-  assert.doesNotMatch(html, /private-words-removed/i);
+  // The words themselves are private too, so they sit in an ignored file on Juan Karlo's machine, one per line.
+  const secret = (await read("../private-words.txt").catch(() => "")).split("\n").map((word) => word.trim().toLowerCase()).filter(Boolean);
+  const written = html.replace(/<[^>]+>/g, " ").toLowerCase();
+  assert.ok(!secret.some((word) => written.includes(word)), "the page has a word from private-words.txt");
   assert.doesNotMatch(html, /\b[\w.%+-]+@[\w.-]+\.[A-Z]{2,}\b/i);
   assert.doesNotMatch(html, /mailto:|iamjk/i);
   assert.doesNotMatch(html, /[\u2013\u2014]/, "public copy uses no en or em dashes");
+
+  // The code license is the plain MIT text, so GitHub can recognize it, and the rest is spelled out beside it.
+  assert.match(await read("../LICENSE"), /^MIT License\n\nCopyright \(c\) 2026 Juan Karlo de Guzman\n/);
+  assert.ok((await read("../LICENSE-CONTENT.md")).includes("All rights reserved"));
 
   // Every photo and logo on the page has a credit, and the notice points there.
   const credits = await read("../dist/client/credits/index.html");

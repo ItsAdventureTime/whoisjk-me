@@ -1165,5 +1165,131 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Mike_Judge_(5976222495).jpg",
     "edits": "resized"
+  },
+  "jeepney": {
+    "title": "Isuzu Jeep by Francisco Motors",
+    "by": "Captainmorlypogi1959",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Isuzu_Jeep_by_Francisco_Motors.jpg",
+    "edits": "cut out, resized, signs and license plate blurred"
+  },
+  "jeepney-red": {
+    "title": "Red Jeepney",
+    "by": "Elmer B. Domingo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_Jeepney.jpg",
+    "edits": "cut out, resized, signs and license plate blurred"
+  },
+  "chair": {
+    "title": "White Monobloc chair",
+    "by": "Seniju",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:White_Monobloc_chair.jpg",
+    "edits": "cut out, resized"
+  },
+  "dust": {
+    "title": "Dust storm approaching Stratford, Texas, 1935",
+    "by": "George Everett Marsh Jr., NOAA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Dust_Storm_Texas_1935.jpg",
+    "edits": "cropped, darkened, toned, resized"
+  },
+  "saturn": {
+    "title": "Cassini's 'Last Dance': a final portrait at Saturn",
+    "by": "NASA / JPL-Caltech / SSI / Ian Regan",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Cassini%27s_%27Last_Dance%27_A_final_portrait_at_Saturn.png",
+    "edits": "cut out, resized"
+  },
+  "black-hole": {
+    "title": "Black hole's accretion disk",
+    "by": "NASA's Goddard Space Flight Center / Jeremy Schnittman, cmglee",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_hole%27s_accretion_disk_blank.jpg",
+    "edits": "cut out, resized"
+  },
+  "glacier": {
+    "title": "Svínafellsjökull",
+    "by": "David Elliott",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sv%C3%ADnafellsj%C3%B6kull_(26915561094).jpg",
+    "edits": "cropped, resized"
+  },
+  "bookshelf": {
+    "title": "Books",
+    "by": "Matti Blume",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Books_(20260730-P1270745).jpg",
+    "edits": "cropped, darkened, toned, resized"
+  },
+  "paris": {
+    "title": "Rue Bouchut, Paris",
+    "by": "Mathieu Marquer",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rue_Bouchut,_Paris_2010-07-24_n1.jpg",
+    "edits": "resized, license plates and a phone number blurred"
+  },
+  "dream-rain": {
+    "title": "A city street in the rain",
+    "by": "mirrors are more fun",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:54525452215_-_Flickr_-_mirrors_are_more_fun.jpg",
+    "edits": "resized"
+  },
+  "dream-hotel": {
+    "title": "Hotel Hallway",
+    "by": "Schezar",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hotel_Hallway_8263.jpg",
+    "edits": "resized"
+  },
+  "dream-snow": {
+    "title": "Snow in the mountains",
+    "by": "Thank you for visiting my page",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Snow_in_the_mountains_(24566281137).jpg",
+    "edits": "resized"
+  },
+  "top": {
+    "title": "Humanium spinning top by Foreverspin",
+    "by": "Cloud atlas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Humanium_spinning_top_by_Foreverspin.jpg",
+    "edits": "cut out, resized"
+  },
+  "linnahall": {
+    "title": "Linnahall",
+    "by": "Jonas Bengtsson",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Linnahall.jpg",
+    "edits": "resized"
+  },
+  "sator": {
+    "title": "Sator Square at Oppède",
+    "by": "M Disdero",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sator_Square_at_Opp%C3%A8de.jpg",
+    "edits": "resized"
+  },
+  "turbines": {
+    "title": "Middelgrunden wind farm",
+    "by": "Kim Hansen, edited by Richard Bartz and Kim Hansen",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Middelgrunden_wind_farm_2009-07-01_edit_filtered.jpg",
+    "edits": "resized"
   }
 }
