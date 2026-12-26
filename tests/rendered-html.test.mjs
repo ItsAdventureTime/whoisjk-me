@@ -5,6 +5,7 @@ import { runInNewContext } from "node:vm";
 import { stripTypeScriptTypes } from "node:module";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
+const privateWords = async () => (await read("../private-words.txt").catch(() => "")).split("\n").map((word) => word.trim().toLowerCase()).filter(Boolean);
 const plain = async (path) => stripTypeScriptTypes(await read(path)).replace(/^export /gm, "");
 const evaluate = async (path, names) => runInNewContext(`${await plain(path)}\n({ ${names} });`);
 
@@ -101,7 +102,7 @@ test("builds the personal site as a complete static document", async () => {
 
   // Privacy and voice.
   // The words themselves are private too, so they sit in an ignored file on Juan Karlo's machine, one per line.
-  const secret = (await read("../private-words.txt").catch(() => "")).split("\n").map((word) => word.trim().toLowerCase()).filter(Boolean);
+  const secret = await privateWords();
   const written = html.replace(/<[^>]+>/g, " ").toLowerCase();
   assert.ok(!secret.some((word) => written.includes(word)), "the page has a word from private-words.txt");
   assert.doesNotMatch(html, /\b[\w.%+-]+@[\w.-]+\.[A-Z]{2,}\b/i);
@@ -186,4 +187,18 @@ test("security headers and motion rules stay in step", async () => {
   assert.ok(built.match(/animation-timeline:/g).length > 20);
   assert.doesNotMatch(built, /url\("?data:/);
   assert.doesNotMatch(built, /animation:[^;}]* (?:view\(|--)/);
+});
+
+test("no file in this public repository has a private word", async () => {
+  const secret = await privateWords();
+  const files = (await readdir(new URL("../", import.meta.url), { withFileTypes: true })).filter((entry) => entry.isFile()).map(({ name }) => name);
+  for (const folder of ["app", "docs", "public", "scripts", "src", "tests", ".impeccable"]) {
+    for (const name of await readdir(new URL(`../${folder}/`, import.meta.url), { recursive: true })) files.push(`${folder}/${name}`);
+  }
+  for (const file of files) {
+    // The logo credits quote the titles of files on Wikimedia Commons, and those may hold any year.
+    if (file === "private-words.txt" || file === "src/logos/credits.json" || !/\.(md|astro|ts|mjs|css|json|jsonc|html|txt|xml|py|yaml)$/.test(file) || file.includes("lock")) continue;
+    const text = (await read(`../${file}`)).toLowerCase();
+    assert.ok(!secret.some((word) => text.includes(word)), `${file} has a word from private-words.txt`);
+  }
 });

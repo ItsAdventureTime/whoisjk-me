@@ -22,7 +22,7 @@ FRONTIER and IMPLEMENTER are roles, not specific models or products.
 - Completion state: `NONE`
 - Human validation required: `NO`
 - Last verified branch: `main`
-- Last verified HEAD: `307a0616d15b55d3cda5454eb3d0258dffb1c508`
+- Last verified HEAD: `1033496aaced5429fc61c689ab2d235b83b9a772`
 
 > HUMAN:
 >
@@ -260,11 +260,11 @@ Format:
 `T-###` - short title - `DONE` - final commit/hash if available
 
 - `T-001` - Migrate site domain, Cloudflare Worker, Git remote, and Turnstile to whoisjk.me - `SUPERSEDED` by `T-002`
-- `T-002` - Configure Cloudflare Workers Builds via GitHub integration - `DONE` - `231034f`
-- `T-003` - Migrate contact delivery to Cloudflare Email Service and externalize Turnstile keys to Cloudflare Workers dashboard - `DONE` - `307a061`
+- `T-002` - Configure Cloudflare Workers Builds via GitHub integration - `DONE` - `723e4e3`
+- `T-003` - Migrate contact delivery to Cloudflare Email Service and externalize Turnstile keys to Cloudflare Workers dashboard - `DONE` - `1033496`
 
 Detailed history belongs in Git rather than this document. The full `T-003`
-contract is in `307a061`.
+contract is in `1033496`.
 
 ---
 
