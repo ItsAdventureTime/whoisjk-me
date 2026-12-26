@@ -87,7 +87,7 @@ or the GitHub check run, then verify `https://whoisjk.me/`: the games screen,
 the remote, the guide, the photographs, and the five social links. Open
 `https://whoisjk.me/credits/` too.
 
-The build converts 117 photographs to AVIF and WebP. Without a cache that takes
+The build converts 147 photographs to AVIF and WebP. Without a cache that takes
 a few minutes, and Workers Builds stops a build after 20 minutes. With a warm
 cache it takes seconds.
 

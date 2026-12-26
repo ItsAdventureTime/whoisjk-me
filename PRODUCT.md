@@ -48,14 +48,14 @@ A personal website, closer to an autobiography than to a profile. It is not a fa
 - Every section has its own layout and design, on phones and on desktops. Every favorite show and film has its own section that reflects that title.
 - Copy gives the context first and then connects it to Juan Karlo. Most visitors scan, so each channel opens with one line that holds the point, and short paragraphs follow.
 - The first screen welcomes people and shows the full name, Juan Karlo de Guzman, in letters anyone can read.
-- The faith section tells his path as a timeline in years, and each stop has its own place, light, and lettering: Roman Catholic childhood, born again in 2016, into theology around 2020, Reformed and Calvinist by 2022 to 2023. It opens on Scripture and the five solas. The years around 2020 center on predestination, double predestination, and free will. It ends with the Synod of Dort, the five points of TULIP, and Soli Deo gloria. The lettering has to feel holy, never eerie.
+- The faith section tells his path as a timeline in years, and each stop has its own place, light, and lettering: Roman Catholic childhood, born again in 2016, into theology around 2020, Reformed and Calvinist by 2022 to 2023. Every part goes both ways: what God says to Juan Karlo, and what he says back. It opens on his life verse, Psalm 27:10. The years around 2020 center on predestination, double predestination, and free will. It ends with the Synod of Dort, the five points of TULIP, and Soli Deo gloria. The lettering has to feel holy, never eerie.
 - The dots section takes after a Steve Jobs keynote and then runs as past, present, and future.
 - Juan Karlo grew up in a city. Pictures about him show city life, not beaches, mountains, or countryside. A place to read may look out over nature.
 - The closing credits name what is borrowed and who owns it.
 
 ## Evidence on Hand
 
-- Faith: raised Catholic; evangelical born-again Christian in 2016; deeper into theology around 2020; Reformed and Calvinist by 2022 to 2023.
+- Faith: raised Catholic; a member of the Knights of the Altar, who kept a mental checklist to earn favors from God; evangelical born-again Christian in 2016, brokenhearted, with the song "Oceans" by Hillsong UNITED; deeper into theology around 2020 through books, YouTube, and Christians who mentored him; Reformed and Calvinist by 2022 to 2023. His life verse is Psalm 27:10.
 - Teaching: English online since 2019, practical and conversational, with attention to pronunciation, clear writing, and confidence.
 - Early computing: Windows 95, the Registry, batch files, hardware, then PHP, HTML, and MySQL.
 - Technology: Apple from 2013; Nothing Phone (3) and CMF Buds Pro 2 from May 2026; Mac mini today; CachyOS and Fedora Kinoite with KDE next; Podman and Termius.

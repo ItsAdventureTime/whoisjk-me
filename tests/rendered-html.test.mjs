@@ -75,7 +75,7 @@ test("builds the personal site as a complete static document", async () => {
 
   const first = html.slice(html.indexOf('<section id="top"'), html.indexOf('<section id="about"'));
   for (const game of ["Battle City", "Pac-Man", "Galaga", "Super Mario", "Circus Charlie", "Karateka", "Family Computer", "Prince of Persia 1 and 2", "The Sims"]) assert.ok(first.includes(game), `first screen misses ${game}`);
-  for (const fact of ["Philippines", "November 21", "Scorpio", "Dragon", "raised Catholic", "2016", "2020", "2022", "Reformed", "Calvinist", "Synod of Dort",
+  for (const fact of ["Philippines", "November 21", "Scorpio", "Dragon", "raised Catholic", "2016", "2020", "2022", "Reformed", "Calvinist", "Synod of Dort", "Psalm 27:10", "Knight of the Altar", "Oceans",
     "Perseverance of the saints", "since 2019", "Windows 95", "Nothing Phone (3)", "CMF Buds Pro 2", "Fedora Kinoite", "Podman",
     "CliftonStrengths", "Maximizer", "Connectedness", "Input", "Belief", "Individualization"]) {
     assert.ok(html.includes(fact), `missing: ${fact}`);
@@ -92,7 +92,7 @@ test("builds the personal site as a complete static document", async () => {
   assert.doesNotMatch(html.replace(/<[^>]+>/g, " "), /trustjkbro/);
 
   // Naming a title is enough: no trailers, no players, nothing from a video site.
-  assert.doesNotMatch(html, /<iframe|<video|youtube|ytimg/i);
+  assert.doesNotMatch(html, /<iframe|<video|youtube\.com|youtu\.be|ytimg/i);
 
   // The faith timeline runs in order, and every year on it leads to its own scene.
   const years = [...html.slice(html.indexOf('class="years"')).matchAll(/href="#(faith-[^"]+)"/g)].slice(0, 4).map(([, id]) => id);

@@ -6,10 +6,12 @@ import More from "./More.astro";
 import Photo from "./Photo.astro";
 
 const listings = groups[1].channels.slice(1);
-/** What the big TV shows while a title in the list has the attention. */
+/** What the big TV shows while a title in the list has the attention: a set, a cast, or a place that belongs to the show. */
 const preview: Record<string, string> = {
-  "airbender": "air", "designated-survivor": "oval", "house-of-cards": "capitol", "newsroom": "control", "wonder-years": "wagon", "pete-and-pete": "front-yard", "all-that": "curtain", "touch": "touch-city",
+  "stranger-things": "tv-stranger", "airbender": "tv-airbender", "designated-survivor": "oval", "house-of-cards": "tv-cards", "newsroom": "control", "silicon-valley": "tv-valley", "wonder-years": "wagon", "pete-and-pete": "tv-petes", "all-that": "tv-all-that", "beavis": "tv-beavis", "touch": "touch-city",
 };
+/** These three have no logo file, so their mark on the screen is set in type. */
+const typed = ["touch", "newsroom", "all-that"];
 const ticker = ["Juan Karlo takes his notes with a 0.4 mm pen", "Only child asks for five quiet minutes", "Local man compares two phones, again", "Forecast: a good night to stay in and read"];
 /** The tiles of the Touch title: one letter, one corner of the world. */
 const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silicon-valley"], ["H", "morning-show"]];
@@ -19,7 +21,7 @@ const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silic
     <div class="telly"><div class="telly-set">
       <Photo name="telly" class="cabinet" sizes="(min-width: 60rem) 60vw, 100vw" alt="An old television set." />
       <ul class="tube" aria-hidden="true">
-        {listings.map(({ id }, index) => <li class:list={[index === 0 && "live"]} data-screen={id}><Photo name={preview[id] ?? id} sizes="(min-width: 60rem) 45vw, 80vw" widths={[640, 1080]} /></li>)}
+        {listings.map(({ id, name }, index) => <li class:list={[index === 0 && "live"]} data-screen={id}><Photo name={preview[id] ?? id} sizes="(min-width: 60rem) 45vw, 80vw" widths={[640, 1080]} />{typed.includes(id) ? <b class="bug">{name}</b> : <Logo name={id} alt="" class="bug" />}</li>)}
       </ul>
     </div></div>
     <div class="guide-list">

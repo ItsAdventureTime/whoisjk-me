@@ -140,12 +140,12 @@ Colors listed are the main ground. "Scroll" means the motion follows scroll posi
 | --- | --- | --- | --- | --- | --- |
 | 01 | Nine games | `#05060f` | Jersey, white and gold | Pixel canvas on one of three machines, three machine buttons with a photograph each, the full name, the A button, a cartridge menu | Loop: the games play at once and answer the A button. The Family Computer tank lights up the WELCOME sign |
 | 02 | Hello | `#100d16` | Atkinson 800 | A Philippine city street, the name across the bottom left, facts on the right | Scroll: day turns to night and the lights come on |
-| 03 | Faith | `#14100b` | Cinzel for titles, Garamond for text, Hebrew for one line, Petit, Franklin, Plex | Scripture in Hebrew, Greek, and English, five solas as stained glass, a timeline, four stops, three doctrines, the Synod of Dort, TULIP on a strip, a Bach manuscript | Scroll: Hebrew writes from the right, the windows light up, one line runs through the years, five tulips pass by sideways, the staff is ruled |
-| 04 | Connecting dots | `#000000` | Hanken 600 | A keynote, a strip with past, present, and future, then a building as a pencil drawing and as a photograph | Scroll: one line runs through every dot, then the drawing becomes the building |
-| 05 | Teaching | `#12241d` | Andika | A blackboard lesson, one very large word, then a mentor beside a learner | Scroll: the word is sounded out in three parts |
+| 03 | Faith | `#14100b` | Cinzel for titles, Garamond for text, Hebrew for one line, Petit, Franklin, Plex | The father embracing his son in Rembrandt's painting, a page of Greek, a wrapped gift, five solas, a timeline, four stops, three hard questions, the Synod of Dort, TULIP on a strip, a Bach manuscript | Scroll: the light comes up, a checklist ticks itself off, one line runs through the years, pictures change inside a stop, five panels pass by sideways, the staff is ruled |
+| 04 | Connecting dots | `#000000` | Hanken 600 | A keynote, a strip with past, present, and future, the Acropolis in ruins and in a painting of its best days, then four Greek cities from Acts | Scroll: one line runs through every dot, then the ruins become the city |
+| 05 | Teaching | `#12241d` | Andika | A blackboard lesson, one very large word, then an empty classroom with five snapshots: chalk, notebooks, whiteboard, test, class record | Scroll: the word is sounded out in three parts, and the snapshots drop into place |
 | 06 | Computers | `#e9e7e2` | Plex 600 | Inside a PC, then seven parts laid out on a workbench, then three columns: then, now, next | Scroll: each part drops onto the bench |
-| 07 | Small things | `#f4f1ea` | Shantell 700 | Five tall strengths in the four CliftonStrengths colors, a left hand writing, a drawn Kindle Oasis over a view | Scroll: the strengths rise and the Kindle turns its page |
-| 08 | All thirteen shows | `#171009` | Franklin 900 | A photograph of an old TV beside the list of shows | The set tunes to the show a visitor points at. On a phone it follows the scroll |
+| 07 | Small things | `#f4f1ea` | Young Serif | Five tall strengths in the four CliftonStrengths colors, two photographs of a hand with a pen, a drawn Kindle Oasis among books and readers | Scroll: the strengths rise, the pen scribbles, and the Kindle turns its page |
+| 08 | All thirteen shows | `#171009` | Franklin 900 | A photograph of an old TV beside the list of shows. The glass shows a set, the cast, or a place from the show, with its title in the corner | The set tunes to the show a visitor points at. On a phone it follows the scroll |
 | 09 | Stranger Things | `#05070c` | Logo, whole, with a red glow | Foggy woods with colored Christmas lights | Scroll: the lights blink in turn, and the woods flip upside down |
 | 10 | Dark | `#050605` | Logo | One cave photo, mirrored down the middle | Scroll: the halves fold together |
 | 11 | Avatar | `#f0e6cf` | Logo | Water, earth, fire, and air side by side above a strip of parchment | Scroll: the four strips slide in from above and below |
@@ -159,7 +159,7 @@ Colors listed are the main ground. "Scroll" means the motion follows scroll posi
 | 19 | Pete & Pete | `#2f6b2a` | Logo | A house with a front lawn, an ice cream truck, one big note and one little | Scroll: the truck rolls by and the little note drops in |
 | 20 | All That | `#2a0204` | Luckiest, red on a yellow oval | A red stage curtain, a burger from the sketch, two stickers | Scroll: the logo bursts in and the burger bounces up |
 | 21 | Beavis and Butt-Head | `#120c1f` | Logo | The episode card with an invented title, then a couch beside the story | Scroll: the card snaps in the way the show's own does |
-| 22 | All twelve films | `#0a0304` | Rokkitt 800 | The program on a cinema screen that fills the window, behind two rows of red seats | Scroll: the projection widens and the seats rise |
+| 22 | All twelve films | `#0a0304` | Rokkitt 800 | A film camera behind a clapperboard with the title on it, then a strip of film with one frame for each title | Scroll: the clapper closes and the strip runs past |
 | 23 | Pirates of Silicon Valley | `#04140a` | Orbitron 800, white and slanted | A Macintosh against a Windows PC, then an Apple II and an Altair, half a window each | Scroll: the title races in and the two machines close on each other |
 | 24 | The Steve Jobs films | `#ffffff` | Logos and Hanken 600 | Macintosh, NeXT, and iMac, one per screen | Scroll: each machine makes its own entrance |
 | 25 | Antitrust | `#04101f` | Michroma, white and orange | A satellite dish, a page of C, network cables, Linux, and an upload bar | Scroll: the title types itself, the code runs, and the bar fills |
@@ -255,7 +255,7 @@ On a desktop `.words` is a grid of twelve columns with a gutter of `clamp(3rem, 
 
 On a phone the title starts at `--drop`, low enough that the picture is seen first. The words then scroll up over the picture on their own shade. Three channels turn that around: 22, 29, and 33 start with the title and end on the picture or the rest of the story.
 
-`.hold` makes a channel 170svh tall on desktops and keeps the words still while the picture changes. Channels 02, 09, 13, 14, 25, and 32 use it, and so do scenes on 07, 28, and 31. It switches off in windows less than 38rem high.
+`.hold` makes a channel 170svh tall on desktops and keeps the words still while the picture changes. Channels 02, 09, 13, 14, 25, and 32 use it, and so do scenes on 03, 07, 28, and 31. Inside a held scene, `.frames` stacks two or three photographs that fade into each other. It switches off in windows less than 38rem high.
 
 `.reel` pins a window and moves a row of full-width panels past it while the visitor scrolls down. Set the number of panels in `--panels`. TULIP has five, and the timeline on 04 has three. With reduced motion, or without scroll timelines, the panels stack.
 
@@ -267,9 +267,11 @@ The remote is fixed at the bottom right and covers whatever is behind it, so tex
 
 ### The faith timeline
 
-Channel 03 is the longest channel and gets the most care. It opens on Scripture, because that is where the message comes from: Genesis 1:1 in Hebrew over the Aleppo Codex, a line of Ephesians 2:8 in Greek over a papyrus from about the year 200, and the same verses in the ESV. The five solas follow as five windows of colored glass. The road has four years on one line, and each year links to its stop: a golden altar for the Catholic childhood, a worship service with stage lights and raised hands for 2016, old books for the years around 2020, and the stone Calvin in Geneva for 2022 to 2023.
+Channel 03 is the longest channel and gets the most care. It tells how God found Juan Karlo, and it never turns into a lesson about terms. Each part has a verse, which is God speaking to him, and a `.reply` under it, which is Juan Karlo answering in one line of gold. Keep that pair on every part, and explain a term only through what it did to him.
 
-After the 2020 stop come three short scenes about predestination, double predestination, and free will. Then the Synod of Dort, TULIP on a sideways strip with one tulip photograph per letter, and "Soli Deo gloria" over a page in Bach's own hand.
+It opens on Rembrandt's prodigal son with his life verse, Psalm 27:10, and its last words in Hebrew. Ephesians 2:8 follows in Greek over a papyrus from about the year 200, then a wrapped gift. The five solas have one photograph each. The road has four years on one line, and each year links to its stop: a dark church, candles, and a checklist for the Catholic childhood; the sea and a worship service for 2016; books, a laptop, and friends with open Bibles for the years around 2020; the stone Calvin in Geneva for 2022 to 2023.
+
+After the 2020 stop come three scenes about predestination, double predestination, and free will. Their pictures come from creation: newborn stars, the Earth, a newborn's hand, the moon, a river seen from a boat and then from above. Then the Synod of Dort, TULIP on a sideways strip with one photograph per letter, and "Soli Deo gloria" over a page in Bach's own hand. The T is Rubens and Brueghel's garden of Eden, cropped at the waist.
 
 A Bible verse sits under the claim it supports, in the ESV, in quotation marks, with a link to the passage. Read the passage before you quote it. The verse has to say in its own context what the page says beside it. The years and the order come from PRODUCT.md. Do not add an event or a reason that Juan Karlo has not named.
 
@@ -281,11 +283,11 @@ A Bible verse sits under the claim it supports, in the ESV, in quotation marks, 
 4. Look for an openly licensed logo and add it to `src/logos/` with its credit. Without one, follow the Real Lettering Rule, and check that no neighbor uses the same face. Add its row to `FACES` in `scripts/fetch-fonts.py` and its `@font-face` rule to `app/globals.css`.
 5. Write the CSS in the stylesheet for its group. Set `--ground`, move the shade with `--scrim` if the subject is not on the right, and set `--focus` when phosphor would be hard to see.
 6. Lay out the finished picture first and add motion afterward. Add any loop to the `.still` selector in `app/globals.css`.
-7. When the count of shows or films changes, update the copy that names the number and the grids that assume it. `.program` on 22 splits into three columns. A new show also needs a photograph for the TV on 08, which is the channel's own photograph unless `preview` in `Shows.astro` names another. The last section of the guide is placed with a fixed negative margin.
+7. When the count of shows or films changes, update the copy that names the number and the grids that assume it. A new show also needs a photograph for the TV on 08, which is the channel's own photograph unless `preview` in `Shows.astro` names another. The last section of the guide is placed with a fixed negative margin.
 
 ## Elevation & Depth
 
-There are no drop shadows. The set is flat and separated by a 2px line. Depth inside a channel comes from the photographs and from light. The screen on 22 glows into the room, the phone light on 26 glows red, and one lamp finds the painting on 30. Those glows are `box-shadow` or a mask, and none of them lifts a card off the page.
+There are no drop shadows. The set is flat and separated by a 2px line. Depth inside a channel comes from the photographs and from light. The phone light on 26 glows red, and one lamp finds the painting on 30. Those glows are `box-shadow` or a mask, and none of them lifts a card off the page.
 
 The remote sits above the channels at `z-index: 10`. The guide is a modal `dialog` over a backdrop of `rgb(5 6 15 / 0.7)`.
 
@@ -299,7 +301,7 @@ Channels take their corners from the object they show. The town sign on 27 has t
 
 `Photo.astro` prints every photograph as AVIF in up to four widths, 640 to 2400 pixels, and one WebP file for browsers without AVIF. The AVIF quality is 46. Pass a lower `quality` for stars, leaves, or engraved lines, which weigh the most and hide compression well: the engraving on 03, the motherboard on 06, and the city lights on 13 are at 34, and the star field on 33 is at 32. The source files are 1920 to 2560 pixels wide. Set `sizes` to the width the photo takes up, or the browser fetches a file that is too small and the picture looks soft. Count the zoom in: a photo that a motion scales by 1.2 needs a file 1.2 times as wide. A wide photo that fills a phone screen takes the `tall` prop. Phones then get the middle of it, cropped three by four, so the picture stays sharp. When the subject sits off center, use `tall="left"` or `tall="right"`, and move `object-position` in the 40rem block of the stylesheet.
 
-**The Real Photograph Rule.** Every channel after the first uses real photographs of real places and things. The picture is taken from the world of the title: a cave for Dark, a trestle for Stand by Me. It is never a still, a poster, or character art.
+**The Real Photograph Rule.** Every channel after the first uses real photographs of real places and things. The picture is taken from the world of the title: a cave for Dark, a trestle for Stand by Me. Channels 03 and 04 also use old paintings, because no camera was there. It is never a still, a poster, or character art.
 
 **The Say What It Is Rule.** The photograph has to match the words beside it. A Windows 95 paragraph needs a machine that runs Windows 95, and the picture for a show has to come from that show's world: Christmas lights for Stranger Things, an ice cream truck for Pete & Pete, a control room for The Newsroom. The pictures about Juan Karlo show a city, because he grew up in one. Look at the official poster and opening titles before choosing. Alt text names the real place or object, not the fictional one.
 
@@ -338,7 +340,7 @@ Channel 01 only. The A button is a 64px red circle with a 4px `#7c1210` border. 
 
 ### Listings and program
 
-Channel 08 is one television. Its glass is a list of photographs that sits over the screen of a photographed set, and `src/scripts/lounge.ts` shows the one that belongs to the title under the pointer, the focus, or the middle of a phone screen. The titles are plain links, so the list works without the script. Channel 22 is a cream cinema screen from edge to edge, and its rows turn red on hover. The seats below it are a photograph with a soft mask, `app/seats-mask.webp`, traced along their tops, so they stand in front of the screen. Replace the photograph and the mask together. Both are plain links to channels, and they look different on purpose.
+Channel 08 is one television. Its glass is a list of photographs that sits over the screen of a photographed set, and `src/scripts/lounge.ts` shows the one that belongs to the title under the pointer, the focus, or the middle of a phone screen. The titles are plain links, so the list works without the script. Channel 22 opens on a clapperboard drawn in CSS, and its list is a strip of film. `frame` in `Films.astro` names the photograph for each title. Both listings are plain links to channels, and they look different on purpose.
 
 ### Network buttons
 

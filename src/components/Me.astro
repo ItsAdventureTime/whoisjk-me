@@ -21,64 +21,64 @@ const facts = [
   "Always asking how it works",
 ];
 
-/** One good news in three languages, each on the page it comes from. */
-const tongues = [
-  { photo: "scripture-hebrew", alt: "The Aleppo Codex, a Hebrew Bible written by hand in the tenth century, lying open behind glass.",
-    lang: "he", line: "יְשׁוּעָתָה לַיהוָה", says: "Salvation belongs to the LORD!", at: "Jonah 2:9", note: "In Hebrew, it's a prayer. Jonah says it from inside the fish." },
-  { photo: "scripture-greek", alt: "A brown sheet of papyrus covered in Greek handwriting, from about the year 200.",
-    lang: "grc", line: "τῇ γὰρ χάριτί ἐστε σεσῳσμένοι διὰ πίστεως", says: "For by grace you have been saved through faith.", at: "Ephesians 2:8", note: "In Greek, it's a letter. Paul wrote it to the church in Ephesus. This papyrus copy of his letters is from about the year 200." },
-  { photo: "scripture-open", alt: "An open Bible in soft light.",
-    lang: "en", line: "it is the gift of God, not a result of works", says: "", at: "Ephesians 2:8-9", note: "In English, I can read it on my phone. This is the ESV, and so are all the verses below." },
-];
-
+/** Five lines to hold on to, each with its own picture. */
 const solas = [
-  ["Sola Scriptura", "Scripture alone", "The Bible gets the last word.", "All Scripture is breathed out by God", "2 Timothy 3:16"],
-  ["Sola gratia", "Grace alone", "Nobody earns it.", "it is no longer on the basis of works", "Romans 11:6"],
-  ["Sola fide", "Faith alone", "We come with empty hands and receive.", "The righteous shall live by faith.", "Romans 1:17"],
-  ["Solus Christus", "Christ alone", "There's no other way to the Father.", "I am the way, and the truth, and the life.", "John 14:6"],
-  ["Soli Deo gloria", "Glory to God alone", "He did the saving, so he gets the credit.", "To him be glory forever.", "Romans 11:36"],
+  ["sola-scripture", "Sola Scriptura", "Scripture alone", "My opinions change. The Bible gets the last word, even over me.", "All Scripture is breathed out by God", "2 Timothy 3:16"],
+  ["sola-grace", "Sola gratia", "Grace alone", "God didn't wait for me to fix myself first.", "it is no longer on the basis of works", "Romans 11:6"],
+  ["sola-faith", "Sola fide", "Faith alone", "My hands are empty. That's how I hold on to him.", "The righteous shall live by faith.", "Romans 1:17"],
+  ["sola-christ", "Solus Christus", "Christ alone", "I don't need a backup plan. Jesus is enough.", "I am the way, and the truth, and the life.", "John 14:6"],
+  ["sola-glory", "Soli Deo gloria", "Glory to God alone", "If something good comes out of me, he gets the credit.", "To him be glory forever.", "Romans 11:36"],
 ];
 
-/** The faith timeline. Each year opens onto its own place, light, and lettering. */
+/** What I thought God and I had agreed on. The last box stayed empty. */
+const checklist = ["Serve at Mass", "Say my prayers", "Be good", "Get my wish"];
+
+/** The faith timeline. Each year has its own place, light, and lettering. The verse is God's side, the reply is mine. */
 const path = [
-  { id: "faith-childhood", when: "Childhood", short: "Raised Roman Catholic", photo: "faith-catholic",
-    alt: "People sitting in the dark pews of a Catholic church in the Philippines, with a golden altar glowing behind them.",
+  { id: "faith-childhood", when: "Childhood", short: "Raised Roman Catholic",
+    photos: [["faith-catholic", "People sitting in the dark pews of a Catholic church in the Philippines, with a golden altar glowing behind them."], ["candles", "Small candles burning in the dark of a church."]],
     title: "Raised Roman Catholic",
-    lines: ["I was raised Catholic, like most people in the Philippines. A lot of us know a room like this by heart.", "One thing never changed after that: one God, who is Father, Son, and Holy Spirit."] },
-  { id: "faith-2016", when: "2016", short: "Evangelical and born again", photo: "worship",
-    alt: "A worship band on stage under colored lights, with hands raised in the crowd.",
+    lines: ["I was a Knight of the Altar. I served God at Mass, and I kept a list in my head while I did it. Enough good deeds, and he'd owe me. Then I could ask for anything and get it."],
+    after: ["One thing from those years never changed: one God, who is Father, Son, and Holy Spirit."],
+    verse: ["I desire steadfast love and not sacrifice", "Hosea 6:6"], reply: "I brought you a list. You wanted me." },
+  { id: "faith-2016", when: "2016", short: "Evangelical and born again",
+    photos: [["sea", "Dark waves far out at sea."], ["worship", "Hillsong on stage under bright lights, with hands raised in the crowd."]],
     title: "Born again",
-    lines: ["Loud songs, bright lights, hands in the air. I became an evangelical born-again Christian.", "Born again means a new life, and God is the one who gives it."],
-    verse: ["unless one is born again he cannot see the kingdom of God", "John 3:3"] },
-  { id: "faith-2020", when: "Around 2020", short: "Into Reformed theology", photo: "faith-books",
-    alt: "Shelves of very old books bound in pale leather.",
+    lines: ["I was brokenhearted, and I kept going back to one song: \"Oceans\" by Hillsong UNITED. It's a prayer for the kind of trust that steps out of the boat when Jesus calls.", "It comes from the night Peter walked on the water. I knew the next part better, where he starts to sink. That was me, and that's when I became a born-again Christian."],
+    verse: ["Jesus immediately reached out his hand and took hold of him", "Matthew 14:31"], reply: "You reached for me first." },
+  { id: "faith-2020", when: "Around 2020", short: "Into Reformed theology",
+    photos: [["study-books", "A desk piled with open books."], ["study-screen", "A laptop glowing on a desk at night."], ["study-friends", "Friends around a table with their Bibles open."]],
     title: "Into the hard chapters",
-    lines: ["I went deeper into Reformed theology, and three questions wouldn't leave me alone.", "Did God choose me? What about the people he didn't choose? And is my will really free?"] },
-  { id: "faith-2022", when: "2022 to 2023", short: "Reformed and Calvinist", photo: "faith-geneva",
-    alt: "Stone figures of William Farel and John Calvin on the Reformation Wall in Geneva, in dappled sunlight.",
+    lines: ["I read theology books. I watched a lot of teaching on YouTube. And I had people: Christians more mature than me, who mentored me.", "Then three questions wouldn't leave me alone. Did God choose me? What about the people he didn't choose? And is my will really free?"],
+    verse: ["Iron sharpens iron, and one man sharpens another.", "Proverbs 27:17"], reply: "Thank you for every one of them." },
+  { id: "faith-2022", when: "2022 to 2023", short: "Reformed and Calvinist",
+    photos: [["faith-geneva", "Stone figures of William Farel and John Calvin on the Reformation Wall in Geneva, in dappled sunlight."]],
     title: "Reformed, and a Calvinist",
-    lines: ["So who does the saving? God does, from the first step to the last one.", "That's what John Calvin taught in Geneva, and he's still there in stone, holding a book."],
-    verse: ["not on human will or exertion, but on God, who has mercy", "Romans 9:16"] },
+    lines: ["The boy with the list finally put it down. God saves me from the first step to the last one, and I don't add a thing.", "John Calvin taught that in Geneva. He's still there in stone, holding a book. You'd find me about the same way, with a Kindle."],
+    verse: ["not on human will or exertion, but on God, who has mercy", "Romans 9:16"], reply: "It was you the whole way." },
 ];
 
-const doctrine = [
-  { photo: "potter", alt: "Two hands shaping a wet clay pot on a wheel.", title: "Predestination",
-    lines: ["Before there was a world, God chose a people to save. He didn't look ahead to find the ones who'd deserve it. There weren't any."],
-    verse: ["he chose us in him before the foundation of the world", "Ephesians 1:4"] },
-  { photo: "vessels", alt: "A potter at work among rows of finished clay pots.", title: "Double predestination",
-    lines: ["And the others? God passes over them. He leaves them to the sin they chose, and he judges it fairly. He never makes anyone sin.", "So the two sides aren't twins. One gets mercy and the other gets justice. Nobody gets injustice."],
-    verse: ["he has mercy on whomever he wills", "Romans 9:18"] },
-  { photo: "chains", alt: "A broken iron chain against the sky.", title: "Free will",
-    lines: ["My choices are real, and I answer for them. But left to myself I'd never pick God, because I wouldn't want him.", "Grace doesn't drag me in against my will. It changes what I want, and then I come running."],
-    verse: ["No one can come to me unless the Father who sent me draws him.", "John 6:44"] },
+const questions = [
+  { id: "predestination", title: "Predestination",
+    photos: [["before", "Newborn stars and clouds of gas, seen by the James Webb Space Telescope."], ["creation", "The whole Earth in sunlight, seen from space."], ["life", "A newborn's hand wrapped around a grown-up's finger."]],
+    lines: ["The word means chosen beforehand. Before the first star, before there was a me to like or dislike, God had already set his love on me.", "I can't take credit for a choice that's older than the world."],
+    verse: ["he chose us in him before the foundation of the world", "Ephesians 1:4"], reply: "You knew me before there was a sky." },
+  { id: "double", title: "Double predestination",
+    photos: [["moon", "The full moon against a black sky."]],
+    lines: ["This is the hard one. Before the world began, God chose the people he'd save. He also chose to pass over the others and leave them condemned for their sin. The word for that is reprobation.", "It broke my pride. I wasn't wiser or kinder than anyone he left. The moon makes no light of its own, and neither do I."],
+    verse: ["he has mercy on whomever he wills, and he hardens whomever he wills", "Romans 9:18"], reply: "Why me? I still don't know. Thank you." },
+  { id: "free-will", title: "Free will",
+    photos: [["river-boat", "A river seen from the front of a small boat, with the next bend ahead."], ["river-above", "The same kind of river from high above, with every bend in view."]],
+    lines: ["I make choices all day, and I answer for them. But is my will free? In my opinion, maybe not.", "God knows the past, the present, and the future. He doesn't wait to see what I'll do and then adjust. From the boat I see the next bend. He sees the whole river."],
+    verse: ["declaring the end from the beginning", "Isaiah 46:10"], reply: "You already know tomorrow. Walk me there." },
 ];
 
 const tulip = [
-  { photo: "tulip-t", name: "Total depravity", line: "Sin reaches every part of us. We're not a little sick. We can't get up by ourselves.", verse: ["you were dead in the trespasses and sins", "Ephesians 2:1"] },
-  { photo: "tulip-u", name: "Unconditional election", line: "God chooses his people out of mercy. Nothing in us made him do it.", verse: ["I will have mercy on whom I have mercy", "Romans 9:15"] },
-  { photo: "tulip-l", name: "Limited atonement", line: "Christ didn't die to make saving us possible. He died for his own, and it worked.", verse: ["The good shepherd lays down his life for the sheep.", "John 10:11"] },
-  { photo: "tulip-i", name: "Irresistible grace", line: "God gives a new heart, and the new heart opens.", verse: ["I will give you a new heart", "Ezekiel 36:26"] },
-  { photo: "tulip-p", name: "Perseverance of the saints", line: "Winter comes. The people God saves, he keeps.", verse: ["no one will snatch them out of my hand", "John 10:28"] },
+  { photo: "eden", name: "Total depravity", line: "Adam and Eve took the fruit, and the Bible never says it was an apple. I'd like to think I'd have said no. I'd have asked how it works. Sin got into all of me: what I think, what I want, what I do.", verse: ["you were dead in the trespasses and sins", "Ephesians 2:1"], reply: "I can't fix me. You can." },
+  { photo: "adopted", name: "Unconditional election", line: "God didn't read my résumé. He adopted me, and nothing in me made him do it.", verse: ["he predestined us for adoption to himself as sons", "Ephesians 1:5"], reply: "You took me in." },
+  { photo: "shepherd", name: "Limited atonement", line: "Jesus didn't die for a maybe. He died for his own sheep, and it worked. I'm one of them.", verse: ["The good shepherd lays down his life for the sheep.", "John 10:11"], reply: "You paid for me by name." },
+  { photo: "stone-flower", name: "Irresistible grace", line: "Nobody dragged me in. God gave me a new heart, and then I wanted to come.", verse: ["I will give you a new heart", "Ezekiel 36:26"], reply: "You called, and I ran." },
+  { photo: "lighthouse", name: "Perseverance of the saints", line: "I drift. I get tired, I doubt, I go quiet. He doesn't let go.", verse: ["no one will snatch them out of my hand", "John 10:28"], reply: "Hold on to me when I forget to hold on to you." },
 ];
 
 const eras = [
@@ -87,13 +87,27 @@ const eras = [
   { when: "Future", photo: "dots-next", line: "The next dots are out there. I can't see them yet, and I'm fine with that. God can.", dots: ["?", "?", "?"] },
 ];
 
-const strengths = [
-  { name: "Maximizer", domain: "Influencing", photo: "str-maximizer", line: "It's already good. How do we make it great?" },
-  { name: "Connectedness", domain: "Relationship Building", photo: "str-connectedness", line: "I notice what ties people and ideas together." },
-  { name: "Input", domain: "Strategic Thinking", photo: "str-input", line: "I collect books, notes, and tools. One day I'll need them." },
-  { name: "Belief", domain: "Executing", photo: "str-belief", line: "When things get messy, I check what I believe first." },
-  { name: "Individualization", domain: "Relationship Building", photo: "str-individualization", line: "I look for what makes each person different." },
+/** Where Paul went in Greece, in the order Acts tells it. */
+const route = [
+  ["philippi", "Philippi", "Acts 16. A jailer asks how to be saved."],
+  ["thessalonica", "Thessalonica", "Acts 17. Three Sabbaths, then a mob."],
+  ["athens", "Athens", "Acts 17. Paul speaks at the Areopagus."],
+  ["corinth", "Corinth", "Acts 18. He stays a year and six months."],
 ];
+
+/** What's lying around in a classroom. */
+const supplies = [["chalk", "Chalk"], ["notebook", "Notebooks"], ["whiteboard", "The whiteboard"], ["exam", "The test"], ["record", "The class record"]];
+
+const strengths = [
+  { name: "Maximizer", domain: "Influencing", photo: "str-maximizer", means: "Take something good and make it excellent.", line: "I can't leave a good sentence at good. Ask my students." },
+  { name: "Connectedness", domain: "Relationship Building", photo: "str-connectedness", means: "Everything is linked, and it's linked for a reason.", line: "I see threads between people, ideas, and films. I think God is holding the other end." },
+  { name: "Input", domain: "Strategic Thinking", photo: "str-input", means: "Collect it now. It'll be useful one day.", line: "Mine are books, words, notes, and phone specs nobody asked for." },
+  { name: "Belief", domain: "Executing", photo: "str-belief", means: "A few values that don't move.", line: "When things get messy, I check what I believe first. Then I decide." },
+  { name: "Individualization", domain: "Relationship Building", photo: "str-individualization", means: "Nobody is a type.", line: "No two jeepneys are painted alike, and no two students are either. I look for the paint." },
+];
+
+/** What everybody draws to try a pen in a shop: a row of loops. */
+const scribble = (y: number) => "M20 " + y + Array.from({ length: 26 }, () => "c46 -6 60 -70 34 -72s-34 78 6 72").join("");
 
 const parts = [
   ["part-board", "Motherboard", "Everything plugs in here."],
@@ -154,26 +168,49 @@ const machines = [
 
 <Channel id="faith">
   <div class="scripture">
-    {tongues.map(({ photo, alt, lang, line, says, at, note }, index) => (
-      <div class:list={["world leaf", `leaf-${lang}`]}>
-        <div class="scene"><Photo tall name={photo} alt={alt} /></div>
-        <div class="words">
-          {index === 0 && <h2 id="faith-title">Grace, from beginning to end</h2>}
-          <div class="text">
-            {index === 0 && <p class="lead">God saves sinners by grace alone, through faith alone, in Christ alone.</p>}
-            <p class="tongue" lang={lang} dir={lang === "he" ? "rtl" : undefined}>{line}</p>
-            {says ? <Verse at={at}>{says}</Verse> : <p class="verse"><a href="https://www.esv.org/Ephesians+2:8-9/">{at}</a></p>}
-            <p>{note}</p>
-          </div>
+    <div class="world leaf grace">
+      <div class="scene"><Photo tall="left" name="grace" alt="Rembrandt's painting of the prodigal son: a ragged young man on his knees, held by his old father." /></div>
+      <div class="words">
+        <h2 id="faith-title">Grace, from beginning to end</h2>
+        <div class="text">
+          <p class="lead">I didn't find God. He found me, and he took me in.</p>
+          <p>My life verse is Psalm 27:10. In Hebrew, it ends like this:</p>
+          <p class="tongue" lang="he" dir="rtl">וַיהוָה יַאַסְפֵנִי</p>
+          <Verse at="Psalm 27:10">the LORD will take me in</Verse>
+          <p>Rembrandt painted a son who comes home with nothing, and a father who holds him anyway. I know that son.</p>
+          <p>From here on it goes both ways. Each verse is God talking to me. The line under it is me talking back.</p>
         </div>
       </div>
-    ))}
+    </div>
+    <div class="world leaf letter">
+      <div class="scene"><Photo tall name="scripture-greek" alt="A brown sheet of papyrus covered in Greek handwriting, from about the year 200." /></div>
+      <div class="words">
+        <div class="text">
+          <p class="tongue" lang="grc">τῇ γὰρ χάριτί ἐστε σεσῳσμένοι διὰ πίστεως</p>
+          <Verse at="Ephesians 2:8">For by grace you have been saved through faith.</Verse>
+          <p>Paul wrote that to a church in Ephesus. This papyrus copy of his letters is from about the year 200. I read it in English, and it still means me.</p>
+          <p class="reply">Thank you for having it written down.</p>
+        </div>
+      </div>
+    </div>
+    <div class="world leaf gift">
+      <div class="scene"><Photo tall name="gift" alt="A book tied up as a gift, with a gold and white cord." /></div>
+      <div class="words">
+        <div class="text">
+          <p class="tongue">it is the gift of God, not a result of works</p>
+          <p class="verse"><a href="https://www.esv.org/Ephesians+2:8-9/">Ephesians 2:8-9</a></p>
+          <p>I can't work my way to God. I can't do this on my own at all.</p>
+          <p>That's the thing about a gift: nobody earns it. Someone else pays, someone else brings it to you, and all that's left is to take it. So I took it.</p>
+          <p class="reply">My hands are open.</p>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="solas">
-    <h3>Five short lines hold it together</h3>
+    <h3>If I forget everything else, leave me these five.</h3>
     <ol>
-      {solas.map(([latin, english, line, verse, at]) => (
-        <li><p class="sola" lang="la">{latin}</p><div><h4>{english}</h4><p>{line}</p><Verse at={at}>{verse}</Verse></div></li>
+      {solas.map(([photo, latin, english, line, verse, at]) => (
+        <li><Photo tall={photo === "sola-grace" ? "right" : true} name={photo} /><p class="sola" lang="la">{latin}</p><div class="text"><h4>{english}</h4><p>{line}</p><Verse at={at}>{verse}</Verse></div></li>
       ))}
     </ol>
   </div>
@@ -184,49 +221,58 @@ const machines = [
     </ol>
   </div>
   <div class="walk-of-faith">
-    {path.map(({ id, when, photo, alt, title, lines, verse }) => (
+    {path.map(({ id, when, photos, title, lines, after, verse, reply }) => (
       <>
-        <article id={id} class="world stop">
-          <div class="scene"><Photo tall name={photo} alt={alt} /></div>
+        <article id={id} class="world hold stop">
+          <div class="scene frames">{photos.map(([name, alt]) => <Photo tall name={name} alt={alt} />)}</div>
           <div class="words">
             <p class="when">{when}</p>
             <h3>{title}</h3>
-            <div class="text">{lines.map((text) => <p>{text}</p>)}{verse && <Verse at={verse[1]}>{verse[0]}</Verse>}</div>
+            <div class="text">
+              {lines.map((text) => <p>{text}</p>)}
+              {id === "faith-childhood" && (
+                <ul class="checklist" aria-label="My list, with the last box still empty">
+                  {checklist.map((item) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="18" height="18" rx="2" /><path pathLength="1" d="M6 13l5 5L23 2" /></svg>{item}</li>)}
+                </ul>
+              )}
+              {after?.map((text) => <p>{text}</p>)}
+              <Verse at={verse[1]}>{verse[0]}</Verse>
+              <p class="reply">{reply}</p>
+            </div>
           </div>
         </article>
-        {id === "faith-2020" && (
-          <div class="doctrine">
-            {doctrine.map((part) => (
-              <article>
-                <Photo name={part.photo} sizes="(min-width: 60rem) 50vw, 100vw" alt={part.alt} />
-                <div class="text">
-                  <h4>{part.title}</h4>
-                  {part.lines.map((text) => <p>{text}</p>)}
-                  <Verse at={part.verse[1]}>{part.verse[0]}</Verse>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
+        {id === "faith-2020" && questions.map((question) => (
+          <article class={`world hold question ${question.id}`}>
+            <div class="scene frames">{question.photos.map(([name, alt]) => <Photo tall name={name} alt={alt} />)}</div>
+            <div class="words">
+              <h4>{question.title}</h4>
+              <div class="text">
+                {question.lines.map((text) => <p>{text}</p>)}
+                <Verse at={question.verse[1]}>{question.verse[0]}</Verse>
+                <p class="reply">{question.reply}</p>
+              </div>
+            </div>
+          </article>
+        ))}
       </>
     ))}
   </div>
   <div class="dort">
     <Photo name="faith-dort" quality={34} sizes="(min-width: 60rem) 50vw, 100vw" alt="An engraving from the time of the Synod of Dort: rows of churchmen facing each other in a high wooden hall." />
     <div class="text">
-      <h3>Five answers, 1618 to 1619</h3>
-      <p>Reformed churches met in the Dutch city of Dordrecht to settle one argument: how God saves people.</p>
-      <p>The Synod of Dort answered in five parts. About three centuries later, English speakers turned the answer into a flower.</p>
+      <h3>My questions were four hundred years old.</h3>
+      <p>The argument in my head had already happened. In 1618 and 1619, Reformed churches met in the Dutch city of Dordrecht to settle how God saves people.</p>
+      <p>The Synod of Dort gave five answers. Much later, English speakers turned them into a flower: TULIP. I read all five, and I found myself in every one.</p>
     </div>
   </div>
   <div class="reel bloom">
     <div class="reel-view">
       <ol class="reel-track">
-        {tulip.map(({ photo, name, line, verse }) => (
+        {tulip.map(({ photo, name, line, verse, reply }) => (
           <li>
             <Photo tall name={photo} />
             <b aria-hidden="true">{name[0]}</b>
-            <div class="text"><h3>{name}</h3><p>{line}</p><Verse at={verse[1]} link={false}>{verse[0]}</Verse></div>
+            <div class="text"><h3>{name}</h3><p>{line}</p><Verse at={verse[1]} link={false}>{verse[0]}</Verse><p class="reply">{reply}</p></div>
           </li>
         ))}
       </ol>
@@ -240,10 +286,15 @@ const machines = [
     <div class="words">
       <p class="gloria" lang="la">Soli Deo gloria</p>
       <div class="text">
-        <p class="lead">Bach ended his church music with three letters: S. D. G.</p>
-        <p>Glory to God alone. He signed the work, then he gave it away. I'd like to teach a lesson like that. Fix a computer like that. Watch a silly show with a friend like that.</p>
-        <Verse at="1 Corinthians 10:31">whatever you do, do all to the glory of God</Verse>
-        <p>Still working out what you believe? Don't rush. Ask the hard question. And if you're tired of trying to be good enough, that's where grace starts.</p>
+        <div>
+          <p class="lead">Bach ended his church music with three letters: S.&nbsp;D.&nbsp;G. Glory to God alone.</p>
+          <p>I'd like to sign an ordinary Tuesday like that. An English lesson, a fixed computer, a silly show with a friend. It came from him, and it goes back to him.</p>
+        </div>
+        <div>
+          <Verse at="1 Corinthians 10:31">whatever you do, do all to the glory of God</Verse>
+          <p class="reply">Then take today, all of it.</p>
+          <p>Are you still keeping a list of your own? You can put it down. God takes people in. He took me.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -275,15 +326,22 @@ const machines = [
   </div>
   <div class="vision">
     <div class="easel">
-      <Photo tall name="vision-sketch" quality={38} alt="A pencil drawing of the Sydney Opera House." />
-      <Photo tall name="vision" class="built" alt="The same view as a photograph: the finished building." />
+      <Photo tall name="athens" alt="The Acropolis in Athens today, with its ruins, seen from the rock of the Areopagus." />
+      <Photo tall name="athens-whole" class="built" alt="The same hill in an 1846 painting, with every temple and statue standing again." />
       <p class="line">I see what it could become before I know how to build it.</p>
     </div>
     <div class="text">
-      <p>In 1957 Jørn Utzon won the job with drawings of this roof. Then the engineers spent years working out how to make it stand.</p>
-      <p>That's the order I know. The picture comes first, and the how comes later. It's also why I love keynotes: one idea, one person who cares, and a room that suddenly gets it.</p>
-      <p>Got an idea like that? Say it out loud to someone this week.</p>
+      <p>That's Athens. The apostle Paul stood on this side of the hill and talked about Jesus to people who'd never heard of him. In 1846 the painter Leo von Klenze looked at the same broken stones and saw all of it standing.</p>
+      <div>
+        <p>God told Paul to look at people that way. In Corinth, with most of the city still not listening, he said:</p>
+        <Verse at="Acts 18:10">for I have many in this city who are my people</Verse>
+      </div>
+      <p>I do a small version of that. A shy student, an old computer, a blank page. I see it finished first, and I work out the how later. What are you looking at that nobody else sees yet?</p>
     </div>
+  </div>
+  <div class="route">
+    <h3>Paul walked it one city at a time.</h3>
+    <ol>{route.map(([photo, city, story]) => <li><Photo name={photo} sizes="(min-width: 60rem) 34vw, 100vw" /><b>{city}</b><span>{story}</span></li>)}</ol>
   </div>
 </Channel>
 
@@ -304,16 +362,17 @@ const machines = [
     <p class="sound"><span>/ˈkɑnfədəns/</span> <i>noun</i></p>
     <p class="usage">What shows up when you stop translating in your head and just talk. You don't need a perfect accent. You need one more try.</p>
   </div>
-  <div class="world right mentor">
-    <div class="scene"><Photo tall name="mentor" alt="A teacher leaning in to explain something on a laptop to three learners." /></div>
-    <div class="words">
+  <div class="mentor">
+    <Photo tall name="classroom" class="fill" alt="An empty classroom with rows of desks facing the board." />
+    <div class="words-over">
       <h3>A teacher answers the question. A mentor remembers you asked.</h3>
       <div class="text">
-        <p>Mentoring is slower. I listen, I notice what you're good at before you do, and I tell you.</p>
-        <p>Two of my top strengths are Individualization and Maximizer, so I can't help it. I see the person, then I see what they could grow into.</p>
+        <p>The class record says who was there. I remember who was scared to talk, and who did it anyway.</p>
+        <p>So I listen, I notice what you're good at before you do, and I tell you. That's Individualization and Maximizer, two of my top strengths. I can't help it.</p>
         <p>Has somebody done that for you? Do it for the next one.</p>
       </div>
     </div>
+    <ul class="supplies">{supplies.map(([photo, name]) => <li><Photo name={photo} sizes="(min-width: 60rem) 26vw, 60vw" widths={[480, 960]} /><span>{name}</span></li>)}</ul>
   </div>
 </Channel>
 
@@ -342,26 +401,33 @@ const machines = [
 <Channel id="habits">
   <div class="top-five">
     <div class="top-five-head">
-      <h2 id="habits-title">The small stuff counts</h2>
+      <h2 id="habits-title">The <span>small</span> stuff counts</h2>
       <p>CliftonStrengths asked me 177 quick questions and handed back five words. I kept them.</p>
     </div>
     <ol class="strengths">
-      {strengths.map(({ name, domain, photo, line }) => (
+      {strengths.map(({ name, domain, photo, means, line }) => (
         <li class={domain.split(" ")[0].toLowerCase()}>
           <Photo name={photo} sizes="(min-width: 60rem) 34vw, 100vw" />
-          <div><h3>{name}</h3><p>{line}</p><small>{domain}</small></div>
+          <div><h3>{name}</h3><p class="means">{means}</p><p>{line}</p><small>{domain}</small></div>
         </li>
       ))}
     </ol>
-    <div class="desk-side">
-      <Photo name="habits" class="pen" sizes="(min-width: 60rem) 50vw, 100vw" alt="A left hand writing in a spiral notebook with a pen." />
-      <p>I'm also left-handed, and loyal to a black gel pen, 0.4 or 0.5 mm. Small, yes. I'd still notice if you swapped it.</p>
+    <div class="world hold desk-side">
+      <div class="scene frames"><Photo tall name="pen" alt="Two black gel pens, one a little smaller than the other." /><Photo tall name="left-hand" alt="A left hand writing in a notebook." /></div>
+      <div class="words">
+        <svg class="scribble" viewBox="0 0 1200 260" aria-hidden="true">
+          <path pathLength="1" d={scribble(80)} /><text x="1120" y="90">0.4</text>
+          <path pathLength="1" d={scribble(200)} /><text x="1120" y="210">0.5</text>
+        </svg>
+        <p>I'm also left-handed, and loyal to a black gel pen, 0.4 or 0.5 mm. Small, yes. I'd still notice if you swapped it.</p>
+      </div>
     </div>
   </div>
   <div class="world right reader hold">
-    <div class="scene">
-      <Photo tall name="overlook" alt="A person in silhouette on a hill at sunset, reading a book." />
-      <Photo tall name="bedside" quality={36} class="evening" alt="A nightstand after dark, with a glowing lamp and small books." />
+    <div class="scene frames">
+      <Photo tall name="read-shelf" alt="Shelves full of books." />
+      <Photo tall name="read-person" alt="Someone reading a book." />
+      <Photo tall name="read-page" alt="The pages of an open book, close up." />
     </div>
     <div class="words">
       <div class="oasis" role="img" aria-label="A Kindle Oasis: a square screen, and one wide side with two buttons to turn the page.">
@@ -370,7 +436,7 @@ const machines = [
       </div>
       <div class="text">
         <p class="lead">My Kindle Oasis has a bit of everything.</p>
-        <p>Theology, psychology, philosophy, and history. Physics, math, and neuroscience keep sneaking in. It works by a window, and it works at 1 a.m. with the lights off.</p>
+        <p>Theology, psychology, philosophy, and history. Physics, math, and neuroscience keep sneaking in. I still love paper, and I love carrying a whole shelf in one hand.</p>
         <p>I miss the Netscape years. I still follow browser engines, and I compare phones nobody asked me to compare.</p>
         <p>Got an odd little interest? Keep it.</p>
       </div>

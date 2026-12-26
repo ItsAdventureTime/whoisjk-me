@@ -9,6 +9,11 @@
 .tube li { position: absolute; inset: 0; opacity: 0; }
 .tube li.live { opacity: 1; }
 .tube .photo { height: 100%; }
+/* The show's own title in the corner of the picture, where a network puts its mark. */
+.tube .bug { position: absolute; z-index: 1; right: 13%; bottom: 13%; width: auto; max-width: 34%; height: auto; max-height: 20%; color: #fff; font: 900 clamp(0.875rem, 1.5vw, 1.75rem)/1 "Franklin", sans-serif; }
+.tube img.bug { filter: brightness(0) invert(1) drop-shadow(0 0 0.375rem rgb(0 0 0 / 0.8)); }
+.tube [data-screen="beavis"] .bug { filter: none; }
+.tube b.bug { text-shadow: 0 0 0.5rem rgb(0 0 0 / 0.9); }
 /* Curved glass: darker at the edges, one soft reflection near the top. */
 .tube::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgb(255 255 255 / 0.22), transparent 26%); box-shadow: inset 0 0 3.5rem 0.75rem rgb(0 0 0 / 0.72); border-radius: inherit; }
 .guide-list { padding: 1.5rem var(--gutter) 8rem; }
@@ -218,7 +223,7 @@
 .title-card :is(h3, .episode) { position: relative; z-index: 1; }
 .title-card h3 { width: min(100%, 34rem); rotate: -3deg; }
 .title-card .logo { width: 100%; height: auto; }
-.episode { font: 700 clamp(1.625rem, 7vw, 2.5rem)/1.1 "Shantell", sans-serif; text-align: center; text-shadow: 0.08em 0.08em 0 #000; }
+.episode { font: 700 clamp(1.625rem, 7vw, 2.5rem)/1.1 "Hanken", sans-serif; text-align: center; text-shadow: 0.08em 0.08em 0 #000; }
 .episode span { display: block; font-size: 0.65em; }
 .couch-side { position: relative; display: grid; }
 .couch-side > .photo { height: 48svh; }
@@ -280,6 +285,7 @@
   }
   .ticker ul { animation: crawl 32s linear infinite; }
   .tube li.live { animation: tune-in 0.45s steps(6); }
+  .tube li.live .photo img { animation: settle 4.5s var(--out) both; }
 }
 /* The lights answer one letter at a time. */
 @keyframes blinkers { 0% { filter: brightness(0.1); } 18% { filter: brightness(1.4); } 26% { filter: brightness(0.25); } 44% { filter: brightness(1.5); } 54% { filter: brightness(0.4); } 72%, 100% { filter: brightness(1.15); } }
@@ -287,9 +293,9 @@
 @keyframes rack-focus { from { filter: blur(10px); opacity: 0.2; } to { filter: blur(0); opacity: 1; } }
 @keyframes burst { from { transform: scale(0.3) rotate(-24deg); } 70% { transform: scale(1.1) rotate(4deg); } to { transform: none; } }
 @keyframes bounce-in { from { transform: translateY(30%) rotate(14deg); } to { transform: none; } }
+@keyframes settle { from { transform: scale(1.14); } to { transform: none; } }
 @keyframes push-in { from { transform: scale(1); } to { transform: scale(1.18); } }
 @keyframes pull-out { from { transform: scale(1.7); } to { transform: scale(1); } }
-@keyframes switch-on { from { transform: scaleY(0.01); filter: brightness(4); } 70% { filter: brightness(1.6); } to { transform: none; filter: none; } }
 @keyframes swallow { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes wipe-on { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes fold { from { transform: translateX(38%); opacity: 0.2; } }

@@ -18,9 +18,9 @@ LATIN = "".join(chr(code) for code in range(32, 127)) + "\u2019\u00e9"
 # Letters, numbers, and the few marks a heading needs.
 PLAIN = "".join(char for char in LATIN if char.isalnum()) + " ,.?'\u2019"
 IPA = "\u0251\u0259\u02c8"
-# Ephesians 2:8 and Jonah 2:9, the two verses that open the faith section.
+# Ephesians 2:8 and the end of Psalm 27:10, the two verses that open the faith section.
 GREEK = "\u03c4\u1fc7 \u03b3\u1f70\u03c1 \u03c7\u03ac\u03c1\u03b9\u03c4\u03af \u1f10\u03c3\u03c4\u03b5 \u03c3\u03b5\u03c3\u1ff3\u03c3\u03bc\u03ad\u03bd\u03bf\u03b9 \u03b4\u03b9\u1f70 \u03c0\u03af\u03c3\u03c4\u03b5\u03c9\u03c2"
-HEBREW = "\u05d9\u05b0\u05e9\u05c1\u05d5\u05bc\u05e2\u05b8\u05ea\u05b8\u05d4 \u05dc\u05b7\u05d9\u05d4\u05d5\u05b8\u05d4"
+HEBREW = "\u05d5\u05b7\u05d9\u05d4\u05d5\u05b8\u05d4 \u05d9\u05b7\u05d0\u05b7\u05e1\u05b0\u05e4\u05b5\u05e0\u05b4\u05d9"
 
 FACES = {
     "press-start": ("Press Start 2P", LATIN),
@@ -32,11 +32,11 @@ FACES = {
     "hanken": ("Hanken Grotesk:wght@300..600", LATIN),
     "andika": ("Andika", LATIN + IPA),
     "jersey": ("Jersey 10", LATIN),
-    "shantell": ("Shantell Sans:wght@600..700", "The small stuff counts"),
+    "young": ("Young Serif", "The small stuff counts"),
     "franklin": ("Libre Franklin:wght@900", "\"One episode,\" I said. 2016 Born again"),
     "rokkitt": ("Rokkitt:wght@700..800", PLAIN + "&"),
     "schoolbell": ("Schoolbell", "looks 0123456789"),
-    "petit": ("Petit Formal Script", "Childhood Raised Roman Catholic"),
+    "petit": ("Petit Formal Script", "Childhood Raised Roman Catholic Serve at Mass Say my prayers Be good Get my wish"),
     "overpass": ("Overpass:wght@700", "Berlin"),
     # Title faces: the closest open face to the lettering on each title's own poster or title card.
     "raleway": ("Raleway:wght@300", "The Newsroom THE NEWSROOM"),

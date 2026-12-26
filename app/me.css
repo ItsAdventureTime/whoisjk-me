@@ -12,49 +12,51 @@
   .facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; font-size: max(1.1875rem, 0.92em); }
 }
 
-/* 03 Faith: Scripture in three languages, five windows, a road with four stops, a synod, a tulip, and Bach's last three letters.
-   EB Garamond is cut from the book types the Reformers printed with. Cinzel is the capitals of Roman stone, for the Latin. */
-#faith { --focus: #ffd98a; background: #14100b; color: #fbf3e2; font-size: 1.0625em; }
-#faith :is(h2, h3, h4, .lead, .verse) { font-family: "Garamond", serif; font-weight: 500; }
+/* 03 Faith: a father and a son, a letter, a gift, five lines, a road with four stops and three questions, a synod, five letters, and Bach.
+   EB Garamond is cut from the book types the Reformers printed with. Cinzel is the capitals of Roman stone, for the Latin.
+   It is a conversation: a verse is God's side, and the reply under it is mine. */
+#faith { --focus: #ffd98a; --mine: #ffd98a; background: #14100b; color: #fbf3e2; font-size: 1.0625em; }
+#faith :is(h2, h3, h4, .lead, .verse, .reply) { font-family: "Garamond", serif; font-weight: 500; }
 #faith .verse { max-width: 40ch; font-size: 1.25em; line-height: 1.3; }
 #faith .verse :is(a, cite) { font: 700 0.75em/1.4 var(--text); }
-.leaf { --ground: #140c05; }
-.leaf-grc { --ground: #050403; }
-.leaf-en { --ground: #1b0f08; }
+#faith .reply { color: var(--mine); font-size: 1.4em; line-height: 1.2; text-wrap: balance; }
+.grace { --ground: #120a06; }
+.letter { --ground: #050403; }
+.gift { --ground: #0c100b; }
 #faith h2 { font-size: clamp(3rem, 13.6vw, 4.5rem); line-height: 0.95; letter-spacing: -0.02em; }
 #faith .lead { font-size: clamp(1.5rem, 6.4vw, 2rem); line-height: 1.18; }
 .tongue { color: #ffd98a; font-family: "Garamond", serif; font-size: clamp(1.75rem, 8vw, 2.5rem); line-height: 1.2; text-wrap: balance; }
 .tongue[lang="he"] { font: 500 clamp(2.75rem, 13vw, 4rem)/1.35 "Hebrew", serif; text-align: left; }
-@media (min-width: 60rem) and (min-height: 38rem) { .leaf { position: sticky; top: 0; } }
+.grace .scene img { object-position: 50% 32%; }
 @media (min-width: 60rem) {
-  #faith h2 { grid-column: 1 / 9; font-size: clamp(4rem, min(7.6vw, 14.5svh), 9.5rem); line-height: 0.9; }
-  #faith .lead { font-size: clamp(1.625rem, 2.3vw, 2.875rem); }
-  .leaf .text { grid-column: 1 / 7; }
-  .leaf .words { --scrim: linear-gradient(90deg, var(--g96), var(--g84) 38%, transparent 68%); }
+  #faith h2 { font-size: clamp(3.5rem, min(5.6vw, 11svh), 7.5rem); line-height: 0.92; }
+  #faith .lead { font-size: clamp(1.625rem, 2.1vw, 2.625rem); }
+  .grace .words { --scrim: linear-gradient(270deg, var(--g96), var(--g84) 44%, transparent 72%); }
+  .grace .words > h2 { grid-area: 1 / 7 / 2 / 13; } .grace .words > .text { grid-area: 2 / 7 / 3 / 13; }
+  .grace .scene .photo { right: 24%; }
+  .grace .scene img { object-position: 0 30%; }
+  .letter .text, .gift .text { grid-column: 1 / 7; }
+  .letter .words, .gift .words { --scrim: linear-gradient(90deg, var(--g96), var(--g84) 38%, transparent 68%); }
   .tongue { font-size: clamp(2.25rem, min(3.8vw, 7.4svh), 5rem); line-height: 1.1; }
-  .tongue[lang="he"] { font-size: clamp(3.5rem, min(6.4vw, 12svh), 8.5rem); line-height: 1.2; }
+  .tongue[lang="he"] { font-size: clamp(3rem, min(5vw, 9.5svh), 6.5rem); line-height: 1.2; }
 }
 
-/* Five windows in a pale stone wall. Daylight fills them one after another. */
-.solas { position: relative; display: grid; gap: 2rem; padding: 5rem var(--gutter); background: linear-gradient(100deg, #d9cfba, #ece4d3 40%, #ddd3be); color: #2b2013; --focus: #7d1220; }
-.solas > h3 { font-size: clamp(2.25rem, 10vw, 3.25rem); }
-.solas ol { display: grid; gap: 1.5rem; }
-.solas li { --glass: #7d1220; --sun: #d9483b; position: relative; display: grid; align-content: end; gap: 1rem; min-height: 25rem; padding: 7rem 1.5rem 1.25rem; border: 6px solid #a89c84; border-radius: 50vw 50vw 0 0 / 11rem 11rem 0 0; background: linear-gradient(transparent 20%, var(--glass) 62%), radial-gradient(ellipse at 50% 12%, #fff2c4, var(--sun) 34%, var(--glass) 72%); color: #fff; text-align: center; }
-.solas li:nth-child(2) { --glass: #143a7a; --sun: #4f9be0; } .solas li:nth-child(3) { --glass: #0f5138; --sun: #4bb37c; }
-.solas li:nth-child(4) { --glass: #6d3f04; --sun: #f0ac2e; } .solas li:nth-child(5) { --glass: #4a2270; --sun: #a86ad6; }
-.solas .verse { margin-inline: auto; }
-.sola { font: 500 clamp(1.625rem, 7.4vw, 2.25rem)/1.1 "Cinzel", serif; text-wrap: balance; text-shadow: 0 1px 0.5rem var(--glass); }
-.solas h4 { font-size: 1.5rem; }
-.solas li > div { display: grid; gap: 0.375rem; }
+/* Five lines to hold on to. Each is a band of sky, water, or light as wide as the window, with the Latin across it. */
+.solas > h3 { max-width: 16ch; padding: 5rem var(--gutter) 3rem; font-size: clamp(2.5rem, 11.4vw, 3.75rem); line-height: 0.98; }
+.solas li { --ground: #14100b; position: relative; display: grid; align-content: end; gap: 0.75rem; min-height: 82svh; padding: 3rem var(--gutter) 2.5rem; overflow: clip; }
+.solas .photo { position: absolute; inset: -9% 0; }
+.solas li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 14%, color-mix(in srgb, var(--ground) 82%, transparent) 56%, color-mix(in srgb, var(--ground) 94%, transparent)); }
+.sola, .solas .text { position: relative; z-index: 1; }
+.sola { font: 500 clamp(2.25rem, 11.4vw, 3.5rem)/1 "Cinzel", serif; text-wrap: balance; }
+.solas h4 { color: #ffd98a; font-size: 1.625rem; }
+.solas .text { gap: 0.5rem; }
 @media (min-width: 60rem) {
-  .solas { align-content: space-between; min-height: 100svh; padding-block: clamp(2.5rem, 7svh, 5rem) 0; }
-  .solas > h3 { font-size: clamp(3rem, 4.8vw, 6rem); }
-  .solas ol { grid-template-columns: repeat(5, 1fr); gap: clamp(0.75rem, 1.4vw, 2rem); }
-  .solas li { align-content: end; min-height: 74svh; padding: 9vw 0.75rem 5.5rem; border-bottom: 0; border-radius: 50% 50% 0 0 / 11vw 11vw 0 0; font-size: clamp(1rem, 1.2vw, 1.5rem); line-height: 1.35; }
-  .solas li:nth-child(3) { margin-top: -3rem; }
-  .sola { font-size: clamp(1.375rem, 2.15vw, 3rem); }
-  .solas h4 { font-size: 1.35em; }
-  #faith .solas .verse { font-size: 1.1em; }
+  .solas > h3 { max-width: 20ch; padding-block: clamp(5rem, 14svh, 9rem) clamp(3rem, 8svh, 6rem); font-size: clamp(3.5rem, 6vw, 7.75rem); line-height: 0.92; }
+  .solas li { grid-template-columns: 7fr 5fr; align-items: end; gap: 4vw; min-height: 76svh; padding-block: 4rem clamp(2.5rem, 7svh, 5rem); }
+  .solas li::after { background: linear-gradient(transparent 20%, color-mix(in srgb, var(--ground) 78%, transparent) 66%, color-mix(in srgb, var(--ground) 92%, transparent)); }
+  .sola { font-size: clamp(4rem, min(7.4vw, 15svh), 10.5rem); line-height: 0.94; }
+  .solas li:nth-child(even) .sola { order: 2; text-align: right; } .solas li:nth-child(even) { grid-template-columns: 5fr 7fr; }
+  .solas h4 { font-size: 1.5em; }
 }
 
 /* The whole road at a glance. Each stop leads to its own scene. */
@@ -77,63 +79,71 @@
   .years b { font-size: clamp(1.75rem, 2.4vw, 3rem); }
 }
 
-/* Four stops. One line runs through all of them, and each slides over the one before it. */
+/* Pictures that follow one another while the words wait beside them. */
+.frames > .photo { position: absolute; inset: 0; }
+@media (max-width: 59.99rem) {
+  /* A phone has no room beside the picture, so the words come up later and the pictures get the screen first. */
+  .frames:has(.photo + .photo) + .words { margin-top: 55svh; }
+}
+
+/* Four stops, and one line that runs through all of them. */
 .stop { --line: #ffd98a; color: #fff; }
 .stop .words { padding-left: calc(var(--gutter) + 2.25rem); }
 .stop .words::before { content: ""; position: absolute; left: calc(var(--gutter) + 6px); top: 0; bottom: 0; width: 2px; background: var(--line); }
-.stop:first-child .words::before { top: 60svh; }
-.stop:last-child .words::before { bottom: 5rem; }
 .when { position: relative; font-size: clamp(2.75rem, 13vw, 4rem); line-height: 1; }
 .when::before { content: ""; position: absolute; left: calc(-2.25rem - 1px); top: 50%; width: 16px; height: 16px; margin-top: -8px; border: 2px solid var(--line); border-radius: 50%; background: var(--ground); }
 .stop h3 { font-size: clamp(1.625rem, 7vw, 2.25rem); line-height: 1.12; }
 #faith-childhood { --ground: #0c0703; --line: #f2b544; }
 #faith-childhood :is(.when, h3) { font-family: "Petit", serif; }
 #faith-childhood .when { color: #ffcf6b; }
-#faith-2016 { --ground: #070403; --line: #ffb46b; }
+#faith-2016 { --ground: #06090f; --line: #ffb46b; }
 #faith-2016 :is(.when, h3) { font-family: "Franklin", sans-serif; font-weight: 900; letter-spacing: -0.03em; }
-#faith-2016 h3 { text-transform: none; color: #ffc48c; }
+#faith-2016 h3 { color: #ffc48c; }
 #faith-2020 { --ground: #10131c; --line: #e8c78a; }
 #faith-2020 :is(.when, h3) { font-family: "Garamond", serif; }
 #faith-2020 .when { color: #f0d6a4; }
 /* Sunlit stone, so here the words are cut dark into the wall. */
-#faith-2022 { --ground: #e9e3d6; --line: #8f0f1e; color: #2a2119; --focus: #8f0f1e; }
+#faith-2022 { --ground: #e9e3d6; --line: #8f0f1e; --mine: #8f0f1e; color: #2a2119; --focus: #8f0f1e; }
 #faith-2022 :is(.when, h3) { font-family: "Marcellus", serif; }
 #faith-2022 .when { color: #8f0f1e; text-shadow: 0 1px 0 #fff; }
-@media (max-width: 40rem) { #faith-childhood img { object-position: 78% 50%; } #faith-2022 img { object-position: 100% 50%; } }
-/* With room for a whole stop on screen, it holds still long enough to read before the next one slides over it. */
-@media (min-width: 60rem) and (min-height: 38rem) { .stop { position: sticky; top: 0; } .stop:not(:last-child) { margin-bottom: 60svh; } }
+@media (max-width: 40rem) { #faith-childhood .photo:first-child img { object-position: 78% 50%; } #faith-2022 img { object-position: 100% 50%; } }
+/* The list I kept in my head. Three boxes get their tick. The last one never does. */
+.checklist { display: grid; gap: 0.25rem; }
+.checklist li { display: flex; align-items: center; gap: 0.75rem; font: 400 1.375em/1.3 "Petit", serif; }
+.checklist svg { flex: none; width: 1.5em; height: 1.5em; overflow: visible; fill: none; stroke: #f2b544; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.checklist path { stroke: #fff; stroke-width: 2.5; stroke-dasharray: 1; }
+.checklist li:last-child path { display: none; }
 @media (min-width: 60rem) {
-  .stop .words { display: flex; flex-direction: column; gap: 1.25rem; justify-content: end; padding: 6rem var(--gutter) clamp(4rem, 12svh, 8rem) calc(var(--gutter) + 5rem); background: linear-gradient(90deg, var(--g96), var(--g84) 34%, transparent 72%); }
-  .stop:first-child .words::before { top: 50%; }
-  .stop:last-child .words::before { bottom: clamp(6rem, 18svh, 11rem); }
-  .when { font-size: clamp(5rem, min(11vw, 22svh), 13rem); line-height: 0.9; white-space: nowrap; }
-  #faith-childhood .when { font-size: clamp(4rem, min(9vw, 18svh), 11rem); line-height: 1.1; }
-  :is(#faith-2020, #faith-2022) .when { font-size: clamp(4rem, min(8vw, 17svh), 10rem); }
+  .stop .words { display: flex; flex-direction: column; gap: 1rem; justify-content: end; padding: 4rem var(--gutter) clamp(3rem, 8svh, 6rem) calc(var(--gutter) + 5rem); background: linear-gradient(90deg, var(--g96), var(--g84) 38%, transparent 74%); }
+  .when { font-size: clamp(4.5rem, min(9vw, 17svh), 11rem); line-height: 0.9; white-space: nowrap; }
+  #faith-childhood .when { font-size: clamp(3.5rem, min(6.4vw, 12svh), 8rem); line-height: 1.1; }
+  :is(#faith-2020, #faith-2022) .when { font-size: clamp(4rem, min(8vw, 15svh), 10rem); }
   .when::before { left: calc(-5rem - 3px); width: 20px; height: 20px; margin-top: -10px; }
-  .stop h3 { font-size: clamp(2.25rem, 3.6vw, 4.5rem); }
-  .stop .text { font-size: clamp(1.25rem, 1.6vw, 2rem); }
-  .stop .text p { max-width: 36ch; }
+  .stop h3 { font-size: clamp(2rem, min(3.2vw, 6.2svh), 4rem); }
+  .stop .text { gap: 0.75rem; font-size: clamp(1.125rem, min(1.45vw, 2.7svh), 1.875rem); line-height: 1.42; }
+  .stop .text p { max-width: 42ch; }
+  .checklist { grid-template-columns: auto auto; justify-content: start; gap: 0.125rem 2.5rem; }
+  .checklist li { font-size: 1.2em; }
   #faith-2022 .words { background: linear-gradient(90deg, var(--g96), var(--g84) 40%, transparent 64%); }
 }
 
-
-/* Three questions, one page each. A potter at the wheel, a shelf of vessels, and a chain that gave way. */
-.doctrine { position: relative; background: #10131c; }
-.doctrine article { display: grid; align-content: start; background: #10131c; }
-.doctrine .photo { height: 58svh; }
-.doctrine .text { align-content: center; padding: 2rem var(--gutter) 4.5rem; }
-.doctrine h4 { color: #f0d6a4; font-size: clamp(2.75rem, 12vw, 3.75rem); line-height: 0.95; letter-spacing: -0.02em; }
-.doctrine article:nth-child(2) { background: linear-gradient(90deg, #1b1510, #05060a); }
+/* Three questions. Before the stars, a moon that borrows its light, and a river seen twice. */
+.question { --ground: #04050b; color: #fff; }
+.free-will { --ground: #08130f; }
+.question h4 { color: #ffe3ad; font-size: clamp(2.75rem, 12vw, 3.75rem); line-height: 0.95; letter-spacing: -0.02em; }
+/* Half of it goes dark while you scroll. */
+.double .scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 44%, rgb(4 5 11 / 0.95) 60%); }
 @media (min-width: 60rem) {
-  .doctrine article { grid-template-columns: 1fr 1fr; min-height: 100svh; }
-  .doctrine .photo { height: 100svh; }
-  .doctrine article:nth-child(even) .photo { order: 2; }
-  .doctrine .text { gap: 1.5rem; padding: 4rem 5vw 6rem var(--gutter); }
-  .doctrine article:nth-child(odd) .text { padding-inline: 5vw var(--gutter); }
-  .doctrine h4 { font-size: clamp(3.5rem, min(5.6vw, 11.5svh), 7.5rem); }
-  .doctrine .text p { max-width: 38ch; font-size: clamp(1.25rem, 1.5vw, 1.875rem); line-height: 1.42; }
+  .question .words > h4 { grid-area: 1 / 1 / 2 / 9; align-self: start; font-size: clamp(4rem, min(7.6vw, 15svh), 10rem); }
+  .question .words > .text { gap: 1rem; font-size: clamp(1.1875rem, min(1.5vw, 2.8svh), 1.9375rem); line-height: 1.42; }
+  .double .words { padding-bottom: 7rem; --scrim: linear-gradient(270deg, var(--g96), var(--g84) 40%, transparent 66%); }
+  .double .words > h4 { grid-area: 1 / 7 / 2 / 13; font-size: clamp(3.5rem, min(6vw, 13svh), 8.25rem); } .double .words > .text { grid-area: 2 / 7 / 3 / 13; }
+  .double .scene .photo { right: 38%; }
+  .double .scene::after { right: 38%; }
+  .double .scene img { object-fit: contain; }
+  .free-will .words { --scrim: linear-gradient(0deg, var(--g96), var(--g84) 46%, transparent 82%); }
+  .free-will .words > .text { grid-area: 2 / 1 / 3 / 13; grid-template-columns: 1fr 1fr; column-gap: 5vw; }
 }
-@media (min-width: 60rem) and (min-height: 38rem) { .doctrine article { position: sticky; top: 0; } }
 
 .dort { position: relative; display: grid; background: #e6dcc3; color: #221a10; --focus: #7d1220; }
 .dort > .photo { height: 62svh; }
@@ -145,26 +155,34 @@
   .dort > .photo { order: 2; height: 100svh; }
   .dort .text { gap: 1.75rem; padding-right: 5vw; }
   .dort .text p { max-width: 34ch; }
-  .dort h3 { font-size: clamp(3.5rem, 6vw, 7.5rem); line-height: 0.92; }
+  .dort h3 { font-size: clamp(3.5rem, 5.4vw, 6.75rem); line-height: 0.94; }
 }
 
-/* One letter, one flower, one screen. The five of them pass by like a row in a field. */
+/* One letter, one picture, one screen: a tree, a door, a shepherd, a flower, a lighthouse. */
 .bloom { --panels: 5; background: #0a0506; }
-.bloom li { --bed: #17060a; }
-.bloom li::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, color-mix(in srgb, var(--bed) 84%, transparent) 42%, var(--bed) 78%); }
-.bloom li:nth-child(2) { --bed: #06140c; } .bloom li:nth-child(3) { --bed: #2b0407; } .bloom li:nth-child(4) { --bed: #241503; } .bloom li:nth-child(5) { --bed: #0d1420; }
+.bloom li { --bed: #0c0f06; background: var(--bed); }
+.bloom li::after { content: ""; position: absolute; inset: 22% 0 0; background: linear-gradient(transparent, color-mix(in srgb, var(--bed) 84%, transparent) 34%, var(--bed) 72%); }
+.bloom li:nth-child(2) { --bed: #140c06; } .bloom li:nth-child(3) { --bed: #10130a; } .bloom li:nth-child(4) { --bed: #16100c; } .bloom li:nth-child(5) { --bed: #0a111a; }
+@media (max-width: 59.99rem) { .bloom li > .photo { bottom: 40%; } .bloom li:first-child img { scale: 1.12; transform-origin: 0 100%; }
+  .solas li > .photo { inset: -5% 0 32%; } .solas li:nth-child(2) > .photo { inset: -50% 0 28%; } .solas li:nth-child(2) img { object-position: 100% 100%; }
+  .solas li::after { background: linear-gradient(transparent 18%, color-mix(in srgb, var(--ground) 78%, transparent) 46%, var(--ground) 60%); } }
 .bloom b { position: absolute; z-index: 1; top: 0.06em; left: calc(var(--gutter) - 0.05em); font: 500 clamp(9rem, 46vw, 15rem)/1 "Cinzel", serif; color: #fff; mix-blend-mode: overlay; }
-.bloom .text { position: relative; z-index: 2; padding: 0 var(--gutter) 6.5rem; }
+.bloom .text { position: relative; z-index: 2; gap: 0.75rem; padding: 0 var(--gutter) 5.5rem; }
 .bloom h3 { font-size: clamp(2.25rem, 10vw, 3.25rem); line-height: 0.98; }
 @media (min-width: 60rem) {
   .bloom li::after { inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--bed) 94%, transparent), color-mix(in srgb, var(--bed) 80%, transparent) 38%, transparent 66%); }
-  .bloom b { top: 0; font-size: min(38vw, 66svh); line-height: 0.95; }
-  .bloom .text { max-width: 58vw; padding-bottom: clamp(3rem, 9svh, 6rem); gap: 1rem; font-size: clamp(1.25rem, 1.6vw, 2rem); }
-  .bloom h3 { font-size: clamp(3.5rem, min(6vw, 11svh), 8rem); }
+  .bloom b { top: 0; font-size: min(34vw, 58svh); line-height: 0.95; }
+  .bloom .text { max-width: 58vw; padding-bottom: clamp(3rem, 9svh, 6rem); gap: 0.875rem; font-size: clamp(1.25rem, min(1.6vw, 3svh), 2rem); }
+  .bloom h3 { font-size: clamp(3rem, min(5.4vw, 10svh), 7rem); }
+  /* Adam and Eve stand on the left of the painting, so this one is laid out the other way round. */
+  .bloom li:first-child::after { background: linear-gradient(270deg, color-mix(in srgb, var(--bed) 94%, transparent), color-mix(in srgb, var(--bed) 80%, transparent) 38%, transparent 60%); }
+  .bloom li:first-child .text { max-width: 50vw; margin-left: 50vw; }
+  .bloom li:first-child b { left: 50vw; padding-left: calc(var(--gutter) - 0.05em); }
 }
 
 /* The page Bach wrote on. The staff is ruled first, and the Latin is written on it. */
-.amen { --ground: #d8bd92; --focus: #7d1220; color: #24150a; }
+.amen { --ground: #d8bd92; --focus: #7d1220; --mine: #7d1220; color: #24150a; }
+.amen .text > div { display: grid; gap: 1rem; align-content: start; }
 .gloria { font: 500 clamp(2.75rem, 12vw, 3.75rem)/0.98 "Cinzel", serif; color: #7d1220; text-wrap: balance; }
 .staff { position: absolute; inset: 24% 0 auto; width: 100%; height: 26%; fill: none; stroke: #3a2210; stroke-width: 2; }
 .staff path { vector-effect: non-scaling-stroke; }
@@ -173,7 +191,7 @@
   .amen .words { --scrim: linear-gradient(0deg, var(--ground) 34%, var(--g96) 52%, var(--g60) 78%, var(--g60)); grid-template-rows: auto minmax(0, 1fr); }
   .gloria { grid-column: 1 / 13; font-size: clamp(5rem, min(10.4vw, 21svh), 14rem); line-height: 1; white-space: nowrap; }
   .amen .text { grid-area: 2 / 1 / 3 / 13; align-self: end; grid-template-columns: 1fr 1fr; gap: 1rem 5vw; }
-  #faith .amen .lead { font-size: clamp(2.25rem, 3.6vw, 4.5rem); line-height: 1; }
+  #faith .amen .lead { font-size: clamp(2rem, 2.8vw, 3.5rem); line-height: 1.04; }
 }
 
 /* 04 Connecting dots: a keynote, then one thread through past, present, and future */
@@ -213,33 +231,63 @@
   .eras .lead { max-width: 24ch; font-size: clamp(2rem, min(3.4vw, 6.4svh), 4.25rem); line-height: 1.05; }
 }
 
-/* The idea first, in pencil on paper. Scroll, and it gets built. */
-.vision { display: grid; background: #f3f0e8; color: #17181b; --focus: #17181b; }
-.easel { position: sticky; top: 0; grid-area: 1 / 1; display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100svh; }
-.easel .photo { grid-area: 2 / 1; }
-.easel .built { position: relative; }
-.easel .line { grid-area: 1 / 1; padding: clamp(2rem, 6svh, 4rem) var(--gutter) 1.5rem; font-size: clamp(2.5rem, 11vw, 3.75rem); font-weight: 600; line-height: 1; letter-spacing: -0.038em; text-wrap: balance; }
-.vision > .text { position: relative; grid-area: 1 / 1; align-self: end; margin-top: 230svh; padding: 3rem var(--gutter) 7rem; background: #17181b; color: #f5f5f7; --focus: #fff; }
+/* The ruins as they stand. Scroll, and one painter's idea of the whole hill is drawn over them. */
+.vision { display: grid; background: #0d1420; color: #fff; --focus: #fff; }
+.easel { position: sticky; top: 0; grid-area: 1 / 1; display: grid; height: 100vh; height: 100svh; overflow: clip; }
+.easel > * { grid-area: 1 / 1; }
+.easel .photo { position: absolute; inset: 0; }
+.easel .line { position: relative; align-self: end; padding: 40svh var(--gutter) 7rem; background: linear-gradient(transparent, rgb(13 20 32 / 0.82) 46%, #0d1420); font-size: clamp(2.5rem, 11vw, 3.75rem); font-weight: 600; line-height: 1; letter-spacing: -0.038em; text-wrap: balance; }
+.vision > .text { position: relative; grid-area: 1 / 1; align-self: end; margin-top: 230svh; padding: 3rem var(--gutter) 4rem; background: #0d1420; }
+.vision > .text > div { display: grid; gap: 1rem; align-content: start; }
+.route { display: grid; gap: 2rem; padding: 3rem var(--gutter) 7rem; background: #0d1420; color: #fff; }
+.route h3 { font-size: clamp(2rem, 9vw, 3rem); font-weight: 600; line-height: 1; letter-spacing: -0.035em; }
+.route ol { display: grid; gap: 2rem; }
+.route li { display: grid; gap: 0.25rem; }
+.route li:nth-child(even) { padding-left: 18vw; } .route li:nth-child(odd) { padding-right: 18vw; }
+.route .photo { aspect-ratio: 4 / 5; overflow: clip; }
+.route b { padding-top: 0.75rem; font-size: 1.625rem; font-weight: 600; line-height: 1.1; }
 @media (min-width: 60rem) {
-  .easel .line { font-size: clamp(3.5rem, min(6vw, 12svh), 8rem); }
-  .vision > .text { grid-template-columns: repeat(3, 1fr); gap: 4vw; padding-block: clamp(4rem, 12svh, 8rem); }
+  .easel .line { max-width: none; padding-bottom: clamp(3rem, 9svh, 6rem); font-size: clamp(3.5rem, min(6.4vw, 13svh), 8.5rem); }
+  .easel .line { padding-right: 24vw; }
+  .vision > .text { grid-template-columns: repeat(3, 1fr); gap: 4vw; padding-block: clamp(4rem, 12svh, 8rem) clamp(3rem, 8svh, 6rem); }
+  .route { padding-block: clamp(3rem, 8svh, 6rem) clamp(8rem, 26svh, 16rem); }
+  .route h3 { font-size: clamp(3rem, 4.6vw, 6rem); }
+  .route ol { grid-template-columns: repeat(4, 1fr); gap: 1.5vw; }
+  .route li:nth-child(n) { padding-inline: 0; } .route li { margin-top: calc(var(--step, 0) * 3.5rem); }
+  .route li:nth-child(2) { --step: 1; } .route li:nth-child(3) { --step: 2; } .route li:nth-child(4) { --step: 3; }
+  .route b { font-size: clamp(1.75rem, 2.2vw, 3rem); }
 }
 
 /* 05 Teaching: the board, the word of the day, then the table where people stay to talk */
 #teaching { --focus: #ffe08a; background: #12241d; color: #f3f7ee; }
 .lesson { --ground: #0f1513; }
-#teaching :is(h2, .mentor h3) { font: 400 clamp(2.5rem, 11vw, 3.75rem)/1.02 "Andika", sans-serif; letter-spacing: -0.03em; }
+#teaching :is(h2, .mentor h3) { font: 400 clamp(2.375rem, 10.4vw, 3.75rem)/1.02 "Andika", sans-serif; letter-spacing: -0.03em; }
 .todays-word { display: grid; gap: 0.75rem; align-content: center; justify-items: center; min-height: 100svh; padding: 4rem var(--gutter) 6rem; background: radial-gradient(ellipse at 30% 20%, #2f5a48, #1c3b2f 55%, #14291f); text-align: center; }
 .today { color: #ffe08a; font: 400 1.25rem/1.3 "Andika", sans-serif; }
 .todays-word h3 { display: flex; font: 400 clamp(3.5rem, 18vw, 6rem)/1.1 "Andika", sans-serif; letter-spacing: -0.04em; }
 .todays-word h3 span + span::before { content: "\B7"; position: relative; top: -0.1em; color: #ffe08a; }
 .sound { font: 400 clamp(1.25rem, 1.9vw, 2.25rem)/1.4 "Andika", sans-serif; }
 .usage { max-width: 34ch; font: 400 clamp(1.25rem, min(2vw, 4svh), 2.375rem)/1.35 "Andika", sans-serif; text-wrap: balance; }
-.mentor { --ground: #1c120c; }
+/* What's left on the tables after class, at different heights, so each thing slides past at its own speed. */
+.mentor { position: relative; display: grid; gap: 2.5rem; padding: 5rem 0 8rem; overflow: clip; background: #12241d; }
+.mentor > .fill { position: absolute; inset: 0; opacity: 0.34; }
+.words-over { position: relative; z-index: 2; display: grid; gap: 1.5rem; padding-inline: var(--gutter); }
+.supplies { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem 0; padding-inline: 0.75rem; }
+.supplies li { grid-column: span 3; padding: 0.5rem 0.5rem 0.25rem; background: #fdfcf6; color: #17211c; rotate: -2deg; }
+.supplies li:nth-child(even) { margin-top: 2.5rem; rotate: 2.5deg; } .supplies li:nth-child(3n) { rotate: 1deg; }
+.supplies li:last-child { grid-column: 2 / 6; }
+.supplies .photo { aspect-ratio: 4 / 3; overflow: clip; }
+.supplies span { display: block; padding: 0.375rem 0.25rem; font: 400 1.125rem/1.3 "Andika", sans-serif; }
 @media (min-width: 60rem) {
   .lesson h2 { grid-column: 1 / 8; }
   #teaching :is(h2, .mentor h3) { font-size: clamp(3.5rem, min(5.4vw, 11svh), 7.25rem); }
-  #teaching .mentor h3 { grid-column: 8 / 13; font-size: clamp(2.5rem, min(3.4vw, 7svh), 4.75rem); }
+  #teaching .mentor h3 { font-size: clamp(3rem, min(4.6vw, 9.5svh), 6.25rem); }
+  .mentor { grid-template-columns: 7fr 6fr; gap: 3vw; align-items: center; min-height: 130svh; padding: 10svh 0; }
+  .words-over { padding-right: 0; }
+  .supplies { padding: 0 3vw 0 0; gap: 0; }
+  .supplies li { grid-column: 1 / 5; padding: 0.75rem 0.75rem 0.375rem; }
+  .supplies li:nth-child(even) { grid-column: 3 / 7; margin-top: -9%; } .supplies li:nth-child(n + 3) { margin-top: -6%; } .supplies li:last-child { margin-top: 1.5rem; }
+  .supplies li:nth-child(3) { grid-column: 1 / 4; } .supplies li:nth-child(4) { grid-column: 4 / 7; } .supplies li:last-child { grid-column: 2 / 6; }
   .todays-word h3 { font-size: clamp(8rem, min(17vw, 34svh), 24rem); line-height: 1; }
 }
 
@@ -273,33 +321,39 @@
 /* 07 Small things: five strengths in the four colors CliftonStrengths sorts them by, a left hand, and a reader */
 #habits { --focus: #15151a; background: #f4f1ea; color: #15151a; }
 .top-five-head { display: grid; gap: 1rem; padding: 4rem var(--gutter) 2rem; }
-#habits h2 { font: 700 clamp(3rem, 13vw, 4rem)/0.96 "Shantell", sans-serif; }
+#habits h2 { font: 400 clamp(3.25rem, 14.6vw, 4.75rem)/0.94 "Young", serif; letter-spacing: -0.03em; }
+/* The word is as small as it says, and it still holds the line together. */
+#habits h2 span { font-size: 0.34em; letter-spacing: 0; }
 .strengths { display: grid; }
 .strengths li { --domain: #0b6f9f; position: relative; display: grid; align-content: end; min-height: 74svh; overflow: clip; color: #fff; }
 .strengths .influencing { --domain: #a8480a; } .strengths .strategic { --domain: #15693a; } .strengths .executing { --domain: #6c2a80; }
 .strengths .photo { position: absolute; inset: 0; }
-.strengths li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--domain) 12%, transparent) 20%, var(--domain) 70%); }
+.strengths li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--domain) 12%, transparent) 24%, color-mix(in srgb, var(--domain) 88%, transparent) 58%, var(--domain) 74%); }
 .strengths li > div { position: relative; z-index: 1; display: grid; gap: 0.5rem; padding: 1.5rem var(--gutter) 2rem; }
 .strengths h3 { font: 800 clamp(2rem, 9.4vw, 3rem)/1 var(--text); letter-spacing: -0.03em; }
+.strengths .means { font-size: 1.1875em; font-weight: 700; line-height: 1.25; }
 .strengths small { font-size: 1rem; font-weight: 700; }
-.desk-side { display: grid; align-items: center; }
-.pen { height: 52svh; }
-.pen img { object-position: 50% 40%; }
-.desk-side p { padding: 2.5rem var(--gutter) 3.5rem; font-size: var(--lead); font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.desk-side { --ground: #f4f1ea; --focus: #15151a; color: #15151a; }
+.desk-side p { font-size: var(--lead); font-weight: 600; line-height: 1.25; text-wrap: balance; }
+/* Two rows of loops, the way everyone tries a pen, at the two widths I buy. */
+.scribble { width: 100%; height: auto; }
+.scribble path { fill: none; stroke: #15151a; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; }
+.scribble path:nth-of-type(2) { stroke-width: 6.5; }
+.scribble text { fill: #15151a; font: 600 38px/1 var(--text); }
 @media (min-width: 60rem) {
   .top-five { display: grid; }
   .top-five-head { grid-template-columns: 1.6fr 1fr; align-items: end; gap: 4rem; padding-block: clamp(3rem, 8svh, 6rem) clamp(1.5rem, 4svh, 3rem); }
-  #habits h2 { font-size: clamp(5rem, min(8.4vw, 17svh), 12rem); }
+  #habits h2 { font-size: clamp(5rem, min(9vw, 18svh), 13rem); }
   .top-five-head p { font-size: clamp(1.25rem, 1.7vw, 2.25rem); line-height: 1.35; }
   .strengths { display: flex; height: 100svh; }
   .strengths li { flex: 1 1 0; min-width: 0; min-height: 0; }
   .strengths li::after { transition: opacity 0.6s var(--out); }
   .strengths li:hover::after { opacity: 0.82; }
-  .strengths li > div { min-height: 14.5rem; align-content: start; padding: 0 1.25rem 5rem; }
+  .strengths li > div { min-height: 19rem; align-content: start; padding: 0 1.25rem 5rem; }
   .strengths h3 { font-size: clamp(1.625rem, 2.25vw, 3.25rem); }
-  .desk-side { grid-template-columns: 1fr 1fr; min-height: 80svh; }
-  .pen { height: 100%; position: relative; } .pen img { position: absolute; }
-  .desk-side p { padding-left: 5vw; font-size: clamp(2rem, 3vw, 4rem); line-height: 1.12; }
+  .desk-side .words { --scrim: linear-gradient(90deg, var(--g96), var(--g84) 40%, transparent 70%); }
+  .desk-side p { grid-area: 2 / 1 / 3 / 7; font-size: clamp(2rem, min(3vw, 6svh), 4rem); line-height: 1.12; }
+  .scribble { grid-area: 1 / 1 / 2 / 7; align-self: end; }
 }
 .reader { --ground: #0f1217; --focus: #fff; color: #f3f1ea; }
 /* The Oasis, to its real proportions: 159 by 141 mm, a 7 inch screen pushed to one side, and two buttons under the thumb. */
@@ -344,20 +398,26 @@
   @supports (animation-timeline: view()) {
     .lights-on { animation: appear both var(--even); animation-timeline: --world; animation-range: contain 5% contain 70%; }
     .facts li { animation: slide-up both var(--out); animation-timeline: view(); animation-range: entry 0% entry 140%; }
-    .leaf .scene img { animation: unroll both var(--even); animation-timeline: --world; animation-range: entry 0% entry 100%; }
+    /* Every picture on this page keeps travelling a little for as long as it's on screen, so nothing ever looks frozen. */
+    :is(.leaf, .stop, .question, .desk-side, .lesson, .reader) .scene img { animation: travel both var(--even); animation-timeline: --world; }
+    .grace .scene .photo { animation: come-home both var(--even); animation-timeline: --world; animation-range: entry 10% entry 100%; }
     .tongue { animation: write both var(--even); animation-timeline: view(); animation-range: entry 20% cover 30%; }
     .tongue[lang="he"] { animation-name: write-back; }
-    .solas li { animation: daylight both var(--even); animation-timeline: view(); animation-range: entry 20% entry 110%; }
+    .reply { animation: answer both var(--even); animation-timeline: view(); animation-range: entry 60% cover 22%; }
+    .solas li { view-timeline: --sola; }
+    .solas .photo { animation: slow-drift both var(--even); animation-timeline: --sola; }
+    .sola { animation: from-left both var(--even); animation-timeline: --sola; animation-range: cover 0% cover 55%; }
+    .solas li:nth-child(even) .sola { animation-name: from-right; }
     .years { view-timeline: --road; }
     .years::before { animation: draw-road both var(--even); animation-timeline: --road; animation-range: entry 40% cover 45%; }
-    .stop .scene img { animation: settle both var(--even); animation-timeline: --world; animation-range: entry 0% entry 100%; }
-    .stop .words::before { animation: draw-down both var(--even); animation-timeline: --world; animation-range: entry 30% entry 100%; transform-origin: 0 0; }
+    .stop .words::before { animation: draw-down both var(--even); animation-timeline: --world; animation-range: entry 30% contain 100%; transform-origin: 0 0; }
     .when { animation: slide-up both var(--out); animation-timeline: --world; animation-range: entry 45% entry 95%; }
-    .doctrine article { view-timeline: --question; }
-    .doctrine img { animation: settle both var(--even); animation-timeline: --question; animation-range: entry 0% entry 100%; }
-    .doctrine article:nth-child(2) img { animation-name: two-ways; }
-    .doctrine article:nth-child(3) img { animation-name: give-way; }
-    .dort img { animation: open-page both var(--even); animation-timeline: view(); animation-range: entry 10% entry 90%; }
+    .frames > .photo + .photo { animation: appear both var(--even); animation-timeline: --world; animation-range: contain 8% contain 34%; }
+    .frames > .photo:nth-child(3) { animation-range: contain 46% contain 72%; }
+    .checklist path { animation: tick both var(--even); animation-timeline: --world; animation-range: contain 6% contain 18%; }
+    .checklist li:nth-child(2) path { animation-range: contain 24% contain 36%; } .checklist li:nth-child(3) path { animation-range: contain 42% contain 54%; }
+    .double .scene::after { animation: half-dark both var(--even); animation-timeline: --world; animation-range: contain 0% contain 80%; }
+    .dort .photo { animation: open-page both var(--even); animation-timeline: view(); animation-range: entry 10% entry 90%; }
     .bloom .photo { animation: lean both var(--even); animation-timeline: --reel; }
     .bloom b { animation: pass-by both var(--even); animation-timeline: --reel; }
     .staff { animation: write both var(--even); animation-timeline: --world; animation-range: entry 30% entry 100%; }
@@ -370,7 +430,12 @@
     .vision { view-timeline: --vision; }
     .easel .built { animation: build both var(--even); animation-timeline: --vision; animation-range: contain 4% contain 52%; }
     .easel img { animation: settle both var(--even); animation-timeline: --vision; animation-range: entry 0% contain 60%; }
-    .lesson .scene img, .mentor .scene img { animation: settle both var(--even); animation-timeline: --world; animation-range: entry 0% entry 100%; }
+    .route { view-timeline: --route; }
+    .route .photo img { animation: travel both var(--even); animation-timeline: view(); }
+    .mentor { view-timeline: --desk; }
+    .mentor > .fill img { animation: travel both var(--even); animation-timeline: --desk; }
+    .supplies li { --by: 3rem; animation: float-by both var(--even); animation-timeline: --desk; }
+    .supplies li:nth-child(2) { --by: 7rem; } .supplies li:nth-child(3) { --by: 1.5rem; } .supplies li:nth-child(4) { --by: 5rem; } .supplies li:nth-child(5) { --by: 9rem; }
     .todays-word { view-timeline: --word; }
     .todays-word h3 span { animation: speak both var(--even); animation-timeline: --word; animation-range: cover 30% cover 42%; }
     .todays-word h3 span:nth-child(2) { animation-range: cover 37% cover 49%; } .todays-word h3 span:nth-child(3) { animation-range: cover 44% cover 56%; }
@@ -379,10 +444,9 @@
     .parts li { --from: -60%, -30%; animation: fit both var(--out); animation-timeline: --bench; animation-range: entry 0% entry 90%; }
     .parts li:nth-child(even) { --from: 90%, -70%; } .parts li:nth-child(3n) { --from: 40%, 90%; } .parts li:nth-child(5) { --from: 120%, 40%; }
     .strengths li > div { animation: slide-up both var(--out); animation-timeline: view(); animation-range: entry 0% entry 100%; }
-    .strengths img { animation: settle both var(--even); animation-timeline: view(); }
-    .pen { view-timeline: --pen; }
-    .pen img { animation: track-hand both var(--even); animation-timeline: --pen; }
-    .evening { animation: appear both var(--even); animation-timeline: --world; animation-range: contain 10% contain 70%; }
+    .strengths img { animation: travel both var(--even); animation-timeline: view(); }
+    .scribble path { animation: ink both var(--even); animation-timeline: --world; animation-range: entry 45% contain 40%; }
+    .scribble path:nth-of-type(2) { animation-range: entry 90% contain 90%; }
     .pages p + p { animation: turn both var(--even); animation-timeline: --world; animation-range: contain 0% contain 14%; }
     .pages p:nth-child(3) { animation-range: contain 14% contain 28%; } .pages p:nth-child(4) { animation-range: contain 28% contain 42%; }
     .pages p:nth-child(5) { animation-range: contain 42% contain 56%; } .pages p:nth-child(6) { animation-range: contain 56% contain 70%; } .pages p:nth-child(7) { animation-range: contain 70% contain 84%; }
@@ -392,15 +456,22 @@
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 @keyframes settle { from { transform: scale(1.25); } to { transform: scale(1.02); } }
 @keyframes slide-up { from { opacity: 0; transform: translateY(2rem); } }
-@keyframes unroll { from { transform: scale(1.2) translateY(-6%); filter: brightness(0.4); } to { transform: scale(1.02); filter: brightness(1); } }
+@keyframes travel { from { transform: scale(1.1) translateY(-3.5%); } to { transform: scale(1.1) translateY(3.5%); } }
+@keyframes slow-drift { from { transform: translateY(-5%); } to { transform: translateY(5%); } }
+@keyframes float-by { from { transform: translateY(var(--by)); } to { transform: translateY(calc(var(--by) * -1)); } }
+@keyframes from-left { from { transform: translateX(-9vw); } to { transform: none; } }
+@keyframes from-right { from { transform: translateX(9vw); } to { transform: none; } }
+/* The light in the doorway comes up as you arrive. */
+@keyframes come-home { from { filter: brightness(0.25); } to { filter: brightness(1.12); } }
+@keyframes answer { from { opacity: 0.25; } to { opacity: 1; } }
+@keyframes tick { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ink { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes half-dark { from { transform: translateX(56%); } to { transform: none; } }
 @keyframes write { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -2% -10% 0); } }
 /* Hebrew is read from the right, so it is written from the right. */
 @keyframes write-back { from { clip-path: inset(-10% 0 -10% 100%); } to { clip-path: inset(-10% 0 -10% -2%); } }
-@keyframes daylight { from { filter: brightness(0.45) saturate(0.6); } to { filter: none; } }
 @keyframes draw-road { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes draw-down { from { transform: scaleY(0); } to { transform: none; } }
-@keyframes two-ways { from { transform: scale(1.3) translateX(9%); } to { transform: scale(1.3) translateX(-9%); } }
-@keyframes give-way { from { transform: scale(1.5) rotate(-7deg); } 60% { transform: scale(1.12) rotate(2deg); } to { transform: scale(1.04); } }
 @keyframes open-page { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
 @keyframes lean { from { transform: scale(1.14) translateX(-5%); } to { transform: scale(1.14) translateX(5%); } }
 @keyframes pass-by { from { transform: translateX(-14%); } to { transform: translateX(22%); } }
@@ -410,5 +481,4 @@
 @keyframes speak { from { opacity: 0.35; transform: none; } 50% { opacity: 1; transform: translateY(-0.2em); } to { opacity: 1; transform: none; } }
 @keyframes move-in { from { transform: scale(1); } to { transform: scale(1.3); } }
 @keyframes fit { from { transform: translate(var(--from)) rotate(16deg); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes track-hand { from { transform: scale(1.18) translate(-4%, 3%); } to { transform: scale(1.18) translate(4%, -3%); } }
 @keyframes turn { from { transform: translateX(100%); } to { transform: none; } }

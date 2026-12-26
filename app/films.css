@@ -1,22 +1,40 @@
-/* 21 All twelve films: the lights are down, and the program is on the screen above the seats */
-#films { --ground: #0a0304; }
-#films .words { gap: 0; padding: 0; background: none; }
-.projection { padding: clamp(3rem, 9svh, 6rem) var(--gutter) calc(47.25vw + 3rem); background: radial-gradient(ellipse 80% 70% at 50% 40%, #fffaf0, #f3e7cf); color: #1c0d0c; --focus: #a3121c; }
-#films h2 { max-width: 16ch; font: 800 clamp(2.5rem, 11vw, 3.75rem)/0.94 "Rokkitt", serif; letter-spacing: -0.03em; }
-.program { margin: 1.5rem 0; }
-.program a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.875rem; border-top: 1px solid #b9a582; font: 700 clamp(1.1875rem, 1.75vw, 2.25rem)/1.1 "Rokkitt", serif; text-decoration: none; }
-.program span { white-space: nowrap; }
-.program a:hover { background: #a3121c; color: #fff; box-shadow: -0.75rem 0 #a3121c, 0.75rem 0 #a3121c; }
-/* The nearest rows stand in front of the screen. The mask is traced from the photo, along the velvet. */
-#films .scene { --row: 210vw; z-index: 1; position: relative; align-self: end; height: calc(var(--row) * 0.225); pointer-events: none; }
-#films .seats { inset: calc(var(--row) * -0.433) 0 auto calc(50% - var(--row) / 2); width: var(--row); height: calc(var(--row) / 1.5); mask: url("./seats-mask.webp") 0 0 / 100% 100%; }
-#films .seats img { object-position: 50% 50%; filter: brightness(1.3); }
+/* 21 All twelve films: a camera on set, a slate that claps, then a strip of film with one frame for each film */
+#films { --focus: #ffe9b8; background: #080706; }
+.set { --ground: #080706; color: #f7f1e3; }
+.set .words { --drop: 34svh; }
+.slate { width: min(100%, 40rem); }
+.sticks { display: grid; gap: 0.25rem; transform-origin: 1.25rem 100%; }
+.sticks i { display: block; height: clamp(1.75rem, 7vw, 3rem); border-radius: 4px; background: repeating-linear-gradient(118deg, #f7f1e3 0 2.75rem, #14110f 2.75rem 5.5rem); }
+.sticks i:first-child { transform: rotate(-9deg); transform-origin: 1.25rem 100%; }
+.board { display: grid; gap: 1.5rem; margin-top: 0.25rem; padding: clamp(1.25rem, 3vw, 2.5rem); border: 2px solid #f7f1e3; border-radius: 4px; background: #14110f; }
+#films h2 { font: 800 clamp(2.5rem, 11.4vw, 3.75rem)/0.94 "Rokkitt", serif; letter-spacing: -0.03em; text-wrap: balance; }
+.board dl { display: grid; grid-template-columns: 1fr 1.6fr 2fr; margin: 0; border-top: 2px solid #f7f1e3; }
+.board dl div { padding: 0.75rem 0.75rem 0; } .board dl div + div { border-left: 2px solid #f7f1e3; } .board dl div:first-child { padding-left: 0; }
+.board dt { font-size: 1rem; } .board dd { margin: 0; font: 700 clamp(1.25rem, 5vw, 1.875rem)/1.15 "Rokkitt", serif; }
+.cutting-room { position: relative; padding: 4rem 0 8rem; overflow: clip; }
+.cutting-room > .fill { position: absolute; inset: 0; opacity: 0.4; }
+/* The strip runs down on a phone and across on a desktop. The holes are cut into the edges, like on real film. */
+.celluloid { --hole: 1.125rem; position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-inline: 0.75rem; padding: 0.75rem calc(var(--hole) + 1rem); background: #15100c; }
+.celluloid::before, .celluloid::after { content: ""; position: absolute; top: 0; bottom: 0; width: var(--hole); background: linear-gradient(transparent 28%, #f2e6cf 28% 72%, transparent 72%) 0 0 / 100% 1.75rem; }
+.celluloid::before { left: 0.5rem; } .celluloid::after { right: 0.5rem; }
+.celluloid a { display: grid; align-content: start; gap: 0.125rem; min-height: 100%; padding-bottom: 0.5rem; text-decoration: none; }
+.celluloid .photo { aspect-ratio: 4 / 3; margin-bottom: 0.375rem; border-radius: 6px; overflow: clip; }
+.celluloid img { filter: sepia(0.35) brightness(0.86); transition: filter 0.35s, transform 0.6s var(--out); }
+.celluloid a:is(:hover, :focus-visible) img { filter: none; transform: scale(1.06); }
+.celluloid strong { font: 700 1.25rem/1.05 "Rokkitt", serif; }
+.celluloid a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.celluloid span { font-size: 1rem; }
 @media (min-width: 60rem) {
-  #films .words { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
-  .projection { padding: clamp(1.75rem, 5svh, 4rem) var(--gutter) 29svh; }
-  #films .scene { --row: 100vw; height: min(25svh, 22.5vw); }
-  #films h2 { max-width: none; font-size: clamp(3.25rem, min(5.4vw, 12svh), 8.5rem); line-height: 0.88; }
-  .program { columns: 3; column-gap: 3rem; margin: clamp(1.25rem, 3.6svh, 3rem) 0 clamp(1rem, 2.6svh, 2rem); } .program li { break-inside: avoid; } .program a { min-height: max(2.75rem, 9svh); font-size: clamp(1.1875rem, 1.85vw, 2.5rem); }
+  .set .words { display: flex; flex-direction: column; justify-content: center; gap: clamp(1.25rem, 3svh, 2.5rem); --scrim: linear-gradient(90deg, var(--g84), var(--g60) 45%, transparent 75%); }
+  .slate { width: min(54vw, 96svh); }
+  .sticks i { height: clamp(2.25rem, 6svh, 5rem); background-image: repeating-linear-gradient(118deg, #f7f1e3 0 4.5rem, #14110f 4.5rem 9rem); }
+  #films h2 { font-size: clamp(3.5rem, min(6.4vw, 12svh), 8.5rem); line-height: 0.88; }
+  .set .words > p { font-size: var(--lead); }
+  .cutting-room { display: grid; align-content: center; min-height: 100svh; padding: 8svh 0 7rem; }
+  .celluloid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: calc(var(--hole) * 2 + 2.75rem) 0.75rem; margin: 0; padding: calc(var(--hole) + 1.375rem) var(--gutter); }
+  .celluloid::before, .celluloid::after { inset: 0; width: auto; height: auto; pointer-events: none; background: none; }
+  .celluloid { --holes: linear-gradient(90deg, transparent 28%, #f2e6cf 28% 72%, transparent 72%); background: var(--holes) 0 0.625rem / 2rem var(--hole) repeat-x, var(--holes) 0 calc(50% - var(--hole) / 2 - 0.5rem) / 2rem var(--hole) repeat-x, var(--holes) 0 calc(50% + var(--hole) / 2 + 0.5rem) / 2rem var(--hole) repeat-x, var(--holes) 0 calc(100% - 0.625rem) / 2rem var(--hole) repeat-x, #15100c; }
+  .celluloid strong { font-size: clamp(1.25rem, 1.5vw, 2rem); }
 }
 
 /* Pirates of Silicon Valley: the DVD title in wide slanted capitals on green code, a Macintosh against a Windows PC, then two camps */
@@ -286,8 +304,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .projection { animation: widen both var(--even); animation-timeline: view(); animation-range: entry 5% entry 60%; }
-    .seats { animation: take-seats both var(--out); animation-timeline: --world; animation-range: entry 30% entry 100%; }
+    .set .scene img { animation: roll-camera both var(--even); animation-timeline: --world; }
+    .sticks i:first-child { animation: clap both var(--even); animation-timeline: --world; animation-range: entry 40% contain 12%; }
+    .cutting-room { view-timeline: --cutting; }
+    .cutting-room > .fill img { animation: drift both var(--even); animation-timeline: --cutting; }
+    .celluloid li { animation: advance both var(--out); animation-timeline: view(); animation-range: entry 0% entry 90%; }
     .binary { view-timeline: --binary; }
     .duel .photo:first-child { animation: square-up both var(--out); animation-timeline: --binary; animation-range: entry 50% contain 0%; }
     .duel .photo:last-child { animation: square-off both var(--out); animation-timeline: --binary; animation-range: entry 50% contain 0%; }
@@ -358,8 +379,9 @@
 @keyframes type-on { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -1% 0 0); } }
 @keyframes brush-on { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% -5%); } }
 @keyframes turn-over { from { transform: rotate(180deg); } to { transform: none; } }
-@keyframes widen { from { clip-path: inset(0 32% 0 32%); } to { clip-path: inset(0 0 0 0); } }
-@keyframes take-seats { from { transform: translateY(38%); } }
+@keyframes advance { from { transform: translateX(28%); } to { transform: none; } }
+@keyframes clap { 0% { transform: rotate(-17deg); } 70% { transform: rotate(-17deg); } 88% { transform: rotate(0.6deg); } 100% { transform: none; } }
+@keyframes roll-camera { from { transform: scale(1.16) translateX(2.5%); } to { transform: scale(1.06) translateX(-2%); } }
 @keyframes unveil { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes buzz { 0%, 25%, 50%, 100% { transform: none; } 4%, 12%, 20%, 54%, 62%, 70% { transform: translateX(-7px) rotate(-1deg); } 8%, 16%, 58%, 66% { transform: translateX(7px) rotate(1deg); } }
 @keyframes blink { 0%, 100% { opacity: 1; } 18% { opacity: 0; } }
