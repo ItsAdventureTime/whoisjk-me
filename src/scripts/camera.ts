@@ -1,0 +1,95 @@
+/** The camera: it leans with the mouse, turns a print toward it, and lets each title rise when you get there. */
+const sets = ".scene, .canola, .ridge, .painting, .easel, .title-card, .landing, .sky, .mentor, .daybreak, .cutting-room";
+/** Things that stand in front of the picture, so they move the other way. */
+const props = ".earth-up, .dial, .wires, .source, .slate, .oasis, .town-sign, .drive, .truck, .burger";
+const prints = ".route li, .strengths li, .parts li, .supplies li, .celluloid a";
+
+const paused = () => document.documentElement.classList.contains("still");
+
+/** Wraps every word of a plain title, so the words can come up one after the other. The text itself doesn't change. */
+function split(title: HTMLElement) {
+  const words = (title.textContent ?? "").trim().split(/\s+/);
+  title.replaceChildren(...words.flatMap((text, index) => {
+    const word = document.createElement("span");
+    const inner = document.createElement("span");
+    word.className = "word";
+    inner.textContent = text;
+    inner.style.transitionDelay = `${Math.min(index * 55, 440)}ms`;
+    word.append(inner);
+    return index ? [" ", word] : [word];
+  }));
+  title.classList.add("rise");
+}
+
+export function setUpCamera() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const risen = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add("up");
+      risen.unobserve(target);
+    }
+  }, { rootMargin: "0px 0px -9% 0px" });
+  for (const title of document.querySelectorAll<HTMLElement>("main :is(h2, h3, h4)")) {
+    if (title.childElementCount || title.ariaLabel || title.closest("li")) continue;
+    split(title);
+    risen.observe(title);
+  }
+
+  if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  // Only what is on screen moves, and only until it has caught up with the mouse.
+  const live = new Map<Element, [HTMLElement, number][]>();
+  let [x, y, toX, toY, frame] = [0, 0, 0, 0, 0];
+  const place = () => {
+    for (const layers of live.values()) for (const [layer, depth] of layers) layer.style.translate = `${(x * depth).toFixed(2)}px ${(y * depth * 0.6).toFixed(2)}px`;
+  };
+  const follow = () => {
+    x += (toX - x) * 0.075;
+    y += (toY - y) * 0.075;
+    const there = Math.abs(toX - x) + Math.abs(toY - y) < 0.002;
+    place();
+    frame = there ? 0 : requestAnimationFrame(follow);
+  };
+  const go = () => { frame ||= requestAnimationFrame(follow); };
+
+  const seen = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      if (!isIntersecting) { live.delete(target); continue; }
+      const layers: [HTMLElement, number][] = target.matches(props)
+        ? [[target as HTMLElement, 16]]
+        : [...target.querySelectorAll<HTMLElement>(":scope > .photo > img, :scope > .mirror img")].map((img) => [img, -15]);
+      live.set(target, layers);
+    }
+    place();
+  });
+  document.querySelectorAll(`:is(${sets}), :is(${props})`).forEach((set) => seen.observe(set));
+
+  for (const print of document.querySelectorAll(prints)) print.classList.add("tilts");
+  let held: HTMLElement | null = null;
+  const letGo = () => { if (held) held.style.transform = ""; held = null; };
+
+  addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse" || paused()) return;
+    toX = (event.clientX / innerWidth) * 2 - 1;
+    toY = (event.clientY / innerHeight) * 2 - 1;
+    go();
+    const print = (event.target as Element).closest?.(".tilts");
+    const photo = print?.querySelector<HTMLElement>(".photo") ?? null;
+    if (photo !== held) letGo();
+    if (!print || !photo) return;
+    held = photo;
+    const box = print.getBoundingClientRect();
+    const across = (event.clientX - box.left) / box.width - 0.5;
+    const down = (event.clientY - box.top) / box.height - 0.5;
+    photo.style.transform = `rotateY(${(across * 16).toFixed(1)}deg) rotateX(${(down * -12).toFixed(1)}deg)`;
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => { letGo(); toX = toY = 0; if (!paused()) go(); });
+  document.addEventListener("motionchange", () => {
+    if (!paused()) return;
+    letGo();
+    toX = toY = 0;
+    go();
+  });
+}

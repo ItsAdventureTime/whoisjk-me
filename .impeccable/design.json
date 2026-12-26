@@ -183,6 +183,11 @@
         "purpose": "Motion that tracks scroll evenly. Always used as var(--even)."
       },
       {
+        "name": "pull",
+        "value": "cubic-bezier(0.7, 0, 0.18, 1)",
+        "purpose": "The film cut."
+      },
+      {
         "name": "tube-off",
         "value": "0.16s ease-in",
         "purpose": "The old picture collapses to a line."
@@ -224,7 +229,7 @@
       "kind": "nav",
       "refersTo": "remote",
       "description": "The set's fixed control: previous, readout, next, and pause. Shown here outside its fixed position.",
-      "html": "<nav class=\"ds-remote\" aria-label=\"Channels\"><button type=\"button\" aria-label=\"Previous channel\" disabled><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2 11 8 5l6 6\"/></svg></button><button class=\"ds-readout\" type=\"button\"><span class=\"ds-osd\">01 Six games</span><span class=\"ds-hint\">Open the guide</span></button><button type=\"button\" aria-label=\"Next channel\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m2 5 6 6 6-6\"/></svg></button><button type=\"button\" aria-pressed=\"false\" aria-label=\"Pause motion\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M5 3v10M11 3v10\"/></svg></button></nav>",
+      "html": "<nav class=\"ds-remote\" aria-label=\"Channels\"><button type=\"button\" aria-label=\"Previous channel\" disabled><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M2 11 8 5l6 6\"/></svg></button><button class=\"ds-readout\" type=\"button\"><span class=\"ds-osd\">01 Nine games</span><span class=\"ds-hint\">Open the guide</span></button><button type=\"button\" aria-label=\"Next channel\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"m2 5 6 6 6-6\"/></svg></button><button type=\"button\" aria-pressed=\"false\" aria-label=\"Pause motion\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M5 3v10M11 3v10\"/></svg></button></nav>",
       "css": ".ds-remote{display:flex;width:fit-content;max-width:100%;background:#05060f;border:2px solid #3b3f55;border-radius:6px;color:#fff}.ds-remote button{display:grid;place-content:center;box-sizing:border-box;min-width:48px;min-height:48px;padding:0;border:0;background:none;color:inherit;cursor:pointer;transition:background-color .15s}.ds-remote button+button{border-left:2px solid #3b3f55}.ds-remote svg{display:block;width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.5}.ds-remote button:hover{background:#23263a}.ds-remote button:focus-visible{outline:3px solid #7dff8a;outline-offset:3px;}.ds-remote button:active{background:#7dff8a}.ds-remote button:active svg{stroke:#05060f}.ds-remote button:disabled{cursor:default;background:none}.ds-remote button:disabled svg{stroke:#5b5f78}.ds-remote .ds-readout{flex:1;width:17.25rem;min-width:0;padding:0 .875rem;justify-content:start;justify-items:start;text-align:left}.ds-osd{display:block;overflow:hidden;max-width:100%;padding-top:2px;font-family:\"Press Start\",monospace;font-size:.6875rem;line-height:1.7;color:#7dff8a;text-overflow:ellipsis;white-space:nowrap}.ds-hint{font-family:\"Atkinson\",sans-serif;font-size:.8125rem;line-height:1.2;color:#d5d8e8}"
     },
     {
@@ -268,14 +273,14 @@
     {
       "name": "Network button",
       "kind": "nav",
-      "description": "Channel 34 only. One of five black tiles with the whole mark in the colors of the company's brand guide, and the network's name under it.",
+      "description": "Channel 35 only. One of five black tiles with the whole mark in the colors of the company's brand guide, and the network's name under it.",
       "html": "<a class=\"ds-social\" href=\"https://x.com/\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z\"/></svg><span>X</span></a>",
       "css": ".ds-social{display:grid;justify-items:center;gap:2.25rem;box-sizing:border-box;width:16rem;padding:1.75rem .5rem 1.25rem;border:1px solid #6b4a3a;border-radius:12px;background:#000;color:#fff;font:700 1.25rem/1 \"Atkinson\",sans-serif;text-decoration:none;transition:border-color .2s,background-color .2s}.ds-social svg{width:4.5rem;height:4.5rem;fill:currentColor;transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-social:hover{border-color:#ffd9a0;background:#1d100b}.ds-social:hover svg{transform:translateY(-4px)}.ds-social:focus-visible{outline:3px solid #ffd9a0;outline-offset:3px}"
     }
   ],
   "narrative": {
     "northStar": "One set, thirty-five channels",
-    "overview": "The visitor's screen is the family TV with a Family Computer plugged in. Each part of Juan Karlo's life is a channel with its own ground, lettering, and motion, and it borrows none of them from the channel beside it. Its picture fills the window on a phone and on a desktop, so each channel reads as a place the visitor has walked into. The set is the constant. It is a dark plate with green tile lettering that names the channel, a remote, a guide, and a cut where the picture collapses to a line. The set looks the same over a daylit church and over a red stage curtain, so a visitor always knows how to leave. There is no shared card, section header, or page accent. A new channel starts from its subject. Consistency comes from the set, the text face, and the rules below.",
+    "overview": "The visitor's screen is the family TV with a Family Computer plugged in. Each part of Juan Karlo's life is a channel with its own ground, lettering, and motion, and it borrows none of them from the channel beside it. Its picture fills the window on a phone and on a desktop, so each channel reads as a place the visitor has walked into. The set is the constant. It is a dark plate with green tile lettering that names the channel, a remote, a guide, and a quick cut from one channel to the next. The set looks the same over a page of Scripture and over a red stage curtain, so a visitor always knows how to leave. There is no shared card, section header, or page accent. A new channel starts from its subject. Consistency comes from the set, the text face, and the rules below.",
     "keyCharacteristics": [
       "35 channels on one page, in a fixed running order",
       "Pictures from edge to edge at every size, with large text on them along one side",
@@ -283,7 +288,7 @@
       "One remote and one guide, unchanged on every channel",
       "Real photographs on every channel but the first, which is a pixel canvas",
       "The title's own logo where an openly licensed file exists, and a close typeface where it doesn't",
-      "Motion tied to scroll position, with a small number of loops that can be paused"
+      "Depth in every picture, tied to scroll position, with one button to stop it"
     ],
     "rules": [
       {
@@ -338,17 +343,17 @@
       },
       {
         "name": "The Landing Rule",
-        "body": "The remote and the guide drop a visitor at the top of a channel. At that point the title is already readable and clear of the remote, so an entrance ends by `entry 100%`. Motion after that point belongs to the picture, never to the title or the text.",
+        "body": "The remote and the guide drop a visitor at the top of a channel. The title and the text have to be in place and readable there, so an entrance ends by `entry 100%`. While the channel fills the window, only the picture moves. Words may move again once the channel is on its way out.",
         "section": "motion"
       },
       {
         "name": "The Finished Picture Rule",
-        "body": "The CSS outside the motion query shows the finished state. Keyframes say where a thing comes from. A browser without scroll timelines then shows a complete picture.",
+        "body": "The CSS outside the motion query shows the finished state. Keyframes say where a thing comes from. A browser without scroll timelines, or a visitor who asked for less motion, then sees a complete picture.",
         "section": "motion"
       },
       {
         "name": "The Loop Register Rule",
-        "body": "A new CSS loop is added to the `.still` selector in the same change. Otherwise the pause button misses it.",
+        "body": "Anything new that moves by itself or with the scroll is added to a `.still` selector in the same change: loops in `globals.css`, depth in `motion.css`. A script checks for `.still` before it moves something. Otherwise the pause button misses it.",
         "section": "motion"
       }
     ],
@@ -356,7 +361,7 @@
       "Do flood the screen with one committed ground, or with a split that is the idea of the channel.",
       "Do check every change at 1280 by 720, at a normal laptop window of about 1440 by 800, at 1920 by 1080, and on a phone. Both have to be good, and neither is a smaller copy of the other.",
       "Do let the photograph fill the window, and put large text on its quiet side.",
-      "Do keep the remote, tile lettering, and tube cut the same on every channel.",
+      "Do keep the remote, tile lettering, and channel cuts as they are on every channel.",
       "Do give the context of a show or film before Juan Karlo's connection to it.",
       "Do leave `alt` empty on a photograph that only sets the mood, and describe one that carries meaning.",
       "Do keep primary controls at 44px or more.",
@@ -372,12 +377,12 @@
       "Don't edit the face, body, or actions of a real person in a photograph. Cropping is fine.",
       "Don't use the readout size for anything a visitor needs to read in a channel.",
       "Don't add a loop that the pause button cannot stop.",
-      "Don't add a contact form. Channel 34 has social links only."
+      "Don't add a contact form. Channel 35 has social links only."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "2ee575812285d8e53c387d246d25f143964d3be06b4387db951874387ea127a4"
+    "digest": "9703bf886b6834db4b39c6cb3c600446636169317d305d80455b0be109d62769"
   }
 }

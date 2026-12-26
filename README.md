@@ -2,7 +2,7 @@
 
 The personal website of Juan Karlo de Guzman. It introduces the person: the games he grew up on, his faith, his teaching, how he thinks, and the shows and films he loves. Professional work belongs on onekarlo.com.
 
-The page is a family TV with 35 channels. Every section fills the screen with its own colors, typeface, layout, and motion. Every channel after the first opens onto a real photograph that fills the window, on a phone and on a desktop. A small remote stays in the corner to move between them. The first channel is a game screen with three machines on it, a Family Computer, MS-DOS, and Windows with The Sims, and one button plays whatever is on.
+The page is a family TV with 35 channels. Every section fills the screen with its own colors, typeface, layout, and motion. Every channel after the first opens onto a real photograph that fills the window, on a phone and on a desktop. The pictures have depth: they move behind the words as you scroll, and they lean with the mouse. A small remote stays in the corner to move between channels, and its pause button stops the movement. The first channel is a game screen with three machines on it, a Family Computer, MS-DOS, and Windows with The Sims, and one button plays whatever is on.
 
 ## How it is built
 
@@ -30,6 +30,9 @@ The page is a family TV with 35 channels. Every section fills the screen with it
 | `src/scripts/lounge.ts` | Tunes the television on channel 08 to the title a visitor points at |
 | `app/globals.css` | Typefaces, base styles, the remote, the guide, and the games screen |
 | `app/me.css`, `app/shows.css`, `app/films.css` | One block of styles per channel |
+| `app/motion.css` | The depth every channel shares: far picture, tipping floor, near words |
+| `src/scripts/camera.ts` | Leans the pictures with the mouse and brings titles up word by word |
+| `src/scripts/air.ts` | Dust, spores, embers, and pixie dust, on a canvas over a scene |
 | `src/middleware.ts`, `public/_headers` | Security headers |
 | `tests/rendered-html.test.mjs` | Checks on the built page, the games screen, privacy, and headers |
 
@@ -37,7 +40,7 @@ The page is a family TV with 35 channels. Every section fills the screen with it
 
 1. Add or edit its row in `src/lib/channels.ts`. The remote, the guide, and the numbering follow that list.
 2. Put its content in a `<Channel id="...">` block in the matching component.
-3. Give it one style block, with its scroll motion in the block at the end of the same file.
+3. Give it one style block, with its own scroll motion in the block at the end of the same file. The shared depth comes from `app/motion.css` by itself.
 4. If you change a title, check its row in `scripts/fetch-fonts.py`. Most title typefaces are cut to the letters of that title, so a new letter needs a new download:
 
 ```bash
@@ -46,33 +49,33 @@ python3 scripts/fetch-fonts.py orbitron
 
 ## Run the checks
 
-Project code runs in its Docker Sandbox:
+Project code runs in its Docker Sandbox, through a launcher on Juan Karlo's machine. Anywhere else, run the part between the quotes with Node 24.18 and pnpm.
 
 ```bash
-jk-sbx-project implement './scripts/sandbox-node.sh --with-pnpm pnpm install --frozen-lockfile'
+jk-sbx-project implement 'pnpm install --frozen-lockfile'
 ```
 
 ```bash
-jk-sbx-project implement './scripts/sandbox-node.sh --with-pnpm pnpm run check'
+jk-sbx-project implement 'pnpm run check'
 ```
 
 ```bash
-jk-sbx-project implement './scripts/sandbox-node.sh --with-pnpm pnpm test'
+jk-sbx-project implement 'pnpm test'
 ```
 
-`check` validates the Worker types and Astro files. `test` builds the site and then tests the output. After a visual change, also look at the page on a phone, at 320 pixels wide, on a desktop at 1280 and 1920 pixels wide, with the keyboard alone, and with reduced motion turned on.
+`check` validates the Worker types and Astro files. `test` builds the site and then tests the output. After a visual change, also look at the page on a phone, at 320 pixels wide, on a desktop at 1280 and 1920 pixels wide, with the keyboard alone, with the pause button pressed, and with reduced motion turned on.
 
 ## Release
 
 A push to `main` deploys to production through Cloudflare Workers Builds. Follow [RELEASE_WORKFLOW.md](RELEASE_WORKFLOW.md). Dashboard setup and rollback are in [CLOUDFLARE_WORKERS_DEPLOYMENT.md](CLOUDFLARE_WORKERS_DEPLOYMENT.md).
-
-The files in `deploy/` and `scripts/deploy-vps.sh` belong to a retired VPS setup. Do not use them for a release.
 
 ## Before you edit the content
 
 - [PRODUCT.md](PRODUCT.md) says who the site is for and which facts are confirmed.
 - [DESIGN.md](DESIGN.md) describes the visual system.
 - [SECURITY.md](SECURITY.md) lists what must never be published.
+
+To split a task between two AI agents, follow [docs/ai/README.md](docs/ai/README.md). No task is open there now.
 
 Write in first person and American English, with no em or en dashes in public copy. Give a show or film its context first, then the link to Juan Karlo. Do not add a fact about Juan Karlo that Juan Karlo has not supplied.
 

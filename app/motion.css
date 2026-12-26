@@ -1,0 +1,88 @@
+/* Depth. Every channel is a set you look into: a picture at the back, a title in front of it, and words closest to you.
+   Each moves at its own speed. Loaded last, so it can lean on what the channels already do.
+   Transform, translate, and opacity only: the browser moves those without repainting the page. */
+
+/* The floor of a photo: the same picture again, cut at the horizon and hinged there, so it can tip toward you without a seam. */
+.ground { --horizon: 55%; clip-path: inset(var(--horizon) 0 0); transform-origin: 50% var(--horizon); }
+#about .ground { --horizon: 64%; }
+#designated-survivor .ground { --horizon: 50%; }
+#house-of-cards .ground { --horizon: 78%; }
+#silicon-valley .ground { --horizon: 44%; }
+#pete-and-pete .ground { --horizon: 72%; }
+.canola > .ground { --horizon: 53%; }
+.tracks .ground { --horizon: 34%; }
+
+/* Dust, spores, embers. air.ts draws them. */
+.specks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.campfire { position: relative; }
+.campfire > .specks { grid-area: 1 / 1 / 2 / 2; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A title comes up word by word from behind its own line. camera.ts wraps the words; without it they are simply there. */
+  .word { display: inline-block; clip-path: inset(-0.3em -0.4em -0.16em); }
+  .word > span { display: inline-block; transform-origin: 0 100%; transition: transform 0.95s var(--out); }
+  html:not(.still) .rise:not(.up) .word > span { transform: translateY(125%) rotate(7deg); }
+
+  /* Pictures in a list turn a little toward the mouse, like a print held in the hand. */
+  .tilts { perspective: 50rem; }
+  .tilts .photo { transition: transform 0.6s var(--out); }
+
+  /* The guide slides in from the side it belongs to, and goes back there. */
+  .guide, .guide::backdrop { transition: translate 0.45s var(--out), opacity 0.3s, display 0.45s allow-discrete, overlay 0.45s allow-discrete; }
+  .guide:not([open]) { translate: 100% 0; }
+  .guide:not([open])::backdrop { opacity: 0; }
+  @starting-style { .guide[open] { translate: 100% 0; } .guide[open]::backdrop { opacity: 0; } }
+  .guide-body section li { transition: opacity 0.4s, translate 0.6s var(--out); }
+  @starting-style { .guide[open] .guide-body section li { opacity: 0; translate: 3rem 0; } }
+
+  @media (hover: hover) and (pointer: fine) {
+    /* Room at the edges, so the camera can look around without finding the end of the picture. */
+    :is(.scene, .easel, .painting) .photo img, .photo.fill img { scale: 1.05; }
+  }
+
+  @supports (animation-timeline: view()) {
+    .world { overflow: clip; }
+    /* The picture arrives late and leaves late. The next channel slides over it while it sinks back into the dark. */
+    .world > .scene { --late: -32%; --sink: 44%; animation: come-up both var(--even), sink-back forwards var(--even); animation-timeline: --world, --world; animation-range: entry 0% entry 100%, exit 0% exit 100%; }
+    .world > .words > :is(h2, h3, h4) { --below: 9svh; --above: -20svh; }
+    .world > .words > .text { --below: 17svh; --above: -9svh; }
+    .world > .words > :is(h2, h3, h4, .text) { animation: near-in both var(--even), near-out forwards var(--even); animation-timeline: --world, --world; animation-range: entry 0% entry 100%, exit 0% exit 100%; }
+
+    .ground { --tip: 19deg; animation: tip-forward both var(--even); animation-timeline: --world; animation-range: entry 40% exit 60%; }
+    /* The office switches its lights on and tips its floor at the same time. */
+    #designated-survivor .ground { animation: tip-forward both var(--even), power-up both var(--even); animation-timeline: --world, --world; animation-range: entry 40% exit 60%, entry 45% entry 100%; }
+    .canola > .ground { animation-timeline: --canola; }
+    .tracks .ground { --tip: 13deg; }
+
+    /* Five lines, five windows: the picture opens up behind each one. */
+    .solas .photo img { animation: open-up both var(--even); animation-timeline: --sola; }
+
+    /* Prints swing into the light as they arrive, each from its own side. */
+    .route li, .altars li, .celluloid li { animation: swing-in both var(--out); animation-timeline: view(); animation-range: entry 0% entry 115%; }
+    :is(.route, .altars, .celluloid) li:nth-child(even) { --from: 34deg; }
+    .strengths li > .photo { animation: swing-up both var(--out); animation-timeline: view(); animation-range: entry 0% entry 90%; transform-origin: 50% 100%; }
+    .act > .photo { animation: set-down both var(--out); animation-timeline: view(); animation-range: entry 10% entry 100%; }
+    .props figure { animation: open-window both var(--even); animation-timeline: view(); animation-range: entry 0% entry 100%; }
+
+    /* On a phone the same moves are shorter. There is less room, and it sits closer to your eyes. */
+    @media (max-width: 59.99rem) {
+      .world > .scene { --late: -16%; --sink: 30%; }
+      .world > .words > :is(h2, h3, h4) { --below: 4svh; --above: -9svh; }
+      .world > .words > .text { --below: 8svh; --above: -4svh; }
+      .ground { --tip: 14deg; }
+    }
+  }
+}
+@keyframes come-up { from { translate: 0 var(--late); } }
+@keyframes sink-back { to { translate: 0 var(--sink); opacity: 0.35; } }
+@keyframes near-in { from { translate: 0 var(--below); } }
+@keyframes near-out { to { translate: 0 var(--above); } }
+@keyframes tip-forward { from { transform: perspective(56rem) rotateX(0deg); } to { transform: perspective(56rem) rotateX(var(--tip)); } }
+@keyframes open-up { from { transform: scale(1.35); } to { transform: scale(1.02); } }
+@keyframes swing-in { from { opacity: 0; transform: perspective(70rem) translateY(18%) rotateY(var(--from, -34deg)); } }
+@keyframes swing-up { from { transform: perspective(70rem) rotateX(-38deg) scale(0.86); } }
+@keyframes set-down { from { transform: translateY(-14%) scale(1.18); } }
+@keyframes open-window { from { clip-path: inset(22% 16% 0); } to { clip-path: inset(0); } }
+
+/* The pause button also stops the pictures. Someone who gets dizzy shouldn't have to look for a setting. */
+.still :is(.scene, .ground, .photo img), .still :is(.route, .altars, .celluloid) li, .still :is(.strengths li, .act) > .photo, .still .props figure, .still .world > .words > :is(h2, h3, h4, .text) { animation: none !important; }

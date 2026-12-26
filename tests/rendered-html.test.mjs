@@ -132,22 +132,18 @@ test("has no contact form, endpoint, or mail binding", async () => {
   assert.equal(wrangler.ratelimits, undefined);
 });
 
-test("security headers, motion, and deployment files stay in step", async () => {
+test("security headers and motion rules stay in step", async () => {
   const policy = /default-src 'none'; script-src 'self';[^"\n]*upgrade-insecure-requests/;
-  const [middleware, staticHeaders, caddy] = await Promise.all(["../src/middleware.ts", "../public/_headers", "../deploy/Caddyfile.example"].map(read));
+  const [middleware, staticHeaders] = await Promise.all(["../src/middleware.ts", "../public/_headers"].map(read));
   const [expected] = middleware.match(policy);
   assert.equal(staticHeaders.match(policy)[0], expected);
-  assert.equal(caddy.match(policy)[0], expected);
   // The page never asks another server for anything.
   assert.doesNotMatch(expected, /https?:/);
   assert.doesNotMatch(expected, /unsafe/);
   assert.match(middleware, /Strict-Transport-Security/);
   assert.match(staticHeaders, /X-Frame-Options: DENY/);
-  assert.match(caddy, /header_up Host \{host\}/i);
-  assert.match(caddy, /^whoisjk\.me \{/);
-  assert.match(caddy, /reverse_proxy whoisjk-me:4321/);
 
-  for (const name of ["globals", "me", "shows", "films"]) {
+  for (const name of ["globals", "me", "shows", "films", "motion"]) {
     const css = await read(`../app/${name}.css`);
     assert.doesNotMatch(css, /url\(["']?https?:/i, `${name}.css loads something remote`);
     // Loops and scroll motion only run for people who have not asked for less.
@@ -155,27 +151,14 @@ test("security headers, motion, and deployment files stay in step", async () => 
     if (name !== "globals") assert.doesNotMatch(still, /animation:/, `${name}.css animates outside the motion query`);
   }
 
+  // The pause button stops the pictures too, not only the loops.
+  assert.match(await read("../app/motion.css"), /\.still :is\(\.scene, \.ground, \.photo img\)/);
+  for (const name of ["air", "camera", "remote"]) assert.match(await read(`../src/scripts/${name}.ts`), /prefers-reduced-motion: reduce/, `${name}.ts ignores reduced motion`);
+
   // A minifier that folds the timeline into the shorthand silently kills every scroll animation.
   const assets = await readdir(new URL("../dist/client/_astro/", import.meta.url));
   const built = (await Promise.all(assets.filter((name) => name.endsWith(".css")).map((name) => read(`../dist/client/_astro/${name}`)))).join("");
   assert.ok(built.match(/animation-timeline:/g).length > 20);
   assert.doesNotMatch(built, /url\("?data:/);
   assert.doesNotMatch(built, /animation:[^;}]* (?:view\(|--)/);
-
-  const quadlet = await read("../deploy/whoisjk-me.container.example");
-  assert.match(quadlet, /DropCapability=all/);
-  assert.match(quadlet, /Cloudflare Workers Builds/);
-  assert.match(quadlet, /ContainerName=whoisjk-me/);
-
-  const deployConfig = await readFile(new URL("../deploy/whoisjk-me.local.conf.example", import.meta.url), "utf8");
-  assert.match(deployConfig, /DEPLOY_VPS_PATH="\/home\/jk\/whoisjk-me"/);
-  for (const name of await readdir(new URL("../deploy/", import.meta.url))) {
-    assert.doesNotMatch(name, /iamjk/i);
-    assert.doesNotMatch(await readFile(new URL(`../deploy/${name}`, import.meta.url), "utf8"), /iamjk/i);
-  }
-
-  const deployment = await readFile(new URL("../scripts/deploy-vps.sh", import.meta.url), "utf8");
-  assert.match(deployment, /VPS deployment is retired: this project now deploys to Cloudflare Workers/);
-  assert.match(deployment, /CLOUDFLARE_WORKERS_DEPLOYMENT\.md/);
-  assert.doesNotMatch(deployment, /rsync|podman|systemctl|ssh/);
 });

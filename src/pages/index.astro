@@ -3,6 +3,7 @@ import "../../app/globals.css";
 import "../../app/me.css";
 import "../../app/shows.css";
 import "../../app/films.css";
+import "../../app/motion.css";
 import textFont from "../../app/fonts/atkinson-hyperlegible-next-latin.woff2?url";
 import Colophon from "../components/Colophon.astro";
 import Films from "../components/Films.astro";
@@ -41,6 +42,8 @@ const description = "Hi, I'm Juan Karlo, from the Philippines. The games I grew 
     <Colophon />
     <Remote />
     <script>
+      import { setUpAir } from "../scripts/air";
+      import { setUpCamera } from "../scripts/camera";
       import { setUpLounge } from "../scripts/lounge";
       import { setUpRemote } from "../scripts/remote";
       import { setUpStage } from "../scripts/stage";
@@ -53,6 +56,8 @@ const description = "Hi, I'm Juan Karlo, from the Philippines. The games I grew 
       const lounge = document.querySelector<HTMLElement>("[data-lounge]");
       if (lounge) setUpLounge(lounge);
       setUpRemote();
+      setUpCamera();
+      setUpAir();
     </script>
   </body>
 </html>

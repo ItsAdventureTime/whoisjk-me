@@ -3,7 +3,7 @@
 Production deploys use Cloudflare Workers Builds, the native GitHub
 integration for this Astro Worker. A push to `main` in
 `ItsAdventureTime/whoisjk-me` runs the managed build and deploy process; no
-local Wrangler login, Docker image build, or VPS deployment is required.
+local Wrangler login is needed. The older server setup was removed on 2026-12-26.
 
 ## Repository configuration
 
@@ -68,8 +68,8 @@ before adding the Worker custom domain if Cloudflare reports a conflict.
 Run the deterministic local gate before publishing a release:
 
 ```bash
-jk-sbx-project implement './scripts/sandbox-node.sh --with-pnpm pnpm run check'
-jk-sbx-project implement './scripts/sandbox-node.sh --with-pnpm pnpm test'
+jk-sbx-project implement 'pnpm run check'
+jk-sbx-project implement 'pnpm test'
 ```
 
 Then review and publish the commit:
@@ -91,9 +91,8 @@ The build converts 147 photographs to AVIF and WebP. Without a cache that takes
 a few minutes, and Workers Builds stops a build after 20 minutes. With a warm
 cache it takes seconds.
 
-Do not run `wrangler deploy` locally as part of the normal release path. The
-`cf:deploy` script remains available for intentional manual diagnostics, but
-Workers Builds is the supported production deployment mechanism.
+Do not run `wrangler deploy` locally. Workers Builds is the only way this site
+goes live.
 
 ## Troubleshooting and rollback
 

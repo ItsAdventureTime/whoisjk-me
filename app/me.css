@@ -141,7 +141,7 @@
   .double .scene .photo { right: 38%; }
   .double .scene::after { right: 38%; }
   .double .scene img { object-fit: contain; }
-  .free-will .words { --scrim: linear-gradient(0deg, var(--g96), var(--g84) 46%, transparent 82%); }
+  .free-will .words { --scrim: linear-gradient(0deg, var(--g96), var(--g84) 46%, transparent 74%), radial-gradient(60% 46% at 0 0, var(--g84), var(--g60) 45%, transparent); }
   .free-will .words > .text { grid-area: 2 / 1 / 3 / 13; grid-template-columns: 1fr 1fr; column-gap: 5vw; }
 }
 
@@ -242,7 +242,7 @@
 .route { display: grid; gap: 2rem; padding: 3rem var(--gutter) 7rem; background: #0d1420; color: #fff; }
 .route h3 { font-size: clamp(2rem, 9vw, 3rem); font-weight: 600; line-height: 1; letter-spacing: -0.035em; }
 .route ol { display: grid; gap: 2rem; }
-.route li { display: grid; gap: 0.25rem; }
+.route li { display: grid; gap: 0.25rem; align-content: start; }
 .route li:nth-child(even) { padding-left: 18vw; } .route li:nth-child(odd) { padding-right: 18vw; }
 .route .photo { aspect-ratio: 4 / 5; overflow: clip; }
 .route b { padding-top: 0.75rem; font-size: 1.625rem; font-weight: 600; line-height: 1.1; }
@@ -326,7 +326,7 @@
 #habits h2 span { font-size: 0.34em; letter-spacing: 0; }
 .strengths { display: grid; }
 .strengths li { --domain: #0b6f9f; position: relative; display: grid; align-content: end; min-height: 74svh; overflow: clip; color: #fff; }
-.strengths .influencing { --domain: #a8480a; } .strengths .strategic { --domain: #15693a; } .strengths .executing { --domain: #6c2a80; }
+.strengths .influencing { --domain: #963f06; } .strengths .strategic { --domain: #15693a; } .strengths .executing { --domain: #6c2a80; }
 .strengths .photo { position: absolute; inset: 0; }
 .strengths li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--domain) 12%, transparent) 24%, color-mix(in srgb, var(--domain) 88%, transparent) 58%, var(--domain) 74%); }
 .strengths li > div { position: relative; z-index: 1; display: grid; gap: 0.5rem; padding: 1.5rem var(--gutter) 2rem; }
@@ -349,8 +349,8 @@
   .strengths li { flex: 1 1 0; min-width: 0; min-height: 0; }
   .strengths li::after { transition: opacity 0.6s var(--out); }
   .strengths li:hover::after { opacity: 0.82; }
-  .strengths li > div { min-height: 19rem; align-content: start; padding: 0 1.25rem 5rem; }
-  .strengths h3 { font-size: clamp(1.625rem, 2.25vw, 3.25rem); }
+  .strengths li > div { grid-template-columns: minmax(0, 1fr); min-height: 19rem; align-content: start; padding: 0 clamp(0.875rem, 1.4vw, 1.25rem) 5rem; }
+  .strengths h3 { font-size: clamp(1.25rem, 2.1vw, 3.25rem); }
   .desk-side .words { --scrim: linear-gradient(90deg, var(--g96), var(--g84) 40%, transparent 70%); }
   .desk-side p { grid-area: 2 / 1 / 3 / 7; font-size: clamp(2rem, min(3vw, 6svh), 4rem); line-height: 1.12; }
   .scribble { grid-area: 1 / 1 / 2 / 7; align-self: end; }
@@ -456,7 +456,7 @@
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 @keyframes settle { from { transform: scale(1.25); } to { transform: scale(1.02); } }
 @keyframes slide-up { from { opacity: 0; transform: translateY(2rem); } }
-@keyframes travel { from { transform: scale(1.1) translateY(-3.5%); } to { transform: scale(1.1) translateY(3.5%); } }
+@keyframes travel { from { transform: scale(1.24) translateY(-8%); } to { transform: scale(1.24) translateY(8%); } }
 @keyframes slow-drift { from { transform: translateY(-5%); } to { transform: translateY(5%); } }
 @keyframes float-by { from { transform: translateY(var(--by)); } to { transform: translateY(calc(var(--by) * -1)); } }
 @keyframes from-left { from { transform: translateX(-9vw); } to { transform: none; } }
@@ -473,8 +473,8 @@
 @keyframes draw-road { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes draw-down { from { transform: scaleY(0); } to { transform: none; } }
 @keyframes open-page { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
-@keyframes lean { from { transform: scale(1.14) translateX(-5%); } to { transform: scale(1.14) translateX(5%); } }
-@keyframes pass-by { from { transform: translateX(-14%); } to { transform: translateX(22%); } }
+@keyframes lean { from { transform: scale(1.22) translateX(-8%); } to { transform: scale(1.22) translateX(8%); } }
+@keyframes pass-by { from { transform: translateX(-26%); } to { transform: translateX(38%); } }
 @keyframes spotlight { from { filter: brightness(0); } to { filter: brightness(1); } }
 @keyframes thread { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0 -10% 0); } }
 @keyframes build { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }

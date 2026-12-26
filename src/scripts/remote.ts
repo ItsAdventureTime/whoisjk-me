@@ -11,10 +11,15 @@ export function setUpRemote() {
   if (!number || !name || !down || !up || !open || !guide || !motion) return;
   const root = document.documentElement;
   let current = 0;
+  let shown = 0;
   let running: ViewTransition | null = null;
   let last = -Infinity;
 
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const show = (index: number) => {
+    // The readout rolls over like a counter, in the direction you're going.
+    if (index !== shown && !calm.matches && !root.classList.contains("still")) number.parentElement?.animate([{ transform: `translateY(${index > shown ? 90 : -90}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+    shown = index;
     current = index;
     const { dataset, id } = sections[index];
     number.textContent = String(index + 1).padStart(2, "0");
@@ -46,10 +51,18 @@ export function setUpRemote() {
     settle();
   };
 
+  // Each part of the set changes channel its own way: the shows on a picture tube, the films frame by frame, the rest with a camera.
+  const shows = sections.findIndex((section) => section.id === "shows");
+  const films = sections.findIndex((section) => section.id === "films");
+  const final = sections.length - 1;
+  const cutTo = (index: number) => (index < shows || index === final ? "camera" : index < films ? "tube" : "film");
+
   const tune = (index: number, focus = false) => {
     const section = sections[index];
     if (!section) return;
     const next = index === current + 1;
+    root.dataset.cut = cutTo(index);
+    root.dataset.way = index < current ? "back" : "on";
     const go = () => {
       land(index, !next);
       show(index);
@@ -60,7 +73,7 @@ export function setUpRemote() {
     running?.skipTransition();
     const rested = performance.now() - last > 600;
     last = performance.now();
-    const cut = rested && "startViewTransition" in document && !matchMedia("(prefers-reduced-motion: reduce)").matches && !root.classList.contains("still");
+    const cut = rested && "startViewTransition" in document && !calm.matches && !root.classList.contains("still");
     if (cut) {
       const photo = section.querySelector<HTMLImageElement>(".photo img");
       const started = document.startViewTransition(async () => {

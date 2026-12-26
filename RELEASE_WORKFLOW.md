@@ -22,18 +22,17 @@ the push; they do not deploy production.
 
 ## 2. Run the local release gate
 
-Run project commands through the Docker Sandbox and the pinned Node runtime:
+Run project commands through the Docker Sandbox:
 
 ```bash
-jk-sbx-project implement './scripts/sandbox-node.sh --with-pnpm pnpm run check'
-jk-sbx-project implement './scripts/sandbox-node.sh --with-pnpm pnpm test'
+jk-sbx-project implement 'pnpm run check'
+jk-sbx-project implement 'pnpm test'
 git diff --check
 ```
 
 `pnpm run check` validates the generated Worker types and Astro project.
-`pnpm test` builds the site and checks the rendered output and security/design
-invariants. Do not use a local macOS or Podman runtime as a substitute for this
-gate. Then run the privacy scan in [`SECURITY.md`](SECURITY.md#privacy-scan).
+`pnpm test` builds the site, then checks the output, the security headers, and the motion
+rules. Do not run this gate on macOS itself. Then run the privacy scan in [`SECURITY.md`](SECURITY.md#privacy-scan).
 
 ## 3. Confirm the GitHub remote
 

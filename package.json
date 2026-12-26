@@ -14,9 +14,7 @@
     "cf:types:check": "wrangler types worker-configuration.d.ts --include-runtime=false --check",
     "check": "pnpm run cf:types:check && astro check",
     "cf:dev": "pnpm run build && wrangler dev",
-    "cf:deploy": "pnpm run build && wrangler deploy",
-    "test": "pnpm run build && node --test tests/rendered-html.test.mjs",
-    "lint": "pnpm run check"
+    "test": "pnpm run build && node --test tests/rendered-html.test.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.9",

@@ -36,6 +36,7 @@
   --even: linear;
   --typed: steps(9);
   --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --pull: cubic-bezier(0.7, 0, 0.18, 1);
   color-scheme: dark;
   accent-color: var(--phosphor);
   scrollbar-color: var(--phosphor) var(--screen);
@@ -177,15 +178,29 @@ html:not(.measured) .channel:not(#top) { content-visibility: auto; contain-intri
   .guide section:last-child { grid-column: 1; grid-row: 3; margin-top: -9rem; }
 }
 
-/* Changing channel: the picture collapses to a line and the next one opens from it. */
+/* Changing channel. The shows are on a tube: the picture collapses to a line and the next one opens from it. */
 ::view-transition { background: var(--screen); }
 ::view-transition-group(root) { animation-duration: 0.42s; }
 ::view-transition-image-pair(root) { isolation: auto; }
 ::view-transition-old(root) { animation: tube-off 0.16s ease-in both; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation: tube-on 0.26s var(--out) 0.16s both; mix-blend-mode: normal; }
+/* The films are on a strip: the next frame is pulled into the gate, up or down. */
+[data-cut="film"]::view-transition-old(root) { --go: -100%; animation: frame-out 0.5s var(--pull) both; }
+[data-cut="film"]::view-transition-new(root) { --go: 100%; animation: frame-in 0.5s var(--pull) both; }
+[data-cut="film"][data-way="back"]::view-transition-old(root) { --go: 100%; }
+[data-cut="film"][data-way="back"]::view-transition-new(root) { --go: -100%; }
+/* My own channels are places: the camera moves through one and into the next. */
+[data-cut="camera"]::view-transition-old(root) { --to: 1.22; animation: walk-through 0.3s ease-in both; }
+[data-cut="camera"]::view-transition-new(root) { --to: 0.9; animation: arrive-in 0.55s var(--out) 0.14s both; }
+[data-cut="camera"][data-way="back"]::view-transition-old(root) { --to: 0.88; }
+[data-cut="camera"][data-way="back"]::view-transition-new(root) { --to: 1.12; }
 /* The channel name flips at once. */
 ::view-transition-old(remote) { display: none; }
 ::view-transition-new(remote) { animation: none; }
+@keyframes frame-out { to { transform: translateY(var(--go)); } }
+@keyframes frame-in { from { transform: translateY(var(--go)); } }
+@keyframes walk-through { to { transform: scale(var(--to)); opacity: 0; } }
+@keyframes arrive-in { from { transform: scale(var(--to)); opacity: 0; } }
 @keyframes tube-off { to { transform: scaleY(0.006); filter: brightness(3); } }
 @keyframes tube-on { 0% { transform: scaleY(0.006); filter: brightness(3); opacity: 0; } 1% { opacity: 1; } }
 

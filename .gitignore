@@ -24,9 +24,8 @@ coverage/
 id_rsa*
 id_ed25519*
 
-# Server details and release archives for the old VPS route
+# Details of the retired server. The file may still exist on this machine.
 .deploy-vps.conf
-.*-release.tar
 
 # Logs
 *.log
@@ -40,6 +39,9 @@ yarn-error.log*
 .agents/
 .serena/
 .openai/
+.codex/
+.antislop-pixel/
+/anti-slop/
 .claude/settings.local.json
 .claude/worktrees/
 skills-lock.json
@@ -49,8 +51,8 @@ skills-lock.json
 .impeccable/questions/
 .impeccable/review/
 
-# Scratch work: one-off scripts and exports
-/review-*.mjs
+# Scratch work: one-off scripts, their pictures, and exports
+/review-*
 /outputs/
 /work/
 /tmp/

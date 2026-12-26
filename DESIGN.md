@@ -101,11 +101,11 @@ components:
 
 **Creative North Star: "One set, thirty-five channels"**
 
-Design Read: the autobiography of one person, for people who want to know him, in the visual language of a family TV. Dials: ENERGY 3, RHYTHM 3, MOTION 3. The identity motif is the set itself: the remote, the tile lettering, and the tube cut.
+Design Read: the autobiography of one person, for people who want to know him, in the visual language of a family TV. Dials: ENERGY 3, RHYTHM 3, MOTION 3. The identity motif is the set itself: the remote, the tile lettering, and the cut between channels.
 
 The visitor's screen is the family TV with a Family Computer plugged in. Each part of Juan Karlo's life is a channel with its own ground, lettering, and motion, and it borrows none of them from the channel beside it. Its picture fills the window on a phone and on a desktop, so each channel reads as a place the visitor has walked into.
 
-The set is the constant. It is a dark plate with green tile lettering that names the channel, a remote, a guide, and a cut where the picture collapses to a line. The set looks the same over a page of Scripture and over a red stage curtain, so a visitor always knows how to leave.
+The set is the constant. It is a dark plate with green tile lettering that names the channel, a remote, a guide, and a quick cut from one channel to the next. The set looks the same over a page of Scripture and over a red stage curtain, so a visitor always knows how to leave.
 
 There is no shared card, section header, or page accent. A new channel starts from its subject. Consistency comes from the set, the text face, and the rules below.
 
@@ -118,7 +118,7 @@ There is no shared card, section header, or page accent. A new channel starts fr
 - One remote and one guide, unchanged on every channel
 - Real photographs on every channel but the first, which is a pixel canvas
 - The title's own logo where an openly licensed file exists, and a close typeface where it doesn't
-- Motion tied to scroll position, with a small number of loops that can be paused
+- Depth in every picture, tied to scroll position, with one button to stop it
 
 ### What the set owns and what a channel owns
 
@@ -127,7 +127,7 @@ There is no shared card, section header, or page accent. A new channel starts fr
 | The remote and its place on screen | Ground color and every other color inside it |
 | Press Start lettering in phosphor green on the readout and in the guide | Title face, size, and position |
 | The guide dialog | Grid, containers, and photographs |
-| The tube cut | Signature motion |
+| The three channel cuts, and the depth of a scene | Signature motion |
 | Atkinson as the default text face | A second text face, when the subject needs one |
 | Gutter, twelve columns, focus outline shape, 100svh minimum height | Focus outline color, through `--focus` |
 | The lead line and the facts line | The shade under the text, through `--ground` and `--scrim` |
@@ -328,11 +328,19 @@ Black, plain, and always in the same place. It holds previous, readout, next, an
 
 ### Guide
 
-A dialog on the right, up to 72rem wide and the full height of the screen. Links are at least 44px tall and carry the channel number in phosphor. The current channel is filled with phosphor. It closes from its button, the Escape key, a click on the backdrop, or a chosen link.
+A dialog on the right, up to 72rem wide and the full height of the screen. Links are at least 44px tall and carry the channel number in phosphor. The current channel is filled with phosphor. It slides in from the right and leaves the same way. It closes from its button, the Escape key, a click on the backdrop, or a chosen link.
 
-### Tube cut
+### Channel cuts
 
-The old picture collapses to a line in 0.16s and the new one opens from it in 0.26s. It is a view transition, 0.42s in all. The remote stays out of the animation, so its name flips at once. A press within 600ms of the last one jumps with no cut, which prevents a string of flashes.
+Each part of the set changes channel its own way, as a view transition. `cutTo()` in `remote.ts` picks the cut from the channel you go to.
+
+| Cut | Channels | What it looks like |
+| --- | --- | --- |
+| Tube | 08 to 21, the shows | The old picture collapses to a line in 0.16s and the new one opens from it in 0.26s |
+| Film | 22 to 34, the films | One frame is pulled out of the gate and the next one drops in |
+| Camera | 01 to 07 and 35 | You walk through the old picture into the new one |
+
+The film and camera cuts run backward when you go back. The remote stays out of every cut, and its readout rolls like a counter. A press within 600ms of the last one jumps with no cut, which prevents a string of flashes.
 
 ### A button and cartridge menu
 
@@ -352,23 +360,36 @@ The footer reads like the end of a film: a role on the left, a name on the right
 
 ## Motion
 
-Most signature motions use scroll-driven animation, so the visitor moves the picture by reading. Entrances ease with `--out` (`cubic-bezier(0.16, 1, 0.3, 1)`). Motion that tracks the scroll evenly uses `--even`, which is `linear`.
+The visitor moves the picture by reading. Almost everything runs on native scroll-driven animation, which all major browsers support since Firefox 159 in 2026. There is no animation library, and nothing takes over the scroll.
 
-A motion comes from its title: the film is pulled through the gate on 18, the camera racks focus on 15, the letters are typed on 25 and brushed on 27. If the same move would suit any other channel, look for a better one.
+### Depth
+
+Every channel is a set you look into, and three things in it move at different speeds. The picture is furthest away: it arrives late, and on the way out it sinks into the dark while the next channel slides over it. The title is closer and the text is closest. Both rise into place from below, the text with the longest way to go, and on the way out they pull ahead of the picture. `app/motion.css` holds all of this and loads last, on top of what each channel already does. On a phone the same moves are about half as long.
+
+- **The floor.** Nine photographs have a real floor: a street, a lawn, a railroad bridge, a field of canola. A second copy of the photograph, class `ground`, is cut at the horizon and hinged there, and it tips toward the visitor during the scroll. The hinge never moves, so there is no seam. Each channel sets its own `--horizon`.
+- **The air.** `src/scripts/air.ts` draws dust in a beam of light, spores over the woods on 09, embers above the campfire on 28, and pixie dust on 33. Each scene has its own color, speed, and amount. A scene stops drawing when it leaves the screen, and a phone gets half as many specks.
+- **The camera.** With a mouse, the picture leans up to 15 pixels away from the pointer, and things in front of it lean the other way. Prints in a list turn toward the pointer like a photo in the hand. `src/scripts/camera.ts` does both.
+- **The titles.** A plain title comes up word by word from behind its own line, once. Logos keep the entrance their channel gives them.
+
+### Signature motions
+
+On top of the depth, each channel has one motion that comes from its title: the film is pulled through the gate on 18, the camera racks focus on 15, the letters are typed on 25 and brushed on 27. If the same move would suit any other channel, look for a better one.
+
+Entrances ease with `--out` (`cubic-bezier(0.16, 1, 0.3, 1)`), and the film cut uses `--pull` (`cubic-bezier(0.7, 0, 0.18, 1)`). Motion that tracks the scroll evenly uses `--even`, which is `linear`. Animate `transform`, `translate`, `scale`, `opacity`, and `clip-path` only.
+
+### Stopping it
+
+Parallax makes some people dizzy, so there are two ways to turn it off, as WCAG 2.3.3 asks. The pause button puts `.still` on the root element. That stops the loops, the canvases, the depth, the camera, and the channel cuts. The signature motions still follow the scroll, because some of them carry content: without its motion, a strip would stay on its first panel. With `prefers-reduced-motion: reduce`, none of this is applied, signature motions included, and the strips stack. Channels change with a plain jump, and on 01 each press of the A button shows its result as a still picture.
 
 Loops run only on the channel being watched, which carries the class `on`. The canvas on 01 watches its own visibility and draws about 30 frames a second.
 
-The pause button puts `.still` on the root element. That pauses each CSS loop (the ticker on 15 and the light on 26), stops the canvas, and turns off the tube cut. Scroll-driven motion continues, because pausing it would leave a picture half finished.
-
-With `prefers-reduced-motion: reduce`, loops and scroll animations are never applied. Pictures show their finished state and channels change with a plain jump. On 01 the A button still works, and each press shows its result as a still picture.
-
 ### Named Rules
 
-**The Landing Rule.** The remote and the guide drop a visitor at the top of a channel. At that point the title is already readable and clear of the remote, so an entrance ends by `entry 100%`. Motion after that point belongs to the picture, never to the title or the text.
+**The Landing Rule.** The remote and the guide drop a visitor at the top of a channel. The title and the text have to be in place and readable there, so an entrance ends by `entry 100%`. While the channel fills the window, only the picture moves. Words may move again once the channel is on its way out.
 
-**The Finished Picture Rule.** The CSS outside the motion query shows the finished state. Keyframes say where a thing comes from. A browser without scroll timelines then shows a complete picture.
+**The Finished Picture Rule.** The CSS outside the motion query shows the finished state. Keyframes say where a thing comes from. A browser without scroll timelines, or a visitor who asked for less motion, then sees a complete picture.
 
-**The Loop Register Rule.** A new CSS loop is added to the `.still` selector in the same change. Otherwise the pause button misses it.
+**The Loop Register Rule.** Anything new that moves by itself or with the scroll is added to a `.still` selector in the same change: loops in `globals.css`, depth in `motion.css`. A script checks for `.still` before it moves something. Otherwise the pause button misses it.
 
 ## Technical Notes
 
@@ -377,9 +398,9 @@ With `prefers-reduced-motion: reduce`, loops and scroll animations are never app
 - Channels use `overflow: clip`. With `overflow: hidden` the channel becomes a scroll container, and view timelines inside it follow the channel in place of the page.
 - Every `.world` carries the timeline `--world`. Things in its scene are sticky, so `view()` on them would never move. Refer to `--world` from them.
 - Channels after the first have `content-visibility: auto`, which keeps the first load small. Their heights are guesses until they are drawn, so a jump past the next channel puts `measured` on the root element. That lifts the rule, and the jump lands exactly. Its typefaces then load and can shift the page, so `land()` in `remote.ts` lands once more when they are ready.
-- During a tube cut the old channel stays up for at most 250ms while the new photograph decodes. The neighbors of the current channel load early.
+- During a cut the old channel stays up for at most 250ms while the new photograph decodes. The neighbors of the current channel load early.
 - Put `mix-blend-mode` on the element that is animated or positioned. On a child, it blends inside that element's own layer and shows a black box.
-- Class names are global across `me.css`, `shows.css`, and `films.css`. Search all three files, plus `globals.css`, before adding a name. The same goes for keyframes, timeline names, and SVG ids.
+- Class names are global across `me.css`, `shows.css`, `films.css`, and `motion.css`. Search all four, plus `globals.css` and the classes that `air.ts` and `camera.ts` add, before adding a name. The same goes for keyframes, timeline names, and SVG ids.
 - The Content Security Policy blocks inline styles, remote fonts, and `data:` fonts. It allows no outside address, not even a frame. `assetsInlineLimit: 0` in `astro.config.mjs` keeps small fonts as files. Pass per-item values with classes, as `.turn-3` and `.at-2` do, and not with a `style` attribute.
 
 ## Do's and Don'ts
@@ -389,7 +410,7 @@ With `prefers-reduced-motion: reduce`, loops and scroll animations are never app
 - Do flood the screen with one committed ground, or with a split that is the idea of the channel.
 - Do check every change at 1280 by 720, at a normal laptop window of about 1440 by 800, at 1920 by 1080, and on a phone. Both have to be good, and neither is a smaller copy of the other.
 - Do let the photograph fill the window, and put large text on its quiet side.
-- Do keep the remote, tile lettering, and tube cut the same on every channel.
+- Do keep the remote, tile lettering, and channel cuts as they are on every channel.
 - Do give the context of a show or film before Juan Karlo's connection to it.
 - Do leave `alt` empty on a photograph that only sets the mood, and describe one that carries meaning.
 - Do keep primary controls at 44px or more.
