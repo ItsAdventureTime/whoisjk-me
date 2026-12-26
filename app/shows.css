@@ -1,194 +1,192 @@
-/* 08 All twelve shows: a room of old sets, then a wall of monitors */
-#shows { --focus: #ffcf7a; align-content: start; background: #120d0a; color: #fff3df; padding-bottom: 7rem; }
-.antiques { position: relative; height: 58svh; overflow: clip; }
-.antiques::after { content: ""; position: absolute; inset: 0 0 -1px; background: linear-gradient(transparent 45%, #120d0a); }
+/* 08 All twelve shows: a room of old sets, then a wall of monitors from edge to edge */
+#shows { --focus: #ffcf7a; align-content: start; background: #120d0a; color: #fff3df; padding-bottom: 6rem; }
+.antiques { height: 58svh; }
+.antiques::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, #120d0a); }
+.antiques { position: relative; }
 .listing-head { position: relative; display: grid; gap: 1rem 4rem; margin-top: -9svh; padding: 0 var(--gutter) 2.5rem; }
-#shows h2 { max-width: 14ch; font: 900 clamp(2.5rem, 4.8vw, 4rem)/0.98 "Franklin", sans-serif; letter-spacing: -0.03em; }
-.listing-head p { max-width: 42ch; }
-.monitors { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 0 4px; }
+#shows h2 { max-width: 12ch; font: 900 clamp(2.75rem, 12vw, 4rem)/0.94 "Franklin", sans-serif; letter-spacing: -0.035em; }
+.listing-head p { max-width: 36ch; }
+.monitors { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 .monitors a { position: relative; display: grid; align-content: end; aspect-ratio: 4 / 3; overflow: clip; padding: 0.75rem; text-decoration: none; }
 .monitors .photo { position: absolute; inset: 0; transition: transform 0.7s var(--out); }
-.monitors .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 20%, rgb(0 0 0 / 0.88)); }
+.monitors .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.72) 58%, rgb(0 0 0 / 0.9)); }
 .monitors strong, .monitors span { position: relative; }
-.monitors strong { font-size: clamp(1rem, 1.4vw, 1.1875rem); line-height: 1.15; }
+.monitors strong { font-size: clamp(1rem, 1.7vw, 2rem); line-height: 1.12; }
 .monitors b { color: #ffcf7a; }
-.monitors span { font-size: 0.875rem; line-height: 1.35; }
+@media (max-width: 24rem) { .monitors a { aspect-ratio: 1; } .monitors .photo::after { background: linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.78) 40%, rgb(0 0 0 / 0.9)); } }
+.monitors span { font-size: clamp(0.875rem, 1.05vw, 1.25rem); line-height: 1.35; }
+@media (min-width: 60rem) { .monitors span { font-size: max(1.1875rem, 1.1vw); } }
 .monitors a:hover .photo, .monitors a:focus-visible .photo { transform: scale(1.08); }
 .monitors a:focus-visible { outline-offset: -5px; }
 @media (min-width: 60rem) {
-  #shows .antiques { height: 18rem; }
-  .listing-head { grid-template-columns: 1.4fr 1fr; align-items: end; margin-top: -4rem; padding-bottom: 2rem; }
-  .monitors { grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0 var(--gutter); }
+  #shows { padding-bottom: 0; }
+  .antiques { height: 100svh; }
+  .antiques::after { background: linear-gradient(rgb(18 13 10 / 0.1), rgb(18 13 10 / 0.5) 55%, #120d0a); }
+  .listing-head { grid-template-columns: 2.4fr 1fr; align-items: end; margin-top: -58svh; min-height: 54svh; padding-bottom: 3rem; align-content: end; }
+  #shows h2 { max-width: 13ch; font-size: clamp(5rem, min(8.8vw, 17svh), 12rem); line-height: 0.88; }
+  .listing-head p { margin-bottom: 4rem; font-size: clamp(1.25rem, 1.6vw, 2rem); line-height: 1.35; }
+  .monitors { grid-template-columns: repeat(4, 1fr); }
+  .monitors a { aspect-ratio: auto; height: 33.4svh; min-height: 13rem; padding: 1.25rem 1.5rem; }
 }
 
-/* Stranger Things: the woods, and the same woods underneath */
-#stranger-things { background: #05070c; }
-.descent { height: 230svh; }
-.woods { position: sticky; top: 0; display: grid; place-items: center; height: 100svh; overflow: clip; }
-.woods > .fill { filter: brightness(0.75); }
-.upside { position: absolute; inset: 0; }
-.woods > .fill::after, .upside::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 75% 45% at 50% 50%, rgb(5 7 12 / 0.82), rgb(5 7 12 / 0.35)); }
-.upside .fill { transform: scaleY(-1); filter: grayscale(0.7) brightness(0.55) sepia(1) hue-rotate(170deg) saturate(2.4); }
-#stranger-things h3 { position: relative; display: grid; width: min(86vw, 34rem); }
-#stranger-things .logo { grid-area: 1 / 1; width: 100%; height: auto; }
-#stranger-things .upper { clip-path: inset(0 0 50% 0); }
-#stranger-things .lower { clip-path: inset(50% 0 0 0); }
-.basement { position: relative; display: grid; align-items: center; padding: 4rem var(--gutter) 8rem; }
-.basement div { position: relative; }
-.basement > div { display: grid; gap: 1.25rem; max-width: 52ch; }
-.bulbs { position: absolute; inset: 0; }
-.bulbs::after { content: ""; position: absolute; inset: 0; background: rgb(5 7 12 / 0.8); }
+/* Stranger Things: the woods, the same woods underneath, and the Christmas lights that answer */
+#stranger-things { --ground: #05070c; --focus: #ff4a3d; }
+#stranger-things .words { --drop: 34svh; }
+#stranger-things .scene > .photo:first-child { filter: brightness(0.62); }
+.scene > .upside { filter: grayscale(0.7) brightness(0.42) sepia(1) hue-rotate(170deg) saturate(2.4); }
+.upside img { transform: scaleY(-1); }
+.scene > .bulbs { inset: 0 0 auto; height: 62svh; mix-blend-mode: screen; mask: linear-gradient(#000 60%, transparent); }
+#stranger-things h3 { width: min(100%, 34rem); margin-bottom: 1.5rem; }
+/* The title is one piece, always whole, with the red glow of the opening titles. */
+#stranger-things .logo { filter: drop-shadow(0 0 1.25rem rgb(229 9 20 / 0.55)); }
 @media (min-width: 60rem) {
-  .basement { grid-template-columns: 21rem 1fr; gap: 4rem; padding-block: 2.5rem 5.5rem; }
-  .bulbs { position: relative; height: 25rem; border-radius: 6px; }
-  .bulbs::after { background: rgb(5 7 12 / 0.15); }
+  #stranger-things .words { --scrim: linear-gradient(90deg, var(--g84), var(--g60) 45%, transparent 75%); }
+  .scene > .bulbs { inset: 0 0 0 auto; width: 52%; height: 100%; mask: linear-gradient(90deg, transparent, #000 45%); }
+  .bulbs img { object-position: 50% 40%; }
+  #stranger-things h3 { grid-column: 1 / 9; width: min(100%, 104svh); margin: 0; }
 }
 
 /* Dark: one cave, folded down the middle */
-#dark { background: #050605; color: #e9ece6; }
+#dark { --ground: #050605; color: #e9ece6; }
+#dark .words { --drop: 46svh; }
 .mirror { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
-.mirror .photo { overflow: clip; min-height: 0; position: relative; }
+.mirror .photo { position: relative; min-height: 0; }
 .mirror img { position: absolute; object-position: 32% 40%; }
 .mirror .photo:first-child { scale: -1 1; }
-.mirror::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgb(5 6 5 / 0.94) 78%); }
-#dark h3 { position: relative; place-self: center; width: min(78vw, 30rem); padding-top: 30svh; }
-#dark .logo { width: 100%; height: auto; filter: invert(1); }
-#dark .story { position: relative; align-self: end; padding-top: 24svh; }
+#dark h3 { margin-bottom: 1.5rem; }
+#dark .logo { filter: invert(1); }
 @media (min-width: 60rem) {
-  .mirror, #dark h3 { grid-area: 1 / 1; }
-  .mirror::after { background: radial-gradient(ellipse 45% 40%, rgb(5 6 5 / 0.6), transparent); }
-  #dark h3 { padding-top: 2.5rem; }
-  #dark .story { padding-top: 2.25rem; }
+  #dark .words { --scrim: linear-gradient(0deg, var(--g96), var(--g84) 38%, rgb(5 6 5 / 0.25) 80%); align-items: end; }
+  .mirror img { object-position: 24% 40%; }
+  #dark h3 { grid-area: 1 / 1 / 2 / 13; align-self: center; margin: 0; }
+  #dark .text { grid-area: 2 / 1 / 3 / 11; grid-template-columns: 1.1fr 1fr 1fr; gap: 0.5rem 3rem; }
+  #dark .more { grid-column: 2; }
 }
 
-/* Avatar: four elements side by side, and a scroll laid across them */
-#airbender { --focus: #1d1a14; --tint: #1d1a14; --ink: #f0e6cf; background: #f0e6cf; color: #1d1a14; }
-.elements { display: grid; grid-template-columns: repeat(4, 1fr); height: 64svh; overflow: clip; }
+/* Avatar: water, earth, fire, air, in the order the show gives them, and a scroll laid across the bottom */
+#airbender { --focus: #1d1a14; background: #f0e6cf; color: #1d1a14; }
+.elements { display: grid; grid-template-columns: repeat(4, 1fr); height: 62svh; overflow: clip; }
 .elements .photo { position: relative; overflow: clip; }
 .elements img { position: absolute; }
-.elements .water img { object-position: 62% 50%; } .elements .fire img { object-position: 60% 50%; }
-.scroll { display: grid; gap: 1.25rem 4rem; align-content: center; padding: 2.5rem var(--gutter) 7rem; }
+.elements .photo:nth-child(1) img { object-position: 58% 50%; } .elements .photo:nth-child(2) img { object-position: 38% 50%; } .elements .photo:nth-child(3) img { object-position: 42% 50%; } .elements .photo:nth-child(4) img { object-position: 42% 50%; }
+.scroll { display: grid; gap: 1.25rem; padding: 2rem var(--gutter) 7.5rem; }
 .scroll h3 { max-width: 24rem; }
 .scroll .logo { width: 100%; height: auto; margin-top: -7%; clip-path: inset(18% 0 0); }
-.scroll p { max-width: 50ch; }
 @media (min-width: 60rem) {
-  .scroll, .anchor { grid-template-columns: 1fr 1.2fr; align-content: start; }
-  .scroll { padding-block: 2rem 5rem; }
-  .scroll > *, .anchor > * { grid-column: 2; }
-  .scroll h3, .anchor h3 { grid-area: 1 / 1 / span 4 / 2; align-self: start; }
+  #airbender { grid-template-rows: 1fr auto; }
+  .elements { height: auto; min-height: 46svh; }
+  .scroll { position: relative; grid-template-columns: 0.8fr 1fr; gap: 0 5vw; align-items: center; padding-block: clamp(1rem, 2.5svh, 3rem) 5rem; }
+  .scroll::before { content: ""; position: absolute; inset: -2.5rem 0 100%; background: linear-gradient(transparent, #f0e6cf); }
+  .scroll h3 { max-width: none; }
 }
 
 /* Designated Survivor: the lights come on in an empty office */
-#designated-survivor { align-items: end; background: #0d0e10; }
-#designated-survivor .fill::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(13 14 16 / 0.1) 25%, rgb(13 14 16 / 0.9) 70%); }
-#designated-survivor .fill img { object-position: 50% 60%; }
-.oath { position: relative; padding-top: 46svh; }
-.oath h3 { width: min(100%, 30rem); }
-.oath .logo { width: 100%; height: auto; filter: invert(1); }
+#designated-survivor { --ground: #0d0e10; }
+#designated-survivor .words { --drop: 42svh; }
+#designated-survivor .logo { filter: invert(1); }
+#designated-survivor .scene img { object-position: 50% 60%; }
 @media (min-width: 60rem) {
-  #designated-survivor .fill::after { background: none; }
-  .oath { padding-top: 2.25rem; }
-  .story > h3 { grid-area: 1 / 1 / 2 / 3; }
-  .story > h3 ~ .lead { grid-row: 2 / span 2; }
+  #designated-survivor .words { --scrim: linear-gradient(90deg, var(--g96), var(--g84) 44%, rgb(13 14 16 / 0.05) 82%); }
+  #designated-survivor h3 { grid-column: 1 / 8; }
 }
 
 /* House of Cards: dusk falls on the Capitol while you scroll */
-#house-of-cards { background: #0b0d14; }
-.timelapse { height: 220svh; }
-.hill { position: sticky; top: 0; height: 100svh; overflow: clip; }
-.hill::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(11 13 20 / 0.88) 45%, rgb(11 13 20 / 0.95)); }
-.nightfall { opacity: 1; }
-.hill h3 { position: absolute; z-index: 1; left: var(--gutter); right: var(--gutter); bottom: 14svh; max-width: 34rem; margin: 0 auto; }
-.hill .logo { width: 100%; height: auto; }
+#house-of-cards { --ground: #0b0d14; }
+#house-of-cards .words { --drop: 72svh; }
 @media (min-width: 60rem) {
-  .hill h3 { bottom: 2rem; }
-  /* Mirrored, so it doesn't repeat the government building before it. */
-  #house-of-cards .story { grid-template-columns: 1.2fr 1fr; }
-  #house-of-cards .story > * { grid-column: 1; }
-  #house-of-cards .story > .lead { grid-area: 1 / 2 / span 2 / 3; }
+  #house-of-cards .scene > .photo { left: auto; width: 132%; right: 0; }
+  #house-of-cards .words { --scrim: linear-gradient(270deg, var(--g96), var(--g84) 42%, transparent 70%); }
+  #house-of-cards h3 { grid-column: 7 / 13; }
 }
 
-/* The Newsroom: the pale blue morning of the poster, thin capitals, and a ticker */
-#newsroom { --focus: #163a5c; --tint: #1f4f7d; --ink: #fff; grid-template-rows: auto 1fr auto auto; background: #edf2f6; color: #12293f; }
-#newsroom .fill { position: relative; inset: auto; height: 46svh; }
-#newsroom .fill::after { content: ""; position: absolute; inset: 0; background: rgb(31 79 125 / 0.28); mix-blend-mode: color; }
-.desk { padding-bottom: 2rem; }
-.desk h3 { font: 300 clamp(2.75rem, 5.6vw, 5rem)/0.95 "Raleway", sans-serif; letter-spacing: -0.01em; text-transform: uppercase; color: #1f4f7d; }
-.desk h3 small { display: block; font-size: 0.42em; line-height: 1.1; }
-.lower-third { display: grid; margin-right: var(--gutter); background: #fff; }
-.lower-third b { padding: 0.75rem 1.5rem 0.75rem var(--gutter); background: #1f4f7d; color: #fff; line-height: 1.3; }
-.lower-third p { padding: 0.75rem 1.5rem; font-weight: 600; }
-.ticker { position: relative; display: flex; overflow: hidden; margin-top: 1.25rem; padding: 0.75rem 0 5.5rem; background: #12293f; color: #fff; white-space: nowrap; }
+/* The Newsroom: the control room, thin capitals, a lower third, and a ticker */
+#newsroom { --ground: #0a1c2e; }
+#newsroom .words { --drop: 40svh; padding-bottom: 0; }
+#newsroom h3 { font: 300 clamp(2.5rem, 15vw, 5rem)/0.92 "Raleway", sans-serif; letter-spacing: -0.02em; text-transform: uppercase; }
+#newsroom h3 small { display: block; font-size: 0.42em; line-height: 1.1; }
+.lower-third { display: grid; width: fit-content; margin-top: 1.5rem; }
+.lower-third b { padding: 0.75rem 1.25rem; background: #1f4f7d; line-height: 1.3; }
+.lower-third p { padding: 0.75rem 1.25rem; background: #fff; color: #12293f; font-weight: 600; }
+.ticker { display: flex; overflow: hidden; margin: 1rem calc(var(--gutter) * -1) 0; padding: 0.75rem 0 5.75rem; background: #1f4f7d; white-space: nowrap; }
 .ticker ul { display: flex; flex: none; }
-.ticker li { padding-inline: 1.5rem; border-right: 3px solid #7fb0d8; line-height: 1.3; }
-@media (max-width: 59.99rem) { .lower-third p { padding-left: var(--gutter); } }
+.ticker li { padding-inline: 1.5rem; border-right: 3px solid #9fc9ea; line-height: 1.3; }
 @media (min-width: 60rem) {
-  #newsroom { grid-template-rows: auto; }
-  #newsroom .fill { height: calc(var(--scene) * 0.85); margin-inline: var(--gutter); }
-  .lower-third { grid-template-columns: auto 1fr; margin-left: var(--gutter); }
-  .lower-third b { padding-left: 1.5rem; }
-  .ticker { padding-bottom: 0.75rem; margin-bottom: 0; }
+  #newsroom .words { grid-template-rows: minmax(0, 1fr) auto auto; padding-bottom: 0; }
+  #newsroom h3 { grid-column: 1 / 13; font-size: clamp(5rem, min(11.5vw, 23svh), 15rem); line-height: 0.86; }
+  .lower-third { grid-area: 2 / 8 / 3 / 13; align-self: end; justify-self: end; margin: 0; font-size: clamp(1.25rem, 1.7vw, 2.25rem); }
+  .ticker { grid-area: 3 / 1 / 4 / 13; padding: 1.75rem 0; }
 }
 
 /* The Morning Show: the sunrise comes in through a field of dots */
 @property --dot { syntax: "<length>"; inherits: false; initial-value: 0px; }
-#morning-show { --focus: #2a1206; --tint: #2a1206; --ink: #ffc93c; background: #ffc93c; color: #2a1206; }
+#morning-show { --focus: #2a1206; background: #ffc93c; color: #2a1206; }
 .daybreak { position: relative; height: 62svh; overflow: clip; }
-.anchor { display: grid; gap: 1.25rem 4rem; padding: 2.5rem var(--gutter) 7.5rem; }
-.anchor h3 { width: min(100%, 26rem); }
+@media (max-width: 40rem) { .daybreak img { object-position: 30% 50%; } }
+.anchor { display: grid; gap: 1.5rem; padding: 2.5rem var(--gutter) 7.5rem; }
 .anchor .logo { width: 100%; height: auto; filter: brightness(0); }
-.anchor p { max-width: 50ch; }
-@media (min-width: 60rem) { .anchor { padding-block: 2.25rem 5rem; } }
-
-/* Silicon Valley: the opening flyover */
-#silicon-valley { --focus: #12351f; --tint: #12281a; --ink: #e9f2ea; background: #e9f2ea; color: #12281a; }
-.flyover { position: relative; display: grid; place-items: center; height: 74svh; overflow: clip; }
-.flyover h3 { position: relative; width: min(72vw, 27rem); }
-.flyover .logo { width: 100%; height: auto; }
-
-/* The Wonder Years: a strip of home movie pulled through the gate */
-#wonder-years { --focus: #fbe9c0; align-content: center; gap: 2.5rem; padding: 3.5rem 0 0; background: #1a100b; color: #fdf0d8; }
-#wonder-years h3 { width: min(76vw, 20rem); margin-left: var(--gutter); }
-#wonder-years .logo { width: 100%; height: auto; }
-#wonder-years .story { padding-top: 0; }
-.reel { container-type: inline-size; overflow: clip; padding: 2.25rem 0; background: #080504; }
-.film { position: relative; display: flex; gap: 0.75rem; width: max-content; padding: 0 0.75rem; }
-.film::before, .film::after { content: ""; position: absolute; left: 0; right: 0; height: 1.125rem; background: linear-gradient(90deg, transparent 25%, #f6e6c4 25% 75%, transparent 75%) 0 0 / 2.75rem 100%; }
-.film::before { top: -1.7rem; } .film::after { bottom: -1.7rem; }
-.film .photo { width: min(82vw, 40rem); aspect-ratio: 4 / 3; border-radius: 0.875rem; overflow: clip; filter: sepia(0.42) saturate(1.45) contrast(0.92) brightness(1.06); }
-@media (min-width: 60rem) { #wonder-years { gap: 2rem; } .reel { margin-inline: var(--gutter); border-radius: 6px; } .film .photo { width: 30rem; } }
-
-/* Pete & Pete: flannel, a shirt label, one big note and one little */
-#pete-and-pete { --focus: #14110d; --tint: #14110d; --ink: #fffdf6; align-content: center; justify-items: start; gap: 1.5rem; padding: 3rem var(--gutter) 8rem; background: #3e5636; color: #14110d; }
-#pete-and-pete > :not(.fill) { position: relative; }
-#pete-and-pete h3 { width: min(100%, 36rem); padding: clamp(1.25rem, 3vw, 2rem); background: #fffdf6; }
-#pete-and-pete .logo { width: 100%; height: auto; }
-.street { width: min(100%, 26rem); aspect-ratio: 1; padding: 0.75rem 0.75rem 3rem; background: #fffdf6; rotate: 3deg; }
-.big, .little { padding: 1.5rem; background: #fffdf6; }
-.big { display: grid; gap: 1rem; max-width: 36rem; }
-.little { justify-self: end; max-width: 24rem; font-size: 1.0625rem; }
 @media (min-width: 60rem) {
-  #pete-and-pete { grid-template-columns: 1.5fr 1fr; padding-block: 3rem 5.5rem; }
-  #pete-and-pete .fill { inset: 1.25rem calc(var(--gutter) - 2.5rem); border-radius: 6px; }
-  .street { grid-area: 1 / 2 / 3 / 3; align-self: center; justify-self: end; width: 23rem; }
-  .big { grid-column: 1; } .little { grid-area: 3 / 2; max-width: 23rem; }
+  #morning-show { grid-template-columns: 44fr 56fr; }
+  .daybreak { order: 2; height: 100svh; }
+  .daybreak img { object-position: 34% 50%; }
+  .anchor { align-content: space-between; padding: clamp(2.5rem, 8svh, 6rem) 3vw clamp(2.75rem, 8svh, 6rem) var(--gutter); }
 }
 
-/* All That: a yellow stage, and the title in the logo's red on black */
-#all-that { --focus: #12100a; --tint: #12100a; --ink: #ffd60a; justify-items: center; align-content: center; gap: 1.5rem; padding: 3rem var(--gutter) 9rem; background: #ffd60a; color: #12100a; }
-#all-that > :not(.fill) { position: relative; }
-#all-that h3 { display: grid; place-content: center; width: min(80vw, 19rem); aspect-ratio: 1.3; padding-top: 0.12em; border-radius: 50%; background: #12100a; font: 400 clamp(4.5rem, 20vw, 5.5rem)/0.82 "Luckiest", sans-serif; color: #ff4033; text-align: center; text-transform: uppercase; rotate: -8deg; }
-#all-that h3 span + span { rotate: 5deg; }
-.goo { width: min(70vw, 22rem); height: 17rem; overflow: clip; border-radius: 1.5rem; background: #fff; }
-.goo .photo { height: 100%; }
-.goo img { object-position: 60% 0; transform-origin: 50% 0; }
-.sticker { max-width: 34rem; padding: 1.5rem; border-radius: 1.5rem; }
-.one { display: grid; gap: 0.75rem; background: #ff8a1f; } .two { background: #fff; font-size: 1.1875rem; }
+/* Silicon Valley: the opening flyover, with the red letters standing on it */
+#silicon-valley { --ground: #0d2415; }
+#silicon-valley .words { --drop: 44svh; }
 @media (min-width: 60rem) {
-  #all-that { grid-template-columns: 1.2fr 17rem 1fr; align-items: center; gap: 2rem; padding-block: 0 5.5rem; }
-  #all-that .fill { grid-area: 1 / 1 / 2 / 4; justify-self: stretch; height: calc(var(--scene) * 0.8); margin-inline: 0; }
-  #all-that h3 { grid-area: 1 / 1 / 2 / 4; margin-top: 2.5rem; }
-  .goo { width: 100%; }
+  #silicon-valley .words { --scrim: linear-gradient(0deg, var(--g96), var(--g84) 34%, transparent 62%); }
+  #silicon-valley h3 { grid-area: 1 / 1 / 2 / 7; }
+  #silicon-valley .text { grid-area: 2 / 1 / 3 / 11; grid-template-columns: 1fr 1.15fr 1.15fr; gap: 0.5rem 3rem; }
+  #silicon-valley .lead { font-size: calc(var(--lead) * 1.1); }
+  #silicon-valley .more { grid-column: 2; }
+}
+
+/* The Wonder Years: home movies, projected on the whole wall and pulled through the gate */
+#wonder-years { --focus: #fbe9c0; --ground: #1a100b; color: #fdf0d8; }
+#wonder-years .words { --drop: 44svh; }
+#wonder-years h3 { width: min(100%, 22rem); }
+.film { position: relative; display: flex; gap: 1rem; width: max-content; height: 100%; padding: 2.25rem 1rem; background: #080504; }
+.film::before, .film::after { content: ""; position: absolute; left: 0; right: 0; height: 1.125rem; background: linear-gradient(90deg, transparent 25%, #f6e6c4 25% 75%, transparent 75%) 0 0 / 2.75rem 100%; }
+.film::before { top: 0.5625rem; } .film::after { bottom: 0.5625rem; }
+.film .photo { width: 118vw; height: 62svh; border-radius: 0.875rem; filter: sepia(0.42) saturate(1.45) contrast(0.92) brightness(1.06); }
+@media (max-width: 59.99rem) { .film { height: auto; } }
+@media (min-width: 60rem) {
+  #wonder-years { --scrim: linear-gradient(90deg, var(--g96), var(--g84) 46%, transparent 74%); }
+  #wonder-years h3 { grid-column: 1 / 6; width: min(100%, 62svh); }
+  .film .photo { width: 88vw; height: 100%; }
+}
+
+/* Pete & Pete: an ice cream truck on a quiet street, a shirt label, one big note and one little */
+#pete-and-pete { --focus: #14110d; --ground: #3e5636; color: #14110d; }
+#pete-and-pete .words { --drop: 58svh; justify-items: start; }
+#pete-and-pete h3 { width: min(100%, 36rem); padding: clamp(1.25rem, 2.4vw, 3rem); background: #fffdf6; }
+.big, .little { padding: 1.5rem; background: #fffdf6; }
+.little { justify-self: end; max-width: 22rem; }
+@media (max-width: 40rem) { #pete-and-pete .scene img { object-position: 64% 50%; } }
+@media (min-width: 60rem) {
+  #pete-and-pete .words { --scrim: none; padding-bottom: clamp(2.75rem, 8svh, 6rem); }
+  #pete-and-pete .scene img { object-position: 50% 40%; }
+  #pete-and-pete .words > h3 { grid-column: 1 / 8; width: 100%; }
+  #pete-and-pete .words > .big { grid-column: 1 / 7; padding: 2rem; }
+  .little { grid-area: 1 / 10 / 2 / 13; align-self: start; max-width: none; padding: 1.75rem; }
+}
+
+/* All That: a closed red curtain, the sun logo with black rays, and a burger from the sketch */
+#all-that { --focus: #ffd60a; --ground: #2a0204; }
+#all-that .words { --drop: 7svh; justify-items: center; background: linear-gradient(transparent 55svh, var(--g84) 85svh); }
+#all-that h3 { position: relative; display: grid; place-content: center; width: min(78vw, 21rem); aspect-ratio: 1.24; padding-top: 0.12em; border: 0.09em solid #12100a; border-radius: 50%; background: #ffd60a; color: #e3241b; font: 400 clamp(4.5rem, 21vw, 5.75rem)/0.8 "Luckiest", sans-serif; text-align: center; text-transform: uppercase; rotate: -7deg; paint-order: stroke; -webkit-text-stroke: 0.14em #12100a; }
+#all-that h3 span + span { rotate: 5deg; }
+.burger { width: min(78vw, 24rem); aspect-ratio: 1; border: 6px solid #ffd60a; border-radius: 50%; }
+.burger img { object-position: 52% 50%; }
+.one, .two { max-width: 38rem; padding: 1.5rem; border-radius: 14px; }
+.one { background: #ff7a00; color: #12100a; } .two { background: #fff; color: #12100a; }
+@media (min-width: 60rem) {
+  #all-that .words { --scrim: none; justify-items: stretch; padding-block: 2rem 6rem; }
+  #all-that .words > h3 { grid-area: 1 / 1 / 2 / 7; align-self: center; justify-self: start; width: min(100%, 56svh); font-size: clamp(5rem, min(10vw, 19.5svh), 15rem); }
+  .burger { grid-area: 1 / 7 / 3 / 13; align-self: start; justify-self: end; width: min(40vw, 70svh); }
+  #all-that .words > .one { grid-area: 2 / 1 / 3 / 7; max-width: none; padding: 2rem; }
+  .two { grid-area: 2 / 7 / 3 / 12; align-self: end; z-index: 1; max-width: 32rem; margin-bottom: 4rem; }
 }
 
 /* Beavis and Butt-Head: the title is what's on */
@@ -197,70 +195,62 @@
 .set img { scale: 1.03; }
 .set h3 { position: absolute; left: 47%; top: 41%; width: 34%; rotate: -4deg; }
 .set .logo { width: 100%; height: auto; }
-.couch { display: grid; gap: 1.25rem; padding: 2rem var(--gutter) 8rem; }
-.couch p { max-width: 46ch; }
-@media (min-width: 60rem) { #beavis { grid-template-columns: 1.35fr 1fr; gap: 3.5rem; padding: 2.5rem var(--gutter) 5rem; } .set { mask: linear-gradient(#000 80%, transparent), linear-gradient(90deg, transparent, #000 12% 88%, transparent); mask-composite: intersect; } .couch { padding: 0; } }
+.couch { padding: 2rem var(--gutter) 8rem; }
+@media (min-width: 60rem) {
+  .set, .couch { grid-area: 1 / 1; }
+  .set { justify-self: end; height: 112svh; max-height: 78vw; margin: -4svh -6vw -8svh 0; mask: linear-gradient(90deg, transparent, #000 34%); }
+  .couch { position: relative; align-self: end; width: 46vw; padding-bottom: clamp(2.75rem, 8svh, 6rem); }
+  .couch .lead { font-size: clamp(2.25rem, min(3.6vw, 7.4svh), 5rem); line-height: 1.02; letter-spacing: -0.025em; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .antiques img { animation: push-in both var(--even); animation-timeline: view(); }
     .monitors a { animation: switch-on both var(--out); animation-timeline: view(); animation-range: entry 10% entry 85%; }
     .monitors li:nth-child(even) a { animation-range: entry 35% entry 110%; }
-    .descent { view-timeline: --descent; }
-    .woods > .fill img { animation: push-in both var(--even); animation-timeline: --descent; }
-    .upside { animation: swallow both var(--even); animation-timeline: --descent; animation-range: contain 35% contain 90%; }
-    #stranger-things .upper { animation: from-left both var(--out); animation-timeline: --descent; animation-range: entry 40% contain 35%; }
-    #stranger-things .lower { animation: from-right both var(--out); animation-timeline: --descent; animation-range: entry 40% contain 35%; }
-    .bulbs img { animation: blinkers both var(--even); animation-timeline: view(); animation-range: entry 20% contain 60%; }
-    #dark { view-timeline: --cave; }
-    .mirror .photo { animation: fold both var(--even); animation-timeline: --cave; animation-range: entry 10% contain 10%; }
-    .mirror img { animation: tunnel both var(--even); animation-timeline: --cave; }
+    #stranger-things .scene > .photo:first-child img { animation: push-in both var(--even); animation-timeline: --world; }
+    .upside { animation: swallow both var(--even); animation-timeline: --world; animation-range: contain 20% contain 75%; }
+    .bulbs { animation: blinkers both var(--even); animation-timeline: --world; animation-range: entry 40% contain 60%; }
+    #stranger-things .logo { animation: title-glow both var(--even); animation-timeline: --world; animation-range: entry 45% entry 100%; }
+    .mirror .photo { animation: fold both var(--even); animation-timeline: --world; animation-range: entry 10% entry 100%; }
+    .mirror img { animation: tunnel both var(--even); animation-timeline: --world; }
     .elements { view-timeline: --bend; }
     .elements .photo { animation: bend-up both var(--out); animation-timeline: --bend; animation-range: entry 10% entry 95%; }
     .elements .photo:nth-child(even) { animation-name: bend-down; }
     .elements img { animation: drift both var(--even); animation-timeline: --bend; }
-    #designated-survivor { view-timeline: --office; }
-    #designated-survivor .fill { animation: power-up both var(--even); animation-timeline: --office; animation-range: entry 45% contain 0%; }
-    #designated-survivor .fill img { animation: push-in both var(--even); animation-timeline: --office; }
-    .timelapse { view-timeline: --timelapse; }
-    .nightfall { animation: fall both var(--even); animation-timeline: --timelapse; animation-range: contain 20% contain 45%; }
-    .hill .fill img { animation: push-in both var(--even); animation-timeline: --timelapse; }
-    .hill h3 { animation: develop both var(--even); animation-timeline: --timelapse; animation-range: entry 45% contain 0%; }
-    #newsroom { view-timeline: --floor; }
-    .desk h3 { animation: rack-focus both var(--even); animation-timeline: view(); animation-range: entry 0% entry 220%; }
-    #newsroom .fill img { animation: dolly both var(--even); animation-timeline: --floor; }
-    .lower-third { animation: from-left both var(--out); animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    #designated-survivor .scene .photo { animation: power-up both var(--even); animation-timeline: --world; animation-range: entry 45% entry 100%; }
+    #designated-survivor .scene img { animation: push-in both var(--even); animation-timeline: --world; }
+    .nightfall { animation: fall both var(--even); animation-timeline: --world; animation-range: contain 10% contain 70%; }
+    #house-of-cards .logo { animation: develop both var(--even); animation-timeline: --world; animation-range: entry 45% entry 100%; }
+    #newsroom h3 { animation: rack-focus both var(--even); animation-timeline: --world; animation-range: entry 50% entry 100%; }
+    #newsroom .scene img { animation: dolly both var(--even); animation-timeline: --world; }
+    .lower-third { animation: wipe-on both var(--out); animation-timeline: view(); animation-range: entry 0% entry 140%; }
     .daybreak { view-timeline: --daybreak; }
-    .daybreak .fill { mask: radial-gradient(circle, #000 var(--dot), transparent calc(var(--dot) + 1px)) 50% 50% / 8vw 8vw; animation: dots-open both var(--even); animation-timeline: --daybreak; animation-range: entry 15% cover 52%; }
+    .daybreak .fill { mask: radial-gradient(circle, #000 var(--dot), transparent calc(var(--dot) + 1px)) 50% 50% / 8vw 8vw; animation: dots-open both var(--even); animation-timeline: --daybreak; animation-range: entry 15% entry 100%; }
     .daybreak img { animation: sun-up both var(--even); animation-timeline: --daybreak; }
-    .flyover { view-timeline: --flyover; }
-    .flyover img { animation: pull-out both var(--even); animation-timeline: --flyover; animation-range: entry 0% exit 30%; }
-    .reel { view-timeline: --reel; }
-    .film { animation: pull-film both var(--even); animation-timeline: --reel; }
-    #pete-and-pete { view-timeline: --shirt; }
-    #pete-and-pete .fill img { animation: drift both var(--even); animation-timeline: --shirt; }
-    .street { animation: drop-print both var(--out); animation-timeline: view(); animation-range: entry 0% entry 100%; }
-    #all-that h3 { animation: burst both var(--out); animation-timeline: view(); animation-range: entry 0% entry 110%; }
-    .goo { view-timeline: --goo; }
-    .goo img { animation: ooze both var(--even); animation-timeline: --goo; animation-range: entry 40% cover 75%; }
-    .one { animation: from-left both var(--out); animation-timeline: view(); animation-range: entry 0% entry 100%; }
-    .two { animation: from-right both var(--out); animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    #silicon-valley .scene img { animation: pull-out both var(--even); animation-timeline: --world; animation-range: entry 0% entry 100%; }
+    .film { animation: pull-film both var(--even); animation-timeline: --world; animation-range: entry 60% exit 80%; }
+    #pete-and-pete .scene img { animation: roll-by both var(--even); animation-timeline: --world; }
+    .little { animation: drop-print both var(--out); animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    #all-that h3 { animation: burst both var(--out); animation-timeline: --world; animation-range: entry 55% entry 100%; }
+    .burger { animation: bounce-in both var(--out); animation-timeline: view(); animation-range: entry 0% entry 80%; }
     .set { view-timeline: --set; }
-    .set h3 { animation: switch-on both var(--out); animation-timeline: --set; animation-range: entry 60% contain 0%; }
+    .set h3 { animation: switch-on both var(--out); animation-timeline: --set; animation-range: entry 60% entry 100%; }
   }
   .ticker ul { animation: crawl 32s linear infinite; }
   .set > .photo { animation: static-light 3.2s steps(1) infinite; }
 }
-/* The wall of bulbs answers one letter at a time. */
-@keyframes blinkers { 0% { filter: brightness(0.25); } 18% { filter: brightness(1.3); } 26% { filter: brightness(0.35); } 44% { filter: brightness(1.35); } 54% { filter: brightness(0.5); } 72%, 100% { filter: brightness(1); } }
+/* The lights answer one letter at a time. */
+@keyframes blinkers { 0% { filter: brightness(0.1); } 18% { filter: brightness(1.4); } 26% { filter: brightness(0.25); } 44% { filter: brightness(1.5); } 54% { filter: brightness(0.4); } 72%, 100% { filter: brightness(1.15); } }
+@keyframes title-glow { from { opacity: 0; filter: drop-shadow(0 0 0 rgb(229 9 20 / 0)); } to { opacity: 1; filter: drop-shadow(0 0 1.25rem rgb(229 9 20 / 0.55)); } }
 @keyframes rack-focus { from { filter: blur(10px); opacity: 0.2; } to { filter: blur(0); opacity: 1; } }
 @keyframes burst { from { transform: scale(0.3) rotate(-24deg); } 70% { transform: scale(1.1) rotate(4deg); } to { transform: none; } }
+@keyframes bounce-in { from { transform: translateY(30%) rotate(14deg); } to { transform: none; } }
 @keyframes push-in { from { transform: scale(1); } to { transform: scale(1.18); } }
-@keyframes pull-out { from { transform: scale(2.1); } to { transform: scale(1); } }
+@keyframes pull-out { from { transform: scale(1.7); } to { transform: scale(1); } }
 @keyframes switch-on { from { transform: scaleY(0.01); filter: brightness(4); } 70% { filter: brightness(1.6); } to { transform: none; filter: none; } }
 @keyframes swallow { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes from-left { from { opacity: 0; transform: translateX(-28%); } }
-@keyframes from-right { from { opacity: 0; transform: translateX(28%); } }
+@keyframes wipe-on { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes fold { from { transform: translateX(38%); opacity: 0.2; } }
 @keyframes tunnel { from { transform: scale(1.5) rotate(-5deg); } to { transform: scale(1.05); } }
 @keyframes bend-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
@@ -269,11 +259,11 @@
 @keyframes power-up { from { filter: brightness(0.05); } 30% { filter: brightness(0.5); } 38% { filter: brightness(0.15); } to { filter: brightness(1); } }
 @keyframes fall { from { opacity: 0; } to { opacity: 1; } }
 @keyframes develop { from { opacity: 0; filter: blur(14px); } to { opacity: 1; filter: blur(0); } }
-@keyframes dolly { from { transform: scale(1.25) translateX(6%); } to { transform: scale(1.25) translateX(-6%); } }
+@keyframes dolly { from { transform: scale(1.18) translateX(4%); } to { transform: scale(1.18) translateX(-4%); } }
 @keyframes dots-open { from { --dot: 0.5vw; } to { --dot: 5.8vw; } }
-@keyframes sun-up { from { transform: scale(1.15) translateY(7%); filter: brightness(0.6); } 60% { filter: brightness(1.15); } to { transform: scale(1.15) translateY(-5%); filter: brightness(1.15); } }
-@keyframes pull-film { from { transform: translateX(8cqi); } to { transform: translateX(calc(-100% + 96cqi)); } }
-@keyframes drop-print { from { transform: translateY(-30%) rotate(-16deg); opacity: 0; } }
-@keyframes ooze { from { transform: none; } to { transform: scaleY(1.45); } }
+@keyframes sun-up { from { transform: scale(1.15) translateY(7%); filter: brightness(0.6); } 50% { filter: brightness(1.1); } to { transform: scale(1.15) translateY(-5%); filter: brightness(1.1); } }
+@keyframes pull-film { from { transform: none; } to { transform: translateX(calc(-100% + 100vw)); } }
+@keyframes roll-by { from { transform: scale(1.12) translateX(-5%); } to { transform: scale(1.12) translateX(5%); } }
+@keyframes drop-print { from { transform: translateY(-30%) rotate(-12deg); opacity: 0; } }
 @keyframes crawl { to { transform: translateX(-100%); } }
 @keyframes static-light { 0%, 100% { filter: brightness(1); } 22% { filter: brightness(1.08); } 48% { filter: brightness(0.94); } 74% { filter: brightness(1.04); } }

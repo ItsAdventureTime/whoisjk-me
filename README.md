@@ -2,7 +2,7 @@
 
 The personal website of Juan Karlo de Guzman. It introduces the person: the games he grew up on, his faith, his teaching, how he thinks, and the shows and films he loves. Professional work belongs on onekarlo.com.
 
-The page is a family TV with 34 channels. Every section fills the screen with its own colors, typeface, layout, and motion. Every channel after the first is built on real photographs, and a small remote stays in the corner to move between them. The first channel is one game screen shared by six Family Computer games, all driven by one button.
+The page is a family TV with 34 channels. Every section fills the screen with its own colors, typeface, layout, and motion. Every channel after the first opens onto a real photograph that fills the window, on a phone and on a desktop. A small remote stays in the corner to move between them. The first channel is one game screen shared by six Family Computer games, all driven by one button.
 
 ## How it is built
 
@@ -14,15 +14,14 @@ The page is a family TV with 34 channels. Every section fills the screen with it
 | --- | --- |
 | `src/pages/index.astro` | Metadata and the order of the parts |
 | `src/pages/credits.astro` | The credits page, built from the two credit lists |
-| `src/lib/channels.ts` | The list of channels: id, name, group, years, and trailers |
-| `src/components/Me.astro` | The games screen, the introduction, faith, dots, teaching, computers, and habits |
+| `src/lib/channels.ts` | The list of channels: id, name, group, and years |
+| `src/components/Me.astro` | The games screen, the introduction, the faith timeline, dots, teaching, computers, and habits |
 | `src/components/Shows.astro` | The show listings and the twelve shows |
 | `src/components/Films.astro` | The film board, the twelve films, and the social links |
 | `src/components/Photo.astro`, `src/photos/` | Photographs, and `credits.json` with their sources and licenses |
 | `src/components/Logo.astro`, `src/logos/` | Title logos, and their `credits.json` |
-| `src/components/More.astro` | The network, the years, and the trailer button of a title, read from `channels.ts` |
+| `src/components/More.astro` | The network or director and the years of a title, read from `channels.ts` |
 | `src/components/Remote.astro`, `src/scripts/remote.ts` | The remote, the guide, and the pause button |
-| `src/scripts/player.ts` | The trailer player, which loads YouTube only after a press |
 | `src/lib/stage.ts` | The rules of the games screen, with no browser code |
 | `src/lib/sprites.ts` | Its pixel art |
 | `src/scripts/stage.ts` | Its drawing |
@@ -58,7 +57,7 @@ jk-sbx-project implement './scripts/sandbox-node.sh --with-pnpm pnpm run check'
 jk-sbx-project implement './scripts/sandbox-node.sh --with-pnpm pnpm test'
 ```
 
-`check` validates the Worker types and Astro files. `test` builds the site and then tests the output. After a visual change, also look at the page on a phone, at 320 pixels wide, on a desktop, with the keyboard alone, and with reduced motion turned on.
+`check` validates the Worker types and Astro files. `test` builds the site and then tests the output. After a visual change, also look at the page on a phone, at 320 pixels wide, on a desktop at 1280 and 1920 pixels wide, with the keyboard alone, and with reduced motion turned on.
 
 ## Release
 
@@ -91,11 +90,7 @@ Astro turns each photograph into AVIF and WebP files in several widths during th
 3. Add its title, author, license, and source to `src/photos/credits.json`. A test fails when a picture has no credit.
 4. Place it with `<Photo name="..." />`, and set `sizes` to the width it really takes up. Add `tall` when a wide photo fills a phone screen, so phones get a sharp portrait crop.
 
-Do not add film stills, posters, or character art. A line such as "no copyright infringement intended" gives no permission. To show the real thing, link the official trailer.
-
-## Trailers
-
-A title's trailers sit in its row in `src/lib/channels.ts`: the YouTube video id, the channel that uploaded it, and an optional button label. Use only uploads from the studio, the network, the distributor, or a licensed trailer channel. Four titles have none, because no official upload turned up: The Wonder Years, Pirates of Silicon Valley, Jack, and Peter Pan.
+Do not add film stills, posters, or character art. A line such as "no copyright infringement intended" gives no permission. Official posters and websites are a reference for the lettering, the colors, and the choice of photograph, and nothing from them goes on the page.
 
 ## Fonts
 

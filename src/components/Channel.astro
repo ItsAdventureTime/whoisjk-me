@@ -1,9 +1,13 @@
 ---
 import { channels } from "../lib/channels";
 
-interface Props { id: string }
-const { id } = Astro.props;
+interface Props {
+  id: string;
+  /** "world" fills the frame with one picture and sets the words on top of it. */
+  class?: string;
+}
+const { id, class: className } = Astro.props;
 const channel = channels.find((entry) => entry.id === id);
 if (!channel) throw new Error(`Unknown channel: ${id}`);
 ---
-<section id={id} class={`channel ${id}`} data-channel={channel.short ?? channel.name} aria-labelledby={`${id}-title`} tabindex="-1"><slot /></section>
+<section id={id} class:list={["channel", className]} data-channel={channel.short ?? channel.name} aria-labelledby={`${id}-title`} tabindex="-1"><slot /></section>

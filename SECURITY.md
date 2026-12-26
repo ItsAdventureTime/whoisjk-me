@@ -30,13 +30,13 @@ A clean scan catches email-shaped text only. Read new copy yourself for everythi
 
 Nothing. The site has no form, endpoint, cookie, or analytics, and the Worker has no mail, storage, or rate-limit binding. The only way to reach Juan Karlo from the page is through five links to social profiles.
 
-Trailers are the one exception to a page that talks to nobody else. Each trailer button is a plain YouTube link until a visitor presses it. Then `src/scripts/player.ts` opens a player from `www.youtube-nocookie.com`, and YouTube learns that visitor's IP address and that they came from this site. Closing the player removes it.
+The page also talks to nobody else. Every file it loads comes from this site.
 
 ## Browser protections
 
 `src/middleware.ts` sets the headers for the Worker, and `public/_headers` sets the same ones for static files. Change them together. A test compares them.
 
-The Content Security Policy allows scripts, styles, fonts, and images from this site only. It allows frames from `https://www.youtube-nocookie.com` and nowhere else, for the trailers. It blocks inline scripts and styles, `data:` fonts, form submissions, and outgoing requests. The policy is written in three files: the two above and `deploy/Caddyfile.example`. Two build settings in `astro.config.mjs` exist for that reason: stylesheets are never inlined, and neither are small fonts.
+The Content Security Policy allows scripts, styles, fonts, and images from this site only. It blocks frames, inline scripts and styles, `data:` fonts, form submissions, and outgoing requests. The policy is written in three files: the two above and `deploy/Caddyfile.example`. Two build settings in `astro.config.mjs` exist for that reason: stylesheets are never inlined, and neither are small fonts.
 
 ## Photographs
 

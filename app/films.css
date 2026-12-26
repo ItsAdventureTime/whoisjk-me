@@ -1,48 +1,54 @@
-/* 21 All twelve films: the program is what's on the screen */
-#films { background: #0a0304; }
-.cinema { position: relative; display: grid; padding-top: 4svh; }
-.projection { position: relative; z-index: 1; width: min(92vw, 60rem); margin: 0 auto; padding: clamp(1.5rem, 4vw, 2.75rem); background: #f8f0df; color: #1c0d0c; --focus: #a3121c; box-shadow: 0 1rem 7rem 1rem rgb(255 214 170 / 0.24); }
-#films h2 { max-width: 18ch; font: 800 clamp(2.25rem, 4.6vw, 3.75rem)/0.98 "Rokkitt", serif; letter-spacing: -0.025em; }
-.program { margin-top: 1.5rem; }
-.program a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.875rem; border-top: 1px solid #cbb999; font: 700 clamp(1.1875rem, 1.6vw, 1.375rem)/1.1 "Rokkitt", serif; text-decoration: none; }
+/* 21 All twelve films: the lights are down, and the program is on the screen above the seats */
+#films { --ground: #0a0304; }
+#films .words { gap: 0; padding: 0; background: none; }
+.projection { padding: clamp(3rem, 9svh, 6rem) var(--gutter) calc(47.25vw + 3rem); background: radial-gradient(ellipse 80% 70% at 50% 40%, #fffaf0, #f3e7cf); color: #1c0d0c; --focus: #a3121c; }
+#films h2 { max-width: 16ch; font: 800 clamp(2.5rem, 11vw, 3.75rem)/0.94 "Rokkitt", serif; letter-spacing: -0.03em; }
+.program { margin: 1.5rem 0; }
+.program a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.875rem; border-top: 1px solid #b9a582; font: 700 clamp(1.1875rem, 1.75vw, 2.25rem)/1.1 "Rokkitt", serif; text-decoration: none; }
 .program span { white-space: nowrap; }
 .program a:hover { background: #a3121c; color: #fff; box-shadow: -0.75rem 0 #a3121c, 0.75rem 0 #a3121c; }
-.seats { position: relative; height: 46svh; margin-top: -7svh; }
-.seats::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0a0304, transparent 40%); }
-.doors { padding: 2rem var(--gutter) 7rem; font-size: clamp(1.25rem, 1.8vw, 1.5rem); }
+/* The nearest rows stand in front of the screen. The mask is traced from the photo, along the velvet. */
+#films .scene { --row: 210vw; z-index: 1; position: relative; align-self: end; height: calc(var(--row) * 0.225); pointer-events: none; }
+#films .seats { inset: calc(var(--row) * -0.433) 0 auto calc(50% - var(--row) / 2); width: var(--row); height: calc(var(--row) / 1.5); mask: url("./seats-mask.webp") 0 0 / 100% 100%; }
+#films .seats img { object-position: 50% 50%; filter: brightness(1.3); }
 @media (min-width: 60rem) {
-  .program { columns: 2; column-gap: 3rem; } .program li { break-inside: avoid; }
-  .seats { height: 15rem; margin: -3rem var(--gutter) 0; }
-  .doors { padding-block: 1.5rem 4.5rem; text-align: center; }
+  #films .words { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+  .projection { padding: clamp(1.75rem, 5svh, 4rem) var(--gutter) 29svh; }
+  #films .scene { --row: 100vw; height: min(25svh, 22.5vw); }
+  #films h2 { max-width: none; font-size: clamp(3.25rem, min(5.4vw, 12svh), 8.5rem); line-height: 0.88; }
+  .program { columns: 3; column-gap: 3rem; margin: clamp(1.25rem, 3.6svh, 3rem) 0 clamp(1rem, 2.6svh, 2rem); } .program li { break-inside: avoid; } .program a { min-height: max(2.75rem, 9svh); font-size: clamp(1.1875rem, 1.85vw, 2.5rem); }
 }
 
 /* Pirates of Silicon Valley: one flag, two camps, and the slanted white title of the poster */
 #pirates { background: #0b0b0c; }
 .mast { position: relative; height: 78svh; overflow: clip; background: #0b0b0c; }
-.mast .fill { filter: grayscale(0.5) brightness(0.62); }
+.mast .fill { filter: grayscale(0.5) brightness(0.52); }
 .mast .fill img { object-position: 40% 60%; }
-#pirates h3 { position: absolute; top: 6svh; left: var(--gutter); right: var(--gutter); max-width: 9ch; color: #fff; font: 400 clamp(3rem, 5.6vw, 4.75rem)/0.9 "Racing", sans-serif; text-transform: uppercase; text-wrap: wrap; }
+#pirates h3 { position: absolute; top: 6svh; left: var(--gutter); right: var(--gutter); max-width: 9ch; color: #fff; font: 400 clamp(3.25rem, 14vw, 4.75rem)/0.86 "Racing", sans-serif; text-transform: uppercase; text-wrap: wrap; }
 #pirates h3 small { font-size: 0.6em; text-transform: none; }
-.camp { display: grid; gap: 1rem; align-content: start; padding-bottom: 2.5rem; }
+.camp { display: grid; align-content: start; }
 .camp .photo { height: 42svh; }
-.camp > :not(.photo) { max-width: 46ch; margin-inline: var(--gutter); }
-.left .photo img { object-fit: contain; background: #000; } .left { background: #000; } .right { background: #0a1436; padding-bottom: 7.5rem; }
+.camp .text { align-content: start; padding: 1.5rem var(--gutter) 3rem; }
+.left .photo img { object-fit: contain; background: #000; } .camp.left { background: #000; } .camp.right { background: #0a1436; } .camp.right .text { padding-bottom: 7.5rem; }
 @media (min-width: 60rem) {
-  #pirates .mast { height: calc(var(--scene) * 0.7); }
-  #pirates h3 { top: 2.25rem; left: 2.5rem; }
-  .camps { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1.5rem var(--gutter) 5rem; }
-  .camp { overflow: clip; padding-bottom: 2rem; border-radius: 6px; } .camp .photo { height: 14rem; } .camp > :not(.photo) { margin-inline: 1.75rem; }
+  .mast { height: 100svh; }
+  .mast .fill img { object-position: 50% 45%; }
+  #pirates h3 { top: auto; bottom: clamp(2.5rem, 9svh, 6rem); max-width: none; font-size: clamp(6rem, min(12.5vw, 25svh), 17rem); line-height: 0.8; }
+  .camps { display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; }
+  .camp { grid-template-rows: 1fr auto; } .camp .photo { height: 100%; min-height: 48svh; position: relative; } .camp img { position: absolute; }
+  .camp .text { padding: 2.5rem var(--gutter) 6.5rem; }
 }
 
 /* The Steve Jobs films: three machines, three launches */
-#jobs { --focus: #06c; --tint: #161617; --ink: #fff; background: #fff; color: #161617; font-family: "Hanken", sans-serif; }
+#jobs { --focus: #06c; background: #fff; color: #161617; font-family: "Hanken", sans-serif; }
 .act { display: grid; gap: 1.5rem; align-content: center; padding: 3rem var(--gutter); background: #fff; }
 .act > .photo { height: 46svh; }
 .act > .photo img { object-fit: contain; }
-.act h3 { font-size: clamp(2.5rem, 4.4vw, 3.75rem); font-weight: 600; line-height: 1; letter-spacing: -0.035em; }
+.act h3 { font-size: clamp(2.75rem, 12vw, 3.75rem); font-weight: 600; line-height: 0.96; letter-spacing: -0.038em; }
 .act > div { display: grid; gap: 1.5rem; }
-.act p { max-width: 40ch; font-size: clamp(1.125rem, 1.5vw, 1.25rem); line-height: 1.5; }
-.act .lead { font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.025em; }
+.act p { max-width: 40ch; line-height: 1.45; }
+.act .lead { font-size: clamp(2.25rem, 9vw, 3rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+.act .more { font-weight: 600; }
 .first { background: #000; color: #f5f5f7; --focus: #fff; }
 .first .logo { width: 9rem; height: auto; }
 .second .logo { width: 9.25rem; height: auto; }
@@ -51,225 +57,232 @@
 .second > .photo img { filter: brightness(1.12); }
 .third { padding-bottom: 8rem; }
 @media (min-width: 60rem) {
-  .act { grid-template-columns: 1.15fr 1fr; align-items: center; column-gap: 4rem; min-height: 34rem; }
-  .act > .photo { height: 25rem; } .second > .photo { order: 2; } .second { grid-template-columns: 1fr 1.15fr; }
-  .third { padding-bottom: 5rem; }
+  .act { grid-template-columns: 58fr 42fr; align-items: center; column-gap: 4vw; min-height: 100svh; padding: 0 var(--gutter) 0 0; }
+  .act > .photo { height: 100svh; padding: 7svh 0 7svh 3vw; }
+  .act > div { gap: 2rem; font-size: clamp(1.25rem, 1.6vw, 2rem); }
+  .act h3, .act .lead { font-size: clamp(3.5rem, min(5.6vw, 12svh), 7.5rem); }
+  .second { grid-template-columns: 42fr 58fr; padding: 0 0 0 var(--gutter); } .second > .photo { order: 2; padding: 9svh 3vw 9svh 0; }
+  .act .logo { width: clamp(11rem, 14vw, 18rem); }
 }
 
 /* Antitrust: six cameras in the poster's blue, and its orange underneath */
-#antitrust { --tint: #ff7a1a; background: #04101f; }
-.feeds { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+#antitrust { --ground: #04101f; --focus: #ff7a1a; }
+#antitrust .words { --drop: 60svh; }
+.feeds { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
 .feed { position: relative; overflow: clip; }
-.feed .photo { position: absolute; inset: 0; filter: grayscale(1) contrast(1.25) brightness(0.85) sepia(1) hue-rotate(178deg) saturate(2.6); }
+.feed .photo { position: absolute; inset: 0; filter: grayscale(1) contrast(1.25) brightness(0.9) sepia(1) hue-rotate(178deg) saturate(2.6); }
 .feed span { position: absolute; left: 0.5rem; top: 0.5rem; padding: 0.125rem 0.5rem; background: #04101f; font: 400 0.75rem/1.6 "Michroma", sans-serif; }
-.monitor { position: relative; align-self: end; margin-top: 34svh; background: rgb(4 16 31 / 0.94); }
-.monitor h3 { font: 400 clamp(2.25rem, 5vw, 4rem)/1.05 "Michroma", sans-serif; letter-spacing: -0.04em; }
-.monitor h3 b { font-weight: 400; color: #ff7a1a; }
-@media (min-width: 60rem) { .feeds { grid-template-columns: repeat(3, 1fr); } .monitor { margin-top: 0; } }
+#antitrust h3 { font: 400 clamp(2.5rem, 11vw, 4rem)/1.05 "Michroma", sans-serif; letter-spacing: -0.04em; }
+#antitrust h3 b { font-weight: 400; color: #ff7a1a; }
+/* On a phone the title comes to rest where the lower labels are. */
+@media (max-width: 59.99rem) { .feed:nth-child(n + 3) span { display: none; } }
+@media (min-width: 60rem) {
+  .feeds { grid-template-columns: repeat(3, 1fr); }
+  #antitrust .words { --scrim: linear-gradient(0deg, var(--g96), var(--g84) 48%, transparent 78%); }
+  #antitrust h3 { grid-area: 1 / 1 / 2 / 13; align-self: end; font-size: clamp(4rem, min(9vw, 18svh), 12rem); line-height: 0.9; }
+  #antitrust .text { grid-area: 2 / 1 / 3 / 11; grid-template-columns: 1.1fr 1fr 1fr; gap: 0.5rem 3rem; padding-top: 1rem; }
+  #antitrust .lead { font-size: calc(var(--lead) * 0.9); }
+  #antitrust .more { grid-column: 2; }
+}
 
 /* BlackBerry: the phone itself, still asking for attention */
-#blackberry { --focus: #111; --tint: #17181b; --ink: #fff; align-items: center; background: #fff; color: #17181b; }
-.handset { position: relative; width: min(84vw, 26rem); margin: 0 auto; }
-.handset .photo { aspect-ratio: 1612 / 2200; }
-.led { position: absolute; top: 10%; right: 27.5%; width: 2.6%; aspect-ratio: 1.7; border-radius: 50%; background: #ff2a1a; box-shadow: 0 0 1.25rem 0.375rem rgb(255 42 26 / 0.6); }
-.inbox { display: grid; gap: 1.25rem; padding: 0 var(--gutter) 8rem; }
-.inbox .logo { width: min(100%, 26rem); height: auto; }
-.inbox p { max-width: 48ch; }
-@media (min-width: 60rem) { #blackberry { grid-template-columns: 1fr 1.3fr; gap: 3rem; padding: 2rem var(--gutter) 4rem; } .handset { width: min(100%, 24rem); } .inbox { padding: 0; } }
+#blackberry { --focus: #111; align-items: start; background: #d9d8d6; color: #17181b; }
+.handset { position: relative; width: 100%; aspect-ratio: 1; overflow: clip; mask: linear-gradient(#000 82%, transparent); }
+.handset .photo { height: 100%; }
+.led { position: absolute; left: 78%; top: 7%; width: 0.75rem; height: 0.5rem; border-radius: 50%; background: #ff2a1a; box-shadow: 0 0 1.25rem 0.375rem rgb(255 42 26 / 0.7); }
+.inbox { display: grid; gap: 1.5rem; padding: 1rem var(--gutter) 8rem; }
+.inbox .logo { width: 100%; height: auto; }
+@media (min-width: 60rem) {
+  #blackberry { grid-template-columns: minmax(0, 1fr) auto; }
+  .handset { order: 2; width: auto; height: 100svh; aspect-ratio: 0.95; mask: linear-gradient(90deg, transparent, #000 20%); }
+  .inbox { align-self: stretch; align-content: space-between; min-height: 100svh; padding: clamp(2.5rem, 9svh, 6rem) 0 clamp(2.75rem, 8svh, 6rem) var(--gutter); }
+  .inbox .lead { font-size: calc(var(--lead) * 1.15); }
+}
 
 /* Tschick: a summer sky, a brushed title, and a blue Lada */
-#tschick { --focus: #111; --tint: #111; --ink: #fff; justify-items: start; align-content: end; gap: 1.5rem; padding: 0 0 7rem; background: #8cc6e2; color: #111; }
-.summer { position: relative; width: 100%; height: 74svh; overflow: clip; }
-.summer .fill img { object-position: 42% 100%; }
-#tschick h3 { position: absolute; top: 5svh; left: 0; right: 0; font: 400 clamp(5.5rem, 24vw, 8rem)/1 "Yellowtail", cursive; text-align: center; color: #fff; text-shadow: 0 0.03em 0.25em rgb(10 30 45 / 0.75); }
-.town-sign { position: absolute; left: var(--gutter); bottom: 1.5rem; padding: 0.625rem 1.5rem 0.5rem; background: linear-gradient(to bottom right, transparent calc(50% - 3px), #d3130d calc(50% - 3px) calc(50% + 3px), transparent calc(50% + 3px)), #ffcc00; border: 4px solid #111; border-radius: 0.625rem; box-shadow: 0 0 0 4px #ffcc00; font: 700 1.75rem/1.1 "Overpass", sans-serif; }
-.drive { position: relative; width: min(100% - 2 * var(--gutter), 40rem); margin-inline: var(--gutter); }
-.drive .photo { aspect-ratio: 3 / 2; border: 0.625rem solid #fff; }
-.postcard { position: relative; display: grid; gap: 1rem; max-width: 40rem; margin-inline: var(--gutter); padding: 1.5rem; background: #fff; }
+#tschick { --focus: #111; --ground: #8cc6e2; color: #111; }
+#tschick .words { --drop: 5svh; background: linear-gradient(rgb(6 40 74 / 0.62), rgb(6 40 74 / 0.45) 20svh, transparent 38svh 70svh, var(--ground) 100svh); }
+#tschick h3 { font: 400 clamp(5.5rem, 26vw, 9rem)/0.9 "Yellowtail", cursive; color: #fff; text-shadow: 0 0.03em 0.25em rgb(10 30 45 / 0.75); }
+.town-sign { justify-self: start; margin: 38svh 0 1rem 4px; padding: 0.625rem 1.5rem 0.5rem; background: linear-gradient(to bottom right, transparent calc(50% - 3px), #d3130d calc(50% - 3px) calc(50% + 3px), transparent calc(50% + 3px)), #ffcc00; border: 4px solid #111; border-radius: 0.625rem; box-shadow: 0 0 0 4px #ffcc00; font: 700 1.75rem/1.1 "Overpass", sans-serif; }
+.drive { aspect-ratio: 3 / 2; border: 0.625rem solid #fff; }
+#tschick .text { padding: 1.5rem; background: #fff; }
+@media (max-width: 40rem) { #tschick .scene img { object-position: 60% 100%; } }
 @media (min-width: 60rem) {
-  #tschick { grid-template-columns: 1fr 1.15fr; align-items: center; gap: 2rem 3rem; padding: 0 var(--gutter) 5rem; }
-  #tschick .summer { grid-column: 1 / -1; justify-self: stretch; margin-inline: 0; }
-  #tschick h3 { top: 1.5rem; }
-  .town-sign { left: 2rem; }
-  .drive { width: 100%; } .drive, .postcard { margin: 0; }
+  #tschick .words { background: linear-gradient(rgb(6 40 74 / 0.62), rgb(6 40 74 / 0.5) 38%, transparent 62%); grid-template-rows: auto minmax(0, 1fr) auto; }
+  #tschick .scene img { object-position: 50% 78%; }
+  #tschick .words > h3 { grid-area: 1 / 1 / 2 / 9; font-size: clamp(8rem, min(19vw, 34svh), 25rem); line-height: 0.72; padding-top: 0.08em; }
+  .town-sign { grid-area: 1 / 10 / 2 / 13; align-self: start; justify-self: end; margin: 0.5rem 4px 0 0; font-size: clamp(2rem, 2.8vw, 3.5rem); }
+  #tschick .words > .text { grid-area: 3 / 1 / 4 / 7; padding: 2rem; }
+  .drive { grid-area: 2 / 8 / 4 / 13; align-self: end; margin-bottom: 3.5rem; border-width: 0.875rem; rotate: 2deg; }
 }
 
 /* Stand by Me: walk out onto the trestle at the blue hour of the poster */
-#stand-by-me { background: #16243f; color: #f4efe2; --focus: #ffd38a; }
-.walk { height: 220svh; }
-.trestle { position: sticky; top: 0; height: 100svh; overflow: clip; }
-.trestle .fill { transform-origin: 46% 33%; }
-.trestle::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(22 36 63 / 0.15), rgb(22 36 63 / 0.75)); }
-.trestle .fill img { object-position: 46% 40%; }
-#stand-by-me h3 { position: absolute; z-index: 1; left: 0; right: 0; bottom: 12svh; padding: 0 var(--gutter); font: 800 clamp(3.25rem, 5.4vw, 4.75rem)/0.95 "Podkova", serif; text-transform: uppercase; text-align: center; text-shadow: 0 0.04em 0.3em rgb(8 16 32 / 0.8); }
+#stand-by-me { --ground: #16243f; --focus: #ffd38a; color: #f4efe2; }
+#stand-by-me .words { --drop: 72svh; }
+#stand-by-me .scene img { object-position: 46% 40%; transform-origin: 46% 33%; }
+#stand-by-me h3 { font: 800 clamp(3.25rem, 14vw, 4.75rem)/0.88 "Podkova", serif; text-transform: uppercase; letter-spacing: -0.02em; }
+@media (max-width: 40rem) { #stand-by-me .scene img { object-position: 36% 40%; } }
 @media (min-width: 60rem) {
-  #stand-by-me h3 { bottom: 2rem; }
-  /* Mirrored, so it doesn't repeat the channel after it. */
-  #stand-by-me .story { grid-template-columns: 1.2fr 1fr; }
-  #stand-by-me .story > * { grid-column: 1; }
-  #stand-by-me .story > .lead { grid-area: 1 / 2 / span 2 / 3; }
+  #stand-by-me .words { --scrim: linear-gradient(90deg, var(--g96) 30%, var(--g84) 46%, transparent 68%); }
+  #stand-by-me .scene .photo { left: 26%; mask: linear-gradient(90deg, transparent, #000 30%); }
+  #stand-by-me .words > h3 { grid-column: 1 / 7; font-size: clamp(5.5rem, min(9.6vw, 19svh), 13rem); line-height: 0.8; }
+  #stand-by-me .text { gap: 0.875rem; }
 }
 
-/* Crater: thin silver capitals inside a ring of light, and Earth coming up */
-#crater { align-content: end; background: #06080b; }
-.orbit { position: relative; display: grid; place-items: center; height: 88svh; overflow: clip; }
-.orbit .fill { inset: auto 0 0; height: 62%; mask: linear-gradient(transparent, #000 45%); }
+/* Crater: thin silver capitals under black sky, and Earth coming up behind the rover */
+#crater { --ground: #06080b; }
+/* Phone: title and first line in the black sky, then the rover, then the rest over the dust. */
+@media (max-width: 59.99rem) { #crater .words { padding-top: 7svh; background: linear-gradient(transparent 66svh, var(--g84) 82svh, var(--g96) 92svh); } #crater .lead { margin-bottom: 53svh; } }
+.scene > .moonscape { inset: auto 0 0; height: 58%; bottom: 12%; mask: linear-gradient(transparent, #000 30%); }
 .moonscape img { transform: scale(1.12); }
-.earthrise { position: absolute; top: 5%; right: 5%; width: min(52vw, 16rem); mix-blend-mode: lighten; }
-.orbit svg { position: absolute; width: min(80vw, 21rem); overflow: visible; fill: none; stroke: #6fd3ff; stroke-width: 0.9; stroke-dasharray: 1; }
-#crater h3 { position: relative; font: 500 clamp(2.75rem, 4.8vw, 4rem)/1 "Montserrat", sans-serif; letter-spacing: 0.14em; margin-right: -0.14em; text-transform: uppercase; color: #eef2f5; text-shadow: 0 0.04em 0.5em #06080b; }
+/* The blue ring of the poster, around the planet they come from. */
+.earth-up { position: absolute; overflow: clip; background: #000; top: max(23svh, 12.25rem); right: var(--gutter); width: min(30vw, 14rem); aspect-ratio: 1; border: 2px solid #6fd3ff; border-radius: 50%; box-shadow: 0 0 2rem rgb(111 211 255 / 0.4), inset 0 0 2rem rgb(111 211 255 / 0.25); }
+.earthrise { position: absolute; inset: 0; }
+.earthrise img { object-fit: contain; }
+#crater h3 { font: 500 clamp(3rem, 14.5vw, 4.5rem)/1 "Montserrat", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; color: #eef2f5; }
 @media (min-width: 60rem) {
-  .earthrise { right: 8%; }
-  #crater .orbit { place-items: center start; padding-left: 1.5rem; }
-  .orbit svg { left: 1.5rem; width: 19rem; }
-  #crater h3 { width: 19rem; margin-right: 0; padding-left: 0.14em; font-size: 3.25rem; text-align: center; }
+  /* Desktop: the words hang in the black, and the title lies along the ground from edge to edge. */
+  .scene > .moonscape { inset: 24svh 0 0 22%; height: auto; bottom: 0; mask: linear-gradient(transparent, #000 22%), linear-gradient(90deg, transparent, #000 34%); mask-composite: intersect; }
+  .earth-up { top: 7svh; width: min(20vw, 36svh); }
+  #crater .words { --scrim: linear-gradient(0deg, var(--g96), var(--g84) 22svh, transparent 48svh), linear-gradient(90deg, var(--g84), transparent 60%); grid-template-rows: auto minmax(0, 1fr); padding-bottom: 6.5rem; }
+  #crater .words > .text { grid-area: 1 / 1 / 2 / 7; } #crater .text p { max-width: 38ch; }
+  #crater .words > h3 { grid-area: 2 / 1 / 3 / 13; align-self: end; font-size: clamp(6rem, min(16.4vw, 27svh), 24rem); line-height: 0.74; white-space: nowrap; }
 }
 
 /* The Goldfinch: a dark gallery, one light, and the title in ochre brush */
-#goldfinch { align-items: center; background: #0f0c09; color: #f2e8d5; --focus: #f2c14e; --tint: #e8ac3a; }
+#goldfinch { background: #0f0c09; color: #f2e8d5; --focus: #f2c14e; }
 .painting { position: relative; overflow: clip; }
 .painting .photo { height: 66svh; }
 .painting img { object-position: 50% 40%; }
-.label { display: grid; gap: 1.25rem; padding: 2.5rem var(--gutter) 8rem; }
-.label h3 { font: 400 clamp(2.25rem, 4vw, 3.25rem)/1.35 "Rock Salt", cursive; color: #e8ac3a; }
-.label h3 small { display: block; font-size: 0.7em; line-height: 1.2; }
-.label p { max-width: 50ch; }
-@media (min-width: 60rem) { #goldfinch { grid-template-columns: 24rem 1fr; gap: 4.5rem; padding: 2.5rem var(--gutter) 4.5rem; } .painting .photo { height: auto; aspect-ratio: 1703 / 2600; } .label { padding: 0; } }
+.label { display: grid; gap: 1.5rem; padding: 2.5rem var(--gutter) 8rem; }
+.label h3 { font: 400 clamp(2.5rem, 11.5vw, 3.25rem)/1.3 "Rock Salt", cursive; color: #e8ac3a; }
+.label h3 small { display: block; font-size: 0.6em; line-height: 1.2; }
+@media (min-width: 60rem) {
+  #goldfinch { grid-template-columns: 56fr 44fr; }
+  .painting { order: 2; } .painting .photo { height: 100svh; } .painting img { object-position: 50% 30%; }
+  .label { align-content: space-between; min-height: 100svh; padding: clamp(2rem, 6svh, 5rem) 5vw clamp(2.75rem, 8svh, 6rem) var(--gutter); }
+  .label h3 { font-size: clamp(3.5rem, min(6.4vw, 12.5svh), 8.5rem); }
+}
 
 /* Harry Potter: the train, then the hall */
 #harry-potter { background: #0d0a08; }
 .express { position: relative; height: 100svh; overflow: clip; }
-.express::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 70%, #0d0a08); }
+.express::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(13 10 8 / 0.55), transparent 55%, rgb(13 10 8 / 0.9)); }
 .express .fill img { object-position: 70% 100%; }
-.express h3 { position: absolute; z-index: 1; top: 24svh; left: var(--gutter); right: var(--gutter); max-width: 30rem; margin: 0 auto; }
-.express h3::before { content: ""; position: absolute; inset: -60% -20%; background: radial-gradient(closest-side, rgb(13 10 8 / 0.8) 30%, transparent); }
+.express h3 { position: absolute; z-index: 1; top: 9svh; left: var(--gutter); right: var(--gutter); }
+.express h3::before { content: ""; position: absolute; inset: -40% -20%; background: radial-gradient(closest-side, rgb(13 10 8 / 0.75) 30%, transparent); }
 /* The parchment gold of the film titles. */
 .express .logo { position: relative; width: 100%; height: auto; filter: brightness(0) invert(86%) sepia(38%) saturate(450%) hue-rotate(345deg) brightness(102%); }
-.great-hall { position: relative; height: 80svh; overflow: clip; }
-.great-hall::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(#0d0a08, transparent 18% 82%, #0d0a08); }
-.great-hall .fill img { object-position: 50% 0; }
-.candles { position: absolute; z-index: 1; inset: 0; mix-blend-mode: screen; }
-.candles .photo { position: absolute; width: clamp(12rem, 24vw, 18rem); aspect-ratio: 3 / 2; mix-blend-mode: lighten; }
-.candles .photo:nth-child(1) { left: -4%; top: 20%; } .candles .photo:nth-child(2) { left: 22%; top: 10%; scale: 0.7; } .candles .photo:nth-child(3) { right: 20%; top: 14%; scale: 0.8; } .candles .photo:nth-child(4) { right: -5%; top: 27%; }
-@media (min-width: 60rem) { .express::after, .great-hall::before { display: none; } .express h3 { top: 2.5rem; } #harry-potter .great-hall { order: 1; margin: 0 var(--gutter) 5rem; } #harry-potter .story { padding-bottom: 3rem; } .great-hall .fill img { object-position: 50% 45%; } }
+.great-hall { --ground: #0d0a08; }
+.great-hall .scene img { object-position: 50% 30%; }
+.candles { position: absolute; inset: 0; mix-blend-mode: screen; }
+.candles .photo { mask: linear-gradient(#000 66%, transparent 98%); position: absolute; width: clamp(12rem, 24vw, 30rem); aspect-ratio: 3 / 2; mix-blend-mode: lighten; }
+.candles .photo:nth-child(1) { left: -4%; top: 14%; } .candles .photo:nth-child(2) { left: 22%; top: 4%; scale: 0.7; } .candles .photo:nth-child(3) { right: 20%; top: 8%; scale: 0.8; } .candles .photo:nth-child(4) { right: -5%; top: 20%; }
+@media (max-width: 40rem) { .express .fill img { object-position: 45% 100%; } .express::after { background: linear-gradient(rgb(13 10 8 / 0.82), rgb(13 10 8 / 0.5) 26%, transparent 48%, rgb(13 10 8 / 0.7)); } }
+@media (min-width: 60rem) {
+  .express h3 { right: auto; width: min(64vw, 120svh); }
+  .express h3::before { inset: -30% -25%; }
+  /* Over the dark timber, where a flame still looks like light. */
+  .candles .photo { width: clamp(9rem, 15vw, 20rem); }
+  .candles .photo:nth-child(1) { left: 26%; top: 10%; } .candles .photo:nth-child(2) { left: 37%; top: 1%; scale: 0.62; } .candles .photo:nth-child(3) { right: 34%; top: 3%; scale: 0.7; } .candles .photo:nth-child(4) { right: 29.5%; top: 14%; scale: 0.85; }
+  .great-hall .words { --scrim: linear-gradient(0deg, var(--g96), var(--g84) 36%, transparent 72%); }
+  .great-hall .text { grid-area: 2 / 1 / 3 / 12; grid-template-columns: 1.3fr 1fr 1fr; gap: 0.5rem 3rem; }
+  .great-hall .lead { grid-row: span 2; }
+  .great-hall .more { grid-column: 2; }
+}
 
 /* Jack: the pencil marks can't keep up */
-#jack { --focus: #111; --tint: #131a22; --ink: #fdfcf6; grid-template-rows: auto 1fr auto; gap: 2rem; background: #fdfcf6; color: #131a22; padding-top: 6svh; }
-#jack .fill { inset: 0 0 auto; height: 74svh; }
-#jack .fill img { object-position: 62% 40%; }
-#jack h3 { position: relative; width: 54vw; margin-left: var(--gutter); }
-#jack .logo { width: 100%; height: auto; filter: drop-shadow(0 2px 8px rgb(10 25 15 / 0.5)); }
-.marks { position: absolute; top: 0; right: 0; height: 74svh; width: 28%; }
-.mark { position: absolute; right: 0; bottom: calc(var(--at) * 1%); width: 100%; padding-right: 0.75rem; border-top: 3px solid #fff; color: #fff; font: 400 clamp(1.125rem, 1.8vw, 1.5rem)/1.2 "Schoolbell", cursive; text-align: right; text-shadow: 0 1px 3px #0a2340, 0 0 8px #0a2340; }
+#jack { --focus: #fff; --ground: #13251a; }
+#jack .words { --drop: 66svh; }
+#jack .scene img { object-position: 62% 40%; }
+#jack h3 { position: absolute; top: 6svh; left: var(--gutter); width: 54vw; }
+#jack .logo { filter: drop-shadow(0 2px 8px rgb(10 25 15 / 0.5)); }
+.marks { position: absolute; top: 0; right: 0; height: 58svh; width: min(9.5rem, 34vw); }
+.mark { position: absolute; right: 0; bottom: calc(var(--at) * 1%); width: 100%; padding-right: 0.75rem; border-top: 3px solid #fff; background: linear-gradient(90deg, transparent, rgb(12 28 18 / 0.72) 45%); color: #fff; font: 400 clamp(1.125rem, 1.8vw, 2.25rem)/1.2 "Schoolbell", cursive; text-align: right; text-shadow: 0 1px 3px #0a2340, 0 0 8px #0a2340; }
 .at-0 { --at: 6; } .at-1 { --at: 14; } .at-2 { --at: 22; } .at-3 { --at: 30; } .at-4 { --at: 38; }
-.fast { white-space: nowrap; bottom: 72%; border-top: 8px solid #ffe14a; color: #ffe14a; font-size: clamp(1.25rem, 2.4vw, 1.75rem); }
-.treehouse { position: relative; grid-row: 3; margin-top: 44svh; background: #fdfcf6; }
+.fast { white-space: nowrap; bottom: 72%; border-top: 8px solid #ffe14a; color: #ffe14a; font-size: clamp(1.25rem, 2.6vw, 3rem); }
 @media (min-width: 60rem) {
-  #jack { grid-template-rows: auto auto; gap: 0; padding-top: 0; }
-  #jack .fill, #jack h3 { grid-area: 1 / 1; }
-  #jack .fill { height: var(--scene); }
-  #jack h3 { align-self: start; width: 18rem; margin: 5rem 0 0 calc(var(--gutter) + 2.5rem); }
-  .marks { grid-area: 1 / 1; position: relative; place-self: start end; width: 15rem; height: var(--scene); margin: 2.5rem var(--gutter) 0 0; }
-  /* Mirrored, so it doesn't repeat the channel after it. */
-  .treehouse { grid-template-columns: 1.2fr 1fr; }
-  .treehouse > * { grid-column: 1; }
-  .treehouse > .lead { grid-area: 1 / 2 / span 2 / 3; }
-  .treehouse { grid-row: 2; margin-top: 0; }
+  /* The words start at the height of the last mark on the chart, and read down beside it. */
+  #jack .words { --scrim: linear-gradient(270deg, var(--g96), var(--g84) 40%, transparent 66%); }
+  #jack .scene .photo { left: -16%; right: 22%; mask: linear-gradient(270deg, transparent, #000 30%); }
+  #jack .words > h3 { position: static; width: 27vw; }
+  #jack .words > .text { grid-area: 1 / 7 / 3 / 11; align-self: start; padding-top: 14svh; }
+  .marks { top: 0; height: 100svh; width: 15vw; }
+  .mark { padding-right: 1.5rem; background: none; }
+  .at-0 { --at: 18; } .at-1 { --at: 27; } .at-2 { --at: 36; } .at-3 { --at: 45; } .at-4 { --at: 54; }
+  .fast { bottom: 76%; }
 }
 
 /* Peter Pan: leave the river, keep climbing */
-#peter-pan { background: #05060c; --tint: #f3cf7a; }
-.flight { height: 240svh; }
-.night { position: sticky; top: 0; height: 100svh; overflow: clip; background: linear-gradient(#05060c 10%, #16264d 75%, #3b4d7c); }
-.clouds { position: absolute; inset: -30svh 0 auto; height: 130svh; mix-blend-mode: screen; filter: brightness(0.62); }
-.thames { position: absolute; left: -15%; right: -15%; bottom: 0; height: 74svh; mask: linear-gradient(transparent, #000 40%); }
+#peter-pan { --ground: #05060c; --focus: #f3cf7a; }
+#peter-pan .scene { background: linear-gradient(#05060c 10%, #16264d 75%, #3b4d7c); }
+/* Phone: read among the clouds first, then the whole city opens below. */
+@media (max-width: 59.99rem) { #peter-pan .words { padding: 8svh var(--gutter) 74svh; background: linear-gradient(var(--g60), var(--g84) 26svh, var(--g84) calc(100% - 78svh), transparent calc(100% - 56svh)); } }
+.scene > .clouds { inset: -30svh 0 auto; height: 130svh; mix-blend-mode: screen; filter: brightness(0.62); }
+.scene > .thames { inset: auto -15% 0; height: 74svh; mask: linear-gradient(transparent, #000 40%); }
 .thames img { object-position: 78% 100%; }
-#peter-pan h3 { position: absolute; z-index: 1; left: 0; right: 0; top: 30svh; font: 400 clamp(3.75rem, 6vw, 5.5rem)/0.95 "Marcellus", serif; text-align: center; color: #f3cf7a; text-shadow: 0 0.04em 0.3em rgb(5 6 12 / 0.8); }
-@media (min-width: 60rem) { .clouds { inset: -30% 0 auto; height: 130%; } .thames { left: 0; right: 0; height: 100%; } .thames img { object-position: 50% 100%; } #peter-pan h3 { top: 8%; } }
-
-/* Angels & Demons: the square from above, an angel beside it, and a title that turns over like an ambigram */
-#angels { --focus: #fff; background: #0d1312; color: #eef1ee; }
-.square { position: relative; height: 40svh; overflow: clip; }
-.square .fill, .statue { filter: saturate(0.55) brightness(0.85); }
-.statue { height: 34svh; }
-.statue img { object-position: 50% 18%; }
-.obelisk { display: grid; gap: 1.25rem; align-content: center; padding: 1.5rem var(--gutter) 8rem; }
-.obelisk h3 { width: fit-content; font: 600 clamp(2.75rem, 5.2vw, 4.5rem)/0.95 "Cormorant", serif; letter-spacing: -0.01em; }
-.obelisk h3 b { font-weight: 600; color: #ff4a4a; }
-.obelisk p { max-width: 52ch; }
+#peter-pan h3 { font: 400 clamp(4.5rem, 20vw, 6rem)/0.86 "Marcellus", serif; color: #f3cf7a; text-shadow: 0 0.04em 0.3em rgb(5 6 12 / 0.8); }
+@media (max-width: 59.99rem) { #peter-pan h3 { max-width: 5ch; } }
 @media (min-width: 60rem) {
-  #angels { grid-template-columns: 20rem 1fr; gap: 0 4rem; padding: 0 var(--gutter) 5rem; }
-  #angels .square { grid-column: 1 / -1; margin-inline: 0; height: calc(var(--scene) * 0.85); }
-  .statue { position: relative; z-index: 1; height: 28rem; margin: -8rem 0 0 2rem; border-radius: 6px; }
-  .obelisk { padding: 2.25rem 0 0; align-content: start; }
+  /* Desktop: the words are up in the sky, and the title floats on the river. */
+  .scene > .thames { inset: auto 0 17svh; height: 80svh; mask: linear-gradient(transparent, #000 40%, #000 88%, transparent); } .thames img { object-position: 50% 100%; }
+  #peter-pan .words { --scrim: linear-gradient(180deg, var(--g84), var(--g60) 30svh, transparent 56svh), linear-gradient(0deg, var(--g96) 6svh, var(--g60) 26svh, transparent 40svh); grid-template-rows: auto minmax(0, 1fr); padding-bottom: 6rem; }
+  #peter-pan .words > .text { grid-area: 1 / 1 / 2 / 11; grid-template-columns: 1.2fr 1fr 1fr; gap: 0.5rem 3rem; }
+  #peter-pan .lead { grid-row: span 2; }
+  #peter-pan .more { grid-column: 2; }
+  #peter-pan .words > h3 { grid-area: 2 / 1 / 3 / 13; align-self: end; font-size: clamp(6rem, min(18.2vw, 29svh), 26rem); line-height: 0.74; white-space: nowrap; }
 }
 
-/* Phones get the middle of these photos, so the point to keep in view moves with the crop. */
-@media (max-width: 40rem) {
-  .mast .fill img { object-position: 20% 60%; }
-  .summer .fill img { object-position: 13% 100%; }
-  .trestle .fill img { object-position: 36% 40%; }
-  .express .fill img { object-position: 9% 100%; }
-  .express .fill { filter: brightness(0.62); }
+/* Angels & Demons: the square from above, an angel beside it, and a title that turns over like an ambigram */
+#angels { --focus: #fff; --ground: #0d1312; color: #eef1ee; }
+#angels .words { --drop: 56svh; }
+.scene > :is(.square, .statue) { filter: saturate(0.55) brightness(0.8); }
+.scene > .square { bottom: 30%; }
+.scene > .statue { inset: 0 0 30% auto; width: 46%; mask: linear-gradient(90deg, transparent, #000 40%); }
+.statue img { object-position: 50% 18%; }
+#angels h3 { width: fit-content; font: 600 clamp(3.25rem, 14.5vw, 4.5rem)/0.86 "Cormorant", serif; letter-spacing: -0.02em; }
+#angels h3 b { font-weight: 600; color: #ff4a4a; }
+@media (min-width: 60rem) {
+  .scene > .square { bottom: 0; } .scene > .statue { bottom: 0; width: 40%; }
+  #angels .words { --scrim: linear-gradient(90deg, var(--g96), var(--g84) 46%, transparent 72%); }
+  #angels .words > h3 { grid-column: 1 / 10; font-size: clamp(5rem, min(10.5vw, 20svh), 16rem); line-height: 0.8; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .cinema { view-timeline: --cinema; }
-    .projection { animation: widen both var(--even); animation-timeline: --cinema; animation-range: entry 25% entry 80%; }
-    .seats img { animation: push-in both var(--even); animation-timeline: view(); }
+    .projection { animation: widen both var(--even); animation-timeline: view(); animation-range: entry 5% entry 60%; }
+    .seats { animation: take-seats both var(--out); animation-timeline: --world; animation-range: entry 30% entry 100%; }
     .mast { view-timeline: --mast; }
     .mast .fill { animation: fly both var(--even); animation-timeline: --mast; }
-    #pirates h3 { animation: race-in both var(--out); animation-timeline: --mast; animation-range: entry 40% contain 0%; }
-    .left .photo { animation: from-left both var(--out); animation-timeline: view(); animation-range: entry 0% entry 90%; }
-    .right .photo { animation: from-right both var(--out); animation-timeline: view(); animation-range: entry 0% entry 90%; }
-    .first > .photo { animation: unveil both var(--even); animation-timeline: view(); animation-range: entry 30% entry 110%; }
-    .third > .photo { animation: arrive both var(--out); animation-timeline: view(); animation-range: entry 0% entry 100%; }
-    .feeds { view-timeline: --feeds; }
-    .feed img { animation: dolly both var(--even); animation-timeline: --feeds; }
-    .feed:nth-child(even) img { animation-direction: reverse; }
-    .monitor h3 { animation: type-on both var(--typed); animation-timeline: view(); animation-range: entry 0% entry 260%; }
+    #pirates h3 { animation: race-in both var(--out); animation-timeline: --mast; animation-range: entry 40% entry 100%; }
+    .act > .photo img { animation: unveil both var(--even); animation-timeline: view(); animation-range: entry 15% entry 95%; }
+    #antitrust h3 { animation: type-on both var(--typed); animation-timeline: --world; animation-range: entry 55% entry 100%; }
+    .feed .photo { animation: switch-on both var(--out); animation-timeline: --world; animation-range: entry 20% entry 70%; }
+    .feed:nth-child(even) .photo { animation-range: entry 40% entry 90%; }
     .handset { view-timeline: --handset; }
-    .handset .photo { animation: buzz both var(--even); animation-timeline: --handset; animation-range: entry 60% contain 40%; }
-    .summer { view-timeline: --road; }
-    #tschick h3 { animation: brush-on both var(--even); animation-timeline: --road; animation-range: entry 60% contain 0%; }
-    .summer .fill { animation: down-road both var(--even); animation-timeline: --road; }
-    .town-sign { animation: plant both var(--out); animation-timeline: view(); animation-range: entry 0% entry 140%; }
-    .drive { animation: drive-in both var(--out); animation-timeline: view(); animation-range: entry 0% entry 110%; }
-    .walk { view-timeline: --walk; }
-    .trestle .fill { animation: walk-out both var(--even); animation-timeline: --walk; }
-    #stand-by-me h3 { animation: pass-by both var(--even); animation-timeline: --walk; animation-range: contain 30% contain 75%; }
-    .orbit { view-timeline: --lunar; }
-    .orbit circle { animation: draw both var(--even); animation-timeline: --lunar; animation-range: entry 50% contain 0%; }
-    .earthrise { animation: rise both var(--even); animation-timeline: --lunar; animation-range: entry 20% contain 30%; }
-    .moonscape img { animation: rover-pan both var(--even); animation-timeline: --lunar; }
+    .handset .photo { animation: buzz both var(--even); animation-timeline: --handset; animation-range: entry 60% entry 100%; }
+    #tschick .scene .photo { animation: down-road both var(--even); animation-timeline: --world; }
+    #tschick h3 { animation: brush-on both var(--even); animation-timeline: --world; animation-range: entry 55% entry 100%; }
+    .town-sign { animation: plant both var(--out); animation-timeline: view(); animation-range: entry 0% entry 160%; }
+    .drive { animation: drive-in both var(--out); animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    #stand-by-me .scene img { animation: walk-out both var(--even); animation-timeline: --world; animation-range: entry 100% exit 60%; }
+    .earth-up { animation: rise both var(--even); animation-timeline: --world; animation-range: entry 20% entry 100%; }
+    .moonscape img { animation: rover-pan both var(--even); animation-timeline: --world; }
     .painting { view-timeline: --gallery; }
-    .label h3 { animation: brush-on both var(--even); animation-timeline: view(); animation-range: entry 0% entry 300%; }
-    .painting .photo { mask: radial-gradient(circle max(46svh, 24rem) at 50% 42%, #000 45%, rgb(0 0 0 / 0.12)) no-repeat 0 0 / 200% 200%; animation: find-light both var(--even); animation-timeline: --gallery; }
+    .label h3 { animation: brush-on both var(--even); animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .painting .photo { mask: radial-gradient(circle max(56svh, 24rem) at 50% 42%, #000 50%, rgb(0 0 0 / 0.12)) no-repeat 0 0 / 200% 200%; animation: find-light both var(--even); animation-timeline: --gallery; animation-range: entry 0% entry 100%; }
     .express { view-timeline: --express; }
     .express .fill img { animation: along both var(--even); animation-timeline: --express; }
-    .great-hall { view-timeline: --hall; }
-    .great-hall .fill img { animation: look-up both var(--even); animation-timeline: --hall; }
-    .candles .photo { animation: float both var(--even); animation-timeline: --hall; }
+    .great-hall .scene img { animation: look-up both var(--even); animation-timeline: --world; animation-range: entry 0% entry 100%; }
+    .candles .photo { animation: float both var(--even); animation-timeline: --world; }
     .candles .photo:nth-child(even) { animation-name: float-more; }
-    #jack { view-timeline: --growth; }
-    .marks { animation: measure both var(--even); animation-timeline: --growth; animation-range: entry 40% contain 5%; }
-    .fast { animation: shoot-up both var(--out); animation-timeline: --growth; animation-range: entry 80% contain 40%; }
-    .flight { view-timeline: --flight; }
-    .thames { animation: drop-away both var(--even); animation-timeline: --flight; animation-range: contain 0% contain 100%; }
-    .clouds { animation: cloud-climb both var(--even); animation-timeline: --flight; }
-    #peter-pan h3 { animation: lift both var(--even); animation-timeline: --flight; animation-range: contain 0% contain 90%; }
-    @media (min-width: 60rem) {
-      /* A framed scene is already whole when a visitor lands on it, so these two start as it leaves. */
-      #stand-by-me h3 { animation-range: exit 0% exit 90%; }
-      .trestle .fill { animation-name: push-in; }
-      .thames { animation-range: exit 0% exit 100%; }
-    }
-    .obelisk h3 { animation: turn-over both var(--out); animation-timeline: view(); animation-range: entry 0% entry 260%; }
-    .square { view-timeline: --square; }
-    .square .fill img { animation: wheel both var(--even); animation-timeline: --square; }
-    .statue { view-timeline: --statue; }
-    .statue img { animation: drift both var(--even); animation-timeline: --statue; }
+    .marks { animation: measure both var(--even); animation-timeline: --world; animation-range: entry 40% entry 100%; }
+    .fast { animation: shoot-up both var(--out); animation-timeline: --world; animation-range: entry 70% entry 100%; }
+    .thames { animation: drop-away both var(--even); animation-timeline: --world; animation-range: entry 100% exit 80%; }
+    .clouds { animation: cloud-climb both var(--even); animation-timeline: --world; }
+    #angels h3 { animation: turn-over both var(--out); animation-timeline: --world; animation-range: entry 50% entry 100%; }
+    .square img { animation: wheel both var(--even); animation-timeline: --world; }
+    .statue img { animation: drift both var(--even); animation-timeline: --world; }
   }
   .led { animation: blink 2.4s steps(1) infinite; }
 }
@@ -278,26 +291,24 @@
 @keyframes brush-on { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% -5%); } }
 @keyframes turn-over { from { transform: rotate(180deg); } to { transform: none; } }
 @keyframes widen { from { clip-path: inset(0 32% 0 32%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes take-seats { from { transform: translateY(38%); } }
 @keyframes fly { from { transform: scale(1.3) rotate(-3deg) translateX(5%); } to { transform: scale(1.1) rotate(2deg) translateX(-3%); } }
 @keyframes unveil { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes arrive { from { transform: translateX(60%) rotate(6deg); opacity: 0; } }
 @keyframes buzz { 0%, 25%, 50%, 100% { transform: none; } 4%, 12%, 20%, 54%, 62%, 70% { transform: translateX(-7px) rotate(-1deg); } 8%, 16%, 58%, 66% { transform: translateX(7px) rotate(1deg); } }
 @keyframes blink { 0%, 100% { opacity: 1; } 18% { opacity: 0; } }
-@keyframes down-road { from { transform: scale(1); transform-origin: 42% 78%; } to { transform: scale(1.5); transform-origin: 42% 78%; } }
+@keyframes down-road { from { transform: scale(1); transform-origin: 42% 78%; } to { transform: scale(1.35); transform-origin: 42% 78%; } }
 @keyframes plant { from { transform: translateY(110%) rotate(9deg); } }
-@keyframes drive-in { from { transform: translateX(-110%); } }
-@keyframes walk-out { from { transform: scale(1); } to { transform: scale(2.1); } }
-@keyframes pass-by { from { transform: none; opacity: 1; } 60% { opacity: 0; } to { transform: scale(1.7); opacity: 0; } }
-@keyframes rise { from { transform: translateY(160%); } to { transform: none; } }
+@keyframes drive-in { from { transform: translateX(110%); } }
+@keyframes walk-out { from { transform: scale(1); } to { transform: scale(1.8); } }
+@keyframes rise { from { transform: translateY(130%); } to { transform: none; } }
 @keyframes rover-pan { from { transform: scale(1.12) translateX(5%); } to { transform: scale(1.12) translateX(-5%); } }
 @keyframes find-light { from { mask-position: 90% 85%; } 45% { mask-position: 40% 60%; } to { mask-position: 50% 50%; } }
-@keyframes along { from { transform: scale(1.3) translateX(-8%); } to { transform: scale(1.3) translateX(8%); } }
+@keyframes along { from { transform: scale(1.2) translateX(-6%); } to { transform: scale(1.2) translateX(6%); } }
 @keyframes look-up { from { transform: scale(1.25) translateY(-8%); } to { transform: scale(1.02); } }
 @keyframes float { from { transform: translateY(45%); } to { transform: translateY(-35%); } }
 @keyframes float-more { from { transform: translateY(80%); } to { transform: translateY(-60%); } }
 @keyframes measure { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes shoot-up { from { transform: translateY(300%); } }
-@keyframes drop-away { to { transform: translateY(70%) scale(0.8); } }
+@keyframes drop-away { from { transform: scale(1.14); } to { transform: translateY(42%); } }
 @keyframes cloud-climb { from { transform: translateY(-14%) scale(1); } to { transform: translateY(12%) scale(1.35); } }
-@keyframes lift { from { transform: translateY(90%) scale(0.72); } to { transform: none; } }
-@keyframes wheel { from { transform: scale(1.7) rotate(-9deg); } to { transform: scale(1.05) rotate(0deg); } }
+@keyframes wheel { from { transform: scale(1.5) rotate(-7deg); } to { transform: scale(1.06) rotate(0deg); } }

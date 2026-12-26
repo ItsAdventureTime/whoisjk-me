@@ -26,9 +26,10 @@ FACES = {
     "andika": ("Andika", LATIN + IPA),
     "jersey": ("Jersey 10", LATIN),
     "shantell": ("Shantell Sans:wght@600..700", "The small stuff counts Maximizer Connectedness Input Belief Individualization"),
-    "franklin": ("Libre Franklin:wght@900", "Tonight, my twelve favorite shows"),
+    "franklin": ("Libre Franklin:wght@900", "Tonight, my twelve favorite shows 2016 Born again"),
     "rokkitt": ("Rokkitt:wght@700..800", PLAIN + "&"),
     "schoolbell": ("Schoolbell", "Jack, age 0123456789"),
+    "petit": ("Petit Formal Script", "Childhood Raised Roman Catholic"),
     "overpass": ("Overpass:wght@700", "Berlin"),
     # Title faces: the closest open face to the lettering on each title's own poster or title card.
     "raleway": ("Raleway:wght@300", "The Newsroom THE NEWSROOM"),
@@ -39,7 +40,7 @@ FACES = {
     "podkova": ("Podkova:wght@800", "Stand by Me STAND BY ME"),
     "montserrat": ("Montserrat:wght@500", "Crater CRATER"),
     "rock-salt": ("Rock Salt", "The Goldfinch THE GOLDFINCH"),
-    "marcellus": ("Marcellus SC", "Peter Pan"),
+    "marcellus": ("Marcellus SC", "Peter Pan 2022 to 2023 Reformed, and a Calvinist"),
     "cormorant": ("Cormorant SC:wght@600", "Angels & Demons"),
 }
 

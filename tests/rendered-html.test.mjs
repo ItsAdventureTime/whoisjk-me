@@ -87,11 +87,13 @@ test("builds the personal site as a complete static document", async () => {
   // The networks are named. The handle is only in the addresses.
   assert.doesNotMatch(html.replace(/<[^>]+>/g, " "), /trustjkbro/);
 
-  // Trailers are plain links until somebody presses one, so the page itself never loads YouTube.
-  assert.doesNotMatch(html, /<iframe|youtube-nocookie|ytimg/);
-  const buttons = [...html.matchAll(/href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})" data-video="([\w-]{11})" data-title="[^"]+"/g)];
-  assert.equal(buttons.length, channels.flatMap(({ trailers = [] }) => trailers).length);
-  for (const [, link, video] of buttons) assert.equal(link, video);
+  // Naming a title is enough: no trailers, no players, nothing from a video site.
+  assert.doesNotMatch(html, /<iframe|<video|youtube|ytimg/i);
+
+  // The faith timeline runs in order, and every year on it leads to its own scene.
+  const years = [...html.slice(html.indexOf('class="years"')).matchAll(/href="#(faith-[^"]+)"/g)].slice(0, 4).map(([, id]) => id);
+  assert.deepEqual(years, ["faith-childhood", "faith-2016", "faith-2020", "faith-2022"]);
+  assert.ok(years.every((id, index) => index === 0 || html.indexOf(`id="${id}"`) > html.indexOf(`id="${years[index - 1]}"`)));
 
   // Privacy and voice.
   assert.doesNotMatch(html, /private-words-removed/i);
@@ -132,8 +134,8 @@ test("security headers, motion, and deployment files stay in step", async () => 
   const [expected] = middleware.match(policy);
   assert.equal(staticHeaders.match(policy)[0], expected);
   assert.equal(caddy.match(policy)[0], expected);
-  // One outside address: the trailer player.
-  assert.deepEqual(expected.match(/https?:[^ ;]+/g), ["https://www.youtube-nocookie.com"]);
+  // The page never asks another server for anything.
+  assert.doesNotMatch(expected, /https?:/);
   assert.doesNotMatch(expected, /unsafe/);
   assert.match(middleware, /Strict-Transport-Security/);
   assert.match(staticHeaders, /X-Frame-Options: DENY/);

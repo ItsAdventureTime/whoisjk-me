@@ -69,7 +69,7 @@
     "license": "CC0",
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "source": "https://commons.wikimedia.org/wiki/File:Pen-writing-notes-studying.jpg",
-    "edits": "resized"
+    "edits": "resized, mirrored"
   },
   "kindle": {
     "title": "Outdoor Kindle reader (Unsplash)",
@@ -112,34 +112,35 @@
     "edits": "resized"
   },
   "water": {
-    "title": "Big wave breaking in Santa Cruz",
-    "by": "Brocken Inaglory",
+    "title": "Alanngorsuaq-fjordmouth-labrador-sea-iceberg",
+    "by": "Algkalv",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Big_wave_breaking_in_Santa_Cruz.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Alanngorsuaq-fjordmouth-labrador-sea-iceberg.jpg",
     "edits": "resized"
   },
   "earth": {
-    "title": "USA 10096-7-8 HDR Antelope Canyon Luca Galuzzi 2007",
-    "by": "Luca Galuzzi (Lucag)",
-    "license": "CC BY-SA 2.5",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
-    "source": "https://commons.wikimedia.org/wiki/File:USA_10096-7-8_HDR_Antelope_Canyon_Luca_Galuzzi_2007.jpg",
+    "title": "Zhangjiajie at dawn 1",
+    "by": "Dcpeets",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zhangjiajie_at_dawn_1.jpg",
     "edits": "resized"
   },
   "fire": {
-    "title": "Bonfire Flames",
-    "by": "He Who Laughs Last",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Bonfire_Flames.JPG",
+    "title": "Etna Volcano Paroxysmal Eruption July 30 2011 - Creative Commons by gnuckx (9)",
+    "by": "gnuckx",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Etna_Volcano_Paroxysmal_Eruption_July_30_2011_-_Creative_Commons_by_gnuckx_(9).jpg",
     "edits": "resized"
   },
   "air": {
-    "title": "White Cumulus Clouds against Blue Sky (3)",
-    "by": "Lance Vanlewen",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:White_Cumulus_Clouds_against_Blue_Sky_(3).jpg",
+    "title": "Paro Taktsang, Bhutan (edited)",
+    "by": "Nina R from Africa Derivative work: UnpetitproleX",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Paro_Taktsang,_Bhutan_(edited).jpg",
     "edits": "resized"
   },
   "oval": {
@@ -164,14 +165,6 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Capitol_at_Dusk_2.jpg",
     "edits": "cropped, resized"
-  },
-  "newsroom": {
-    "title": "Seven News Studio 201708",
-    "by": "Wpcpey",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Seven_News_Studio_201708.jpg",
-    "edits": "resized"
   },
   "control": {
     "title": "City tv control room Doors Open Toronto 2012 (1)",
@@ -219,38 +212,6 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Living_room_with_1960s_objects.jpg",
-    "edits": "resized"
-  },
-  "flannel": {
-    "title": "Flannels 5",
-    "by": "Louis Beche",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Flannels_5.jpg",
-    "edits": "resized"
-  },
-  "pete": {
-    "title": "Houses on 25e Rue in autumn, Lairet, Quebec City",
-    "by": "Wilfredo Rodríguez (Wilfredor)",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Houses_on_25e_Rue_in_autumn,_Lairet,_Quebec_City.jpg",
-    "edits": "resized"
-  },
-  "lights": {
-    "title": "Beach-Please-2022-crowd-stage-lights-night-performance",
-    "by": "PinkBeachPlanet",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Beach-Please-2022-crowd-stage-lights-night-performance.jpg",
-    "edits": "resized"
-  },
-  "slime": {
-    "title": "Green Slime in hand",
-    "by": "Ciphers",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Green_Slime_in_hand.JPG",
     "edits": "resized"
   },
   "beavis": {
@@ -334,11 +295,11 @@
     "edits": "resized"
   },
   "blackberry": {
-    "title": "BlackBerry Bold 9900 on its Charging Pod",
-    "by": "P2u111",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:BlackBerry_Bold_9900_on_its_Charging_Pod.jpg",
+    "title": "BlackBerry Curve 20100818",
+    "by": "Derek Hatfield",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:BlackBerry_Curve_20100818.jpg",
     "edits": "resized"
   },
   "lada": {
@@ -457,6 +418,86 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Malapascua_Island,_Sunset_on_the_beach_2,_Philippines.jpg",
+    "edits": "resized"
+  },
+  "faith-catholic": {
+    "title": "Interior, St. Agustin Church",
+    "by": "eric molina from San Francisco, United States",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Interior,_St._Agustin_Church.jpg",
+    "edits": "resized"
+  },
+  "faith-worship": {
+    "title": "Hands raised church worship background",
+    "by": "Brian A. Petersen",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hands_raised_church_worship_background.jpg",
+    "edits": "unchanged"
+  },
+  "faith-books": {
+    "title": "Old books (6365104687)",
+    "by": "Moyan Brenn from Italy",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Old_books_(6365104687).jpg",
+    "edits": "cropped and resized"
+  },
+  "faith-geneva": {
+    "title": "Genève - Reformation monument - Mur des Réformateurs - panoramio - Rokus Cornelis (1)",
+    "by": "Rokus Cornelis",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gen%C3%A8ve_-_Reformation_monument_-_Mur_des_R%C3%A9formateurs_-_panoramio_-_Rokus_Cornelis_(1).jpg",
+    "edits": "resized"
+  },
+  "faith-dort": {
+    "title": "De synode van Dordrecht, 1618, RP-P-AO-14-42",
+    "by": "Rijksmuseum",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:De_synode_van_Dordrecht,_1618,_RP-P-AO-14-42.jpg",
+    "edits": "resized"
+  },
+  "truck": {
+    "title": "2018-06-09 18 07 20 An ice cream truck parked at the Dairy Lou Recreation Center in the Franklin Farm section of Oak Hill, Fairfax County, Virginia",
+    "by": "Famartin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018-06-09_18_07_20_An_ice_cream_truck_parked_at_the_Dairy_Lou_Recreation_Center_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg",
+    "edits": "resized, phone number blurred"
+  },
+  "code": {
+    "title": "CSS code on a screen (Unsplash)",
+    "by": "Sai Kiran Anagani",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:CSS_code_on_a_screen_(Unsplash).jpg",
+    "edits": "resized"
+  },
+  "dish": {
+    "title": "2016-366-201 Calling in for a Thunderstorm (28142524120)",
+    "by": "cogdogblog",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2016-366-201_Calling_in_for_a_Thunderstorm_(28142524120).jpg",
+    "edits": "resized"
+  },
+  "curtain": {
+    "title": "Curtain-939464",
+    "by": "tommybuddy",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Curtain-939464.jpg",
+    "edits": "resized"
+  },
+  "burger": {
+    "title": "190524-classic-american-cheeseburger-ew-207p",
+    "by": "Dallaire8888",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:190524-classic-american-cheeseburger-ew-207p.jpg",
     "edits": "resized"
   }
 }

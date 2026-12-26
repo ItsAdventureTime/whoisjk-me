@@ -21,11 +21,24 @@ const tulip = [
   ["Perseverance of the saints", "The people God saves, he keeps."],
 ];
 
-const hymns = [
-  ["Childhood", "I was raised Catholic."],
-  ["2016", "I became an evangelical born-again Christian."],
-  ["2020", "I went deeper into theology."],
-  ["2022", "I was becoming Reformed, with a Calvinist view of salvation."],
+/** The faith timeline. Each year opens onto its own place, light, and lettering. */
+const path = [
+  { id: "faith-childhood", when: "Childhood", short: "Raised Roman Catholic", photo: "faith-catholic",
+    alt: "People sitting in the dark pews of a Catholic church in the Philippines, with a golden altar glowing behind them.",
+    title: "Raised Roman Catholic",
+    lines: ["I was raised Catholic, like most people in the Philippines. A lot of us know a room like this by heart.", "One thing never changed after that: one God, who is Father, Son, and Holy Spirit."] },
+  { id: "faith-2016", when: "2016", short: "Evangelical and born again", photo: "faith-worship",
+    alt: "Raised hands in warm light, in a dark room full of people at worship.",
+    title: "Born again",
+    lines: ["I became an evangelical born-again Christian.", "Born again means a new life, and God is the one who gives it. Nobody earns it."] },
+  { id: "faith-2020", when: "Around 2020", short: "Deeper into theology", photo: "faith-books",
+    alt: "Shelves of very old books bound in pale leather.",
+    title: "Into the old books",
+    lines: ["I went deeper into theology. Books like these keep circling one question.", "Who does the saving, God or us?"] },
+  { id: "faith-2022", when: "2022 to 2023", short: "Reformed and Calvinist", photo: "faith-geneva",
+    alt: "Stone figures of William Farel and John Calvin on the Reformation Wall in Geneva, in dappled sunlight.",
+    title: "Reformed, and a Calvinist",
+    lines: ["God does. From the first step to the last one, it's grace.", "That's Reformed theology. It's what John Calvin taught in Geneva, and he's still there in stone, holding a book."] },
 ];
 
 const strengths = [
@@ -62,60 +75,78 @@ const dots = [[90, 430, "Games"], [250, 170, "Computers"], [430, 380, "Teaching"
   </div>
 </Channel>
 
-<Channel id="about">
-  <div class="arrival long">
-    <div class="shore frame">
-      <Photo tall name="hello" class="tube-view" alt="A fishing boat resting on a beach in the Philippines at sunset, with coconut palms behind it." />
-      <h2 id="about-title">Juan Karlo <span>de Guzman</span></h2>
+<Channel id="about" class="world">
+  <div class="scene"><Photo tall="left" name="hello" class="tube-view" alt="A fishing boat resting on a beach in the Philippines at sunset, with coconut palms behind it." /></div>
+  <div class="words">
+    <h2 id="about-title">Juan Karlo <span>de Guzman</span></h2>
+    <div class="text">
+      <p class="lead">Call me Juan Karlo. Pull up a chair.</p>
+      <p>This isn't a résumé. It's more like flipping through channels with a friend. Skip what you like. We may share a favorite.</p>
+      <ul class="facts">{facts.map((fact) => <li>{fact}</li>)}</ul>
     </div>
-  </div>
-  <div class="story">
-    <p class="lead">Call me Juan Karlo. Pull up a chair.</p>
-    <p>This isn't a résumé. It's more like flipping through channels with a friend. Skip what you like. We may share a favorite.</p>
-    <ul class="facts">{facts.map((fact) => <li>{fact}</li>)}</ul>
   </div>
 </Channel>
 
 <Channel id="faith">
-  <div class="church frame">
-    <Photo tall name="faith" class="fill" alt="Inside a plain Dutch Reformed church from 1632: white walls, tall clear windows, and brass chandeliers." />
-    <h2 id="faith-title">Grace, from beginning to end</h2>
+  <div class="world church">
+    <div class="scene"><Photo tall="right" name="faith" alt="Inside a plain Dutch Reformed church from 1632: white walls, tall clear windows, and brass chandeliers." /></div>
+    <div class="words">
+      <h2 id="faith-title">Grace, from beginning to end</h2>
+      <div class="text">
+        <p class="lead">God saves sinners by grace alone, through faith alone, in Christ alone.</p>
+        <p>It took me a while to get here. Walk through it with me.</p>
+      </div>
+      <ol class="years">
+        {path.map(({ id, when, short }) => <li><a href={`#${id}`}><b>{when}</b><span>{short}</span></a></li>)}
+      </ol>
+    </div>
   </div>
-  <div class="story">
-    <p class="lead">God saves sinners by grace alone, through faith alone, in Christ alone.</p>
-    <p>That's what the Reformers preached from Scripture in the 1500s. John Calvin taught it in Geneva.</p>
-    <p>The Synod of Dort defended it from 1618 to 1619. English speakers now remember its answer by the name of a flower.</p>
+  <div class="walk-of-faith">
+    {path.map(({ id, when, photo, alt, title, lines }) => (
+      <article id={id} class="world stop">
+        <div class="scene"><Photo tall name={photo} alt={alt} /></div>
+        <div class="words">
+          <p class="when">{when}</p>
+          <h3>{title}</h3>
+          <div class="text">{lines.map((line) => <p>{line}</p>)}</div>
+        </div>
+      </article>
+    ))}
   </div>
-  <div class="bloom frame">
-    <Photo tall name="tulips" class="fill" alt="A field of red tulips under a blue sky." />
-    <div class="petals" aria-hidden="true">{[..."TULIP"].map((letter) => <b><span>{letter}</span></b>)}</div>
+  <div class="dort">
+    <Photo name="faith-dort" quality={34} sizes="(min-width: 60rem) 50vw, 100vw" alt="An engraving from the time of the Synod of Dort: rows of churchmen facing each other in a high wooden hall." />
+    <div class="text">
+      <h3>Five answers, 1618 to 1619</h3>
+      <p>Reformed churches met in the Dutch city of Dordrecht to settle one argument: how God saves people.</p>
+      <p>The Synod of Dort answered in five parts. About three centuries later, English speakers turned the answer into a flower.</p>
+    </div>
   </div>
-  <ol class="tulip">
-    {tulip.map(([name, line]) => <li><h3>{name}</h3><p>{line}</p></li>)}
-  </ol>
-  <div class="pew">
-    <dl class="hymn-board">
-      {hymns.map(([when, what]) => <div><dt>{when}</dt><dd>{what}</dd></div>)}
-    </dl>
-    <div class="amen">
-      <p>Still working out what you believe? Don't rush. Keep reading. Ask the hard question.</p>
-      <p>And if you're tired of trying to be good enough, that's where grace starts.</p>
-      <p class="gloria" lang="la">Soli Deo gloria</p>
+  <div class="bloom">
+    <Photo tall name="tulips" class="field" alt="A field of red tulips under a blue sky." />
+    <ol class="tulip">
+      {tulip.map(([name, line]) => <li><b aria-hidden="true"><span>{name[0]}</span></b><div><h3>{name}</h3><p>{line}</p></div></li>)}
+    </ol>
+  </div>
+  <div class="amen">
+    <p class="gloria" lang="la">Soli Deo gloria</p>
+    <div class="text">
+      <p class="lead">Still working out what you believe? Don't rush.</p>
+      <p>Keep reading. Ask the hard question. And if you're tired of trying to be good enough, that's where grace starts.</p>
     </div>
   </div>
 </Channel>
 
 <Channel id="dots">
-  <div class="stage-left">
-    <Photo name="keynote" class="speaker" sizes="(min-width: 60rem) 50rem, 100vw" alt="Steve Jobs in a black turtleneck, speaking on a dark stage in 2007." />
-    <div class="quote">
+  <div class="world keynote">
+    <div class="scene"><Photo name="keynote" alt="Steve Jobs in a black turtleneck, speaking on a dark stage in 2007." /></div>
+    <div class="words">
       <h2 id="dots-title">You can't connect the dots looking forward.</h2>
-      <p>Steve Jobs told a graduating class that at Stanford in 2005. The line only shows when you look back.</p>
+      <div class="text"><p>Steve Jobs told a graduating class that at Stanford in 2005. The line only shows when you look back.</p></div>
     </div>
   </div>
   <div class="constellation">
     <div class="pinned">
-      <Photo name="dots" class="fill" sizes="(min-width: 60rem) 144rem, 300vw" widths={[1080, 2160, 3600]} />
+      <Photo name="dots" quality={36} class="fill" sizes="(min-width: 60rem) 200vw, 300vw" widths={[1080, 2160, 3600]} />
       <svg viewBox="0 0 1000 560" role="img" aria-label="Six dots joined by one line: games, computers, teaching, faith, stories, people.">
         <path class="thread" pathLength="1" d="M90 430 250 170 430 380 600 120 760 340 910 130" />
         {dots.map(([x, y, label]) => (
@@ -127,55 +158,69 @@ const dots = [[90, 430, "Games"], [250, 170, "Computers"], [430, 380, "Teaching"
   </div>
   <div class="slide">
     <p class="line">I see what it could become before I know how to build it.</p>
-    <p>That's why I love keynotes. One idea, one person who cares, and a room that suddenly gets it.</p>
-    <p>Got an idea like that? Say it out loud to someone this week.</p>
+    <div class="text">
+      <p>That's why I love keynotes. One idea, one person who cares, and a room that suddenly gets it.</p>
+      <p>Got an idea like that? Say it out loud to someone this week.</p>
+    </div>
   </div>
 </Channel>
 
-<Channel id="teaching">
-  <Photo name="teaching" class="booth" />
-  <div class="voice" aria-hidden="true">{Array.from({ length: 24 }, () => <i></i>)}</div>
-  <div class="entry">
+<Channel id="teaching" class="world">
+  <div class="scene">
+    <Photo tall="right" name="teaching" alt="A silver studio microphone against a deep blue wall." />
+    <div class="voice" aria-hidden="true">{Array.from({ length: 24 }, () => <i></i>)}</div>
+  </div>
+  <div class="words">
     <h2 id="teaching-title" aria-label="confidence"><span>con</span><span>fi</span><span>dence</span></h2>
-    <p class="sound"><span>/ˈkɑnfədəns/</span> <i>noun</i></p>
-    <ol class="senses">
-      <li>What shows up when you stop translating in your head and just talk.</li>
-      <li>What I've helped people find since 2019, teaching English online: real conversations, clear sounds, honest sentences.</li>
-    </ol>
-    <p class="usage">You don't need a perfect accent. You need one more try.</p>
+    <div class="text">
+      <p class="sound"><span>/ˈkɑnfədəns/</span> <i>noun</i></p>
+      <ol class="senses">
+        <li>What shows up when you stop translating in your head and just talk.</li>
+        <li>What I've helped people find since 2019, teaching English online: real conversations, clear sounds, honest sentences.</li>
+      </ol>
+      <p class="usage">You don't need a perfect accent. You need one more try.</p>
+    </div>
   </div>
 </Channel>
 
 <Channel id="computers">
   <div class="museum">
-    <Photo name="computers" sizes="(min-width: 60rem) 42rem, 100vw" alt="A beige computer running Windows 95, with its tower, keyboard, mouse, and an inkjet printer on a desk." />
+    <Photo name="computers" sizes="(min-width: 60rem) 58vw, 100vw" alt="A beige computer running Windows 95, with its tower, keyboard, mouse, and an inkjet printer on a desk." />
     <div class="bench">
       <h2 id="computers-title">I like to see the parts.</h2>
       <p>Windows 95 gave most people a Start button. It gave me the Registry and batch files. PHP, HTML, and MySQL came next.</p>
       <p>I've used Apple since 2013. It just works, and I got tired of that. In May 2026 I moved to a Nothing Phone (3). Linux is next for the desk.</p>
     </div>
   </div>
-  <div class="ports"><Photo name="ports" sizes="(min-width: 60rem) 98rem, 130vw" alt="A close look at the colored sockets on the edge of a motherboard." /></div>
-  <dl class="machines">
-    {machines.map(([when, list]) => <div><dt>{when}</dt>{list.map((item) => <dd>{item}</dd>)}</div>)}
-  </dl>
-  <p class="advice">Break something small, then fix it. You'll remember it.</p>
+  <div class="board">
+    <div class="ports"><Photo name="ports" sizes="130vw" alt="A close look at the colored sockets on the edge of a motherboard." /></div>
+    <dl class="machines">
+      {machines.map(([when, list]) => <div><dt>{when}</dt>{list.map((item) => <dd>{item}</dd>)}</div>)}
+    </dl>
+    <p class="advice">Break something small, then fix it. You'll remember it.</p>
+  </div>
 </Channel>
 
 <Channel id="habits">
-  <Photo name="habits" class="pen" sizes="(min-width: 60rem) 71rem, 100vw" alt="A hand writing in a spiral notebook with a pen." />
-  <div class="notes">
-    <h2 id="habits-title">The small stuff counts</h2>
-    <dl>
-      {strengths.map(([name, line]) => <div><dt>{name}<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M198 5C150 9 90 2 2 8" /></svg></dt><dd>{line}</dd></div>)}
-    </dl>
-    <p>Those are my top five from CliftonStrengths. I'm also left-handed, and loyal to a black gel pen, 0.4 or 0.5 mm.</p>
+  <div class="desk-side">
+    <Photo name="habits" class="pen" sizes="(min-width: 60rem) 60vw, 100vw" alt="A left hand writing in a spiral notebook with a pen." />
+    <div class="notes">
+      <h2 id="habits-title">The small stuff counts</h2>
+      <dl>
+        {strengths.map(([name, line]) => <div><dt>{name}<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M198 5C150 9 90 2 2 8" /></svg></dt><dd>{line}</dd></div>)}
+      </dl>
+      <p>Those are my top five from CliftonStrengths. I'm also left-handed, and loyal to a black gel pen, 0.4 or 0.5 mm.</p>
+    </div>
   </div>
-  <div class="reading">
-    <p class="lead">My Kindle Oasis has a bit of everything.</p>
-    <p>Theology, psychology, philosophy, and history. Physics, math, and neuroscience keep sneaking in.</p>
-    <p>I miss the Netscape years. I still follow browser engines, and I compare phones nobody asked me to compare.</p>
-    <p>Got an odd little interest? Keep it.</p>
+  <div class="world right shade">
+    <div class="scene"><Photo tall name="kindle" class="kindle" alt="Somebody reading a Kindle outside in the sun." /></div>
+    <div class="words">
+      <div class="text">
+        <p class="lead">My Kindle Oasis has a bit of everything.</p>
+        <p>Theology, psychology, philosophy, and history. Physics, math, and neuroscience keep sneaking in.</p>
+        <p>I miss the Netscape years. I still follow browser engines, and I compare phones nobody asked me to compare.</p>
+        <p>Got an odd little interest? Keep it.</p>
+      </div>
+    </div>
   </div>
-  <Photo name="kindle" class="kindle" sizes="(min-width: 60rem) 44rem, 100vw" alt="Somebody reading a Kindle outside in the sun." />
 </Channel>

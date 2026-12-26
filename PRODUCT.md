@@ -28,10 +28,10 @@ A personal field guide. The professional portfolio lives at onekarlo.com. This s
 
 ## Capabilities and Constraints
 
-- A strict Content Security Policy: same-origin scripts, styles, fonts, and images. The one outside address is the YouTube player for trailers.
+- A strict Content Security Policy: same-origin scripts, styles, fonts, and images, and no outside address at all.
 - No database, analytics, trackers, forms, or remote fonts.
-- Social links are plain links, shown as large buttons with the name, logo, and color of each network. The handle is never written on the page.
-- Official trailers load from YouTube only when a visitor presses the button.
+- Social links are plain links, shown as large buttons with the name of each network and its logo in the shape and colors of that company's brand guide. The handle is never written on the page.
+- No trailers. Naming a title is enough. Official posters and websites are a reference for lettering, colors, and the choice of photograph.
 - Everything except the games screen is photorealistic. It uses real photographs with an open license or in the public domain.
 - A title uses its real logo when Wikimedia Commons lists that logo as public domain or freely licensed. Otherwise it uses the closest open typeface.
 - Every photo and logo is credited on `/credits/`. No film stills, posters, copied clips, character art, or long quotations. A copyright notice does not replace permission.
@@ -43,10 +43,11 @@ A personal field guide. The professional portfolio lives at onekarlo.com. This s
 - Name: Juan Karlo, or Juan Karlo de Guzman in full. Never the initials.
 - Voice: first person, American English, natural and conversational, encouraging, concrete. No em or en dashes in public copy. No résumé or sales language.
 - The first screen is the only drawn one. It fuses six games Juan Karlo played on a Family Computer: Battle City, Pac-Man, Galaga, Super Mario, Circus Charlie, and Karateka. There is no separate games section.
+- A section takes the visitor somewhere. Its photograph fills the window on a desktop too, with large text on it, and never sits as a small picture in the middle of the page. Phones get the same care.
 - Every section has its own layout and design, on phones and on desktops. Every favorite show and film has its own section that reflects that title.
 - Copy gives the context first and then connects it to Juan Karlo. Most visitors scan, so each channel opens with one line that holds the point, and short paragraphs follow.
 - The first screen welcomes people and shows the full name, Juan Karlo de Guzman, in letters anyone can read.
-- The faith section reflects Reformed theology and Calvinist soteriology. The dots section takes after a Steve Jobs keynote.
+- The faith section tells his path as a timeline in years, and each stop has its own place, light, and lettering: Roman Catholic childhood, born again in 2016, into theology around 2020, Reformed and Calvinist by 2022 to 2023. It ends with the Synod of Dort and the five points of TULIP. The dots section takes after a Steve Jobs keynote.
 
 ## Evidence on Hand
 

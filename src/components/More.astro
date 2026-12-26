@@ -4,13 +4,6 @@ import { channels } from "../lib/channels";
 interface Props { id: string }
 const channel = channels.find((entry) => entry.id === Astro.props.id);
 if (!channel) throw new Error(`Unknown channel: ${Astro.props.id}`);
-const { by, name, years, trailers = [] } = channel;
+const { by, years } = channel;
 ---
-<div class="more">
-  <p>{[by, years].filter(Boolean).join(", ")}</p>
-  {trailers.map(([video, owner, label = "Watch the trailer"]) => (
-    <a href={`https://www.youtube.com/watch?v=${video}`} data-video={video} data-title={`${name}, from ${owner} on YouTube`}>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 2 10 6-10 6z" /></svg><span>{label}<small>{owner} on YouTube</small></span>
-    </a>
-  ))}
-</div>
+<p class="more">{[by, years].filter(Boolean).join(", ")}</p>

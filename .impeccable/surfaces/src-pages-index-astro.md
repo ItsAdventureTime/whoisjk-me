@@ -11,7 +11,7 @@ THESIS: One set, thirty-four channels. The visitor's screen is the family TV wit
 
 OWN-WORLD: Each channel owns the whole frame: real openly licensed photographs, the title's own logo where one is free to use, one layout, one signature camera move, nothing shared with its neighbors. What stays the same on every channel is the set itself: a black on-screen plate with green tile lettering that names the channel, a remote with channel down, guide, and channel up, and the picture collapsing to a line when the channel changes.
 
-SCALE: On a desktop, everything keeps to a 72rem page and a scene is a framed picture about half a window tall. On a phone, pictures still fill the screen.
+SCALE: Every channel is a place, and its photograph fills the window on a phone and on a desktop. Text sits on the picture over its own shade, along one edge and not down the middle, at 19 to 28 pixels on a desktop. Titles run from 80 pixels to over 200.
 
 STORY: Meet Juan Karlo through the games he grew up on, then who he is, his Reformed faith, his habit of connecting dots, teaching, computers, small habits, twelve shows, twelve films, and where to find him. Every show and film gives its context first and Juan Karlo second. Actions: press A and all six games answer at once, change channel, open the guide, follow a social link.
 
@@ -25,12 +25,15 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 - Six childhood games at the very top, no separate games section: Battle City, Pac-Man, Galaga, Super Mario, Circus Charlie, Karateka.
 - Every section has its own layout and design. Every show and film has its own section that reflects its branding and colors.
-- Faith reflects Reformed theology and Calvinist soteriology. The dots section is inspired by Steve Jobs keynotes.
+- Faith is a timeline in years: raised Roman Catholic, born again in 2016, deeper into theology around 2020, Reformed and Calvinist by 2022 to 2023. Pictures, lettering, and text change at each stop. It ends in TULIP. The dots section is inspired by Steve Jobs keynotes.
 - Everything except the six games is photorealistic, with true logos, colors, and atmosphere, and a copyright notice.
 - The name is Juan Karlo de Guzman, or Juan Karlo. Never the initials.
 - Harry Potter means the eight films, not the HBO series.
 - No contact form. Social links only, as buttons with each network's name and logo. Never print the handle.
-- Desktop text and pictures stay at a comfortable size. The phone version is the one Juan Karlo likes.
+- On a desktop nothing important sits as a small block in the center. Pictures bring the visitor into another world and text is large. Phone and desktop are both exceptional.
+- Pictures, text, and motion belong to the title they stand for. Official posters and sites are the reference.
+- No trailers.
+- Social buttons follow each network's own brand guide.
 - Lettering follows each title's real branding.
 - Text is written for people who scan.
 

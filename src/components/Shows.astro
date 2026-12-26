@@ -8,34 +8,32 @@ import Photo from "./Photo.astro";
 const listings = groups[1].channels.slice(1);
 /** The picture on each monitor of the listings wall. */
 const preview: Record<string, string> = {
-  "airbender": "fire", "designated-survivor": "oval", "house-of-cards": "capitol", "wonder-years": "wagon", "pete-and-pete": "pete", "all-that": "lights",
+  "airbender": "air", "designated-survivor": "oval", "house-of-cards": "capitol", "newsroom": "control", "wonder-years": "wagon", "pete-and-pete": "truck", "all-that": "curtain",
 };
 const ticker = ["Juan Karlo takes his notes with a 0.4 mm pen", "Only child asks for five quiet minutes", "Local man compares two phones, again", "Forecast: a good night to stay in and read"];
 ---
 <Channel id="shows">
-  <Photo name="shows" class="antiques frame" alt="A wall of wooden television sets from the early days of TV, several of them switched on." />
+  <Photo tall name="shows" class="antiques" alt="A wall of wooden television sets from the early days of TV, several of them switched on." />
   <div class="listing-head">
     <h2 id="shows-title">Tonight, my twelve favorite shows</h2>
     <p>What each one is about, then why I love it. Pick one, or keep scrolling.</p>
   </div>
   <ol class="monitors">
     {listings.map(({ id, name, by, years }) => (
-      <li><a href={`#${id}`}><Photo name={preview[id] ?? id} sizes="(min-width: 60rem) 19rem, 50vw" widths={[480, 800]} /><strong><b>{numberOf(id)}</b> {name}</strong><span>{by}, {years}</span></a></li>
+      <li><a href={`#${id}`}><Photo name={preview[id] ?? id} sizes="(min-width: 60rem) 25vw, 50vw" widths={[480, 800]} /><strong><b>{numberOf(id)}</b> {name}</strong><span>{by}, {years}</span></a></li>
     ))}
   </ol>
 </Channel>
 
-<Channel id="stranger-things">
-  <div class="descent long">
-    <div class="woods frame">
-      <Photo tall name="stranger-things" class="fill" alt="Dark tree trunks in thick fog, with a branch of dead orange leaves." />
-      <div class="upside" aria-hidden="true"><Photo tall name="stranger-things" class="fill" /></div>
-      <h3 id="stranger-things-title"><Logo name="stranger-things" alt="Stranger Things" class="upper" /><Logo name="stranger-things" alt="" class="lower" /></h3>
-    </div>
+<Channel id="stranger-things" class="world hold">
+  <div class="scene">
+    <Photo tall name="stranger-things" alt="Dark tree trunks in thick fog, with a branch of dead orange leaves." />
+    <Photo tall name="stranger-things" class="upside" />
+    <Photo name="bulbs" class="bulbs" sizes="(min-width: 60rem) 50vw, 100vw" alt="Strings of red, green, blue, and orange Christmas lights glowing in the dark." />
   </div>
-  <div class="basement">
-    <Photo name="bulbs" class="bulbs" sizes="(min-width: 60rem) 22rem, 100vw" />
-    <div>
+  <div class="words">
+    <h3 id="stranger-things-title"><Logo name="stranger-things" alt="Stranger Things" /></h3>
+    <div class="text">
       <p class="lead">A boy vanishes. His friends get on their bikes.</p>
       <p>It's the 1980s in Hawkins, Indiana, and a girl with strange powers has just turned up. The Duffer Brothers told it in five seasons.</p>
       <p>I'm an only child, so I know what a full basement is worth. Has somebody saved you a seat like that? Tell them it mattered.</p>
@@ -44,145 +42,171 @@ const ticker = ["Juan Karlo takes his notes with a 0.4 mm pen", "Only child asks
   </div>
 </Channel>
 
-<Channel id="dark">
-  <div class="mirror frame" aria-hidden="true"><Photo name="dark" sizes="(min-width: 60rem) 40rem, 60vw" /><Photo name="dark" sizes="(min-width: 60rem) 40rem, 60vw" /></div>
-  <h3 id="dark-title"><Logo name="dark" alt="Dark" /></h3>
-  <div class="story">
-    <p class="lead">Past, present, and future, tied in one knot.</p>
-    <p>A child disappears in Winden, Germany. Four families find out why. Baran bo Odar and Jantje Friese made it in German.</p>
-    <p>You have to keep the whole map in your head, and I'm happy to try. Lost by episode five? Good. Everybody is.</p>
-    <More id="dark" />
+<Channel id="dark" class="world">
+  <div class="scene">
+    <div class="mirror" aria-hidden="true"><Photo name="dark" sizes="50vw" /><Photo name="dark" sizes="50vw" /></div>
+  </div>
+  <div class="words">
+    <h3 id="dark-title"><Logo name="dark" alt="Dark" /></h3>
+    <div class="text">
+      <p class="lead">Past, present, and future, tied in one knot.</p>
+      <p>A child disappears in Winden, Germany. Four families find out why. Baran bo Odar and Jantje Friese made it in German.</p>
+      <p>You have to keep the whole map in your head, and I'm happy to try. Lost by episode five? Good. Everybody is.</p>
+      <More id="dark" />
+    </div>
   </div>
 </Channel>
 
 <Channel id="airbender">
-  <div class="elements frame" aria-hidden="true">{["water", "earth", "fire", "air"].map((name) => <Photo name={name} class={name} sizes="(min-width: 60rem) 48rem, 100vw" />)}</div>
+  <div class="elements">
+    <Photo name="water" sizes="(min-width: 60rem) 45vw, 100vw" alt="Water: a great block of ice in a blue northern sea." />
+    <Photo name="earth" sizes="(min-width: 60rem) 40vw, 100vw" alt="Earth: red stone pillars rising out of the mist in China." />
+    <Photo name="fire" sizes="(min-width: 60rem) 45vw, 100vw" alt="Fire: a volcano throwing flame and smoke into the night." />
+    <Photo name="air" sizes="(min-width: 60rem) 45vw, 100vw" alt="Air: a monastery built into a cliff high above a valley in Bhutan." />
+  </div>
   <div class="scroll">
     <h3 id="airbender-title"><Logo name="airbender" alt="Avatar: The Last Airbender" /></h3>
-    <p class="lead">Four nations, four elements, and one boy who has to learn them all.</p>
-    <p>Season two of the live-action version arrived in June 2026. The last season is due in 2027.</p>
-    <p>Aang doesn't start out ready. He learns. I teach, so I love that. Pick your element and begin.</p>
-    <More id="airbender" />
-  </div>
-</Channel>
-
-<Channel id="designated-survivor">
-  <Photo tall name="oval" class="fill frame" alt="The empty Oval Office, seen from behind the president's desk." />
-  <div class="story oath">
-    <h3 id="designated-survivor-title"><Logo name="designated-survivor" alt="Designated Survivor" /></h3>
-    <p class="lead">The Capitol explodes. The housing secretary is now president.</p>
-    <p>Tom Kirkman was the one cabinet member kept somewhere else, just in case. He never asked for that chair.</p>
-    <p>He sits in it anyway and tries to do right. That works on a normal Tuesday too: know what you won't trade.</p>
-    <More id="designated-survivor" />
-  </div>
-</Channel>
-
-<Channel id="house-of-cards">
-  <div class="timelapse long">
-    <div class="hill frame">
-      <Photo tall name="capitol" class="fill" alt="The United States Capitol at dusk." />
-      <Photo tall name="capitol-night" class="fill nightfall" />
-      <h3 id="house-of-cards-title"><Logo name="house-of-cards" alt="House of Cards" /></h3>
+    <div class="text">
+      <p class="lead">Four nations, four elements, and one boy who has to learn them all.</p>
+      <p>Season two of the live-action version arrived in June 2026. The last season is due in 2027.</p>
+      <p>Aang doesn't start out ready. He learns. I teach, so I love that. Pick your element and begin.</p>
+      <More id="airbender" />
     </div>
   </div>
-  <div class="story">
-    <p class="lead">Learn to hold a room. Then make sure you mean it.</p>
-    <p>In this Washington, every favor has a price. It grew out of Michael Dobbs's novel and a British series.</p>
-    <p>I love a strong speaker, and this show knows the danger in one.</p>
-    <More id="house-of-cards" />
+</Channel>
+
+<Channel id="designated-survivor" class="world">
+  <div class="scene">
+    <Photo tall name="oval" alt="The empty Oval Office, seen from behind the president's desk." />
+  </div>
+  <div class="words">
+    <h3 id="designated-survivor-title"><Logo name="designated-survivor" alt="Designated Survivor" /></h3>
+    <div class="text">
+      <p class="lead">The Capitol explodes. The housing secretary is now president.</p>
+      <p>Tom Kirkman was the one cabinet member kept somewhere else, just in case. He never asked for that chair.</p>
+      <p>He sits in it anyway and tries to do right. That works on a normal Tuesday too: know what you won't trade.</p>
+      <More id="designated-survivor" />
+    </div>
   </div>
 </Channel>
 
-<Channel id="newsroom">
-  <Photo tall name="newsroom" class="fill frame" alt="A television news studio seen from behind the cameras, with a lit desk in the distance." />
-  <div class="story desk">
+<Channel id="house-of-cards" class="world right hold">
+  <div class="scene">
+    <Photo tall name="capitol" alt="The United States Capitol at dusk." />
+    <Photo tall name="capitol-night" class="nightfall" />
+  </div>
+  <div class="words">
+    <h3 id="house-of-cards-title"><Logo name="house-of-cards" alt="House of Cards" /></h3>
+    <div class="text">
+      <p class="lead">Learn to hold a room. Then make sure you mean it.</p>
+      <p>In this Washington, every favor has a price. It grew out of Michael Dobbs's novel and a British series.</p>
+      <p>I love a strong speaker, and this show knows the danger in one.</p>
+      <More id="house-of-cards" />
+    </div>
+  </div>
+</Channel>
+
+<Channel id="newsroom" class="world">
+  <div class="scene"><Photo tall name="control" alt="A television control room: people at desks facing a wall of live screens." /></div>
+  <div class="words">
     <h3 id="newsroom-title"><small>The</small> Newsroom</h3>
-    <p class="lead">A cable channel decides to do the news properly.</p>
-    <p>Will McAvoy and his team do it even when it costs them viewers. Aaron Sorkin wrote it, in 25 episodes.</p>
-    <p>They talk very fast. My English lessons go slower, but we want the same thing: words that say what you mean.</p>
-    <More id="newsroom" />
+    <div class="text">
+      <p class="lead">A cable channel decides to do the news properly.</p>
+      <p>Will McAvoy and his team do it even when it costs them viewers. Aaron Sorkin wrote it, in 25 episodes.</p>
+      <p>They talk very fast. My English lessons go slower, but we want the same thing: words that say what you mean.</p>
+      <More id="newsroom" />
+    </div>
+    <div class="lower-third">
+      <b>Juan Karlo, in the studio</b>
+      <p>Check it first. Say it plainly.</p>
+    </div>
+    <div class="ticker"><ul>{ticker.map((item) => <li>{item}</li>)}</ul><ul aria-hidden="true">{ticker.map((item) => <li>{item}</li>)}</ul></div>
   </div>
-  <div class="lower-third">
-    <b>Juan Karlo, in the studio</b>
-    <p>Check it first. Say it plainly.</p>
-  </div>
-  <div class="ticker"><ul>{ticker.map((item) => <li>{item}</li>)}</ul><ul aria-hidden="true">{ticker.map((item) => <li>{item}</li>)}</ul></div>
 </Channel>
 
 <Channel id="morning-show">
-  <div class="daybreak frame"><Photo tall name="morning-show" class="fill" alt="The sun coming up over the Manhattan skyline and the Hudson River." /></div>
+  <div class="daybreak"><Photo tall="left" name="morning-show" class="fill" alt="The sun coming up over the Manhattan skyline and the Hudson River." /></div>
   <div class="anchor">
     <h3 id="morning-show-title"><Logo name="morning-show" alt="The Morning Show" /></h3>
-    <p class="lead">Be the same person on camera and in the hallway.</p>
-    <p>A New York host is fired for sexual misconduct, and everyone left has to decide who they are. The final season starts on March 31, 2027.</p>
-    <p>I teach through a screen, so I think about this one a lot.</p>
-    <More id="morning-show" />
-  </div>
-</Channel>
-
-<Channel id="silicon-valley">
-  <div class="flyover frame">
-    <Photo tall name="silicon-valley" class="fill" alt="Apple Park in Cupertino from the air, a glass ring around a wood." />
-    <h3 id="silicon-valley-title"><Logo name="silicon-valley" alt="Silicon Valley" /></h3>
-  </div>
-  <div class="story">
-    <p class="lead">The code was the easy part.</p>
-    <p>Richard Hendricks writes a brilliant compression algorithm and starts a company called Pied Piper. Then everything goes wrong.</p>
-    <p>I came up on batch files, PHP, and MySQL, so I speak some of the language. Want to make something? Build the small version first.</p>
-    <More id="silicon-valley" />
-  </div>
-</Channel>
-
-<Channel id="wonder-years">
-  <h3 id="wonder-years-title"><Logo name="wonder-years" alt="The Wonder Years" /></h3>
-  <div class="reel">
-    <div class="film">
-      <Photo name="wagon" sizes="(min-width: 60rem) 34rem, 90vw" alt="A red 1961 station wagon parked in front of a wooden house." />
-      <Photo name="bike" sizes="(min-width: 60rem) 34rem, 90vw" alt="A 1968 Schwinn Sting-Ray bicycle with a banana seat." />
-      <Photo name="den" sizes="(min-width: 60rem) 34rem, 90vw" alt="A living room furnished with things from the 1960s, with a television in the corner." />
+    <div class="text">
+      <p class="lead">Be the same person on camera and in the hallway.</p>
+      <p>A New York host is fired for sexual misconduct, and everyone left has to decide who they are. The final season starts on March 31, 2027.</p>
+      <p>I teach through a screen, so I think about this one a lot.</p>
+      <More id="morning-show" />
     </div>
   </div>
-  <div class="story">
-    <p class="lead">You may be living in your good old days right now.</p>
-    <p>Kevin Arnold grows up in a suburb in the late 1960s and early 1970s. His older self tells us what it all meant.</p>
-    <p>I get sentimental about small things too, like an old browser window or a game cartridge. Look around while you're in them.</p>
-    <More id="wonder-years" />
+</Channel>
+
+<Channel id="silicon-valley" class="world">
+  <div class="scene">
+    <Photo tall name="silicon-valley" alt="Apple Park in Cupertino from the air, a glass ring around a wood." />
+  </div>
+  <div class="words">
+    <h3 id="silicon-valley-title"><Logo name="silicon-valley" alt="Silicon Valley" /></h3>
+    <div class="text">
+      <p class="lead">The code was the easy part.</p>
+      <p>Richard Hendricks writes a brilliant compression algorithm and starts a company called Pied Piper. Then everything goes wrong.</p>
+      <p>I came up on batch files, PHP, and MySQL, so I speak some of the language. Want to make something? Build the small version first.</p>
+      <More id="silicon-valley" />
+    </div>
   </div>
 </Channel>
 
-<Channel id="pete-and-pete">
-  <Photo tall name="flannel" class="fill" />
-  <h3 id="pete-and-pete-title"><Logo name="pete-and-pete" alt="The Adventures of Pete & Pete" /></h3>
-  <Photo name="pete" class="street" sizes="(min-width: 60rem) 22rem, 80vw" alt="A quiet street of small houses under an orange autumn tree." />
-  <div class="big">
-    <p class="lead">Two brothers, both named Pete, in a town that's slightly magic.</p>
-    <p>Will McRobb and Chris Viscardi began it in 1989 as one-minute shorts between Nickelodeon shows.</p>
-    <More id="pete-and-pete" />
+<Channel id="wonder-years" class="world">
+  <div class="scene">
+    <div class="film">
+      <Photo name="wagon" sizes="(min-width: 60rem) 82vw, 130vw" alt="A red 1961 station wagon parked in front of a wooden house." />
+      <Photo name="bike" sizes="(min-width: 60rem) 82vw, 130vw" alt="A 1968 Schwinn Sting-Ray bicycle with a banana seat." />
+      <Photo name="den" sizes="(min-width: 60rem) 82vw, 130vw" alt="A living room furnished with things from the 1960s, with a television in the corner." />
+    </div>
   </div>
-  <p class="little">I don't have a brother, let alone one with my name. But I'm all for treating one small street like the whole world. Stay a little weird.</p>
+  <div class="words">
+    <h3 id="wonder-years-title"><Logo name="wonder-years" alt="The Wonder Years" /></h3>
+    <div class="text">
+      <p class="lead">You may be living in your good old days right now.</p>
+      <p>Kevin Arnold grows up in a suburb in the late 1960s and early 1970s. His older self tells us what it all meant.</p>
+      <p>I get sentimental about small things too, like an old browser window or a game cartridge. Look around while you're in them.</p>
+      <More id="wonder-years" />
+    </div>
+  </div>
 </Channel>
 
-<Channel id="all-that">
-  <Photo tall name="lights" class="fill frame" alt="A concert stage throwing purple and yellow beams over a crowd." />
-  <h3 id="all-that-title"><span>All</span> <span>That</span></h3>
-  <div class="sticker one">
-    <p class="lead">Kids doing sketch comedy for kids.</p>
-    <p>A young cast played every ridiculous character, with a musical guest each week.</p>
-    <More id="all-that" />
+<Channel id="pete-and-pete" class="world">
+  <div class="scene"><Photo tall name="truck" quality={42} alt="A white ice cream truck covered in stickers, parked beside a suburban lawn." /></div>
+  <div class="words">
+    <h3 id="pete-and-pete-title"><Logo name="pete-and-pete" alt="The Adventures of Pete & Pete" /></h3>
+    <div class="text big">
+      <p class="lead">Two brothers, both named Pete, in a town that's slightly magic.</p>
+      <p>Will McRobb and Chris Viscardi began it in 1989 as one-minute shorts between Nickelodeon shows.</p>
+      <More id="pete-and-pete" />
+    </div>
+    <p class="little">I don't have a brother, let alone one with my name. But I'm all for treating one small street like the whole world. Stay a little weird.</p>
   </div>
-  <div class="goo"><Photo name="slime" sizes="(min-width: 60rem) 18rem, 70vw" alt="Bright green slime stretching down from somebody's fingers." /></div>
-  <p class="sticker two">Teaching taught me the same thing: people learn faster when they're laughing. Say the wrong word, laugh, and say it again.</p>
+</Channel>
+
+<Channel id="all-that" class="world">
+  <div class="scene"><Photo tall name="curtain" alt="A red stage curtain, still closed, under a spotlight." /></div>
+  <div class="words">
+    <h3 id="all-that-title"><span>All</span> <span>That</span></h3>
+    <Photo name="burger" class="burger" sizes="(min-width: 60rem) 34vw, 80vw" alt="A tall cheeseburger with lettuce, tomato, and onion on a sesame bun." />
+    <div class="text one">
+      <p class="lead">Kids doing sketch comedy for kids.</p>
+      <p>A young cast played every ridiculous character, with a musical guest each week. One sketch about a hopeless burger place became a film, Good Burger.</p>
+      <More id="all-that" />
+    </div>
+    <p class="two">Teaching taught me the same thing: people learn faster when they're laughing. Say the wrong word, laugh, and say it again.</p>
+  </div>
 </Channel>
 
 <Channel id="beavis">
   <div class="set">
-    <Photo name="beavis" sizes="(min-width: 60rem) 42rem, 100vw" alt="An old portable television on a carpet, its screen glowing white." />
+    <Photo name="beavis" sizes="(min-width: 60rem) 72vw, 100vw" alt="An old portable television on a carpet, its screen glowing white." />
     <h3 id="beavis-title"><Logo name="beavis" alt="Beavis and Butt-Head" /></h3>
   </div>
-  <div class="couch">
-    <p class="lead">Two teenagers, one couch, and too many opinions about music videos.</p>
-    <p>Mike Judge made it for MTV in 1993. New episodes were still arriving in 2026, now on Comedy Central. Yes, the same Mike Judge who co-created Silicon Valley.</p>
-    <p>The dumbest show on my list and one of the smartest share a creator. Don't judge a mind by its first joke.</p>
-    <More id="beavis" />
+  <div class="text couch">
+      <p class="lead">Two teenagers, one couch, and too many opinions about music videos.</p>
+      <p>Mike Judge made it for MTV in 1993. New episodes were still arriving in 2026, now on Comedy Central. Yes, the same Mike Judge who co-created Silicon Valley.</p>
+      <p>The dumbest show on my list and one of the smartest share a creator. Don't judge a mind by its first joke.</p>
+      <More id="beavis" />
   </div>
 </Channel>

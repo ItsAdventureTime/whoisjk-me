@@ -12,19 +12,21 @@ interface Props {
   class?: string;
   sizes?: string;
   widths?: number[];
-  /** For a wide photo that fills a phone screen: phones get the middle of it, three wide by four high. */
-  tall?: boolean;
+  /** For a wide photo that fills a phone screen: phones get the middle of it, or one side, three wide by four high. */
+  tall?: boolean | "left" | "right";
+  /** Lower it for grain, stars, or engraved lines, which weigh a lot and hide compression well. */
+  quality?: number;
 }
-const { name, alt = "", class: className, sizes = "(min-width: 60rem) min(74rem, 90vw), 100vw", widths = [640, 1080, 1600, 2400], tall = false } = Astro.props;
+const { name, alt = "", class: className, sizes = "100vw", widths = [640, 1080, 1600, 2400], tall = false, quality = 46 } = Astro.props;
 const file = files[`../photos/${name}.jpg`]?.default;
 if (!file) throw new Error(`Unknown photo: ${name}`);
 
-const avif = await getImage({ src: file, format: "avif", quality: 55, widths });
+const avif = await getImage({ src: file, format: "avif", quality, widths });
 // Browsers without AVIF are rare by now, so they share one good file.
 const webp = await getImage({ src: file, format: "webp", quality: 70, width: Math.min(1280, file.width) });
 // Without the crop, a phone would download a wide file, show a quarter of it, and blow that up.
 const height = Math.min(1440, file.height);
-const crop = tall && (await getImage({ src: file, format: "avif", quality: 54, width: Math.round(height * 0.75), height, fit: "cover" }));
+const crop = tall && (await getImage({ src: file, format: "avif", quality: quality + 2, width: Math.round(height * 0.75), height, fit: "cover", position: tall === true ? "center" : tall }));
 // Phones pack three pixels into one. Two are plenty for a photograph, so they are offered a smaller file.
 const fit = `(max-width: 40rem) 62vw, ${sizes}`;
 ---
