@@ -9,7 +9,7 @@ const plain = async (path) => stripTypeScriptTypes(await read(path)).replace(/^e
 const evaluate = async (path, names) => runInNewContext(`${await plain(path)}\n({ ${names} });`);
 
 test("one button drives all six games, and the level plays itself", async () => {
-  const { air, arc, createStage, press, step } = await evaluate("../src/lib/stage.ts", "air, arc, createStage, press, step");
+  const { air, arc, block, cols, createStage, press, rows, step } = await evaluate("../src/lib/stage.ts", "air, arc, block, cols, createStage, press, rows, step");
 
   const stage = createStage();
   press(stage);
@@ -26,20 +26,23 @@ test("one button drives all six games, and the level plays itself", async () => 
   assert.equal(stage.jump, jump);
 
   const idle = createStage();
-  const full = idle.bricks;
-  let lowest = full;
+  let hits = 0;
   let jumps = 0;
   for (let tick = 0; tick < 6000; tick += 1) {
     const before = idle.jump;
     step(idle);
     if (idle.jump > before) jumps += 1;
-    lowest = Math.min(lowest, idle.bricks);
+    if (idle.lit.wait === 10) {
+      hits += 1;
+      assert.ok(block(idle.lit.row, idle.lit.col), "the tank only lights up real blocks");
+    }
+    assert.ok(idle.tank.x >= 0 && idle.tank.x <= cols);
     if (idle.block === 0) assert.ok(arc(idle.jump) > 0.9, "the runner is in the air at every block");
     if (idle.ring === 0) assert.ok(arc(idle.leap) > 0.9, "the rider is in the air at every ring");
-    assert.equal(idle.bricks, idle.wall.flat().filter(Boolean).length);
   }
   assert.ok(jumps > 50);
-  assert.ok(lowest < full && lowest >= full * 0.75, "the letters lose bricks and stay readable");
+  assert.ok(hits > 50, "the tank keeps hitting the welcome sign");
+  assert.equal(rows, 7);
 });
 
 test("every sprite is a full rectangle of known colors", async () => {
@@ -56,6 +59,7 @@ test("builds the personal site as a complete static document", async () => {
   assert.match(html, /<html lang="en-US">/);
   assert.match(html, /<title>Juan Karlo de Guzman \| /);
   assert.doesNotMatch(html, /\bJK\b/, "the name is Juan Karlo");
+  assert.match(html, /<h1[^>]*>Hi, I'm <span>Juan Karlo de Guzman<\/span><\/h1>/);
   assert.equal(html.match(/<h1/g).length, 1);
   assert.match(html, /Skip to content/);
 
@@ -79,6 +83,15 @@ test("builds the personal site as a complete static document", async () => {
   for (const url of ["https://www.facebook.com/trustjkbro", "https://www.instagram.com/trustjkbro/", "https://x.com/trustjkbro", "https://t.me/trustjkbro", "https://www.threads.com/@trustjkbro"]) {
     assert.ok(html.includes(`href="${url}"`), `missing: ${url}`);
   }
+
+  // The networks are named. The handle is only in the addresses.
+  assert.doesNotMatch(html.replace(/<[^>]+>/g, " "), /trustjkbro/);
+
+  // Trailers are plain links until somebody presses one, so the page itself never loads YouTube.
+  assert.doesNotMatch(html, /<iframe|youtube-nocookie|ytimg/);
+  const buttons = [...html.matchAll(/href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})" data-video="([\w-]{11})" data-title="[^"]+"/g)];
+  assert.equal(buttons.length, channels.flatMap(({ trailers = [] }) => trailers).length);
+  for (const [, link, video] of buttons) assert.equal(link, video);
 
   // Privacy and voice.
   assert.doesNotMatch(html, /private-words-removed/i);
@@ -119,7 +132,9 @@ test("security headers, motion, and deployment files stay in step", async () => 
   const [expected] = middleware.match(policy);
   assert.equal(staticHeaders.match(policy)[0], expected);
   assert.equal(caddy.match(policy)[0], expected);
-  assert.doesNotMatch(expected, /https?:|unsafe/);
+  // One outside address: the trailer player.
+  assert.deepEqual(expected.match(/https?:[^ ;]+/g), ["https://www.youtube-nocookie.com"]);
+  assert.doesNotMatch(expected, /unsafe/);
   assert.match(middleware, /Strict-Transport-Security/);
   assert.match(staticHeaders, /X-Frame-Options: DENY/);
   assert.match(caddy, /header_up Host \{host\}/i);

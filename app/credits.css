@@ -1,5 +1,5 @@
 /* The end credits: names scroll by, and nothing else asks for attention. */
-.credits { max-width: 80rem; margin: 0 auto; padding: 2rem var(--gutter) 6rem; }
+.credits { --gutter: clamp(1.25rem, 5vw, 5rem); max-width: 80rem; margin: 0 auto; padding: 2rem var(--gutter) 6rem; }
 .credits > p, .credits section > p { max-width: 65ch; margin-top: 1rem; }
 .credits h1 { margin-top: 2rem; font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 800; letter-spacing: -0.035em; }
 .credits h2 { margin: 4rem 0 0.75rem; font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 700; }

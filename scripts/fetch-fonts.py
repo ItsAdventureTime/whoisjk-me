@@ -15,27 +15,32 @@ import urllib.parse
 OUT = pathlib.Path(__file__).resolve().parent.parent / "app" / "fonts"
 AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"
 LATIN = "".join(chr(code) for code in range(32, 127)) + "\u2019\u00e9"
+# Letters, numbers, and the few marks a heading needs.
+PLAIN = "".join(char for char in LATIN if char.isalnum()) + " ,.?'\u2019"
 IPA = "\u0251\u0259\u02c8"
 
 FACES = {
     "press-start": ("Press Start 2P", LATIN),
-    "fell": ("IM Fell DW Pica", LATIN),
+    "fell": ("IM Fell DW Pica", PLAIN),
     "hanken": ("Hanken Grotesk:wght@300..600", LATIN),
     "andika": ("Andika", LATIN + IPA),
     "jersey": ("Jersey 10", LATIN),
-    "shantell": ("Shantell Sans:wght@400..700", LATIN),
-    "franklin": ("Libre Franklin:wght@500..900", LATIN),
-    "rokkitt": ("Rokkitt:wght@700..900", LATIN),
-    "saira": ("Saira Condensed:wght@500", LATIN),
-    "barlow": ("Barlow Semi Condensed:wght@600", LATIN),
-    "cinzel": ("Cinzel:wght@700", "Angels & Demons"),
-    "titan": ("Titan One", "All That"),
-    "pirata": ("Pirata One", "Pirates of Silicon Valley"),
-    "overpass": ("Overpass:wght@600..800", "Tschick Berlin"),
-    "oxanium": ("Oxanium:wght@700", "Crater"),
-    "sorts": ("Sorts Mill Goudy", "The Goldfinch"),
+    "shantell": ("Shantell Sans:wght@600..700", "The small stuff counts Maximizer Connectedness Input Belief Individualization"),
+    "franklin": ("Libre Franklin:wght@900", "Tonight, my twelve favorite shows"),
+    "rokkitt": ("Rokkitt:wght@700..800", PLAIN + "&"),
     "schoolbell": ("Schoolbell", "Jack, age 0123456789"),
-    "fondamento": ("Fondamento", "Peter Pan"),
+    "overpass": ("Overpass:wght@700", "Berlin"),
+    # Title faces: the closest open face to the lettering on each title's own poster or title card.
+    "raleway": ("Raleway:wght@300", "The Newsroom THE NEWSROOM"),
+    "luckiest": ("Luckiest Guy", "All That ALL THAT"),
+    "racing": ("Racing Sans One", "Pirates of Silicon Valley PIRATES SILICON VALLEY"),
+    "michroma": ("Michroma", "AntiTRUST Cam 123456"),
+    "yellowtail": ("Yellowtail", "tschick"),
+    "podkova": ("Podkova:wght@800", "Stand by Me STAND BY ME"),
+    "montserrat": ("Montserrat:wght@500", "Crater CRATER"),
+    "rock-salt": ("Rock Salt", "The Goldfinch THE GOLDFINCH"),
+    "marcellus": ("Marcellus SC", "Peter Pan"),
+    "cormorant": ("Cormorant SC:wght@600", "Angels & Demons"),
 }
 
 

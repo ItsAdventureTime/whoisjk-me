@@ -39,6 +39,7 @@ const description = "Hi, I'm Juan Karlo, from the Philippines. My childhood game
     </main>
     <Remote />
     <script>
+      import { setUpPlayer } from "../scripts/player";
       import { setUpRemote } from "../scripts/remote";
       import { setUpStage } from "../scripts/stage";
 
@@ -47,6 +48,7 @@ const description = "Hi, I'm Juan Karlo, from the Philippines. My childhood game
       const score = document.querySelector<HTMLElement>("[data-score]");
       if (canvas && button && score) setUpStage(canvas, button, score);
       setUpRemote();
+      setUpPlayer();
     </script>
   </body>
 </html>

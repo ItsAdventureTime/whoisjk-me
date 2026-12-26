@@ -1,10 +1,10 @@
-import { arc, cell, createStage, gap, press, step, wallHeight, wallWidth } from "../lib/stage";
+import { arc, block, cols, createStage, gap, press, rows, step } from "../lib/stage";
 import { letters, palette, sprites, type Sprite } from "../lib/sprites";
 
 const floorHeight = 46;
 const groundHeight = 15;
 const mazeHeight = 19;
-const fort = ["TT.BB.SS..BBWW.T", "TT.B...S.BB.WW.T", "...B.BB..B..WWBB", ".SSB..BB.BB....B"];
+const fort = ["TT.BB.SS..BBWW.T", "TT.B...S.BB.WW.T", ".SSB..BB.BB....B"];
 
 export function setUpStage(canvas: HTMLCanvasElement, button: HTMLButtonElement, score: HTMLElement) {
   const context = canvas.getContext("2d");
@@ -73,6 +73,10 @@ export function setUpStage(canvas: HTMLCanvasElement, button: HTMLButtonElement,
     const ground = height - groundHeight;
     const horizon = height - floorHeight;
     const center = Math.floor(width / 2);
+    // Three pixels a block on a phone, four when there is room beside the sign.
+    const cell = width < 190 ? 3 : 4;
+    const wallWidth = cols * cell;
+    const wallHeight = rows * cell;
     const wallLeft = center - Math.floor(wallWidth / 2);
     const tankTop = horizon - 13;
     const wallTop = tankTop - 3 - wallHeight;
@@ -117,28 +121,21 @@ export function setUpStage(canvas: HTMLCanvasElement, button: HTMLButtonElement,
 
     label(["PAC-MAN"], 20, mazeTop - 2);
 
-    // The brick letters, the tank under them, and steel at the sides.
-    stage.wall.forEach((line, row) => line.forEach((solid, col) => {
-      if (!solid) return;
-      const x = wallLeft + col * cell;
-      const y = wallTop + row * cell;
-      box("#c8501e", x, y, cell, cell);
-      box("#f0a070", x, y, cell, 1);
-      box("#5a1e0a", x, y + 3, cell, 1);
-      box("#5a1e0a", x + (row % 2 ? 1 : 3), y, 1, 3);
-    }));
+    // The sign, the tank under it, and a fort at the sides.
+    for (const [shade, shift] of [["#8a2f0c", 1], ["#fcd116", 0]] as const) {
+      for (let row = 0; row < rows; row += 1) for (let col = 0; col < cols; col += 1) if (block(row, col)) box(shade, wallLeft + col * cell + shift, wallTop + row * cell + shift, cell, cell);
+    }
+    if (stage.lit.wait) box("#fcfcfc", wallLeft + stage.lit.col * cell, wallTop + stage.lit.row * cell, cell, cell);
     for (let side = 0; side < 2; side += 1) {
       for (let col = 0; col * 10 < width / 2; col += 1) {
         const x = side ? wallLeft + wallWidth + 9 + col * 10 : wallLeft - 19 - col * 10;
-        for (let row = 0; row < fort.length; row += 1) tile(fort[row][(col + side * 4) % fort[row].length], x, wallTop + 1 + row * 10);
+        for (let row = 0; row < fort.length; row += 1) tile(fort[row][(col + side * 4) % fort[row].length], x, wallTop - 1 + row * 10);
       }
     }
-    const tankX = wallLeft + stage.tank.x - 5;
+    const tankX = wallLeft + stage.tank.x * cell - 5;
     draw("tank", tankX, tankTop);
-    // On a phone the space beside the letters is only as wide as this name.
-    if (wallLeft < 36) label(["BATTLE", "CITY"], 14, wallTop + 2);
-    else label(["BATTLE", "CITY"], wallLeft - 21, tankTop - 1);
-    if (stage.shell) box("#fcfcfc", wallLeft + stage.shell.x - 1, wallTop + wallHeight - stage.shell.y, 2, 3);
+    label(["BATTLE", "CITY"], wallLeft < 36 ? 14 : wallLeft - 21, tankTop);
+    if (stage.shell) box("#fcfcfc", wallLeft + stage.shell.x * cell - 1, wallTop + wallHeight - stage.shell.y * cell, 2, 3);
 
     // The ground: things Juan Karlo cares about pass in the distance.
     box("#231a4a", 0, horizon, width, floorHeight);

@@ -1,35 +1,30 @@
 /** Six games on one level. This file has the rules; src/scripts/stage.ts draws them. */
-const letters = [
-  "....#.#.#.###.##...",
-  "....#.#.#.#.#.#.#..",
-  "....#.#.#.###.#.#..",
-  "..#.#.#.#.#.#.#.#..",
-  "..###.###.#.#.#.#..",
-  "...................",
-  "#.#.###.##..#...###",
-  "#.#.#.#.#.#.#...#.#",
-  "##..###.##..#...#.#",
-  "#.#.#.#.#.#.#...#.#",
-  "#.#.#.#.#.#.###.###",
+const sign = [
+  "#...#.####.#....###..##..#...#.####",
+  "#...#.#....#...#....#..#.##.##.#...",
+  "#...#.#....#...#....#..#.#.#.#.#...",
+  "#.#.#.###..#...#....#..#.#.#.#.###.",
+  "#.#.#.#....#...#....#..#.#...#.#...",
+  "##.##.#....#...#....#..#.#...#.#...",
+  "#...#.####.####.###..##..#...#.####",
 ];
 
-export const cell = 4;
-export const wallWidth = letters[0].length * cell;
-export const wallHeight = letters.length * cell;
+export const cols = sign[0].length;
+export const rows = sign.length;
+/** One block of the word WELCOME. The tank can light it up, and it never breaks. */
+export const block = (row: number, col: number) => sign[row]?.[col] === "#";
 /** Ticks in one jump, and the distance between two obstacles. */
 export const air = 22;
 export const gap = 90;
-const wall = () => letters.map((line) => [...line].map((mark) => mark === "#"));
-const total = letters.join("").split("#").length - 1;
 
 export interface Stage {
   tick: number;
   score: number;
-  wall: boolean[][];
-  bricks: number;
+  /** The tank and its shell move in blocks: across the sign, and up from its foot. */
   tank: { x: number; dir: 1 | -1 };
-  /** Shell position inside the wall, in pixels up from its foot. */
   shell: { x: number; y: number } | null;
+  /** The block that was hit last, and how long it stays lit. */
+  lit: { row: number; col: number; wait: number };
   /** Ticks left on each action. */
   shot: number;
   power: number;
@@ -46,7 +41,7 @@ export interface Stage {
 
 export function createStage(): Stage {
   return {
-    tick: 0, score: 0, wall: wall(), bricks: total, tank: { x: 12, dir: 1 }, shell: null,
+    tick: 0, score: 0, tank: { x: 3, dir: 1 }, shell: null, lit: { row: 0, col: 0, wait: 0 },
     shot: 0, power: 0, jump: 0, leap: 0, kick: 0, coin: 0, hit: { index: 0, wait: 0 }, block: 34, ring: 40,
   };
 }
@@ -77,27 +72,22 @@ export function step(stage: Stage) {
   for (const key of ["shot", "power", "jump", "leap", "kick", "coin"] as const) if (stage[key]) stage[key] -= 1;
 
   const { tank } = stage;
-  tank.x += tank.dir * 0.6;
-  if (tank.x <= 0 || tank.x >= wallWidth) {
+  tank.x += tank.dir * 0.17;
+  if (tank.x <= 0 || tank.x >= cols) {
     tank.dir = tank.x <= 0 ? 1 : -1;
-    tank.x = Math.min(wallWidth, Math.max(0, tank.x));
+    tank.x = Math.min(cols, Math.max(0, tank.x));
   }
+  if (stage.lit.wait) stage.lit.wait -= 1;
   if (stage.shell) {
-    stage.shell.y += 3;
-    const col = Math.min(letters[0].length - 1, Math.floor(stage.shell.x / cell));
-    const row = letters.length - 1 - Math.floor(stage.shell.y / cell);
+    stage.shell.y += 0.9;
+    const col = Math.min(cols - 1, Math.floor(stage.shell.x));
+    const row = rows - 1 - Math.floor(stage.shell.y);
     if (row < 0) stage.shell = null;
-    else if (stage.wall[row][col]) {
-      stage.wall[row][col] = false;
-      stage.bricks -= 1;
+    else if (block(row, col)) {
+      stage.lit = { row, col, wait: 10 };
       stage.score += 5;
       stage.shell = null;
     }
-  }
-  // The letters stay readable: the wall is rebuilt before it falls apart.
-  if (stage.bricks < total * 0.8) {
-    stage.wall = wall();
-    stage.bricks = total;
   }
 
   if (stage.hit.wait) stage.hit.wait -= 1;
