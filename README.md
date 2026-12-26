@@ -46,7 +46,7 @@ Open `http://localhost:4321`. The site needs no environment variables or account
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Starts a local server that updates as you edit |
-| `pnpm build` | Builds the site into `dist/`. The first build converts more than 160 photographs and takes a few minutes |
+| `pnpm build` | Builds the site into `dist/`. The first build converts more than 160 photographs, which can take 15 minutes. Later builds take seconds |
 | `pnpm check` | Checks the types and the Astro files |
 | `pnpm test` | Builds the site, then tests the pages, the games, the sitemap, the credits, and the security headers |
 

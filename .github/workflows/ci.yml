@@ -26,5 +26,11 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Converting every photo takes about 15 minutes. With last time's files it takes seconds.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.astro
+          key: photos-${{ hashFiles('src/photos/**', 'src/components/Photo.astro') }}
+          restore-keys: photos-
       - run: pnpm check
       - run: pnpm test

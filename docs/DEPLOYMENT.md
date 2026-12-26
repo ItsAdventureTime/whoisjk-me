@@ -27,7 +27,7 @@ GitHub Actions runs `pnpm check` and `pnpm test` on the same push. It doesn't de
 5. Follow the build in the Cloudflare dashboard under **Workers & Pages** → `whoisjk-me` → **Builds**, or in the check on the GitHub commit.
 6. Open the [home page](https://whoisjk.me/) on a phone and a desktop, then the [credits](https://whoisjk.me/credits/) and the [sitemap](https://whoisjk.me/sitemap.xml).
 
-The build converts more than 160 photographs to AVIF and WebP. Without a cache that takes a few minutes, and Workers Builds stops a build after 20 minutes. With a warm cache it takes seconds.
+The build converts more than 160 photographs to AVIF and WebP. Without a cache that took about 15 minutes on GitHub's test machine, and Workers Builds stops a build after 20 minutes. With a warm cache it takes seconds.
 
 ## Undo a release
 
