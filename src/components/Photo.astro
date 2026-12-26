@@ -20,12 +20,14 @@ interface Props {
 const { name, alt = "", class: className, sizes = "100vw", widths = [640, 1080, 1600, 2400], tall = false, quality = 46 } = Astro.props;
 const file = files[`../photos/${name}.jpg`]?.default;
 if (!file) throw new Error(`Unknown photo: ${name}`);
+// Reading a size from the import itself makes Astro publish the untouched original too, 70 MB of files nobody downloads.
+const size: ImageMetadata = (file as ImageMetadata & { clone?: ImageMetadata }).clone ?? file;
 
 const avif = await getImage({ src: file, format: "avif", quality, widths });
 // Browsers without AVIF are rare by now, so they share one good file.
-const webp = await getImage({ src: file, format: "webp", quality: 70, width: Math.min(1280, file.width) });
+const webp = await getImage({ src: file, format: "webp", quality: 70, width: Math.min(1280, size.width) });
 // Without the crop, a phone would download a wide file, show a quarter of it, and blow that up.
-const height = Math.min(1440, file.height);
+const height = Math.min(1440, size.height);
 const crop = tall && (await getImage({ src: file, format: "avif", quality: quality + 2, width: Math.round(height * 0.75), height, fit: "cover", position: tall === true ? "center" : tall }));
 // Phones pack three pixels into one. Two are plenty for a photograph, so they are offered a smaller file.
 const fit = `(max-width: 40rem) 62vw, ${sizes}`;
@@ -33,5 +35,5 @@ const fit = `(max-width: 40rem) 62vw, ${sizes}`;
 <picture class:list={["photo", className]}>
   {crop && <source media="(max-width: 40rem)" srcset={crop.src} type="image/avif" />}
   <source srcset={avif.srcSet.attribute} type="image/avif" sizes={fit} />
-  <img src={webp.src} alt={alt} width={file.width} height={file.height} loading="lazy" decoding="async" />
+  <img src={webp.src} alt={alt} width={size.width} height={size.height} loading="lazy" decoding="async" />
 </picture>

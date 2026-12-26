@@ -1,7 +1,7 @@
 /** Original pixel art for the first screen. One character is one pixel; "." is empty. */
 export const palette: Record<string, string> = {
   W: "#fcfcfc", K: "#1c1410", R: "#e4322b", O: "#f08a24", Y: "#fcd116", C: "#3aa7ff", B: "#2a4bd8",
-  S: "#f6b98a", H: "#7a3d16", N: "#a8541c", P: "#b06cf0", D: "#4b3a86",
+  S: "#f6b98a", H: "#7a3d16", N: "#a8541c", P: "#b06cf0", D: "#4b3a86", A: "#d6dae0", G: "#2fa84f",
 };
 
 export const sprites = {
@@ -23,6 +23,18 @@ export const sprites = {
   tv: ["...D...D....", "....D.D.....", ".DDDDDDDDDD.", ".DYYCCRRDDD.", ".DYYCCRRDWD.", ".DYYCCRRDDD.", ".DYYCCRRDWD.", ".DDDDDDDDDD.", "..D......D.."],
   stage: ["DDDDDDDDDDDD", "D..........D", "D.C..C...C.D", "D..CC.C.C..D", "D......C...D", "DDDDDDDDDDDD", ".....SS.....", ".....CC.....", "....DDDD....", "....DDDD...."],
   book: ["DDDDD.DDDDD", "DWWWWDWWWWD", "DWDDWDWDDWD", "DWWWWDWWWWD", "DWDDWDWDDWD", "DWWWWDWWWWD", "DDDDDDDDDDD"],
+  // MS-DOS: the prince in white, and the guards in purple.
+  dash1: ["....YYY.....", "...YYSS.....", "....SSS.....", "..WWWWW.....", ".WWWWWWSS...", "SSWWWW......", "..WWWWW.....", "..WWWWWW....", ".WWW..WWW...", "WWW....WWWS.", "SW.......SS.", "S..........."],
+  dash2: ["....YYY.....", "...YYSS.....", "....SSS.....", "...WWWW.....", "..WWWWW.....", "..SWWWS.....", "...WWWW.....", "...WWW......", "...WWWW.....", "...WW.W.....", "..WW..S.....", "..SS........"],
+  bound: ["....YYY.....", "...YYSS.....", "....SSS..SS.", "..WWWWWWWS..", ".WWWWWW.....", "SSWWWW......", "..WWWWWWWWS.", ".WWWWWWWWWS.", "WWW.........", "WS..........", "S...........", "............"],
+  guardRun: ["....PPP.....", "...PPPPP....", "....SSS.....", "..PPPPP.....", ".PPYYPPSS...", "SSPPPP......", "..YPPPY.....", "..PPPPPP....", ".PPP..PPP...", "PPP....PPPK.", "KP.......KK.", "K..........."],
+  duel1: ["...YYY..........", "..YYSS..........", "...SSS........AA", "..WWWWW.....AA..", ".WWWWWWSSSYA....", ".SWWWW..........", "..WWWW..........", "..WWWWW.........", ".WWW.WWW........", ".WW...WWW.......", "WWW....WW.......", "SS.....SS......."],
+  duel2: ["....YYY.........", "...YYSS.........", "....SSS.........", "...WWWWW........", "..WWWWWSSSYAAAAA", "..SWWWW.........", "...WWWW.........", "..WWWWWW........", ".WWW..WWWW......", "WWW.....WWW.....", "WW.......WW.....", "SS.......SS....."],
+  guard: ["..........PPP...", ".........PPPPP..", "AA........SSS...", "..AA.....PPPPP..", "....AYSSSPYYPPP.", "..........PPPPS.", "..........PYYP..", ".........PPPPPP.", "........PPP.PPP.", ".......PPP...PP.", ".......PP....PPP", ".......KK.....KK"],
+  // The Sims: one person standing, one person cheering, and what they walk past.
+  sim: ["..HHH..", ".HHHHH.", ".HSSSH.", "..SSS..", ".CCCCC.", "CCCCCCC", "SCCCCCS", "S.CCC.S", "..BBB..", "..B.B..", "..B.B..", "..B.B..", "..K.K.."],
+  cheer: ["S.HHH.S", "CHHHHHC", "CHSSSHC", "C.SSS.C", ".CCCCC.", "..CCC..", "..CCC..", "..CCC..", "..BBB..", "..B.B..", ".BB.BB.", ".B...B.", ".K...K."],
+  heart: ["RR.RR", "RRRRR", "RRRRR", ".RRR.", "..R.."],
 } as const;
 
 export type Sprite = keyof typeof sprites;
@@ -47,6 +59,21 @@ export const letters: Record<string, string> = {
   "T": "###.#..#..#..#.",
   "U": "#.##.##.##.####",
   "Y": "#.##.#.#..#..#.",
+  "D": "##.#.##.##.###.",
+  "F": "####..##.#..#..",
+  "J": "..#..#..##.#.#.",
+  "Q": ".#.#.##.###..##",
+  "V": "#.##.##.##.#.#.",
+  "W": "#.##.##.#####.#",
+  "X": "#.##.#.#.#.##.#",
+  "Z": "###..#.#.#..###",
+  "0": "####.##.##.####",
+  "2": "##...#.#.#..###",
+  "6": ".###..####.####",
+  ":": "....#.....#....",
+  ">": "#...#...#.#.#..",
+  "\\": "#..#...#...#..#",
+  ".": ".............#.",
   "-": "......###......",
   " ": "...............",
 };

@@ -1,11 +1,19 @@
 ---
 import Channel from "./Channel.astro";
 import Photo from "./Photo.astro";
+import Verse from "./Verse.astro";
 
-const menu = [["about", "Who I am"], ["faith", "What I believe"], ["dots", "How I think"], ["teaching", "What I teach"], ["computers", "My computers"], ["shows", "Twelve shows"], ["films", "Twelve films"], ["find-me", "Connect with me"]];
+const menu = [["about", "Who I am"], ["faith", "What I believe"], ["dots", "How I think"], ["teaching", "What I teach"], ["computers", "My computers"], ["shows", "Thirteen shows"], ["films", "Twelve films"], ["find-me", "Connect with me"]];
+
+/** The three machines under the first screen. Each one changes the picture above it. */
+const consoles = [
+  ["famicom", "famicom", "Family Computer", "Six games"],
+  ["dos", "dos-pc", "MS-DOS", "Prince of Persia 1 and 2"],
+  ["sims", "computers", "Windows", "The Sims"],
+];
 
 const facts = [
-  "From the Philippines",
+  "City kid from the Philippines",
   "Born on November 21. Scorpio. Year of the Dragon.",
   "English, Filipino, and a lot of Taglish",
   "Only child. I love company, then I need quiet.",
@@ -13,12 +21,22 @@ const facts = [
   "Always asking how it works",
 ];
 
-const tulip = [
-  ["Total depravity", "Sin reaches every part of us, so we can't rescue ourselves."],
-  ["Unconditional election", "God chooses his people out of mercy, not merit."],
-  ["Limited atonement", "Christ's death truly saves the people he died for."],
-  ["Irresistible grace", "God gives his own a new heart that wants to come."],
-  ["Perseverance of the saints", "The people God saves, he keeps."],
+/** One good news in three languages, each on the page it comes from. */
+const tongues = [
+  { photo: "scripture-hebrew", alt: "The Aleppo Codex, a Hebrew Bible written by hand in the tenth century, lying open behind glass.",
+    lang: "he", line: "יְשׁוּעָתָה לַיהוָה", says: "Salvation belongs to the LORD!", at: "Jonah 2:9", note: "In Hebrew, it's a prayer. Jonah says it from inside the fish." },
+  { photo: "scripture-greek", alt: "A brown sheet of papyrus covered in Greek handwriting, from about the year 200.",
+    lang: "grc", line: "τῇ γὰρ χάριτί ἐστε σεσῳσμένοι διὰ πίστεως", says: "For by grace you have been saved through faith.", at: "Ephesians 2:8", note: "In Greek, it's a letter. Paul wrote it to the church in Ephesus. This papyrus copy of his letters is from about the year 200." },
+  { photo: "scripture-open", alt: "An open Bible in soft light.",
+    lang: "en", line: "it is the gift of God, not a result of works", says: "", at: "Ephesians 2:8-9", note: "In English, I can read it on my phone. This is the ESV, and so are all the verses below." },
+];
+
+const solas = [
+  ["Sola Scriptura", "Scripture alone", "The Bible gets the last word.", "All Scripture is breathed out by God", "2 Timothy 3:16"],
+  ["Sola gratia", "Grace alone", "Nobody earns it.", "it is no longer on the basis of works", "Romans 11:6"],
+  ["Sola fide", "Faith alone", "We come with empty hands and receive.", "The righteous shall live by faith.", "Romans 1:17"],
+  ["Solus Christus", "Christ alone", "There's no other way to the Father.", "I am the way, and the truth, and the life.", "John 14:6"],
+  ["Soli Deo gloria", "Glory to God alone", "He did the saving, so he gets the credit.", "To him be glory forever.", "Romans 11:36"],
 ];
 
 /** The faith timeline. Each year opens onto its own place, light, and lettering. */
@@ -27,26 +45,64 @@ const path = [
     alt: "People sitting in the dark pews of a Catholic church in the Philippines, with a golden altar glowing behind them.",
     title: "Raised Roman Catholic",
     lines: ["I was raised Catholic, like most people in the Philippines. A lot of us know a room like this by heart.", "One thing never changed after that: one God, who is Father, Son, and Holy Spirit."] },
-  { id: "faith-2016", when: "2016", short: "Evangelical and born again", photo: "faith-worship",
-    alt: "Raised hands in warm light, in a dark room full of people at worship.",
+  { id: "faith-2016", when: "2016", short: "Evangelical and born again", photo: "worship",
+    alt: "A worship band on stage under colored lights, with hands raised in the crowd.",
     title: "Born again",
-    lines: ["I became an evangelical born-again Christian.", "Born again means a new life, and God is the one who gives it. Nobody earns it."] },
-  { id: "faith-2020", when: "Around 2020", short: "Deeper into theology", photo: "faith-books",
+    lines: ["Loud songs, bright lights, hands in the air. I became an evangelical born-again Christian.", "Born again means a new life, and God is the one who gives it."],
+    verse: ["unless one is born again he cannot see the kingdom of God", "John 3:3"] },
+  { id: "faith-2020", when: "Around 2020", short: "Into Reformed theology", photo: "faith-books",
     alt: "Shelves of very old books bound in pale leather.",
-    title: "Into the old books",
-    lines: ["I went deeper into theology. Books like these keep circling one question.", "Who does the saving, God or us?"] },
+    title: "Into the hard chapters",
+    lines: ["I went deeper into Reformed theology, and three questions wouldn't leave me alone.", "Did God choose me? What about the people he didn't choose? And is my will really free?"] },
   { id: "faith-2022", when: "2022 to 2023", short: "Reformed and Calvinist", photo: "faith-geneva",
     alt: "Stone figures of William Farel and John Calvin on the Reformation Wall in Geneva, in dappled sunlight.",
     title: "Reformed, and a Calvinist",
-    lines: ["God does. From the first step to the last one, it's grace.", "That's Reformed theology. It's what John Calvin taught in Geneva, and he's still there in stone, holding a book."] },
+    lines: ["So who does the saving? God does, from the first step to the last one.", "That's what John Calvin taught in Geneva, and he's still there in stone, holding a book."],
+    verse: ["not on human will or exertion, but on God, who has mercy", "Romans 9:16"] },
+];
+
+const doctrine = [
+  { photo: "potter", alt: "Two hands shaping a wet clay pot on a wheel.", title: "Predestination",
+    lines: ["Before there was a world, God chose a people to save. He didn't look ahead to find the ones who'd deserve it. There weren't any."],
+    verse: ["he chose us in him before the foundation of the world", "Ephesians 1:4"] },
+  { photo: "vessels", alt: "A potter at work among rows of finished clay pots.", title: "Double predestination",
+    lines: ["And the others? God passes over them. He leaves them to the sin they chose, and he judges it fairly. He never makes anyone sin.", "So the two sides aren't twins. One gets mercy and the other gets justice. Nobody gets injustice."],
+    verse: ["he has mercy on whomever he wills", "Romans 9:18"] },
+  { photo: "chains", alt: "A broken iron chain against the sky.", title: "Free will",
+    lines: ["My choices are real, and I answer for them. But left to myself I'd never pick God, because I wouldn't want him.", "Grace doesn't drag me in against my will. It changes what I want, and then I come running."],
+    verse: ["No one can come to me unless the Father who sent me draws him.", "John 6:44"] },
+];
+
+const tulip = [
+  { photo: "tulip-t", name: "Total depravity", line: "Sin reaches every part of us. We're not a little sick. We can't get up by ourselves.", verse: ["you were dead in the trespasses and sins", "Ephesians 2:1"] },
+  { photo: "tulip-u", name: "Unconditional election", line: "God chooses his people out of mercy. Nothing in us made him do it.", verse: ["I will have mercy on whom I have mercy", "Romans 9:15"] },
+  { photo: "tulip-l", name: "Limited atonement", line: "Christ didn't die to make saving us possible. He died for his own, and it worked.", verse: ["The good shepherd lays down his life for the sheep.", "John 10:11"] },
+  { photo: "tulip-i", name: "Irresistible grace", line: "God gives a new heart, and the new heart opens.", verse: ["I will give you a new heart", "Ezekiel 36:26"] },
+  { photo: "tulip-p", name: "Perseverance of the saints", line: "Winter comes. The people God saves, he keeps.", verse: ["no one will snatch them out of my hand", "John 10:28"] },
+];
+
+const eras = [
+  { when: "Past", photo: "famicom", line: "I thought I was only playing.", dots: ["Family Computer", "MS-DOS", "Windows 95", "PHP and MySQL"] },
+  { when: "Present", photo: "dots-now", line: "A game explains a lesson, and a sermon explains a film. I do this all day.", dots: ["Teaching", "Faith", "Stories", "Linux, soon"] },
+  { when: "Future", photo: "dots-next", line: "The next dots are out there. I can't see them yet, and I'm fine with that. God can.", dots: ["?", "?", "?"] },
 ];
 
 const strengths = [
-  ["Maximizer", "How could this good thing get better?"],
-  ["Connectedness", "I notice what ties people and ideas together."],
-  ["Input", "I collect books, notes, and tools worth coming back to."],
-  ["Belief", "Clear values help when things get messy."],
-  ["Individualization", "I look for what makes each person different."],
+  { name: "Maximizer", domain: "Influencing", photo: "str-maximizer", line: "It's already good. How do we make it great?" },
+  { name: "Connectedness", domain: "Relationship Building", photo: "str-connectedness", line: "I notice what ties people and ideas together." },
+  { name: "Input", domain: "Strategic Thinking", photo: "str-input", line: "I collect books, notes, and tools. One day I'll need them." },
+  { name: "Belief", domain: "Executing", photo: "str-belief", line: "When things get messy, I check what I believe first." },
+  { name: "Individualization", domain: "Relationship Building", photo: "str-individualization", line: "I look for what makes each person different." },
+];
+
+const parts = [
+  ["part-board", "Motherboard", "Everything plugs in here."],
+  ["part-chipset", "Chipset", "It directs the traffic."],
+  ["part-cpu", "Intel processor", "It does the thinking."],
+  ["part-ram", "RAM", "Quick, and quick to forget."],
+  ["part-hdd", "Hard drive", "It remembers for years."],
+  ["part-cdrom", "CD-ROM drive", "Open, load, wait, hum."],
+  ["part-floppy", "Floppy drive", "1.44 MB and a loud clunk."],
 ];
 
 const machines = [
@@ -54,11 +110,17 @@ const machines = [
   ["Now", ["Mac mini", "Nothing Phone (3)", "CMF Buds Pro 2", "Podman and Termius"]],
   ["Next", ["CachyOS", "Fedora Kinoite with KDE"]],
 ] as const;
-
-const dots = [[90, 430, "Games"], [250, 170, "Computers"], [430, 380, "Teaching"], [600, 120, "Faith"], [760, 340, "Stories"], [910, 130, "People"]] as const;
 ---
 <Channel id="top">
-  <canvas data-stage role="img" aria-label="Six childhood games sharing one level: a ship under a formation of moths, a yellow muncher in a maze corridor, a tank under a big yellow sign that says welcome, a runner jumping, a circus rider leaping a ring of fire, and two karate fighters."></canvas>
+  <canvas data-stage role="img" aria-label="Nine games drawn in big pixels, on three machines. Family Computer: a ship under a formation of moths, a yellow muncher in a maze, a tank under a sign that says welcome, a runner jumping, a circus rider leaping a ring of fire, and two karate fighters. MS-DOS: a prince running across rooftops, and a sword fight in a dungeon below. Windows: two people in a house without a roof, one of them under a green gem."></canvas>
+  <div class="consoles" role="group" aria-label="Choose a machine">
+    {consoles.map(([world, photo, machine, games], index) => (
+      <button type="button" data-world={world} aria-pressed={index === 0 ? "true" : "false"}>
+        <Photo name={photo} sizes="8rem" widths={[240, 480]} />
+        <span><b>{machine}</b> {games}</span>
+      </button>
+    ))}
+  </div>
   <div class="title-screen">
     <div class="hello">
       <h1 id="top-title">Hi, I'm <span>Juan Karlo de Guzman</span></h1>
@@ -67,7 +129,7 @@ const dots = [[90, 430, "Games"], [250, 170, "Computers"], [430, 380, "Teaching"
         <button type="button" data-press aria-label="A, press to play" aria-describedby="press-hint">A</button>
         <p id="press-hint">Press to play<br />Score <span data-score>00000</span></p>
       </div>
-      <p>I grew up with a Family Computer and six games: Battle City, Pac-Man, Galaga, Super Mario, Circus Charlie, and Karateka. One button plays them all.</p>
+      <p>As a kid I had a Family Computer: Battle City, Pac-Man, Galaga, Super Mario, Circus Charlie, and Karateka. As a teenager I played Prince of Persia 1 and 2 on MS-DOS, and The Sims. Jordan Mechner made both Karateka and Prince of Persia. I love when that happens.</p>
     </div>
     <ul class="cartridge">
       {menu.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
@@ -75,8 +137,11 @@ const dots = [[90, 430, "Games"], [250, 170, "Computers"], [430, 380, "Teaching"
   </div>
 </Channel>
 
-<Channel id="about" class="world">
-  <div class="scene"><Photo tall="left" name="hello" class="tube-view" alt="A fishing boat resting on a beach in the Philippines at sunset, with coconut palms behind it." /></div>
+<Channel id="about" class="world hold">
+  <div class="scene">
+    <Photo tall name="city" alt="Jeepneys driving down a busy city street in the Philippines." />
+    <Photo tall name="city-night" class="lights-on" />
+  </div>
   <div class="words">
     <h2 id="about-title">Juan Karlo <span>de Guzman</span></h2>
     <div class="text">
@@ -88,29 +153,62 @@ const dots = [[90, 430, "Games"], [250, 170, "Computers"], [430, 380, "Teaching"
 </Channel>
 
 <Channel id="faith">
-  <div class="world church">
-    <div class="scene"><Photo tall="right" name="faith" alt="Inside a plain Dutch Reformed church from 1632: white walls, tall clear windows, and brass chandeliers." /></div>
-    <div class="words">
-      <h2 id="faith-title">Grace, from beginning to end</h2>
-      <div class="text">
-        <p class="lead">God saves sinners by grace alone, through faith alone, in Christ alone.</p>
-        <p>It took me a while to get here. Walk through it with me.</p>
-      </div>
-      <ol class="years">
-        {path.map(({ id, when, short }) => <li><a href={`#${id}`}><b>{when}</b><span>{short}</span></a></li>)}
-      </ol>
-    </div>
-  </div>
-  <div class="walk-of-faith">
-    {path.map(({ id, when, photo, alt, title, lines }) => (
-      <article id={id} class="world stop">
+  <div class="scripture">
+    {tongues.map(({ photo, alt, lang, line, says, at, note }, index) => (
+      <div class:list={["world leaf", `leaf-${lang}`]}>
         <div class="scene"><Photo tall name={photo} alt={alt} /></div>
         <div class="words">
-          <p class="when">{when}</p>
-          <h3>{title}</h3>
-          <div class="text">{lines.map((line) => <p>{line}</p>)}</div>
+          {index === 0 && <h2 id="faith-title">Grace, from beginning to end</h2>}
+          <div class="text">
+            {index === 0 && <p class="lead">God saves sinners by grace alone, through faith alone, in Christ alone.</p>}
+            <p class="tongue" lang={lang} dir={lang === "he" ? "rtl" : undefined}>{line}</p>
+            {says ? <Verse at={at}>{says}</Verse> : <p class="verse"><a href="https://www.esv.org/Ephesians+2:8-9/">{at}</a></p>}
+            <p>{note}</p>
+          </div>
         </div>
-      </article>
+      </div>
+    ))}
+  </div>
+  <div class="solas">
+    <h3>Five short lines hold it together</h3>
+    <ol>
+      {solas.map(([latin, english, line, verse, at]) => (
+        <li><p class="sola" lang="la">{latin}</p><div><h4>{english}</h4><p>{line}</p><Verse at={at}>{verse}</Verse></div></li>
+      ))}
+    </ol>
+  </div>
+  <div class="road">
+    <h3>It took me a while to get here.</h3>
+    <ol class="years">
+      {path.map(({ id, when, short }) => <li><a href={`#${id}`}><b>{when}</b><span>{short}</span></a></li>)}
+    </ol>
+  </div>
+  <div class="walk-of-faith">
+    {path.map(({ id, when, photo, alt, title, lines, verse }) => (
+      <>
+        <article id={id} class="world stop">
+          <div class="scene"><Photo tall name={photo} alt={alt} /></div>
+          <div class="words">
+            <p class="when">{when}</p>
+            <h3>{title}</h3>
+            <div class="text">{lines.map((text) => <p>{text}</p>)}{verse && <Verse at={verse[1]}>{verse[0]}</Verse>}</div>
+          </div>
+        </article>
+        {id === "faith-2020" && (
+          <div class="doctrine">
+            {doctrine.map((part) => (
+              <article>
+                <Photo name={part.photo} sizes="(min-width: 60rem) 50vw, 100vw" alt={part.alt} />
+                <div class="text">
+                  <h4>{part.title}</h4>
+                  {part.lines.map((text) => <p>{text}</p>)}
+                  <Verse at={part.verse[1]}>{part.verse[0]}</Verse>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </>
     ))}
   </div>
   <div class="dort">
@@ -121,17 +219,32 @@ const dots = [[90, 430, "Games"], [250, 170, "Computers"], [430, 380, "Teaching"
       <p>The Synod of Dort answered in five parts. About three centuries later, English speakers turned the answer into a flower.</p>
     </div>
   </div>
-  <div class="bloom">
-    <Photo tall name="tulips" class="field" alt="A field of red tulips under a blue sky." />
-    <ol class="tulip">
-      {tulip.map(([name, line]) => <li><b aria-hidden="true"><span>{name[0]}</span></b><div><h3>{name}</h3><p>{line}</p></div></li>)}
-    </ol>
+  <div class="reel bloom">
+    <div class="reel-view">
+      <ol class="reel-track">
+        {tulip.map(({ photo, name, line, verse }) => (
+          <li>
+            <Photo tall name={photo} />
+            <b aria-hidden="true">{name[0]}</b>
+            <div class="text"><h3>{name}</h3><p>{line}</p><Verse at={verse[1]} link={false}>{verse[0]}</Verse></div>
+          </li>
+        ))}
+      </ol>
+    </div>
   </div>
-  <div class="amen">
-    <p class="gloria" lang="la">Soli Deo gloria</p>
-    <div class="text">
-      <p class="lead">Still working out what you believe? Don't rush.</p>
-      <p>Keep reading. Ask the hard question. And if you're tired of trying to be good enough, that's where grace starts.</p>
+  <div class="world amen">
+    <div class="scene">
+      <Photo tall name="bach" quality={40} alt="A page of music in Johann Sebastian Bach's own handwriting." />
+      <svg class="staff" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20H1000M0 40H1000M0 60H1000M0 80H1000M0 100H1000" /></svg>
+    </div>
+    <div class="words">
+      <p class="gloria" lang="la">Soli Deo gloria</p>
+      <div class="text">
+        <p class="lead">Bach ended his church music with three letters: S. D. G.</p>
+        <p>Glory to God alone. He signed the work, then he gave it away. I'd like to teach a lesson like that. Fix a computer like that. Watch a silly show with a friend like that.</p>
+        <Verse at="1 Corinthians 10:31">whatever you do, do all to the glory of God</Verse>
+        <p>Still working out what you believe? Don't rush. Ask the hard question. And if you're tired of trying to be good enough, that's where grace starts.</p>
+      </div>
     </div>
   </div>
 </Channel>
@@ -144,80 +257,120 @@ const dots = [[90, 430, "Games"], [250, 170, "Computers"], [430, 380, "Teaching"
       <div class="text"><p>Steve Jobs told a graduating class that at Stanford in 2005. The line only shows when you look back.</p></div>
     </div>
   </div>
-  <div class="constellation">
-    <div class="pinned">
-      <Photo name="dots" quality={36} class="fill" sizes="(min-width: 60rem) 200vw, 300vw" widths={[1080, 2160, 3600]} />
-      <svg viewBox="0 0 1000 560" role="img" aria-label="Six dots joined by one line: games, computers, teaching, faith, stories, people.">
-        <path class="thread" pathLength="1" d="M90 430 250 170 430 380 600 120 760 340 910 130" />
-        {dots.map(([x, y, label]) => (
-          <g><circle cx={x} cy={y} r="11" /><text x={x} y={y + (y > 300 ? 62 : -34)}>{label}</text></g>
+  <div class="reel eras">
+    <div class="reel-view">
+      <ol class="reel-track">
+        {eras.map(({ when, photo, line, dots }) => (
+          <li class={when.toLowerCase()}>
+            <Photo tall name={photo} />
+            <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d={when === "Future" ? "M0 110C140 20 260 40 400 110S720 190 1000 30" : when === "Past" ? "M0 170C120 20 220 30 330 110S540 180 640 90 880 40 1000 110" : "M0 110C100 170 190 190 290 90S490 60 590 120 830 190 1000 110"} /></svg>
+            <h3>{when}</h3>
+            <ul>{dots.map((dot) => <li>{dot === "?" ? <><span aria-hidden="true">?</span><span class="unseen">A dot I can't see yet</span></> : dot}</li>)}</ul>
+            <p class="lead">{line}</p>
+            {when === "Future" && <Verse at="Psalm 139:16" link={false}>in your book were written, every one of them</Verse>}
+          </li>
         ))}
-      </svg>
-      <p>I do this all day. A game explains a lesson, and a sermon explains a film.</p>
+      </ol>
     </div>
   </div>
-  <div class="slide">
-    <p class="line">I see what it could become before I know how to build it.</p>
+  <div class="vision">
+    <div class="easel">
+      <Photo tall name="vision-sketch" quality={38} alt="A pencil drawing of the Sydney Opera House." />
+      <Photo tall name="vision" class="built" alt="The same view as a photograph: the finished building." />
+      <p class="line">I see what it could become before I know how to build it.</p>
+    </div>
     <div class="text">
-      <p>That's why I love keynotes. One idea, one person who cares, and a room that suddenly gets it.</p>
+      <p>In 1957 Jørn Utzon won the job with drawings of this roof. Then the engineers spent years working out how to make it stand.</p>
+      <p>That's the order I know. The picture comes first, and the how comes later. It's also why I love keynotes: one idea, one person who cares, and a room that suddenly gets it.</p>
       <p>Got an idea like that? Say it out loud to someone this week.</p>
     </div>
   </div>
 </Channel>
 
-<Channel id="teaching" class="world">
-  <div class="scene">
-    <Photo tall="right" name="teaching" alt="A silver studio microphone against a deep blue wall." />
-    <div class="voice" aria-hidden="true">{Array.from({ length: 24 }, () => <i></i>)}</div>
+<Channel id="teaching">
+  <div class="world lesson">
+    <div class="scene"><Photo tall name="teach" alt="A hand pointing at a row of numbers on a blackboard." /></div>
+    <div class="words">
+      <h2 id="teaching-title">I teach the lesson. Then I stick around.</h2>
+      <div class="text">
+        <p>I've taught English online since 2019. Real conversations, clear sounds, honest sentences.</p>
+        <p>I start with the person. What do you do all day? What makes you laugh? What do you wish you could say? The lesson comes out of that.</p>
+      </div>
+    </div>
   </div>
-  <div class="words">
-    <h2 id="teaching-title" aria-label="confidence"><span>con</span><span>fi</span><span>dence</span></h2>
-    <div class="text">
-      <p class="sound"><span>/ˈkɑnfədəns/</span> <i>noun</i></p>
-      <ol class="senses">
-        <li>What shows up when you stop translating in your head and just talk.</li>
-        <li>What I've helped people find since 2019, teaching English online: real conversations, clear sounds, honest sentences.</li>
-      </ol>
-      <p class="usage">You don't need a perfect accent. You need one more try.</p>
+  <div class="todays-word">
+    <p class="today">Today's word</p>
+    <h3 aria-label="confidence"><span>con</span><span>fi</span><span>dence</span></h3>
+    <p class="sound"><span>/ˈkɑnfədəns/</span> <i>noun</i></p>
+    <p class="usage">What shows up when you stop translating in your head and just talk. You don't need a perfect accent. You need one more try.</p>
+  </div>
+  <div class="world right mentor">
+    <div class="scene"><Photo tall name="mentor" alt="A teacher leaning in to explain something on a laptop to three learners." /></div>
+    <div class="words">
+      <h3>A teacher answers the question. A mentor remembers you asked.</h3>
+      <div class="text">
+        <p>Mentoring is slower. I listen, I notice what you're good at before you do, and I tell you.</p>
+        <p>Two of my top strengths are Individualization and Maximizer, so I can't help it. I see the person, then I see what they could grow into.</p>
+        <p>Has somebody done that for you? Do it for the next one.</p>
+      </div>
     </div>
   </div>
 </Channel>
 
 <Channel id="computers">
-  <div class="museum">
-    <Photo name="computers" sizes="(min-width: 60rem) 58vw, 100vw" alt="A beige computer running Windows 95, with its tower, keyboard, mouse, and an inkjet printer on a desk." />
-    <div class="bench">
+  <div class="world inside">
+    <div class="scene"><Photo tall name="inside" quality={34} alt="The board of a 1990s PC, close up, with its chips and slots." /></div>
+    <div class="words">
       <h2 id="computers-title">I like to see the parts.</h2>
-      <p>Windows 95 gave most people a Start button. It gave me the Registry and batch files. PHP, HTML, and MySQL came next.</p>
-      <p>I've used Apple since 2013. It just works, and I got tired of that. In May 2026 I moved to a Nothing Phone (3). Linux is next for the desk.</p>
+      <div class="text">
+        <p>Windows 95 gave most people a Start button. It gave me the Registry and batch files. PHP, HTML, and MySQL came next.</p>
+        <p>I've used Apple since 2013. It just works, and I got tired of that. In May 2026 I moved to a Nothing Phone (3). Linux is next for the desk.</p>
+      </div>
     </div>
   </div>
-  <div class="board">
-    <div class="ports"><Photo name="ports" sizes="130vw" alt="A close look at the colored sockets on the edge of a motherboard." /></div>
+  <div class="workbench">
+    <h3>Break something small, then fix it. You'll remember it.</h3>
+    <ul class="parts">
+      {parts.map(([photo, name, line]) => <li><Photo name={photo} sizes="(min-width: 60rem) 30vw, 50vw" widths={[480, 960]} /><b>{name}</b><span>{line}</span></li>)}
+    </ul>
     <dl class="machines">
       {machines.map(([when, list]) => <div><dt>{when}</dt>{list.map((item) => <dd>{item}</dd>)}</div>)}
     </dl>
-    <p class="advice">Break something small, then fix it. You'll remember it.</p>
   </div>
 </Channel>
 
 <Channel id="habits">
-  <div class="desk-side">
-    <Photo name="habits" class="pen" sizes="(min-width: 60rem) 60vw, 100vw" alt="A left hand writing in a spiral notebook with a pen." />
-    <div class="notes">
+  <div class="top-five">
+    <div class="top-five-head">
       <h2 id="habits-title">The small stuff counts</h2>
-      <dl>
-        {strengths.map(([name, line]) => <div><dt>{name}<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M198 5C150 9 90 2 2 8" /></svg></dt><dd>{line}</dd></div>)}
-      </dl>
-      <p>Those are my top five from CliftonStrengths. I'm also left-handed, and loyal to a black gel pen, 0.4 or 0.5 mm.</p>
+      <p>CliftonStrengths asked me 177 quick questions and handed back five words. I kept them.</p>
+    </div>
+    <ol class="strengths">
+      {strengths.map(({ name, domain, photo, line }) => (
+        <li class={domain.split(" ")[0].toLowerCase()}>
+          <Photo name={photo} sizes="(min-width: 60rem) 34vw, 100vw" />
+          <div><h3>{name}</h3><p>{line}</p><small>{domain}</small></div>
+        </li>
+      ))}
+    </ol>
+    <div class="desk-side">
+      <Photo name="habits" class="pen" sizes="(min-width: 60rem) 50vw, 100vw" alt="A left hand writing in a spiral notebook with a pen." />
+      <p>I'm also left-handed, and loyal to a black gel pen, 0.4 or 0.5 mm. Small, yes. I'd still notice if you swapped it.</p>
     </div>
   </div>
-  <div class="world right shade">
-    <div class="scene"><Photo tall name="kindle" class="kindle" alt="Somebody reading a Kindle outside in the sun." /></div>
+  <div class="world right reader hold">
+    <div class="scene">
+      <Photo tall name="overlook" alt="A person in silhouette on a hill at sunset, reading a book." />
+      <Photo tall name="bedside" quality={36} class="evening" alt="A nightstand after dark, with a glowing lamp and small books." />
+    </div>
     <div class="words">
+      <div class="oasis" role="img" aria-label="A Kindle Oasis: a square screen, and one wide side with two buttons to turn the page.">
+        <div class="pages" aria-hidden="true">{["Theology", "Psychology", "Philosophy", "History", "Physics", "Math", "Neuroscience"].map((subject) => <p>{subject}</p>)}</div>
+        <i></i><i></i>
+      </div>
       <div class="text">
         <p class="lead">My Kindle Oasis has a bit of everything.</p>
-        <p>Theology, psychology, philosophy, and history. Physics, math, and neuroscience keep sneaking in.</p>
+        <p>Theology, psychology, philosophy, and history. Physics, math, and neuroscience keep sneaking in. It works by a window, and it works at 1 a.m. with the lights off.</p>
         <p>I miss the Netscape years. I still follow browser engines, and I compare phones nobody asked me to compare.</p>
         <p>Got an odd little interest? Keep it.</p>
       </div>

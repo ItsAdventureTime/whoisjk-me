@@ -40,7 +40,7 @@ The Content Security Policy allows scripts, styles, fonts, and images from this 
 
 ## Photographs
 
-The photographs are resized copies without camera data or location tags. A license plate in the Lada photo is blurred. Check every new photograph for both before it goes in.
+The photographs are resized copies without camera data or location tags. License plates are blurred, and so are the street names, route signs, and other place names in the three photographs of Philippine cities, because the site names no city. Their credits link by page number for the same reason. Check every new photograph for all of this before it goes in.
 
 ## Secrets
 

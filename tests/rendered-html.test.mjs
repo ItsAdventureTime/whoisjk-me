@@ -8,7 +8,7 @@ const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 const plain = async (path) => stripTypeScriptTypes(await read(path)).replace(/^export /gm, "");
 const evaluate = async (path, names) => runInNewContext(`${await plain(path)}\n({ ${names} });`);
 
-test("one button drives all six games, and the level plays itself", async () => {
+test("one button drives the six Family Computer games, and the level plays itself", async () => {
   const { air, arc, block, cols, createStage, press, rows, step } = await evaluate("../src/lib/stage.ts", "air, arc, block, cols, createStage, press, rows, step");
 
   const stage = createStage();
@@ -64,7 +64,7 @@ test("builds the personal site as a complete static document", async () => {
   assert.match(html, /Skip to content/);
 
   // Every channel exists once, in order, with a heading, and the guide lists it.
-  assert.equal(channels.length, 34);
+  assert.equal(channels.length, 35);
   assert.deepEqual([...html.matchAll(/<section id="([^"]+)"/g)].map(([, id]) => id), Array.from(channels, ({ id }) => id));
   const guide = html.slice(html.indexOf("<dialog"));
   for (const { id } of channels) {
@@ -74,12 +74,16 @@ test("builds the personal site as a complete static document", async () => {
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), `missing #${id}`);
 
   const first = html.slice(html.indexOf('<section id="top"'), html.indexOf('<section id="about"'));
-  for (const game of ["Battle City", "Pac-Man", "Galaga", "Super Mario", "Circus Charlie", "Karateka", "Family Computer"]) assert.ok(first.includes(game), `first screen misses ${game}`);
+  for (const game of ["Battle City", "Pac-Man", "Galaga", "Super Mario", "Circus Charlie", "Karateka", "Family Computer", "Prince of Persia 1 and 2", "The Sims"]) assert.ok(first.includes(game), `first screen misses ${game}`);
   for (const fact of ["Philippines", "November 21", "Scorpio", "Dragon", "raised Catholic", "2016", "2020", "2022", "Reformed", "Calvinist", "Synod of Dort",
     "Perseverance of the saints", "since 2019", "Windows 95", "Nothing Phone (3)", "CMF Buds Pro 2", "Fedora Kinoite", "Podman",
     "CliftonStrengths", "Maximizer", "Connectedness", "Input", "Belief", "Individualization"]) {
     assert.ok(html.includes(fact), `missing: ${fact}`);
   }
+  // Every Bible quotation links to its passage, and the publisher's notice is on the page.
+  assert.ok([...html.matchAll(/href="https:\/\/www\.esv\.org\/[^"]+"/g)].length >= 12);
+  assert.ok(html.includes("Scripture quotations are from the ESV® Bible"));
+
   for (const url of ["https://www.facebook.com/trustjkbro", "https://www.instagram.com/trustjkbro/", "https://x.com/trustjkbro", "https://t.me/trustjkbro", "https://www.threads.com/@trustjkbro"]) {
     assert.ok(html.includes(`href="${url}"`), `missing: ${url}`);
   }

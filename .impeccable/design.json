@@ -232,7 +232,7 @@
       "kind": "nav",
       "refersTo": "guide-link",
       "description": "Numbered channel links in the guide. The current one is filled with phosphor.",
-      "html": "<div class=\"ds-guide\"><h3>Me</h3><a href=\"#top\" aria-current=\"true\"><b>01</b> Six games</a><a href=\"#about\"><b>02</b> Hello</a><a href=\"#faith\"><b>03</b> Faith</a></div>",
+      "html": "<div class=\"ds-guide\"><h3>Me</h3><a href=\"#top\" aria-current=\"true\"><b>01</b> Nine games</a><a href=\"#about\"><b>02</b> Hello</a><a href=\"#faith\"><b>03</b> Faith</a></div>",
       "css": ".ds-guide{max-width:22rem;padding:1.25rem;background:#05060f;color:#fff;font-family:\"Atkinson\",sans-serif;font-size:1.125rem;line-height:1.6}.ds-guide h3{margin:0;padding-bottom:.5rem;border-bottom:2px solid #3b3f55;font-weight:700;font-size:1.25rem;line-height:1.3}.ds-guide a{display:flex;gap:.875rem;align-items:baseline;box-sizing:border-box;min-height:44px;padding:.5rem;color:inherit;text-decoration:none}.ds-guide b{font-family:\"Press Start\",monospace;font-weight:400;font-size:.75rem;line-height:1;color:#7dff8a}.ds-guide a:hover{background:#23263a}.ds-guide a:focus-visible{outline:3px solid #7dff8a;outline-offset:3px;}.ds-guide a[aria-current]{background:#7dff8a;color:#05060f}.ds-guide a[aria-current] b{color:inherit}"
     },
     {
@@ -247,7 +247,7 @@
       "name": "A button",
       "kind": "button",
       "refersTo": "a-button",
-      "description": "Channel 01 only. One press reaches all six games.",
+      "description": "Channel 01 only. One press plays whatever the chosen machine is showing.",
       "html": "<button class=\"ds-a\" type=\"button\" aria-label=\"A, press to play\">A</button>",
       "css": ".ds-a{box-sizing:border-box;width:64px;height:64px;padding:4px 0 0 4px;border:4px solid #7c1210;border-radius:50%;background:#d42620;color:#fff;font-family:\"Press Start\",monospace;font-size:1.25rem;line-height:1;cursor:pointer;transition:transform .08s}.ds-a:hover{background:#b9201a}.ds-a:active{transform:scale(.9);background:#a81d18}.ds-a:focus-visible{outline:3px solid #7dff8a;outline-offset:3px;}"
     },
@@ -259,11 +259,11 @@
       "css": ".ds-cartridge{margin:0;padding:1rem;list-style:none;background:#05060f;color:#fff;font-family:\"Press Start\",monospace;font-size:.875rem;line-height:1.4}.ds-cartridge a{position:relative;display:flex;align-items:center;min-height:44px;padding-left:1.75rem;color:inherit;text-decoration:none}.ds-cartridge span{flex:none;width:2.25em;color:#8d90a8}.ds-cartridge a::after{content:\"\";position:absolute;left:0;width:12px;height:14px;background:#e4322b;clip-path:polygon(0 0,100% 50%,0 100%);opacity:0}.ds-cartridge a:hover,.ds-cartridge a:focus-visible,.ds-cartridge a:active{color:#fcd116}.ds-cartridge a:hover::after,.ds-cartridge a:focus-visible::after{opacity:1}.ds-cartridge a:focus-visible{outline:3px solid #7dff8a;outline-offset:3px;}"
     },
     {
-      "name": "Show monitor",
+      "name": "Show listing",
       "kind": "nav",
-      "description": "Channel 08 only. One monitor in a wall of twelve, with a photograph behind the name.",
-      "html": "<a class=\"ds-monitor\" href=\"#dark\"><strong><b>10</b> Dark</strong><span>Netflix, 2017 to 2020</span></a>",
-      "css": ".ds-monitor{position:relative;display:grid;align-content:end;box-sizing:border-box;width:18rem;aspect-ratio:4/3;padding:1rem 1.25rem;background:linear-gradient(transparent 20%,rgb(0 0 0/.88)),#3a4a44;color:#fff3df;font-family:\"Atkinson\",sans-serif;text-decoration:none}.ds-monitor strong{font-size:1.5rem;line-height:1.15}.ds-monitor b{color:#ffcf7a}.ds-monitor span{font-size:1rem;line-height:1.35}.ds-monitor:focus-visible{outline:3px solid #ffcf7a;outline-offset:-5px}"
+      "description": "Channel 08 only. A line in the list beside the television. The set shows its photograph while the line has the pointer or the focus.",
+      "html": "<a class=\"ds-listing\" href=\"#dark\"><strong>Dark</strong><span>Netflix, 2017 to 2020</span></a>",
+      "css": ".ds-listing{display:block;box-sizing:border-box;width:18rem;min-height:44px;padding:.75rem 0;border-top:1px solid rgb(255 243 223/.25);background:#17100c;color:#fff3df;font-family:\"Atkinson\",sans-serif;text-decoration:none}.ds-listing strong{display:block;font-size:1.25rem;line-height:1.15}.ds-listing span{font-size:1rem;line-height:1.35}.ds-listing:hover,.ds-listing:focus-visible{padding-left:.75rem;color:#ffcf7a}.ds-listing:focus-visible{outline:3px solid #ffcf7a}"
     },
     {
       "name": "Network button",
@@ -274,10 +274,10 @@
     }
   ],
   "narrative": {
-    "northStar": "One set, thirty-four channels",
+    "northStar": "One set, thirty-five channels",
     "overview": "The visitor's screen is the family TV with a Family Computer plugged in. Each part of Juan Karlo's life is a channel with its own ground, lettering, and motion, and it borrows none of them from the channel beside it. Its picture fills the window on a phone and on a desktop, so each channel reads as a place the visitor has walked into. The set is the constant. It is a dark plate with green tile lettering that names the channel, a remote, a guide, and a cut where the picture collapses to a line. The set looks the same over a daylit church and over a red stage curtain, so a visitor always knows how to leave. There is no shared card, section header, or page accent. A new channel starts from its subject. Consistency comes from the set, the text face, and the rules below.",
     "keyCharacteristics": [
-      "34 channels on one page, in a fixed running order",
+      "35 channels on one page, in a fixed running order",
       "Pictures from edge to edge at every size, with large text on them along one side",
       "One line per channel that holds the point, for people who scan",
       "One remote and one guide, unchanged on every channel",
@@ -313,7 +313,7 @@
       },
       {
         "name": "The Reuse Rule",
-        "body": "Two channels may use the same face when they are far apart and it does a different job. Atkinson, Hanken, Fell, Jersey, Franklin, and Marcellus do this today.",
+        "body": "Two channels may use the same face when they are far apart and it does a different job. Atkinson, Hanken, Franklin, and Marcellus do this today.",
         "section": "typography"
       },
       {
@@ -378,6 +378,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "32ac44a03b76614234a83050699a8da1897d9684d4893e20e542795ed69549e2"
+    "digest": "2ee575812285d8e53c387d246d25f143964d3be06b4387db951874387ea127a4"
   }
 }

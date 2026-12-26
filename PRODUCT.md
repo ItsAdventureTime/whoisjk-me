@@ -12,13 +12,13 @@ Working assumption, not yet confirmed by Juan Karlo: people who already have a r
 
 ## Product Purpose
 
-whoisjk.me introduces Juan Karlo de Guzman as a whole person: the Family Computer games he grew up on, his Reformed Christian faith, his habit of connecting dots, teaching English online, computers, small daily habits, and the shows and films he loves.
+whoisjk.me introduces Juan Karlo de Guzman as a whole person: the games he grew up on, his Reformed Christian faith, his habit of connecting dots, teaching English online, computers, small daily habits, and the shows and films he loves.
 
 It works when a visitor leaves able to describe Juan Karlo in their own words and knows where to find him online.
 
 ## Positioning
 
-A personal field guide. The professional portfolio lives at onekarlo.com. This site must never become a résumé, a pitch, a freelance landing page, or an engineering portfolio.
+A personal website, closer to an autobiography than to a profile. It is not a fan page: Juan Karlo is not an artist and has no following. The professional portfolio lives at onekarlo.com. This site must never become a résumé, a pitch, a freelance landing page, or an engineering portfolio.
 
 ## Operating Context
 
@@ -37,17 +37,21 @@ A personal field guide. The professional portfolio lives at onekarlo.com. This s
 - Every photo and logo is credited on `/credits/`. No film stills, posters, copied clips, character art, or long quotations. A copyright notice does not replace permission.
 - Never publish: age or birth year, a city or street, any email address or `mailto:` link, health or family-care details, unverified credentials.
 - Allowed: Philippines, November 21, Scorpio, Dragon.
+- Bible verses come from the ESV, with the publisher's notice in the footer. Up to 500 verses may be quoted without a separate license. A quotation has to mean in its own context what the page uses it for.
 
 ## Brand Commitments
 
 - Name: Juan Karlo, or Juan Karlo de Guzman in full. Never the initials.
 - Voice: first person, American English, natural and conversational, encouraging, concrete. No em or en dashes in public copy. No résumé or sales language.
-- The first screen is the only drawn one. It fuses six games Juan Karlo played on a Family Computer: Battle City, Pac-Man, Galaga, Super Mario, Circus Charlie, and Karateka. There is no separate games section.
+- The first screen is the only drawn one. It holds nine games on three machines. The Family Computer has Battle City, Pac-Man, Galaga, Super Mario, Circus Charlie, and Karateka. MS-DOS has Prince of Persia 1 and 2, and Windows has The Sims. There is no separate games section.
 - A section takes the visitor somewhere. Its photograph fills the window on a desktop too, with large text on it, and never sits as a small picture in the middle of the page. Phones get the same care.
 - Every section has its own layout and design, on phones and on desktops. Every favorite show and film has its own section that reflects that title.
 - Copy gives the context first and then connects it to Juan Karlo. Most visitors scan, so each channel opens with one line that holds the point, and short paragraphs follow.
 - The first screen welcomes people and shows the full name, Juan Karlo de Guzman, in letters anyone can read.
-- The faith section tells his path as a timeline in years, and each stop has its own place, light, and lettering: Roman Catholic childhood, born again in 2016, into theology around 2020, Reformed and Calvinist by 2022 to 2023. It ends with the Synod of Dort and the five points of TULIP. The dots section takes after a Steve Jobs keynote.
+- The faith section tells his path as a timeline in years, and each stop has its own place, light, and lettering: Roman Catholic childhood, born again in 2016, into theology around 2020, Reformed and Calvinist by 2022 to 2023. It opens on Scripture and the five solas. The years around 2020 center on predestination, double predestination, and free will. It ends with the Synod of Dort, the five points of TULIP, and Soli Deo gloria. The lettering has to feel holy, never eerie.
+- The dots section takes after a Steve Jobs keynote and then runs as past, present, and future.
+- Juan Karlo grew up in a city. Pictures about him show city life, not beaches, mountains, or countryside. A place to read may look out over nature.
+- The closing credits name what is borrowed and who owns it.
 
 ## Evidence on Hand
 
@@ -58,11 +62,12 @@ A personal field guide. The professional portfolio lives at onekarlo.com. This s
 - CliftonStrengths: Maximizer, Connectedness, Input, Belief, Individualization.
 - Details: left-handed; black 0.4 or 0.5 mm gel pen; Kindle Oasis and a paper pad; an only child who needs quiet after company; English, Filipino, and Taglish.
 - Dots: Juan Karlo likes to connect the dots, calls himself a visionary, and loves presentations and keynotes.
-- Games on a Family Computer: Battle City, Pac-Man, Galaga, Super Mario, Circus Charlie, Karateka.
-- Shows: Stranger Things, Dark, Avatar: The Last Airbender (Netflix), Designated Survivor, House of Cards, The Newsroom, The Morning Show, Silicon Valley, The Wonder Years, The Adventures of Pete & Pete, All That, Beavis and Butt-Head.
+- Games on a Family Computer: Battle City, Pac-Man, Galaga, Super Mario, Circus Charlie, Karateka. As a teenager: Prince of Persia 1 and 2 on MS-DOS, and The Sims.
+- Angels & Demons is the first book Juan Karlo ever finished.
+- Shows: Stranger Things, Dark, Avatar: The Last Airbender (Netflix), Designated Survivor, Touch, House of Cards, The Newsroom, The Morning Show, Silicon Valley, The Wonder Years, The Adventures of Pete & Pete, All That, Beavis and Butt-Head.
 - Films: Pirates of Silicon Valley, the films about Steve Jobs, Antitrust, BlackBerry, Tschick, Stand by Me, Crater, The Goldfinch, the eight Harry Potter films (never the HBO series), Jack (1996), Peter Pan (2003), Angels & Demons.
 - Social: Facebook, Instagram, Telegram, X, and Threads. The addresses are in `Films.astro`.
-- Absent, never to be invented: photographs of him or his own things, testimonials, scripture Juan Karlo has not named, reasons for his changes of conviction, when or with whom he watched anything, and what a title did for him. Tie a title to a fact on this list.
+- Absent, never to be invented: photographs of him or his own things, testimonials, reasons for his changes of conviction, when or with whom he watched anything, and what a title did for him. Tie a title to a fact on this list.
 
 ## Product Principles
 

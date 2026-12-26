@@ -1,37 +1,40 @@
-/* 08 All twelve shows: a room of old sets, then a wall of monitors from edge to edge */
-#shows { --focus: #ffcf7a; align-content: start; background: #120d0a; color: #fff3df; padding-bottom: 6rem; }
-.antiques { height: 58svh; }
-.antiques::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, #120d0a); }
-.antiques { position: relative; }
-.listing-head { position: relative; display: grid; gap: 1rem 4rem; margin-top: -9svh; padding: 0 var(--gutter) 2.5rem; }
-#shows h2 { max-width: 12ch; font: 900 clamp(2.75rem, 12vw, 4rem)/0.94 "Franklin", sans-serif; letter-spacing: -0.035em; }
-.listing-head p { max-width: 36ch; }
-.monitors { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.monitors a { position: relative; display: grid; align-content: end; aspect-ratio: 4 / 3; overflow: clip; padding: 0.75rem; text-decoration: none; }
-.monitors .photo { position: absolute; inset: 0; transition: transform 0.7s var(--out); }
-.monitors .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.72) 58%, rgb(0 0 0 / 0.9)); }
-.monitors strong, .monitors span { position: relative; }
-.monitors strong { font-size: clamp(1rem, 1.7vw, 2rem); line-height: 1.12; }
-.monitors b { color: #ffcf7a; }
-@media (max-width: 24rem) { .monitors a { aspect-ratio: 1; } .monitors .photo::after { background: linear-gradient(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.78) 40%, rgb(0 0 0 / 0.9)); } }
-.monitors span { font-size: clamp(0.875rem, 1.05vw, 1.25rem); line-height: 1.35; }
-@media (min-width: 60rem) { .monitors span { font-size: max(1.1875rem, 1.1vw); } }
-.monitors a:hover .photo, .monitors a:focus-visible .photo { transform: scale(1.08); }
-.monitors a:focus-visible { outline-offset: -5px; }
+/* 08 All thirteen shows: one television. Point at a title, and the set tunes to it. */
+#shows { --focus: #ffcf7a; background: #171009; color: #fff3df; }
+.living-room { position: relative; display: grid; align-content: start; }
+.telly { position: sticky; z-index: 2; top: 0; align-self: start; display: grid; place-items: center; background: #171009; }
+/* The cabinet is a photograph. The picture tube sits exactly where its glass is. */
+.telly-set { position: relative; width: 100%; }
+.telly .cabinet { width: 100%; mask: linear-gradient(transparent, #000 14% 84%, transparent), linear-gradient(90deg, #000 86%, transparent); mask-composite: intersect; }
+.tube { position: absolute; left: 20.1%; top: 18.1%; width: 61.7%; height: 48.9%; overflow: clip; border-radius: 34% / 38%; rotate: 1.6deg; background: #0b0f12; }
+.tube li { position: absolute; inset: 0; opacity: 0; }
+.tube li.live { opacity: 1; }
+.tube .photo { height: 100%; }
+/* Curved glass: darker at the edges, one soft reflection near the top. */
+.tube::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgb(255 255 255 / 0.22), transparent 26%); box-shadow: inset 0 0 3.5rem 0.75rem rgb(0 0 0 / 0.72); border-radius: inherit; }
+.guide-list { padding: 1.5rem var(--gutter) 8rem; }
+#shows h2 { font: 900 clamp(2.75rem, 12.4vw, 4rem)/0.96 "Franklin", sans-serif; letter-spacing: -0.035em; }
+.guide-list > p { max-width: 40ch; margin: 1rem 0 1.25rem; }
+.lineup a { display: grid; padding: 0.75rem 0; border-top: 1px solid #5a4630; line-height: 1.25; text-decoration: none; transition: color 0.15s, padding-left 0.3s var(--out); }
+.lineup strong { font-size: 1.375rem; }
+.lineup span { color: #e2cfae; font-size: 1rem; }
+.lineup a.tuned { color: #ffcf7a; padding-left: 0.75rem; }
+.lineup a:active { color: #fff; }
 @media (min-width: 60rem) {
-  #shows { padding-bottom: 0; }
-  .antiques { height: 100svh; }
-  .antiques::after { background: linear-gradient(rgb(18 13 10 / 0.1), rgb(18 13 10 / 0.5) 55%, #120d0a); }
-  .listing-head { grid-template-columns: 2.4fr 1fr; align-items: end; margin-top: -58svh; min-height: 54svh; padding-bottom: 3rem; align-content: end; }
-  #shows h2 { max-width: 13ch; font-size: clamp(5rem, min(8.8vw, 17svh), 12rem); line-height: 0.88; }
-  .listing-head p { margin-bottom: 4rem; font-size: clamp(1.25rem, 1.6vw, 2rem); line-height: 1.35; }
-  .monitors { grid-template-columns: repeat(4, 1fr); }
-  .monitors a { aspect-ratio: auto; height: 33.4svh; min-height: 13rem; padding: 1.25rem 1.5rem; }
+  .living-room { grid-template-columns: 56fr 44fr; }
+  .telly { height: 100svh; }
+  .telly-set { width: min(100%, 100svh); }
+  .guide-list { display: grid; align-content: center; min-height: 100svh; padding: clamp(2rem, 5svh, 4rem) var(--gutter) 5.5rem 1vw; }
+  #shows h2 { font-size: clamp(3.75rem, min(5.6vw, 11svh), 7.5rem); }
+  .guide-list > p { font-size: clamp(1.1875rem, 1.35vw, 1.75rem); line-height: 1.4; }
+  .lineup { columns: 2; column-gap: 2vw; }
+  .lineup li { break-inside: avoid; }
+  .lineup a { min-height: 7.4svh; align-content: center; padding-block: 0.3rem; }
+  .lineup strong { font-size: clamp(1.1875rem, 1.4vw, 1.875rem); line-height: 1.1; }
+  .lineup span { font-size: max(1rem, 0.9vw); }
 }
 
 /* Stranger Things: the woods, the same woods underneath, and the Christmas lights that answer */
 #stranger-things { --ground: #05070c; --focus: #ff4a3d; }
-#stranger-things .words { --drop: 34svh; }
 #stranger-things .scene > .photo:first-child { filter: brightness(0.62); }
 .scene > .upside { filter: grayscale(0.7) brightness(0.42) sepia(1) hue-rotate(170deg) saturate(2.4); }
 .upside img { transform: scaleY(-1); }
@@ -48,7 +51,6 @@
 
 /* Dark: one cave, folded down the middle */
 #dark { --ground: #050605; color: #e9ece6; }
-#dark .words { --drop: 46svh; }
 .mirror { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; }
 .mirror .photo { position: relative; min-height: 0; }
 .mirror img { position: absolute; object-position: 32% 40%; }
@@ -82,7 +84,6 @@
 
 /* Designated Survivor: the lights come on in an empty office */
 #designated-survivor { --ground: #0d0e10; }
-#designated-survivor .words { --drop: 42svh; }
 #designated-survivor .logo { filter: invert(1); }
 #designated-survivor .scene img { object-position: 50% 60%; }
 @media (min-width: 60rem) {
@@ -92,7 +93,6 @@
 
 /* House of Cards: dusk falls on the Capitol while you scroll */
 #house-of-cards { --ground: #0b0d14; }
-#house-of-cards .words { --drop: 72svh; }
 @media (min-width: 60rem) {
   #house-of-cards .scene > .photo { left: auto; width: 132%; right: 0; }
   #house-of-cards .words { --scrim: linear-gradient(270deg, var(--g96), var(--g84) 42%, transparent 70%); }
@@ -101,7 +101,7 @@
 
 /* The Newsroom: the control room, thin capitals, a lower third, and a ticker */
 #newsroom { --ground: #0a1c2e; }
-#newsroom .words { --drop: 40svh; padding-bottom: 0; }
+#newsroom .words { padding-bottom: 0; }
 #newsroom h3 { font: 300 clamp(2.5rem, 15vw, 5rem)/0.92 "Raleway", sans-serif; letter-spacing: -0.02em; text-transform: uppercase; }
 #newsroom h3 small { display: block; font-size: 0.42em; line-height: 1.1; }
 .lower-third { display: grid; width: fit-content; margin-top: 1.5rem; }
@@ -133,7 +133,6 @@
 
 /* Silicon Valley: the opening flyover, with the red letters standing on it */
 #silicon-valley { --ground: #0d2415; }
-#silicon-valley .words { --drop: 44svh; }
 @media (min-width: 60rem) {
   #silicon-valley .words { --scrim: linear-gradient(0deg, var(--g96), var(--g84) 34%, transparent 62%); }
   #silicon-valley h3 { grid-area: 1 / 1 / 2 / 7; }
@@ -144,7 +143,6 @@
 
 /* The Wonder Years: home movies, projected on the whole wall and pulled through the gate */
 #wonder-years { --focus: #fbe9c0; --ground: #1a100b; color: #fdf0d8; }
-#wonder-years .words { --drop: 44svh; }
 #wonder-years h3 { width: min(100%, 22rem); }
 .film { position: relative; display: flex; gap: 1rem; width: max-content; height: 100%; padding: 2.25rem 1rem; background: #080504; }
 .film::before, .film::after { content: ""; position: absolute; left: 0; right: 0; height: 1.125rem; background: linear-gradient(90deg, transparent 25%, #f6e6c4 25% 75%, transparent 75%) 0 0 / 2.75rem 100%; }
@@ -157,57 +155,94 @@
   .film .photo { width: 88vw; height: 100%; }
 }
 
-/* Pete & Pete: an ice cream truck on a quiet street, a shirt label, one big note and one little */
-#pete-and-pete { --focus: #14110d; --ground: #3e5636; color: #14110d; }
-#pete-and-pete .words { --drop: 58svh; justify-items: start; }
-#pete-and-pete h3 { width: min(100%, 36rem); padding: clamp(1.25rem, 2.4vw, 3rem); background: #fffdf6; }
-.big, .little { padding: 1.5rem; background: #fffdf6; }
-.little { justify-self: end; max-width: 22rem; }
-@media (max-width: 40rem) { #pete-and-pete .scene img { object-position: 64% 50%; } }
+/* Touch: white capitals set wide apart on five photographs, and one red thread that runs through the strangers */
+#touch { --ground: #0a0d13; --focus: #ff5a4a; }
+#touch h3 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.25rem; }
+#touch h3 span { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 4; overflow: clip; }
+#touch h3 .photo { position: absolute; inset: 0; filter: grayscale(0.55) brightness(0.55); }
+#touch h3 b { position: relative; font: 300 clamp(2.5rem, 13vw, 4rem)/1 "Hanken", sans-serif; }
+.fate { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fate path { fill: none; stroke: #ff3b2f; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; }
+.fate circle { fill: #ff3b2f; stroke: #fff; stroke-width: 3; }
+.fate text { fill: #fff; font: 600 40px/1 "Hanken", sans-serif; text-anchor: middle; paint-order: stroke; stroke: rgb(10 13 19 / 0.8); stroke-width: 8px; }
 @media (min-width: 60rem) {
-  #pete-and-pete .words { --scrim: none; padding-bottom: clamp(2.75rem, 8svh, 6rem); }
-  #pete-and-pete .scene img { object-position: 50% 40%; }
-  #pete-and-pete .words > h3 { grid-column: 1 / 8; width: 100%; }
-  #pete-and-pete .words > .big { grid-column: 1 / 7; padding: 2rem; }
-  .little { grid-area: 1 / 10 / 2 / 13; align-self: start; max-width: none; padding: 1.75rem; }
+  #touch .words { --scrim: linear-gradient(0deg, var(--g96) 6%, var(--g84) 38%, transparent 74%); }
+  #touch .words > h3 { grid-area: 2 / 1 / 3 / 7; align-self: end; gap: 0.5rem; }
+  #touch h3 b { font-size: clamp(4rem, 6.4vw, 9rem); }
+  #touch .words > .text { grid-area: 2 / 7 / 3 / 13; padding-bottom: 3.5rem; }
 }
 
-/* All That: a closed red curtain, the sun logo with black rays, and a burger from the sketch */
+/* Pete & Pete: a front lawn, the title card, and the ice cream truck that turns up when it wants to */
+#pete-and-pete { --focus: #14110d; --ground: #2f6b2a; color: #14110d; }
+#pete-and-pete .words { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+#pete-and-pete h3 { width: min(100%, 36rem); padding: clamp(1.25rem, 2.4vw, 3rem); background: #fffdf6; }
+.big, .little { padding: 1.5rem; background: #fffdf6; }
+/* Nickelodeon orange, the color of every bumper between shows. */
+.little { justify-self: end; max-width: 22rem; background: #ff7a00; font-weight: 600; }
+.truck { width: 100%; aspect-ratio: 3 / 2; border: 0.625rem solid #fffdf6; overflow: clip; }
+@media (min-width: 60rem) {
+  #pete-and-pete .words { --scrim: none; grid-template-columns: repeat(12, minmax(0, 1fr)); padding-bottom: clamp(2.75rem, 8svh, 6rem); }
+  #pete-and-pete .words > h3 { grid-column: 1 / 7; width: 100%; }
+  #pete-and-pete .words > .big { grid-column: 1 / 7; align-self: end; align-content: start; padding: 2rem; }
+  .little { grid-area: 1 / 9 / 2 / 13; align-self: start; max-width: none; padding: 1.75rem; font-size: clamp(1.1875rem, 1.4vw, 1.75rem); line-height: 1.35; }
+  .truck { grid-area: 2 / 8 / 3 / 13; align-self: end; margin-bottom: 3.5rem; border-width: 0.875rem; }
+}
+
+/* All That: the curtain, the yellow face with its black lashes, and a burger from the sketch */
 #all-that { --focus: #ffd60a; --ground: #2a0204; }
-#all-that .words { --drop: 7svh; justify-items: center; background: linear-gradient(transparent 55svh, var(--g84) 85svh); }
-#all-that h3 { position: relative; display: grid; place-content: center; width: min(78vw, 21rem); aspect-ratio: 1.24; padding-top: 0.12em; border: 0.09em solid #12100a; border-radius: 50%; background: #ffd60a; color: #e3241b; font: 400 clamp(4.5rem, 21vw, 5.75rem)/0.8 "Luckiest", sans-serif; text-align: center; text-transform: uppercase; rotate: -7deg; paint-order: stroke; -webkit-text-stroke: 0.14em #12100a; }
-#all-that h3 span + span { rotate: 5deg; }
+#all-that .words { --drop: 5svh; justify-items: center; background: linear-gradient(transparent 40svh, var(--g84) 62svh, var(--ground) 72svh); }
+#all-that h3 { position: relative; display: grid; place-content: center; width: min(88vw, 24rem); aspect-ratio: 400 / 360; padding-top: 20%; color: #e3241b; font: 400 clamp(4rem, 19vw, 5.25rem)/0.82 "Luckiest", sans-serif; text-align: center; text-transform: uppercase; paint-order: stroke; -webkit-text-stroke: 0.14em #12100a; }
+#all-that h3 svg { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-text-stroke: 0; }
+#all-that h3 span { position: relative; rotate: -6deg; } #all-that h3 span + span { rotate: 4deg; }
+.lashes { fill: none; stroke: #12100a; stroke-width: 11; stroke-linecap: round; }
+.face { fill: #ffd60a; stroke: #12100a; stroke-width: 9; }
+#all-that circle { fill: #12100a; }
 .burger { width: min(78vw, 24rem); aspect-ratio: 1; border: 6px solid #ffd60a; border-radius: 50%; }
 .burger img { object-position: 52% 50%; }
-.one, .two { max-width: 38rem; padding: 1.5rem; border-radius: 14px; }
-.one { background: #ff7a00; color: #12100a; } .two { background: #fff; color: #12100a; }
+.one, .two { max-width: 38rem; padding: 1.5rem; }
+.one { background: #ff7a00; color: #12100a; } .two { background: #ffd60a; color: #12100a; }
 @media (min-width: 60rem) {
   #all-that .words { --scrim: none; justify-items: stretch; padding-block: 2rem 6rem; }
-  #all-that .words > h3 { grid-area: 1 / 1 / 2 / 7; align-self: center; justify-self: start; width: min(100%, 56svh); font-size: clamp(5rem, min(10vw, 19.5svh), 15rem); }
+  #all-that .words > h3 { grid-area: 1 / 1 / 2 / 7; align-self: center; justify-self: start; width: min(100%, 62svh); font-size: clamp(5rem, min(9.4vw, 17svh), 14rem); }
   .burger { grid-area: 1 / 7 / 3 / 13; align-self: start; justify-self: end; width: min(40vw, 70svh); }
   #all-that .words > .one { grid-area: 2 / 1 / 3 / 7; max-width: none; padding: 2rem; }
   .two { grid-area: 2 / 7 / 3 / 12; align-self: end; z-index: 1; max-width: 32rem; margin-bottom: 4rem; }
 }
 
-/* Beavis and Butt-Head: the title is what's on */
-#beavis { --focus: #fff; align-items: center; background: #0a0a0a; }
-.set { position: relative; aspect-ratio: 1653 / 1275; overflow: clip; mask: linear-gradient(#000 80%, transparent); }
-.set img { scale: 1.03; }
-.set h3 { position: absolute; left: 47%; top: 41%; width: 34%; rotate: -4deg; }
-.set .logo { width: 100%; height: auto; }
+/* Beavis and Butt-Head: a title card out of the show, with its storm-colored sky, then the couch */
+#beavis { --focus: #fff; background: #120c1f; }
+.title-card { position: relative; display: grid; align-content: center; justify-items: center; gap: 2rem; min-height: 74svh; padding: 3rem var(--gutter); overflow: clip; background: #2b1a55; }
+/* The purple and blue of the cards, laid over a real sky. */
+.title-card > .fill { filter: grayscale(1) contrast(1.5) brightness(0.8); }
+.title-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, #6a2bb0, #1f3aa8 60%, #10204f); mix-blend-mode: hard-light; opacity: 0.78; }
+.title-card :is(h3, .episode) { position: relative; z-index: 1; }
+.title-card h3 { width: min(100%, 34rem); rotate: -3deg; }
+.title-card .logo { width: 100%; height: auto; }
+.episode { font: 700 clamp(1.625rem, 7vw, 2.5rem)/1.1 "Shantell", sans-serif; text-align: center; text-shadow: 0.08em 0.08em 0 #000; }
+.episode span { display: block; font-size: 0.65em; }
+.couch-side { position: relative; display: grid; }
+.couch-side > .photo { height: 48svh; }
 .couch { padding: 2rem var(--gutter) 8rem; }
 @media (min-width: 60rem) {
-  .set, .couch { grid-area: 1 / 1; }
-  .set { justify-self: end; height: 112svh; max-height: 78vw; margin: -4svh -6vw -8svh 0; mask: linear-gradient(90deg, transparent, #000 34%); }
-  .couch { position: relative; align-self: end; width: 46vw; padding-bottom: clamp(2.75rem, 8svh, 6rem); }
-  .couch .lead { font-size: clamp(2.25rem, min(3.6vw, 7.4svh), 5rem); line-height: 1.02; letter-spacing: -0.025em; }
+  .title-card { min-height: 100svh; }
+  .title-card h3 { width: min(62vw, 100svh); }
+  .episode { font-size: clamp(2.5rem, 4vw, 5rem); }
+  .couch-side { grid-template-columns: 56fr 44fr; min-height: 100svh; }
+  .couch-side > .photo { position: relative; height: 100%; } .couch-side img { position: absolute; }
+  .couch { align-content: center; padding: 4rem var(--gutter) 6rem 4vw; }
+  .couch .lead { font-size: clamp(2.25rem, min(3.4vw, 7svh), 4.75rem); line-height: 1.02; letter-spacing: -0.025em; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .antiques img { animation: push-in both var(--even); animation-timeline: view(); }
-    .monitors a { animation: switch-on both var(--out); animation-timeline: view(); animation-range: entry 10% entry 85%; }
-    .monitors li:nth-child(even) a { animation-range: entry 35% entry 110%; }
+    #touch .scene img { animation: push-in both var(--even); animation-timeline: --world; }
+    .fate path { animation: tie both var(--even); animation-timeline: --world; animation-range: entry 60% contain 80%; }
+    .fate g { animation: knot both var(--even); animation-timeline: --world; animation-range: contain 0% contain 10%; }
+    .fate g:nth-of-type(2) { animation-range: contain 14% contain 24%; } .fate g:nth-of-type(3) { animation-range: contain 28% contain 38%; }
+    .fate g:nth-of-type(4) { animation-range: contain 42% contain 52%; } .fate g:nth-of-type(5) { animation-range: contain 56% contain 66%; }
+    #touch h3 span { animation: arrive both var(--out); animation-timeline: --world; animation-range: entry 50% entry 80%; }
+    #touch h3 span:nth-child(2) { animation-range: entry 56% entry 86%; } #touch h3 span:nth-child(3) { animation-range: entry 62% entry 92%; }
+    #touch h3 span:nth-child(4) { animation-range: entry 68% entry 98%; } #touch h3 span:nth-child(5) { animation-range: entry 74% entry 104%; }
     #stranger-things .scene > .photo:first-child img { animation: push-in both var(--even); animation-timeline: --world; }
     .upside { animation: swallow both var(--even); animation-timeline: --world; animation-range: contain 20% contain 75%; }
     .bulbs { animation: blinkers both var(--even); animation-timeline: --world; animation-range: entry 40% contain 60%; }
@@ -234,11 +269,17 @@
     .little { animation: drop-print both var(--out); animation-timeline: view(); animation-range: entry 0% entry 100%; }
     #all-that h3 { animation: burst both var(--out); animation-timeline: --world; animation-range: entry 55% entry 100%; }
     .burger { animation: bounce-in both var(--out); animation-timeline: view(); animation-range: entry 0% entry 80%; }
-    .set { view-timeline: --set; }
-    .set h3 { animation: switch-on both var(--out); animation-timeline: --set; animation-range: entry 60% entry 100%; }
+    .truck { animation: roll-in both var(--out); animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .truck img { animation: roll-by both var(--even); animation-timeline: view(); }
+    .lashes { animation: lash both var(--out); animation-timeline: --world; animation-range: entry 70% entry 100%; transform-origin: 200px 210px; }
+    .title-card { view-timeline: --card; }
+    .title-card > .fill img { animation: push-in both var(--even); animation-timeline: --card; }
+    .title-card h3 { animation: burst both var(--out); animation-timeline: --card; animation-range: entry 45% entry 100%; }
+    .episode { animation: fall both var(--even); animation-timeline: --card; animation-range: entry 80% contain 5%; }
+    .couch-side img { animation: push-in both var(--even); animation-timeline: view(); }
   }
   .ticker ul { animation: crawl 32s linear infinite; }
-  .set > .photo { animation: static-light 3.2s steps(1) infinite; }
+  .tube li.live { animation: tune-in 0.45s steps(6); }
 }
 /* The lights answer one letter at a time. */
 @keyframes blinkers { 0% { filter: brightness(0.1); } 18% { filter: brightness(1.4); } 26% { filter: brightness(0.25); } 44% { filter: brightness(1.5); } 54% { filter: brightness(0.4); } 72%, 100% { filter: brightness(1.15); } }
@@ -266,4 +307,10 @@
 @keyframes roll-by { from { transform: scale(1.12) translateX(-5%); } to { transform: scale(1.12) translateX(5%); } }
 @keyframes drop-print { from { transform: translateY(-30%) rotate(-12deg); opacity: 0; } }
 @keyframes crawl { to { transform: translateX(-100%); } }
-@keyframes static-light { 0%, 100% { filter: brightness(1); } 22% { filter: brightness(1.08); } 48% { filter: brightness(0.94); } 74% { filter: brightness(1.04); } }
+@keyframes tie { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes knot { from { opacity: 0; } to { opacity: 1; } }
+@keyframes arrive { from { transform: translateY(60%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes roll-in { from { transform: translateX(70%); } to { transform: none; } }
+@keyframes lash { from { transform: scale(0.6); } to { transform: none; } }
+/* A set from those years: it jumps, it flares, then the picture holds. */
+@keyframes tune-in { 0% { opacity: 1; transform: translateY(-34%) scaleY(1.7); filter: grayscale(1) contrast(2.6) brightness(2.2); } 35% { transform: translateY(18%) skewX(-14deg); filter: grayscale(1) contrast(2) brightness(1.7); } 70% { transform: translateY(-5%) skewX(5deg); filter: contrast(1.4) brightness(1.3); } 100% { transform: none; filter: none; } }

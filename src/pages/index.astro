@@ -4,6 +4,7 @@ import "../../app/me.css";
 import "../../app/shows.css";
 import "../../app/films.css";
 import textFont from "../../app/fonts/atkinson-hyperlegible-next-latin.woff2?url";
+import Colophon from "../components/Colophon.astro";
 import Films from "../components/Films.astro";
 import Me from "../components/Me.astro";
 import Remote from "../components/Remote.astro";
@@ -11,8 +12,8 @@ import Shows from "../components/Shows.astro";
 
 export const prerender = true;
 
-const title = "Juan Karlo de Guzman | Six games, twelve shows, twelve films";
-const description = "Hi, I'm Juan Karlo, from the Philippines. My childhood games, my Reformed faith, the dots I like to connect, and the shows and films I love, one channel at a time.";
+const title = "Juan Karlo de Guzman | Nine games, thirteen shows, twelve films";
+const description = "Hi, I'm Juan Karlo, from the Philippines. The games I grew up on, my Reformed faith, how I teach, and the shows and films I love, one channel at a time.";
 ---
 <!doctype html>
 <html lang="en-US">
@@ -37,15 +38,20 @@ const description = "Hi, I'm Juan Karlo, from the Philippines. My childhood game
       <Shows />
       <Films />
     </main>
+    <Colophon />
     <Remote />
     <script>
+      import { setUpLounge } from "../scripts/lounge";
       import { setUpRemote } from "../scripts/remote";
       import { setUpStage } from "../scripts/stage";
 
       const canvas = document.querySelector<HTMLCanvasElement>("[data-stage]");
       const button = document.querySelector<HTMLButtonElement>("[data-press]");
       const score = document.querySelector<HTMLElement>("[data-score]");
-      if (canvas && button && score) setUpStage(canvas, button, score);
+      const machines = [...document.querySelectorAll<HTMLButtonElement>("[data-world]")];
+      if (canvas && button && score) setUpStage(canvas, button, score, machines);
+      const lounge = document.querySelector<HTMLElement>("[data-lounge]");
+      if (lounge) setUpLounge(lounge);
       setUpRemote();
     </script>
   </body>

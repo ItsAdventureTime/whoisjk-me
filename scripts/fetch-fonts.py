@@ -18,26 +18,33 @@ LATIN = "".join(chr(code) for code in range(32, 127)) + "\u2019\u00e9"
 # Letters, numbers, and the few marks a heading needs.
 PLAIN = "".join(char for char in LATIN if char.isalnum()) + " ,.?'\u2019"
 IPA = "\u0251\u0259\u02c8"
+# Ephesians 2:8 and Jonah 2:9, the two verses that open the faith section.
+GREEK = "\u03c4\u1fc7 \u03b3\u1f70\u03c1 \u03c7\u03ac\u03c1\u03b9\u03c4\u03af \u1f10\u03c3\u03c4\u03b5 \u03c3\u03b5\u03c3\u1ff3\u03c3\u03bc\u03ad\u03bd\u03bf\u03b9 \u03b4\u03b9\u1f70 \u03c0\u03af\u03c3\u03c4\u03b5\u03c9\u03c2"
+HEBREW = "\u05d9\u05b0\u05e9\u05c1\u05d5\u05bc\u05e2\u05b8\u05ea\u05b8\u05d4 \u05dc\u05b7\u05d9\u05d4\u05d5\u05b8\u05d4"
 
 FACES = {
     "press-start": ("Press Start 2P", LATIN),
-    "fell": ("IM Fell DW Pica", PLAIN),
+    # The faith section: a book face that also speaks Greek, Roman capitals for the Latin, and a Hebrew face with vowel points.
+    "garamond": ("EB Garamond:wght@400..600", LATIN + GREEK),
+    "cinzel": ("Cinzel:wght@500", "Sola Scriptura Sola gratia Sola fide Solus Christus Soli Deo gloria TULIP"),
+    "hebrew": ("Frank Ruhl Libre:wght@500", HEBREW),
+    "plex": ("IBM Plex Sans:wght@600", PLAIN + "-"),
     "hanken": ("Hanken Grotesk:wght@300..600", LATIN),
     "andika": ("Andika", LATIN + IPA),
     "jersey": ("Jersey 10", LATIN),
-    "shantell": ("Shantell Sans:wght@600..700", "The small stuff counts Maximizer Connectedness Input Belief Individualization"),
-    "franklin": ("Libre Franklin:wght@900", "Tonight, my twelve favorite shows 2016 Born again"),
+    "shantell": ("Shantell Sans:wght@600..700", "The small stuff counts"),
+    "franklin": ("Libre Franklin:wght@900", "\"One episode,\" I said. 2016 Born again"),
     "rokkitt": ("Rokkitt:wght@700..800", PLAIN + "&"),
-    "schoolbell": ("Schoolbell", "Jack, age 0123456789"),
+    "schoolbell": ("Schoolbell", "looks 0123456789"),
     "petit": ("Petit Formal Script", "Childhood Raised Roman Catholic"),
     "overpass": ("Overpass:wght@700", "Berlin"),
     # Title faces: the closest open face to the lettering on each title's own poster or title card.
     "raleway": ("Raleway:wght@300", "The Newsroom THE NEWSROOM"),
     "luckiest": ("Luckiest Guy", "All That ALL THAT"),
-    "racing": ("Racing Sans One", "Pirates of Silicon Valley PIRATES SILICON VALLEY"),
-    "michroma": ("Michroma", "AntiTRUST Cam 123456"),
+    "orbitron": ("Orbitron:wght@800", "Pirates of Silicon Valley PIRATES SILICON VALLEY"),
+    "michroma": ("Michroma", "AntiTRUST"),
     "yellowtail": ("Yellowtail", "tschick"),
-    "podkova": ("Podkova:wght@800", "Stand by Me STAND BY ME"),
+    "alfa": ("Alfa Slab One", "Stand by Me STAND BY ME"),
     "montserrat": ("Montserrat:wght@500", "Crater CRATER"),
     "rock-salt": ("Rock Salt", "The Goldfinch THE GOLDFINCH"),
     "marcellus": ("Marcellus SC", "Peter Pan 2022 to 2023 Reformed, and a Calvinist"),

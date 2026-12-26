@@ -1,12 +1,18 @@
-import { arc, block, cols, createStage, gap, press, rows, step } from "../lib/stage";
+import { arc, block, cols, createStage, gap, press, rows, step, worlds, type World } from "../lib/stage";
 import { letters, palette, sprites, type Sprite } from "../lib/sprites";
+import { paintHouse, paintPalace, type Kit } from "./worlds";
+
+/** What each machine says while it starts, and how long a visitor who picks nothing stays on it. */
+const boot: Record<World, string> = { famicom: "PRESS START", dos: "C:\\>PRINCE", sims: "RETICULATING SPLINES" };
+const stay = 420;
+const booting = 34;
 
 const floorHeight = 46;
 const groundHeight = 15;
 const mazeHeight = 19;
 const fort = ["TT.BB.SS..BBWW.T", "TT.B...S.BB.WW.T", ".SSB..BB.BB....B"];
 
-export function setUpStage(canvas: HTMLCanvasElement, button: HTMLButtonElement, score: HTMLElement) {
+export function setUpStage(canvas: HTMLCanvasElement, button: HTMLButtonElement, score: HTMLElement, machines: HTMLButtonElement[]) {
   const context = canvas.getContext("2d");
   if (!context) return;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -20,6 +26,11 @@ export function setUpStage(canvas: HTMLCanvasElement, button: HTMLButtonElement,
   let visible = true;
   let last = 0;
   let frame = 0;
+  let world: World = "famicom";
+  /** Ticks left of the start screen, ticks spent on this machine, and whether the visitor chose it. */
+  let starting = 0;
+  let spent = 0;
+  let chosen = false;
 
   const box = (color: string, x: number, y: number, w: number, h: number) => {
     context.fillStyle = color;
@@ -54,20 +65,44 @@ export function setUpStage(canvas: HTMLCanvasElement, button: HTMLButtonElement,
       box("#7fb2ff", x + 5 - (Math.floor(stage.tick / 12) % 2) * 3, y + 7, 4, 1);
     }
   };
+  const words = (line: string, x: number, y: number, color: string) => [...line].forEach((letter, index) => [...letters[letter]].forEach((mark, dot) => {
+    if (mark === "#") box(color, x + index * 4 + (dot % 3), y + Math.floor(dot / 3), 1, 1);
+  }));
   /** A name on its own dark plate. Lines are centered on x. */
   const label = (lines: string[], x: number, y: number) => lines.forEach((line, row) => {
     const wide = line.length * 4 - 1;
     const left = Math.round(x - wide / 2);
     box("#05060f", left - 2, y + row * 6 - 1, wide + 4, 7);
-    [...line].forEach((letter, index) => [...letters[letter]].forEach((mark, dot) => {
-      if (mark === "#") box("#fcfcfc", left + index * 4 + (dot % 3), y + row * 6 + Math.floor(dot / 3), 1, 1);
-    }));
+    words(line, left, y + row * 6, "#fcfcfc");
   });
   const tall = (name: Sprite) => sprites[name].length;
+  const kit: Kit = { box, draw, label, words };
 
   function paint() {
     if (!context) return;
     context.setTransform(scale, 0, 0, scale, 0, 0);
+    if (world === "dos") paintPalace(kit, stage, width, height);
+    else if (world === "sims") paintHouse(kit, stage, width, height);
+    else paintLevel();
+    if (starting) paintStart();
+  }
+
+  /** The start screen types one line, then falls away in blocks. */
+  function paintStart() {
+    const size = 10;
+    const left = Math.max(0, Math.min(1, starting / 14));
+    for (let row = 0; row * size < height; row += 1) for (let col = 0; col * size < width; col += 1) {
+      if (Math.abs(Math.sin(row * 12.9898 + col * 78.233) * 43758.5453) % 1 < left) box(world === "sims" ? "#1c2f78" : "#05060f", col * size, row * size, size, size);
+    }
+    if (starting < 12) return;
+    const line = boot[world].slice(0, Math.ceil((booting - starting) * 1.4));
+    const x = Math.round(width / 2 - boot[world].length * 2);
+    const y = Math.round(height / 2) - 3;
+    words(line, x, y, world === "dos" ? "#c9ced8" : "#fcfcfc");
+    if (starting % 6 < 3) box("#fcfcfc", x + line.length * 4, y, 3, 5);
+  }
+
+  function paintLevel() {
     box("#05060f", 0, 0, width, height);
     const { tick } = stage;
     const ground = height - groundHeight;
@@ -201,6 +236,14 @@ export function setUpStage(canvas: HTMLCanvasElement, button: HTMLButtonElement,
     label(["KARATEKA"], third * 2.5, ground + 5);
   }
 
+  function choose(next: World) {
+    world = next;
+    spent = 0;
+    starting = running() ? booting : 0;
+    for (const machine of machines) machine.setAttribute("aria-pressed", String(machine.dataset.world === next));
+    paint();
+  }
+
   function resize() {
     const { clientWidth, clientHeight } = canvas;
     const ratio = Math.min(2, Math.max(1, Math.round(devicePixelRatio)));
@@ -219,7 +262,10 @@ export function setUpStage(canvas: HTMLCanvasElement, button: HTMLButtonElement,
     if (!running()) return;
     if (time - last >= 33) {
       last = time;
-      step(stage);
+      if (starting) starting -= 1;
+      else step(stage);
+      spent += 1;
+      if (!chosen && spent > stay) choose(worlds[(worlds.indexOf(world) + 1) % worlds.length]);
       paint();
     }
     frame = requestAnimationFrame(loop);
@@ -228,7 +274,12 @@ export function setUpStage(canvas: HTMLCanvasElement, button: HTMLButtonElement,
     if (!frame && running()) frame = requestAnimationFrame(loop);
   };
 
+  for (const machine of machines) machine.addEventListener("click", () => {
+    chosen = true;
+    choose(machine.dataset.world as World);
+  });
   button.addEventListener("click", () => {
+    chosen = true;
     press(stage);
     // With motion off, one press still shows its result as a still picture.
     if (!running()) {

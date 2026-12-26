@@ -1,0 +1,10 @@
+---
+interface Props {
+  /** Book, chapter, and verse, the way esv.org writes it. */
+  at: string;
+  /** False inside a pinned reel, where a link could take the focus while it is off screen. */
+  link?: boolean;
+}
+const { at, link = true } = Astro.props;
+---
+<p class="verse">"<slot />" {link ? <a href={`https://www.esv.org/${at.replaceAll(" ", "+")}/`}>{at}</a> : <cite>{at}</cite>}</p>

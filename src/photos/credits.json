@@ -1,50 +1,10 @@
 {
-  "hello": {
-    "title": "Malapascua Island, Tropical sunset on the beach 2, Philippines",
-    "by": "Vyacheslav Argenberg",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Malapascua_Island,_Tropical_sunset_on_the_beach_2,_Philippines.jpg",
-    "edits": "resized"
-  },
-  "faith": {
-    "title": "20140430 Interieur Grote Kerk Hindeloopen Fr NL",
-    "by": "Wutsje / Wikimedia Commons / CC-BY-SA 3.0",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:20140430_Interieur_Grote_Kerk_Hindeloopen_Fr_NL.jpg",
-    "edits": "resized"
-  },
-  "tulips": {
-    "title": "Red Tulip Field",
-    "by": "Antediluvial",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Red_Tulip_Field.jpg",
-    "edits": "resized"
-  },
-  "dots": {
-    "title": "Milky Way at the Residencia (uhd 9180 panorama eq)",
-    "by": "Y. Beletsky (LCO)/ESO",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Milky_Way_at_the_Residencia_(uhd_9180_panorama_eq).jpg",
-    "edits": "resized, cropped"
-  },
   "keynote": {
     "title": "Steve Jobs 2007",
     "by": "Ben Stanfield",
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Steve_Jobs_2007.jpg",
-    "edits": "resized"
-  },
-  "teaching": {
-    "title": "Blue condenser microphone (Unsplash)",
-    "by": "Kelly Sikkema kelsikkema",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Blue_condenser_microphone_(Unsplash).jpg",
     "edits": "resized"
   },
   "computers": {
@@ -55,14 +15,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Warszawskie_Muzeum_Komputer%C3%B3w_i_Gier_(PC).jpg",
     "edits": "cropped, resized"
   },
-  "ports": {
-    "title": "IO ports Supermicro X11SPA-T-0 IMGP5410",
-    "by": "Smial (talk)",
-    "license": "FAL",
-    "licenseUrl": "http://artlibre.org/licence/lal/en",
-    "source": "https://commons.wikimedia.org/wiki/File:IO_ports_Supermicro_X11SPA-T-0_IMGP5410.jpg",
-    "edits": "resized"
-  },
   "habits": {
     "title": "Pen-writing-notes-studying",
     "by": "Tookapic",
@@ -70,22 +22,6 @@
     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "source": "https://commons.wikimedia.org/wiki/File:Pen-writing-notes-studying.jpg",
     "edits": "resized, mirrored"
-  },
-  "kindle": {
-    "title": "Outdoor Kindle reader (Unsplash)",
-    "by": "James Tarbotton jamestarbotton",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Outdoor_Kindle_reader_(Unsplash).jpg",
-    "edits": "resized"
-  },
-  "shows": {
-    "title": "Antique Televisions (53998049083)",
-    "by": "Ethan Long",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Antique_Televisions_(53998049083).jpg",
-    "edits": "resized"
   },
   "stranger-things": {
     "title": "Leafs in the winter fog - Flickr - Gael Varoquaux",
@@ -230,14 +166,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Red_cinema_sits_(11285613595).jpg",
     "edits": "resized"
   },
-  "flag": {
-    "title": "Pirate Flag (6084517123)",
-    "by": "fdecomite",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Pirate_Flag_(6084517123).jpg",
-    "edits": "resized"
-  },
   "apple2": {
     "title": "Apple II at Musée Bolo",
     "by": "Rama & Musée Bolo",
@@ -276,22 +204,6 @@
     "license": "CC BY-SA 2.0 fr",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
     "source": "https://commons.wikimedia.org/wiki/File:IMac-IMG_7043.jpg",
-    "edits": "resized"
-  },
-  "servers": {
-    "title": "Wikimedia Foundation Servers-8055 13",
-    "by": "Victorgrigas",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_13.jpg",
-    "edits": "resized"
-  },
-  "cctv": {
-    "title": "Three Surveillance cameras",
-    "by": "Hustvedt",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Three_Surveillance_cameras.jpg",
     "edits": "resized"
   },
   "blackberry": {
@@ -356,44 +268,12 @@
     "source": "https://commons.wikimedia.org/wiki/File:Jacobite_on_Glenfinnan_Viaduct_2_20211024.jpg",
     "edits": "resized"
   },
-  "hall": {
-    "title": "Hall of Christ Church, Oxford 2025-05-04",
-    "by": "Andy Li",
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:Hall_of_Christ_Church,_Oxford_2025-05-04.jpg",
-    "edits": "resized"
-  },
-  "candle": {
-    "title": "Lighted candles on dark background 13",
-    "by": "Pinakpani",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Lighted_candles_on_dark_background_13.jpg",
-    "edits": "resized"
-  },
   "jack": {
     "title": "Cabane perchée",
     "by": "Stagiairemarketingsaintecroix",
     "license": "CC0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "source": "https://commons.wikimedia.org/wiki/File:Cabane_perch%C3%A9e.jpg",
-    "edits": "resized"
-  },
-  "london": {
-    "title": "Palace of Westminster, London - Feb 2007",
-    "by": "Diliff",
-    "license": "CC BY-SA 2.5",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
-    "source": "https://commons.wikimedia.org/wiki/File:Palace_of_Westminster,_London_-_Feb_2007.jpg",
-    "edits": "resized"
-  },
-  "moon": {
-    "title": "Full moon behind clouds 1",
-    "by": "Jakec",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Full_moon_behind_clouds_1.JPG",
     "edits": "resized"
   },
   "angels": {
@@ -413,12 +293,12 @@
     "edits": "resized"
   },
   "find-me": {
-    "title": "Malapascua Island, Sunset on the beach 2, Philippines",
-    "by": "Vyacheslav Argenberg",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Malapascua_Island,_Sunset_on_the_beach_2,_Philippines.jpg",
-    "edits": "resized"
+    "title": "A Philippine city at night",
+    "by": "Patrickroque01",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/?curid=193230078",
+    "edits": "resized, a sign blurred"
   },
   "faith-catholic": {
     "title": "Interior, St. Agustin Church",
@@ -427,14 +307,6 @@
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Interior,_St._Agustin_Church.jpg",
     "edits": "resized"
-  },
-  "faith-worship": {
-    "title": "Hands raised church worship background",
-    "by": "Brian A. Petersen",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Hands_raised_church_worship_background.jpg",
-    "edits": "unchanged"
   },
   "faith-books": {
     "title": "Old books (6365104687)",
@@ -468,22 +340,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:2018-06-09_18_07_20_An_ice_cream_truck_parked_at_the_Dairy_Lou_Recreation_Center_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg",
     "edits": "resized, phone number blurred"
   },
-  "code": {
-    "title": "CSS code on a screen (Unsplash)",
-    "by": "Sai Kiran Anagani",
-    "license": "CC0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "source": "https://commons.wikimedia.org/wiki/File:CSS_code_on_a_screen_(Unsplash).jpg",
-    "edits": "resized"
-  },
-  "dish": {
-    "title": "2016-366-201 Calling in for a Thunderstorm (28142524120)",
-    "by": "cogdogblog",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:2016-366-201_Calling_in_for_a_Thunderstorm_(28142524120).jpg",
-    "edits": "resized"
-  },
   "curtain": {
     "title": "Curtain-939464",
     "by": "tommybuddy",
@@ -498,6 +354,576 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:190524-classic-american-cheeseburger-ew-207p.jpg",
+    "edits": "resized"
+  },
+  "famicom": {
+    "title": "HVC-001 with Bubble Bobble cartridge 20201004",
+    "by": "Solomon203",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HVC-001_with_Bubble_Bobble_cartridge_20201004.jpg",
+    "edits": "resized"
+  },
+  "dos-pc": {
+    "title": "183 MNACTEC (Terrassa), exposició L'Enigma de l'Ordinador, IBM PC 5150 (1981)",
+    "by": "Enric",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:183_MNACTEC_(Terrassa),_exposici%C3%B3_L%27Enigma_de_l%27Ordinador,_IBM_PC_5150_(1981).jpg",
+    "edits": "resized"
+  },
+  "dots-now": {
+    "title": "Aspen Mountain, United States (Unsplash)",
+    "by": "Hunter Bryant hunterbryant",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Aspen_Mountain,_United_States_(Unsplash).jpg",
+    "edits": "resized"
+  },
+  "dots-next": {
+    "title": "Photographer who take a picture of starry sky",
+    "by": "Vian",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Photographer_who_take_a_picture_of_starry_sky.jpg",
+    "edits": "resized"
+  },
+  "str-maximizer": {
+    "title": "Solitärring „DANKE FÜR“, drehen",
+    "by": "Wedo1893 (Wellendorff Gold-Creationen)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Solit%C3%A4rring_%E2%80%9EDANKE_F%C3%9CR%E2%80%9C,_drehen.jpg",
+    "edits": "resized"
+  },
+  "str-connectedness": {
+    "title": "Nyungwe Inside Canopy Walk",
+    "by": "Alex Niragira",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nyungwe_Inside_Canopy_Walk.jpg",
+    "edits": "resized"
+  },
+  "str-input": {
+    "title": "KM16ToledoSinDT10",
+    "by": "Ziegler175",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:KM16ToledoSinDT10.jpg",
+    "edits": "resized"
+  },
+  "str-belief": {
+    "title": "Oliver Ivanov 2016 (Unsplash)",
+    "by": "Oliver Ivanov oli_ivanov",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Oliver_Ivanov_2016_(Unsplash).jpg",
+    "edits": "resized"
+  },
+  "str-individualization": {
+    "title": "Museo Etnológico de Puerto Seguro - Llaves 1 (30879232471)",
+    "by": "Frontera hispano-portuguesa (FRONTESPO)",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Museo_Etnol%C3%B3gico_de_Puerto_Seguro_-_Llaves_1_(30879232471).jpg",
+    "edits": "resized"
+  },
+  "bedside": {
+    "title": "Sir Henry's Night Stand (4145348386)",
+    "by": "elPadawan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sir_Henry%27s_Night_Stand_(4145348386).jpg",
+    "edits": "resized"
+  },
+  "mentor": {
+    "title": "Pete Forsyth demonstrating Wikipedia use by Ellis Christopher",
+    "by": "Ellis Christopher",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pete_Forsyth_demonstrating_Wikipedia_use_by_Ellis_Christopher.jpg",
+    "edits": "resized"
+  },
+  "teach": {
+    "title": "Hand on black chalk board in the gym",
+    "by": "Shixart1985",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hand_on_black_chalk_board_in_the_gym.jpg",
+    "edits": "resized"
+  },
+  "part-chipset": {
+    "title": "Asus P3C2000 - Intel FW82805AA-8654",
+    "by": "Raimond Spekking",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Asus_P3C2000_-_Intel_FW82805AA-8654.jpg",
+    "edits": "resized"
+  },
+  "part-hdd": {
+    "title": "Disque dur 0005",
+    "by": "Agrillo Mario Me contacter",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Disque_dur_0005.JPG",
+    "edits": "resized"
+  },
+  "part-board": {
+    "title": "P5MVP3 Baby AT motherboard view",
+    "by": "Anabase",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:P5MVP3_Baby_AT_motherboard_view.jpg",
+    "edits": "resized"
+  },
+  "part-cpu": {
+    "title": "Cpu",
+    "by": "Poooow",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Cpu.jpg",
+    "edits": "resized"
+  },
+  "part-ram": {
+    "title": "Super PC Memory GT-1681 DIMM-4526",
+    "by": "Raimond Spekking",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Super_PC_Memory_GT-1681_DIMM-4526.jpg",
+    "edits": "resized"
+  },
+  "part-cdrom": {
+    "title": "ASUS CD-ROM CD-S520-A4 20080821",
+    "by": "Asim18",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ASUS_CD-ROM_CD-S520-A4_20080821.jpg",
+    "edits": "resized"
+  },
+  "part-floppy": {
+    "title": "Matsushita LKM-F934-1 SuperDisk",
+    "by": "Kirbylover4000",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Matsushita_LKM-F934-1_SuperDisk.jpg",
+    "edits": "resized"
+  },
+  "inside": {
+    "title": "Zida Tomato 5DLX motherboard with VIA VP3 chipset",
+    "by": "Zosma",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zida_Tomato_5DLX_motherboard_with_VIA_VP3_chipset.jpg",
+    "edits": "resized"
+  },
+  "touch-city": {
+    "title": "ISS-66 City lights of Northern Europe",
+    "by": "NASA",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:ISS-66_City_lights_of_Northern_Europe.jpg",
+    "edits": "resized"
+  },
+  "couch": {
+    "title": "MelvL P8280481 (5169223031)",
+    "by": "Melv_L - MACASR",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MelvL_P8280481_(5169223031).jpg",
+    "edits": "resized"
+  },
+  "lake": {
+    "title": "Naturschutzgebiet Friedlaender Tal 05",
+    "by": "J.-H. Janßen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Naturschutzgebiet_Friedlaender_Tal_05.jpg",
+    "edits": "resized"
+  },
+  "ridge": {
+    "title": "Clouds murree",
+    "by": "Asfand112233",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Clouds_murree.jpg",
+    "edits": "resized"
+  },
+  "broom": {
+    "title": "The Making of Harry Potter 29-05-2012 (7387542186)",
+    "by": "Karen Roe from Bury St Edmunds, Suffolk, UK",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Making_of_Harry_Potter_29-05-2012_(7387542186).jpg",
+    "edits": "resized, one broom also cut out"
+  },
+  "nursery": {
+    "title": "Finestra de la casa típica del segle XVIII, museu Etnològic, el Castell de Guadalest",
+    "by": "Joanbanjo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Finestra_de_la_casa_t%C3%ADpica_del_segle_XVIII,_museu_Etnol%C3%B2gic,_el_Castell_de_Guadalest.JPG",
+    "edits": "resized"
+  },
+  "galleon": {
+    "title": "Galeón Andalucía, en el puerto del Grao de Castellón",
+    "by": "Juan Emilio Prades Bel",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Gale%C3%B3n_Andaluc%C3%ADa,_en_el_puerto_del_Grao_de_Castell%C3%B3n.jpg",
+    "edits": "resized"
+  },
+  "neverland": {
+    "title": "Bora-Bora from the air",
+    "by": "Brocken Inaglory",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bora-Bora_from_the_air.jpg",
+    "edits": "resized"
+  },
+  "cloudtops": {
+    "title": "Aerials Ethiopia 2009-08-27 15-11-51",
+    "by": "Hansueli Krapf",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aerials_Ethiopia_2009-08-27_15-11-51.JPG",
+    "edits": "resized"
+  },
+  "clouds": {
+    "title": "2021-10-05 13 33 05 Cumulonimbus clouds over northern Arizona, viewed from an airplane heading for Los Angeles International Airport",
+    "by": "Famartin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2021-10-05_13_33_05_Cumulonimbus_clouds_over_northern_Arizona,_viewed_from_an_airplane_heading_for_Los_Angeles_International_Airport.jpg",
+    "edits": "resized"
+  },
+  "hogwarts": {
+    "title": "Universal Studios Orlando - June 2018 (0211)",
+    "by": "Gregory Varnum",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Universal_Studios_Orlando_-_June_2018_(0211).jpg",
+    "edits": "resized"
+  },
+  "hogwarts-night": {
+    "title": "Hogwarts School",
+    "by": "Tricia63",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hogwarts_School.jpg",
+    "edits": "resized"
+  },
+  "great-hall": {
+    "title": "Hogwart‘s Great Hall, Warner Bros Harry Potter Studio, London 10",
+    "by": "Ank Kumar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hogwart%E2%80%98s_Great_Hall,_Warner_Bros_Harry_Potter_Studio,_London_10.jpg",
+    "edits": "resized"
+  },
+  "wands": {
+    "title": "The Making of Harry Potter 29-05-2012 (7544304734)",
+    "by": "Karen Roe from Bury St Edmunds, Suffolk, UK",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Making_of_Harry_Potter_29-05-2012_(7544304734).jpg",
+    "edits": "resized"
+  },
+  "clockwork": {
+    "title": "037 Museu Valencià d'Etnologia, La ciutat viscuda, rellotge mecànic de la Beneficència",
+    "by": "Enric",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:037_Museu_Valenci%C3%A0_d%27Etnologia,_La_ciutat_viscuda,_rellotge_mec%C3%A0nic_de_la_Benefic%C3%A8ncia.jpg",
+    "edits": "resized"
+  },
+  "canola": {
+    "title": "Rapsfeld in Deutschland Teltow - panoramio",
+    "by": "Karl-Heinz Böhm",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rapsfeld_in_Deutschland_Teltow_-_panoramio.jpg",
+    "edits": "resized"
+  },
+  "treehouse": {
+    "title": "Casa en el árbol en Tierra Amarilla - panoramio",
+    "by": "Seba Flores",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Casa_en_el_%C3%A1rbol_en_Tierra_Amarilla_-_panoramio.jpg",
+    "edits": "resized"
+  },
+  "tulip-t": {
+    "title": "Flowers (16613330595)",
+    "by": "marsupium photography",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Flowers_(16613330595).jpg",
+    "edits": "resized"
+  },
+  "tulip-u": {
+    "title": "Tulip bud macro2",
+    "by": "Tom Ek",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tulip_bud_macro2.jpg",
+    "edits": "resized"
+  },
+  "tulip-l": {
+    "title": "Red Tulip (13699509785)",
+    "by": "Paul van de Velde from Netherlands",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_Tulip_(13699509785).jpg",
+    "edits": "resized"
+  },
+  "tulip-i": {
+    "title": "Tulip white macro",
+    "by": "Jim from Lexington, KY, USA",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tulip_white_macro.jpg",
+    "edits": "resized"
+  },
+  "tulip-p": {
+    "title": "Tulpen unter dem Schnee",
+    "by": "Kora27",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tulpen_unter_dem_Schnee.jpg",
+    "edits": "resized"
+  },
+  "city": {
+    "title": "Jeepneys in the Philippines",
+    "by": "Elmer B. Domingo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/?curid=103296762",
+    "edits": "resized, signs and license plates blurred"
+  },
+  "city-night": {
+    "title": "A Philippine street at night",
+    "by": "lumoplank",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/?curid=195932365",
+    "edits": "resized, signs and license plate blurred"
+  },
+  "uplink": {
+    "title": "ЦКС Дубна ГПКС -2",
+    "by": "Vsatinet",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A6%D0%9A%D0%A1_%D0%94%D1%83%D0%B1%D0%BD%D0%B0_%D0%93%D0%9F%D0%9A%D0%A1_-2.jpg",
+    "edits": "resized"
+  },
+  "overlook": {
+    "title": "Aaron Burden 2017-04-10 (Unsplash)",
+    "by": "Aaron Burden aaronburden",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Aaron_Burden_2017-04-10_(Unsplash).jpg",
+    "edits": "resized"
+  },
+  "stars": {
+    "title": "Arizona Field of Stars (3S8A6815)",
+    "by": "Kitt Peak National Observatory/NOIRLab/NSF/AURA/P. Marenfeld",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Arizona_Field_of_Stars_(3S8A6815).jpg",
+    "edits": "resized"
+  },
+  "winpc": {
+    "title": "PC's Limited Turbo PC",
+    "by": "Ruben de Rijcke",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:PC%27s_Limited_Turbo_PC.jpg",
+    "edits": "resized"
+  },
+  "vision": {
+    "title": "Sydney, Australia (51196957552)",
+    "by": "Just a Brazilian man from Brazil",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sydney,_Australia_(51196957552).jpg",
+    "edits": "resized"
+  },
+  "vision-sketch": {
+    "title": "Sydney, Australia (51196957552)",
+    "by": "Just a Brazilian man from Brazil",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sydney,_Australia_(51196957552).jpg",
+    "edits": "resized, redrawn as a pencil sketch"
+  },
+  "wind": {
+    "title": "20210716 xl Windgeneratoren-Haselberg-Richtung-Wriezen--Pantona-nDSC 4957",
+    "by": "Martina Podszun",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20210716_xl_Windgeneratoren-Haselberg-Richtung-Wriezen--Pantona-nDSC_4957.jpg",
+    "edits": "resized"
+  },
+  "worship": {
+    "title": "Banda Hillsong",
+    "by": "Camille King",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Banda_Hillsong.jpg",
+    "edits": "resized"
+  },
+  "potter": {
+    "title": "Making pottery (Unsplash)",
+    "by": "Jared Sluyter jaredsluyter",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Making_pottery_(Unsplash).jpg",
+    "edits": "resized"
+  },
+  "vessels": {
+    "title": "Pottery maker01",
+    "by": "Summering2018",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pottery_maker01.jpg",
+    "edits": "resized"
+  },
+  "chains": {
+    "title": "Elvereddernes skiferbauta - avklippt länk",
+    "by": "Carl-Magnus Helgegren",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Elvereddernes_skiferbauta_-_avklippt_l%C3%A4nk.JPG",
+    "edits": "resized"
+  },
+  "network": {
+    "title": "Network switches arranged in a server rack with visible LED lights indicating connection status and power levels",
+    "by": "Shixart1985",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Network_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg",
+    "edits": "resized"
+  },
+  "linux": {
+    "title": "Tux, the Linux penguin I - after and before",
+    "by": "Renato.pierri",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tux,_the_Linux_penguin_I_-_after_and_before.jpg",
+    "edits": "resized"
+  },
+  "campfire": {
+    "title": "500px photo (143339067)",
+    "by": "J Doll",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:500px_photo_(143339067).jpeg",
+    "edits": "resized"
+  },
+  "papyrus": {
+    "title": "Registro fondiario in papiro a forma di quaderno, P. Flor. I 71, da hermopolis magna, IV sec dc.",
+    "by": "Sailko",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Registro_fondiario_in_papiro_a_forma_di_quaderno,_P._Flor._I_71,_da_hermopolis_magna,_IV_sec_dc..JPG",
+    "edits": "resized"
+  },
+  "vatican-archive": {
+    "title": "Les Archives secrètes du Vatican offrent avec précision le lieu de capture de la fille sauvage, dont l'âge est d'environ 18 ans",
+    "by": "Photos.archives",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Les_Archives_secr%C3%A8tes_du_Vatican_offrent_avec_pr%C3%A9cision_le_lieu_de_capture_de_la_fille_sauvage,_dont_l%27%C3%A2ge_est_d%27environ_18_ans.jpg",
+    "edits": "resized"
+  },
+  "scripture-hebrew": {
+    "title": "Flickr - Government Press Office (GPO) - The Dead Sea Scrolls",
+    "by": "Government Press Office, Israel",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_Government_Press_Office_(GPO)_-_The_Dead_Sea_Scrolls.jpg",
+    "edits": "resized"
+  },
+  "scripture-greek": {
+    "title": "Dublin, Chester Beatty Ms BP II fol. 15&90 Bifolio from Paul's Letter to the Romans, the end of Paul's Letter to the Philippians and the beginning of Paul's Letter to the Colossians",
+    "by": "Unknown scribe",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Dublin,_Chester_Beatty_Ms_BP_II_fol._15%2690_Bifolio_from_Paul%27s_Letter_to_the_Romans,_the_end_of_Paul%27s_Letter_to_the_Philippians_and_the_beginning_of_Paul%27s_Letter_to_the_Colossians.jpg",
+    "edits": "resized"
+  },
+  "scripture-open": {
+    "title": "Aaron Burden 2016-01-19 (Unsplash H8s0PF2rcQs)",
+    "by": "Aaron Burden aaronburden",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Aaron_Burden_2016-01-19_(Unsplash_H8s0PF2rcQs).jpg",
+    "edits": "resized"
+  },
+  "bach": {
+    "title": "BWV 210a Sopranstimme 10. Satz Ausschnitt",
+    "by": "Johann Sebastian Bach",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:BWV_210a_Sopranstimme_10._Satz_Ausschnitt.jpg",
+    "edits": "resized"
+  },
+  "altar-earth": {
+    "title": "Salviati chigi spring",
+    "by": "Francesco Salviati",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Salviati_chigi_spring.jpg",
+    "edits": "resized"
+  },
+  "altar-air": {
+    "title": "Saint Peter’s Basilica, Vatican City (Ank Kumar, Infosys) 06",
+    "by": "Ank Kumar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Saint_Peter%E2%80%99s_Basilica,_Vatican_City_(Ank_Kumar,_Infosys)_06.jpg",
+    "edits": "resized"
+  },
+  "altar-fire": {
+    "title": "Bernini - Santa Teresa em extase",
+    "by": "original files by sailko",
+    "license": "CC BY 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Bernini_-_Santa_Teresa_em_extase.jpg",
+    "edits": "resized"
+  },
+  "altar-water": {
+    "title": "Quattro fiumi - lion",
+    "by": "Running",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Quattro_fiumi_-_lion.jpg",
+    "edits": "resized"
+  },
+  "galileo": {
+    "title": "Sidereus Nuncius, Galileo Galilei 0626",
+    "by": "C messier",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sidereus_Nuncius,_Galileo_Galilei_0626.jpg",
+    "edits": "resized"
+  },
+  "telly": {
+    "title": "Tv Old",
+    "by": "Besoyo",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Tv_Old.jpg",
+    "edits": "cropped"
+  },
+  "front-yard": {
+    "title": "Sing Lee Alley Books, Petersburg, Alaska (1109803492)",
+    "by": "brewbooks from near Seattle, USA",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sing_Lee_Alley_Books,_Petersburg,_Alaska_(1109803492).jpg",
+    "edits": "resized"
+  },
+  "boys": {
+    "title": "Best friends - Flickr - macrophile",
+    "by": "John D. from Pasadena, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Best_friends_-_Flickr_-_macrophile.jpg",
     "edits": "resized"
   }
 }

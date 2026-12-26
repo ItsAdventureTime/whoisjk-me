@@ -1,28 +1,35 @@
 ---
-import { groups, numberOf } from "../lib/channels";
+import { groups } from "../lib/channels";
 import Channel from "./Channel.astro";
 import Logo from "./Logo.astro";
 import More from "./More.astro";
 import Photo from "./Photo.astro";
 
 const listings = groups[1].channels.slice(1);
-/** The picture on each monitor of the listings wall. */
+/** What the big TV shows while a title in the list has the attention. */
 const preview: Record<string, string> = {
-  "airbender": "air", "designated-survivor": "oval", "house-of-cards": "capitol", "newsroom": "control", "wonder-years": "wagon", "pete-and-pete": "truck", "all-that": "curtain",
+  "airbender": "air", "designated-survivor": "oval", "house-of-cards": "capitol", "newsroom": "control", "wonder-years": "wagon", "pete-and-pete": "front-yard", "all-that": "curtain", "touch": "touch-city",
 };
 const ticker = ["Juan Karlo takes his notes with a 0.4 mm pen", "Only child asks for five quiet minutes", "Local man compares two phones, again", "Forecast: a good night to stay in and read"];
+/** The tiles of the Touch title: one letter, one corner of the world. */
+const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silicon-valley"], ["H", "morning-show"]];
 ---
 <Channel id="shows">
-  <Photo tall name="shows" class="antiques" alt="A wall of wooden television sets from the early days of TV, several of them switched on." />
-  <div class="listing-head">
-    <h2 id="shows-title">Tonight, my twelve favorite shows</h2>
-    <p>What each one is about, then why I love it. Pick one, or keep scrolling.</p>
+  <div class="living-room" data-lounge>
+    <div class="telly"><div class="telly-set">
+      <Photo name="telly" class="cabinet" sizes="(min-width: 60rem) 60vw, 100vw" alt="An old television set." />
+      <ul class="tube" aria-hidden="true">
+        {listings.map(({ id }, index) => <li class:list={[index === 0 && "live"]} data-screen={id}><Photo name={preview[id] ?? id} sizes="(min-width: 60rem) 45vw, 80vw" widths={[640, 1080]} /></li>)}
+      </ul>
+    </div></div>
+    <div class="guide-list">
+      <h2 id="shows-title">"One episode," I said.</h2>
+      <p>I've said that about thirteen shows. Most of them are about the same thing: people who keep showing up for each other.</p>
+      <ul class="lineup">
+        {listings.map(({ id, name, by, years }) => <li><a href={`#${id}`} data-tune={id}><strong>{name}</strong><span>{by}, {years}</span></a></li>)}
+      </ul>
+    </div>
   </div>
-  <ol class="monitors">
-    {listings.map(({ id, name, by, years }) => (
-      <li><a href={`#${id}`}><Photo name={preview[id] ?? id} sizes="(min-width: 60rem) 25vw, 50vw" widths={[480, 800]} /><strong><b>{numberOf(id)}</b> {name}</strong><span>{by}, {years}</span></a></li>
-    ))}
-  </ol>
 </Channel>
 
 <Channel id="stranger-things" class="world hold">
@@ -90,6 +97,25 @@ const ticker = ["Juan Karlo takes his notes with a 0.4 mm pen", "Only child asks
   </div>
 </Channel>
 
+<Channel id="touch" class="world hold">
+  <div class="scene">
+    <Photo tall name="touch-city" quality={34} alt="City lights across Europe at night, seen from the International Space Station." />
+    <svg class="fate" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path pathLength="1" d="M-20 640C120 560 180 300 330 330S420 640 560 600 640 200 800 240 880 700 1040 640 1140 180 1290 260 1400 560 1620 420" />
+      {[[330, 330, "318"], [560, 600, "1, 1, 2, 3, 5"], [800, 240, "318"], [1040, 640, "1.618"], [1290, 260, "8, 13, 21"]].map(([x, y, number]) => <g><circle cx={x} cy={y} r="9" /><text x={x} y={Number(y) - 26}>{number}</text></g>)}
+    </svg>
+  </div>
+  <div class="words">
+    <h3 id="touch-title" aria-label="Touch">{tiles.map(([letter, photo]) => <span><Photo name={photo} sizes="12rem" widths={[320, 640]} /><b>{letter}</b></span>)}</h3>
+    <div class="text">
+      <p class="lead">A boy who doesn't speak sees how everybody is connected.</p>
+      <p>Jake is eleven, and he shows it in numbers. His father Martin, played by Kiefer Sutherland, follows them to strangers who need each other. Tim Kring created it.</p>
+      <p>My test says Connectedness, and I read math for fun. Of course I love this one. Here's a dot for you: Kiefer Sutherland is also the president in Designated Survivor and the bully in Stand by Me.</p>
+      <More id="touch" />
+    </div>
+  </div>
+</Channel>
+
 <Channel id="house-of-cards" class="world right hold">
   <div class="scene">
     <Photo tall name="capitol" alt="The United States Capitol at dusk." />
@@ -139,7 +165,7 @@ const ticker = ["Juan Karlo takes his notes with a 0.4 mm pen", "Only child asks
 
 <Channel id="silicon-valley" class="world">
   <div class="scene">
-    <Photo tall name="silicon-valley" alt="Apple Park in Cupertino from the air, a glass ring around a wood." />
+    <Photo tall name="silicon-valley" quality={38} alt="Apple Park in Cupertino from the air, a glass ring around a wood." />
   </div>
   <div class="words">
     <h3 id="silicon-valley-title"><Logo name="silicon-valley" alt="Silicon Valley" /></h3>
@@ -172,7 +198,7 @@ const ticker = ["Juan Karlo takes his notes with a 0.4 mm pen", "Only child asks
 </Channel>
 
 <Channel id="pete-and-pete" class="world">
-  <div class="scene"><Photo tall name="truck" quality={42} alt="A white ice cream truck covered in stickers, parked beside a suburban lawn." /></div>
+  <div class="scene"><Photo tall name="front-yard" alt="A white wooden house with a red roof behind a wide green lawn." /></div>
   <div class="words">
     <h3 id="pete-and-pete-title"><Logo name="pete-and-pete" alt="The Adventures of Pete & Pete" /></h3>
     <div class="text big">
@@ -181,13 +207,21 @@ const ticker = ["Juan Karlo takes his notes with a 0.4 mm pen", "Only child asks
       <More id="pete-and-pete" />
     </div>
     <p class="little">I don't have a brother, let alone one with my name. But I'm all for treating one small street like the whole world. Stay a little weird.</p>
+    <div class="truck"><Photo name="truck" quality={42} sizes="(min-width: 60rem) 34vw, 90vw" alt="A white ice cream truck covered in stickers, parked beside a suburban lawn." /></div>
   </div>
 </Channel>
 
 <Channel id="all-that" class="world">
   <div class="scene"><Photo tall name="curtain" alt="A red stage curtain, still closed, under a spotlight." /></div>
   <div class="words">
-    <h3 id="all-that-title"><span>All</span> <span>That</span></h3>
+    <h3 id="all-that-title" aria-label="All That">
+      <svg viewBox="0 0 400 360" aria-hidden="true">
+        <g class="lashes"><path d="M58 128 28 96M84 98 62 58M116 74 102 28M152 58 146 10M190 52V4M228 54 236 8M264 64 282 20M298 82 324 42M328 108 362 76M350 140 386 118" /></g>
+        <path class="face" d="M40 206C36 116 112 56 204 58S372 124 364 214 288 344 196 340 44 290 40 206Z" />
+        <circle cx="158" cy="98" r="7" /><circle cx="226" cy="96" r="7" />
+      </svg>
+      <span>All</span> <span>That</span>
+    </h3>
     <Photo name="burger" class="burger" sizes="(min-width: 60rem) 34vw, 80vw" alt="A tall cheeseburger with lettuce, tomato, and onion on a sesame bun." />
     <div class="text one">
       <p class="lead">Kids doing sketch comedy for kids.</p>
@@ -199,14 +233,18 @@ const ticker = ["Juan Karlo takes his notes with a 0.4 mm pen", "Only child asks
 </Channel>
 
 <Channel id="beavis">
-  <div class="set">
-    <Photo name="beavis" sizes="(min-width: 60rem) 72vw, 100vw" alt="An old portable television on a carpet, its screen glowing white." />
+  <div class="title-card">
+    <Photo name="clouds" class="fill" sizes="100vw" alt="" />
     <h3 id="beavis-title"><Logo name="beavis" alt="Beavis and Butt-Head" /></h3>
+    <p class="episode"><span>in</span> "One Couch, Two Opinions"</p>
   </div>
-  <div class="text couch">
+  <div class="couch-side">
+    <Photo name="couch" sizes="(min-width: 60rem) 56vw, 100vw" alt="A dim living room with a couch, a lamp, and a messy coffee table." />
+    <div class="text couch">
       <p class="lead">Two teenagers, one couch, and too many opinions about music videos.</p>
       <p>Mike Judge made it for MTV in 1993. New episodes were still arriving in 2026, now on Comedy Central. Yes, the same Mike Judge who co-created Silicon Valley.</p>
       <p>The dumbest show on my list and one of the smartest share a creator. Don't judge a mind by its first joke.</p>
       <More id="beavis" />
+    </div>
   </div>
 </Channel>

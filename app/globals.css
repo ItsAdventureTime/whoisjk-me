@@ -1,6 +1,9 @@
 @font-face { font-family: "Atkinson"; font-weight: 200 800; font-display: swap; src: url("./fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2"); }
 @font-face { font-family: "Press Start"; font-weight: 400; font-display: swap; src: url("./fonts/press-start.woff2") format("woff2"); }
-@font-face { font-family: "Fell"; font-weight: 400; font-display: swap; src: url("./fonts/fell.woff2") format("woff2"); }
+@font-face { font-family: "Garamond"; font-weight: 400 600; font-display: swap; src: url("./fonts/garamond.woff2") format("woff2"); }
+@font-face { font-family: "Cinzel"; font-weight: 500; font-display: swap; src: url("./fonts/cinzel.woff2") format("woff2"); }
+@font-face { font-family: "Hebrew"; font-weight: 500; font-display: swap; src: url("./fonts/hebrew.woff2") format("woff2"); }
+@font-face { font-family: "Plex"; font-weight: 600; font-display: swap; src: url("./fonts/plex.woff2") format("woff2"); }
 @font-face { font-family: "Hanken"; font-weight: 300 600; font-display: swap; src: url("./fonts/hanken.woff2") format("woff2"); }
 @font-face { font-family: "Andika"; font-weight: 400; font-display: swap; src: url("./fonts/andika.woff2") format("woff2"); }
 @font-face { font-family: "Jersey"; font-weight: 400; font-display: swap; src: url("./fonts/jersey.woff2") format("woff2"); }
@@ -12,10 +15,10 @@
 @font-face { font-family: "Overpass"; font-weight: 700; font-display: swap; src: url("./fonts/overpass.woff2") format("woff2"); }
 @font-face { font-family: "Raleway"; font-weight: 300; font-display: swap; src: url("./fonts/raleway.woff2") format("woff2"); }
 @font-face { font-family: "Luckiest"; font-weight: 400; font-display: swap; src: url("./fonts/luckiest.woff2") format("woff2"); }
-@font-face { font-family: "Racing"; font-weight: 400; font-display: swap; src: url("./fonts/racing.woff2") format("woff2"); }
+@font-face { font-family: "Orbitron"; font-weight: 800; font-display: swap; src: url("./fonts/orbitron.woff2") format("woff2"); }
 @font-face { font-family: "Michroma"; font-weight: 400; font-display: swap; src: url("./fonts/michroma.woff2") format("woff2"); }
 @font-face { font-family: "Yellowtail"; font-weight: 400; font-display: swap; src: url("./fonts/yellowtail.woff2") format("woff2"); }
-@font-face { font-family: "Podkova"; font-weight: 800; font-display: swap; src: url("./fonts/podkova.woff2") format("woff2"); }
+@font-face { font-family: "Alfa"; font-weight: 400; font-display: swap; src: url("./fonts/alfa.woff2") format("woff2"); }
 @font-face { font-family: "Montserrat"; font-weight: 500; font-display: swap; src: url("./fonts/montserrat.woff2") format("woff2"); }
 @font-face { font-family: "Rock Salt"; font-weight: 400; font-display: swap; src: url("./fonts/rock-salt.woff2") format("woff2"); }
 @font-face { font-family: "Marcellus"; font-weight: 400; font-display: swap; src: url("./fonts/marcellus.woff2") format("woff2"); }
@@ -43,9 +46,9 @@ html { background: var(--screen); -webkit-text-size-adjust: 100%; }
 /* A desktop is read from farther away, and it has the room. Text grows with the window, up to a couch's distance. */
 @media (min-width: 60rem) { :root { --gutter: clamp(3rem, 5vw, 8rem); --body: clamp(1.1875rem, min(1.44vw, 2.85svh), 1.875rem); --lead: clamp(1.75rem, min(2.7vw, 5.4svh), 3.5rem); } }
 body { margin: 0; color: #fff; font: 400 var(--body)/1.55 var(--text); overflow-wrap: break-word; }
-h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3, h4, p, ol, ul, dl, dd, pre, figure { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
-h1, h2, h3 { line-height: 1.05; font-weight: 400; text-wrap: balance; }
+h1, h2, h3, h4 { line-height: 1.05; font-weight: 400; text-wrap: balance; }
 p { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.2em; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -62,20 +65,20 @@ svg, .photo, .photo img, .logo { display: block; }
 .channel { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; min-height: 100svh; overflow: clip; }
 
 /* A world: one picture fills the window from edge to edge and stays put while the words pass over it.
-   On a phone the words follow the title down. On a desktop they lie on the picture itself, on the side each channel picks. */
+   On a phone the picture gets the top of the screen to itself, in the same three by four as its crop, and the words wait below.
+   On a desktop they lie on the picture, on the side each channel picks. */
 .world { --ground: #05060f; --g96: color-mix(in srgb, var(--ground) 96%, transparent); --g84: color-mix(in srgb, var(--ground) 84%, transparent); --g60: color-mix(in srgb, var(--ground) 60%, transparent); display: grid; grid-template-columns: minmax(0, 1fr); background: var(--ground); view-timeline: --world; }
 .world > .scene, .world > .words { grid-area: 1 / 1; }
-.scene { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+.scene { position: sticky; top: 0; height: 64vh; height: 64svh; overflow: clip; }
 .scene > .photo { position: absolute; inset: 0; }
-.words { --drop: 50svh; position: relative; display: grid; gap: 1.25rem; align-content: start; padding: var(--drop) var(--gutter) 8rem; background: linear-gradient(transparent calc(var(--drop) - 30svh), var(--g84) calc(var(--drop) + 2svh), var(--g96) calc(var(--drop) + 14svh)); }
+.words { --drop: 57svh; position: relative; display: grid; gap: 1.25rem; align-content: start; min-height: 100svh; padding: var(--drop) var(--gutter) 8rem; background: linear-gradient(transparent calc(var(--drop) - 13svh), var(--g84) calc(var(--drop) - 2svh), var(--ground) calc(var(--drop) + 7svh)); }
 .words .logo { width: 100%; height: auto; }
 .text { display: grid; gap: 1.125rem; }
 .text p { max-width: 62ch; }
 .lead { font-size: var(--lead); font-weight: 600; line-height: 1.18; letter-spacing: -0.01em; text-wrap: balance; }
 .text .more { font-size: 0.875em; font-weight: 700; }
-/* A wide place keeps its width on a tall screen when its picture ends where the words begin. */
-@media (max-width: 59.99rem) { :is(.church, #designated-survivor, #silicon-valley, #tschick, #teaching) > .scene > .photo { bottom: 34%; mask: linear-gradient(#000 70%, transparent); } }
 @media (min-width: 60rem) {
+  .scene { height: 100vh; height: 100svh; }
   .words { grid-template: minmax(0, 1fr) auto / repeat(12, minmax(0, 1fr)); gap: 1.5rem 2rem; align-content: stretch; min-height: 100svh; padding: clamp(2.5rem, 8svh, 6rem) var(--gutter) clamp(2.75rem, 8svh, 6rem); background: var(--scrim, linear-gradient(90deg, var(--g96), var(--g84) 36%, transparent 74%)); }
   .words > :is(h2, h3) { grid-area: 1 / 1 / 2 / 8; align-self: start; }
   .words > .text { grid-area: 2 / 1 / 3 / 7; }
@@ -88,6 +91,45 @@ svg, .photo, .photo img, .logo { display: block; }
   .hold { min-height: 170svh; }
   .hold > .words { position: sticky; top: 0; align-self: start; height: 100svh; }
 }
+
+/* A reel: panels side by side. With motion it is pinned and scrolling moves it sideways; without, the panels stack. */
+.reel-track > li { position: relative; display: grid; align-content: end; min-height: 100svh; overflow: clip; }
+.reel-track > li > .photo { position: absolute; inset: 0; }
+/* The closing credits: the job on the left, the name on the right, like the end of a film */
+.colophon { --focus: #ffd9a0; display: grid; gap: 3rem; padding: 5rem var(--gutter) 9rem; background: #050505; color: #ece6da; }
+.colophon h2 { font: 800 clamp(2.75rem, 12vw, 4rem)/0.95 var(--text); letter-spacing: -0.035em; text-wrap: balance; }
+.own { display: grid; gap: 1.25rem; align-content: start; }
+.own p { max-width: 42ch; }
+.roll { display: grid; gap: 1.75rem; margin: 0; }
+.roll div { display: grid; gap: 0.25rem; }
+.roll dt { color: #ffd9a0; }
+.roll dd { max-width: 62ch; margin: 0; font-size: 1rem; line-height: 1.55; }
+.roll strong { font-size: 1.25rem; }
+.roll a { display: inline-block; padding: 0.625rem 0; }
+@media (min-width: 60rem) {
+  .colophon { grid-template-columns: 5fr 8fr; gap: 5vw; padding-block: clamp(5rem, 14svh, 9rem) 8rem; }
+  .colophon h2 { font-size: clamp(3.5rem, 5.4vw, 7rem); }
+  .own { position: sticky; top: 14svh; align-self: start; }
+  .own p { font-size: clamp(1.1875rem, 1.35vw, 1.625rem); line-height: 1.45; }
+  .roll div { grid-template-columns: 13rem 1fr; gap: 2rem; } .roll dt { text-align: right; }
+  .roll dd { font-size: 1.0625rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reel { height: calc(var(--panels) * 100svh); view-timeline: --reel; }
+    .reel-view { position: sticky; top: 0; height: 100svh; overflow: clip; }
+    .reel-track { display: flex; width: calc(var(--panels) * 100%); height: 100%; }
+    .reel-track > li { flex: 1 0 0; min-width: 0; }
+    .reel-track { animation: pull-reel both var(--even); animation-timeline: --reel; animation-range: contain 4% contain 96%; }
+  }
+}
+@keyframes pull-reel { to { transform: translateX(calc(100% / var(--panels) - 100%)); } }
+
+/* A verse: the words, then where to read the rest of the chapter. */
+.verse { font-size: 0.95em; line-height: 1.4; }
+.verse a, .verse cite { display: inline-block; padding-block: 0.625rem; font-style: normal; font-weight: 700; white-space: nowrap; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 html:not(.measured) .channel:not(#top) { content-visibility: auto; contain-intrinsic-size: auto 100vw auto 100vh; }
 
@@ -149,12 +191,25 @@ html:not(.measured) .channel:not(#top) { content-visibility: auto; contain-intri
 
 /* One switch stops every loop. */
 /* Only the loops: a paused scroll animation would leave its picture half drawn. */
-.still :is(.voice i, .ticker ul, .set > .photo, .led), .channel:not(.on) :is(.voice i, .ticker ul, .set > .photo, .led) { animation-play-state: paused; }
+.still :is(.ticker ul, .led), .channel:not(.on) :is(.ticker ul, .led) { animation-play-state: paused; }
 
-/* 01 Six games */
-#top { grid-template-rows: auto 1fr; background: var(--screen); }
-#top canvas { display: block; width: 100%; height: min(60vh, 118vw); height: min(60svh, 118vw); background: var(--screen); image-rendering: pixelated; }
-.title-screen { display: grid; gap: 2rem 4rem; align-content: start; padding: 1.25rem var(--gutter) 7rem; border-top: 4px solid #c8501e; }
+/* 01 Nine games on three machines */
+#top { grid-template-rows: auto auto 1fr; background: var(--screen); }
+#top canvas { display: block; width: 100%; height: min(56vh, 112vw); height: min(56svh, 112vw); background: var(--screen); image-rendering: pixelated; }
+/* The three machines, photographed. The one that's plugged in is lit and wears the phosphor line. */
+.consoles { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 4px solid #c8501e; background: #0d0f1c; }
+.consoles button { position: relative; display: grid; grid-template-rows: auto 1fr; gap: 0.5rem; justify-items: center; padding: 0.625rem 0.375rem 0.75rem; border: 0; background: none; font-size: 0.875rem; line-height: 1.25; text-align: center; }
+.consoles button + button { border-left: 2px solid #23263a; }
+.consoles .photo { width: 4.5rem; aspect-ratio: 4 / 3; border-radius: 4px; background: #fff; filter: brightness(0.6); transition: filter 0.2s; }
+.consoles b { display: block; }
+.consoles button::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--phosphor); transform: scaleX(0); transition: transform 0.3s var(--out); }
+.consoles button:hover { background: #1a1d30; }
+.consoles button:active { background: #23263a; }
+.consoles :is([aria-pressed="true"], button:hover) .photo { filter: none; }
+.consoles [aria-pressed="true"] { background: #1a1d30; }
+.consoles [aria-pressed="true"]::before { transform: none; }
+.consoles [aria-pressed="true"] b { color: var(--phosphor); }
+.title-screen { display: grid; gap: 2rem 4rem; align-content: start; padding: 1.25rem var(--gutter) 7rem; }
 /* The name is the first thing to read, so it gets the clearest pixel face, large, white on black. */
 #top h1 { font: 400 clamp(2rem, 3vw, 2.75rem)/1 "Jersey", monospace; color: #fcd116; }
 #top h1 span { display: block; font-size: 1.85em; line-height: 0.9; color: #fff; }
@@ -175,7 +230,9 @@ html:not(.measured) .channel:not(#top) { content-visibility: auto; contain-intri
 .cartridge a:hover, .cartridge a:focus-visible { color: #fcd116; }
 .cartridge a:hover::after, .cartridge a:focus-visible::after { opacity: 1; }
 @media (min-width: 60rem) {
-  #top canvas { height: 54svh; }
+  #top canvas { height: 46svh; }
+  .consoles button { grid-template: auto / auto auto; justify-content: center; align-items: center; gap: 1rem; padding: 0.5rem 1rem; font-size: 1.0625rem; text-align: left; }
+  .consoles .photo { width: clamp(4rem, 9svh, 6.5rem); }
   .title-screen { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-content: center; padding-block: 1.25rem 2rem; }
   #top h1 { font-size: clamp(2rem, 2.8vw, 3.5rem); }
   #top h1 span { font-size: clamp(3rem, min(6vw, 12svh), 8rem); line-height: 0.86; white-space: nowrap; }

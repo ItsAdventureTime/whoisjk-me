@@ -1,11 +1,10 @@
-/* 02 Hello: the picture opens from the size of a TV to the whole beach */
-#about { --focus: #ffd9a0; --ground: #140b08; }
-#about .words { --drop: 66svh; }
+/* 02 Hello: the city by day, and the same streets when the lights come on */
+#about { --focus: #ffd9a0; --ground: #100d16; }
 #about h2 { font: 800 clamp(3.75rem, 15.5vw, 5.5rem)/0.82 var(--text); letter-spacing: -0.04em; }
 #about h2 span { display: block; margin-top: 0.24em; font-size: 0.34em; font-weight: 300; letter-spacing: -0.02em; line-height: 1; }
 #about .text { padding-top: 1.75rem; }
-#about .lead { color: #ffe6c7; }
-.facts li { padding: 0.7rem 0; border-top: 1px solid #8a4e30; line-height: 1.35; }
+#about .lead { color: #ffd9a0; }
+.facts li { padding: 0.7rem 0; border-top: 1px solid #6a5a78; line-height: 1.35; }
 @media (min-width: 60rem) {
   #about .words { --scrim: linear-gradient(0deg, var(--g96), var(--g84) 30%, transparent 78%), linear-gradient(270deg, var(--g84), var(--g60) 34%, transparent 58%); align-items: end; }
   #about h2 { grid-area: 1 / 1 / 3 / 8; align-self: end; font-size: clamp(5rem, 10vw, 13rem); }
@@ -13,28 +12,65 @@
   .facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; font-size: max(1.1875rem, 0.92em); }
 }
 
-/* 03 Faith: a plain church, then four places on one line, then a synod and a field of tulips */
-#faith { --focus: #14233b; background: #eef0ec; color: #14233b; }
-#faith :is(h2, .tulip h3, .dort h3, .gloria), .tulip b { font-family: "Fell", serif; font-weight: 400; }
-.church { --ground: #0a0e10; --focus: #ffd98a; color: #fff; }
-.church .words { --drop: 48svh; }
-@media (max-width: 59.99rem) { .church .scene img { object-position: 62% 100%; filter: brightness(1.7); } .church .words { background: linear-gradient(transparent 34svh, var(--g84) 50svh, var(--g96) 62svh); } }
-#faith h2 { max-width: 9ch; font-size: clamp(3.25rem, 15vw, 5rem); line-height: 0.92; letter-spacing: -0.02em; }
-.church .lead { font: 400 clamp(1.5rem, 6.4vw, 2rem)/1.2 "Fell", serif; }
-/* The whole road at a glance: four stops on one line. Each one leads to its own scene. */
+/* 03 Faith: Scripture in three languages, five windows, a road with four stops, a synod, a tulip, and Bach's last three letters.
+   EB Garamond is cut from the book types the Reformers printed with. Cinzel is the capitals of Roman stone, for the Latin. */
+#faith { --focus: #ffd98a; background: #14100b; color: #fbf3e2; font-size: 1.0625em; }
+#faith :is(h2, h3, h4, .lead, .verse) { font-family: "Garamond", serif; font-weight: 500; }
+#faith .verse { max-width: 40ch; font-size: 1.25em; line-height: 1.3; }
+#faith .verse :is(a, cite) { font: 700 0.75em/1.4 var(--text); }
+.leaf { --ground: #140c05; }
+.leaf-grc { --ground: #050403; }
+.leaf-en { --ground: #1b0f08; }
+#faith h2 { font-size: clamp(3rem, 13.6vw, 4.5rem); line-height: 0.95; letter-spacing: -0.02em; }
+#faith .lead { font-size: clamp(1.5rem, 6.4vw, 2rem); line-height: 1.18; }
+.tongue { color: #ffd98a; font-family: "Garamond", serif; font-size: clamp(1.75rem, 8vw, 2.5rem); line-height: 1.2; text-wrap: balance; }
+.tongue[lang="he"] { font: 500 clamp(2.75rem, 13vw, 4rem)/1.35 "Hebrew", serif; text-align: left; }
+@media (min-width: 60rem) and (min-height: 38rem) { .leaf { position: sticky; top: 0; } }
+@media (min-width: 60rem) {
+  #faith h2 { grid-column: 1 / 9; font-size: clamp(4rem, min(7.6vw, 14.5svh), 9.5rem); line-height: 0.9; }
+  #faith .lead { font-size: clamp(1.625rem, 2.3vw, 2.875rem); }
+  .leaf .text { grid-column: 1 / 7; }
+  .leaf .words { --scrim: linear-gradient(90deg, var(--g96), var(--g84) 38%, transparent 68%); }
+  .tongue { font-size: clamp(2.25rem, min(3.8vw, 7.4svh), 5rem); line-height: 1.1; }
+  .tongue[lang="he"] { font-size: clamp(3.5rem, min(6.4vw, 12svh), 8.5rem); line-height: 1.2; }
+}
+
+/* Five windows in a pale stone wall. Daylight fills them one after another. */
+.solas { position: relative; display: grid; gap: 2rem; padding: 5rem var(--gutter); background: linear-gradient(100deg, #d9cfba, #ece4d3 40%, #ddd3be); color: #2b2013; --focus: #7d1220; }
+.solas > h3 { font-size: clamp(2.25rem, 10vw, 3.25rem); }
+.solas ol { display: grid; gap: 1.5rem; }
+.solas li { --glass: #7d1220; --sun: #d9483b; position: relative; display: grid; align-content: end; gap: 1rem; min-height: 25rem; padding: 7rem 1.5rem 1.25rem; border: 6px solid #a89c84; border-radius: 50vw 50vw 0 0 / 11rem 11rem 0 0; background: linear-gradient(transparent 20%, var(--glass) 62%), radial-gradient(ellipse at 50% 12%, #fff2c4, var(--sun) 34%, var(--glass) 72%); color: #fff; text-align: center; }
+.solas li:nth-child(2) { --glass: #143a7a; --sun: #4f9be0; } .solas li:nth-child(3) { --glass: #0f5138; --sun: #4bb37c; }
+.solas li:nth-child(4) { --glass: #6d3f04; --sun: #f0ac2e; } .solas li:nth-child(5) { --glass: #4a2270; --sun: #a86ad6; }
+.solas .verse { margin-inline: auto; }
+.sola { font: 500 clamp(1.625rem, 7.4vw, 2.25rem)/1.1 "Cinzel", serif; text-wrap: balance; text-shadow: 0 1px 0.5rem var(--glass); }
+.solas h4 { font-size: 1.5rem; }
+.solas li > div { display: grid; gap: 0.375rem; }
+@media (min-width: 60rem) {
+  .solas { align-content: space-between; min-height: 100svh; padding-block: clamp(2.5rem, 7svh, 5rem) 0; }
+  .solas > h3 { font-size: clamp(3rem, 4.8vw, 6rem); }
+  .solas ol { grid-template-columns: repeat(5, 1fr); gap: clamp(0.75rem, 1.4vw, 2rem); }
+  .solas li { align-content: end; min-height: 74svh; padding: 9vw 0.75rem 5.5rem; border-bottom: 0; border-radius: 50% 50% 0 0 / 11vw 11vw 0 0; font-size: clamp(1rem, 1.2vw, 1.5rem); line-height: 1.35; }
+  .solas li:nth-child(3) { margin-top: -3rem; }
+  .sola { font-size: clamp(1.375rem, 2.15vw, 3rem); }
+  .solas h4 { font-size: 1.35em; }
+  #faith .solas .verse { font-size: 1.1em; }
+}
+
+/* The whole road at a glance. Each stop leads to its own scene. */
+.road { display: grid; gap: 1.5rem; padding: 5rem var(--gutter) 4rem; }
+.road h3 { max-width: 12ch; font-size: clamp(2.75rem, 12vw, 4rem); line-height: 0.96; }
 .years { position: relative; display: grid; margin-top: 1rem; }
 .years::before { content: ""; position: absolute; left: 6px; top: 1.75rem; bottom: 3rem; width: 2px; background: #ffd98a; transform-origin: 0 0; }
 .years a { position: relative; display: grid; align-content: center; min-height: 4.25rem; padding: 0.5rem 0 0.5rem 2.25rem; line-height: 1.25; text-decoration: none; }
-.years a::before { content: ""; position: absolute; left: 0; top: 1.05rem; width: 14px; height: 14px; border: 2px solid #ffd98a; border-radius: 50%; background: #0a0e10; }
+.years a::before { content: ""; position: absolute; left: 0; top: 1.05rem; width: 14px; height: 14px; border: 2px solid #ffd98a; border-radius: 50%; background: #14100b; }
 .years a:hover::before, .years a:focus-visible::before, .years li:last-child a::before { background: #ffd98a; }
-.years b { font: 400 1.75rem/1.1 "Fell", serif; color: #ffd98a; }
+.years b { font: 500 1.75rem/1.1 "Garamond", serif; color: #ffd98a; }
 .years a:hover span { text-decoration: underline; }
 @media (min-width: 60rem) {
-  .church .words { --scrim: linear-gradient(90deg, var(--g84), transparent 80%), linear-gradient(0deg, var(--g96), var(--g60) 30%, transparent 60%); grid-template-rows: minmax(0, 1fr) auto auto; }
-  #faith h2 { grid-column: 1 / 12; max-width: 11ch; font-size: clamp(4.5rem, min(8.6vw, 16svh), 11rem); line-height: 0.88; }
-  .church .text { grid-column: 1 / 9; }
-  .church .lead { font-size: clamp(1.75rem, 2.7vw, 3.25rem); }
-  .years { grid-area: 3 / 1 / 4 / 13; grid-template-columns: repeat(4, 1fr); margin: 0.5rem 0 1.5rem; }
+  .road { align-content: space-between; min-height: 72svh; padding-block: clamp(4rem, 12svh, 8rem); }
+  .road h3 { max-width: 14ch; font-size: clamp(4rem, 7vw, 9rem); line-height: 0.9; }
+  .years { grid-template-columns: repeat(4, 1fr); }
   .years::before { left: 0; right: 25%; top: 6px; bottom: auto; width: auto; height: 2px; }
   .years a { padding: 2rem 1rem 0 0; }
   .years a::before { top: 0; }
@@ -43,9 +79,9 @@
 
 /* Four stops. One line runs through all of them, and each slides over the one before it. */
 .stop { --line: #ffd98a; color: #fff; }
-.stop .words { --drop: 0px; align-content: end; min-height: 100svh; padding: 45svh var(--gutter) 7rem calc(var(--gutter) + 2.25rem); background: linear-gradient(transparent 20svh, var(--g60) 45svh, var(--g84) 58%, var(--g96)); }
+.stop .words { padding-left: calc(var(--gutter) + 2.25rem); }
 .stop .words::before { content: ""; position: absolute; left: calc(var(--gutter) + 6px); top: 0; bottom: 0; width: 2px; background: var(--line); }
-.stop:first-child .words::before { top: calc(100% - 26rem); }
+.stop:first-child .words::before { top: 60svh; }
 .stop:last-child .words::before { bottom: 5rem; }
 .when { position: relative; font-size: clamp(2.75rem, 13vw, 4rem); line-height: 1; }
 .when::before { content: ""; position: absolute; left: calc(-2.25rem - 1px); top: 50%; width: 16px; height: 16px; margin-top: -8px; border: 2px solid var(--line); border-radius: 50%; background: var(--ground); }
@@ -57,7 +93,7 @@
 #faith-2016 :is(.when, h3) { font-family: "Franklin", sans-serif; font-weight: 900; letter-spacing: -0.03em; }
 #faith-2016 h3 { text-transform: none; color: #ffc48c; }
 #faith-2020 { --ground: #10131c; --line: #e8c78a; }
-#faith-2020 :is(.when, h3) { font-family: "Fell", serif; }
+#faith-2020 :is(.when, h3) { font-family: "Garamond", serif; }
 #faith-2020 .when { color: #f0d6a4; }
 /* Sunlit stone, so here the words are cut dark into the wall. */
 #faith-2022 { --ground: #e9e3d6; --line: #8f0f1e; color: #2a2119; --focus: #8f0f1e; }
@@ -80,7 +116,26 @@
   #faith-2022 .words { background: linear-gradient(90deg, var(--g96), var(--g84) 40%, transparent 64%); }
 }
 
-.dort { position: relative; display: grid; background: #e6dcc3; color: #221a10; }
+
+/* Three questions, one page each. A potter at the wheel, a shelf of vessels, and a chain that gave way. */
+.doctrine { position: relative; background: #10131c; }
+.doctrine article { display: grid; align-content: start; background: #10131c; }
+.doctrine .photo { height: 58svh; }
+.doctrine .text { align-content: center; padding: 2rem var(--gutter) 4.5rem; }
+.doctrine h4 { color: #f0d6a4; font-size: clamp(2.75rem, 12vw, 3.75rem); line-height: 0.95; letter-spacing: -0.02em; }
+.doctrine article:nth-child(2) { background: linear-gradient(90deg, #1b1510, #05060a); }
+@media (min-width: 60rem) {
+  .doctrine article { grid-template-columns: 1fr 1fr; min-height: 100svh; }
+  .doctrine .photo { height: 100svh; }
+  .doctrine article:nth-child(even) .photo { order: 2; }
+  .doctrine .text { gap: 1.5rem; padding: 4rem 5vw 6rem var(--gutter); }
+  .doctrine article:nth-child(odd) .text { padding-inline: 5vw var(--gutter); }
+  .doctrine h4 { font-size: clamp(3.5rem, min(5.6vw, 11.5svh), 7.5rem); }
+  .doctrine .text p { max-width: 38ch; font-size: clamp(1.25rem, 1.5vw, 1.875rem); line-height: 1.42; }
+}
+@media (min-width: 60rem) and (min-height: 38rem) { .doctrine article { position: sticky; top: 0; } }
+
+.dort { position: relative; display: grid; background: #e6dcc3; color: #221a10; --focus: #7d1220; }
 .dort > .photo { height: 62svh; }
 .dort img { object-position: 50% 30%; mix-blend-mode: multiply; }
 .dort .text { align-content: center; padding: 2.5rem var(--gutter) 3.5rem; font-size: 1.1em; }
@@ -93,143 +148,169 @@
   .dort h3 { font-size: clamp(3.5rem, 6vw, 7.5rem); line-height: 0.92; }
 }
 
-.bloom { --focus: #fff; position: relative; background: #8f0f1e; color: #fff; }
-.field { height: 56svh; }
-.tulip { display: grid; padding: 1rem var(--gutter) 3rem; }
-.tulip li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: center; padding: 1.25rem 0; }
-.tulip li + li { border-top: 1px solid #c94a55; }
-.tulip b { overflow: clip; font-size: 6rem; line-height: 0.82; }
-.tulip b span { display: block; }
-.tulip h3 { margin-bottom: 0.375rem; font-size: 1.75rem; }
+/* One letter, one flower, one screen. The five of them pass by like a row in a field. */
+.bloom { --panels: 5; background: #0a0506; }
+.bloom li { --bed: #17060a; }
+.bloom li::after { content: ""; position: absolute; inset: 30% 0 0; background: linear-gradient(transparent, color-mix(in srgb, var(--bed) 84%, transparent) 42%, var(--bed) 78%); }
+.bloom li:nth-child(2) { --bed: #06140c; } .bloom li:nth-child(3) { --bed: #2b0407; } .bloom li:nth-child(4) { --bed: #241503; } .bloom li:nth-child(5) { --bed: #0d1420; }
+.bloom b { position: absolute; z-index: 1; top: 0.06em; left: calc(var(--gutter) - 0.05em); font: 500 clamp(9rem, 46vw, 15rem)/1 "Cinzel", serif; color: #fff; mix-blend-mode: overlay; }
+.bloom .text { position: relative; z-index: 2; padding: 0 var(--gutter) 6.5rem; }
+.bloom h3 { font-size: clamp(2.25rem, 10vw, 3.25rem); line-height: 0.98; }
 @media (min-width: 60rem) {
-  .bloom { min-height: 100svh; }
-  .field { position: absolute; inset: 0 0 auto; height: 60svh; }
-  .field img { object-position: 50% 62%; }
-  .tulip { position: relative; grid-template-columns: repeat(5, 1fr); min-height: 100svh; padding: 0; }
-  .tulip li { grid-template: 60svh 1fr / minmax(0, 1fr); align-items: start; padding: 0; }
-  .tulip li + li { border: 0; }
-  .tulip b { display: grid; align-content: end; justify-content: start; height: 100%; padding-left: clamp(1rem, 1.6vw, 2rem); font-size: min(19vw, 41svh); line-height: 0.71; }
-  .tulip li > div { height: 100%; padding: clamp(1.25rem, 3svh, 2rem) 1.25rem 5.5rem clamp(1rem, 1.6vw, 2rem); }
-  .tulip li + li > div { border-left: 1px solid #c94a55; }
-  .tulip h3 { font-size: clamp(1.5rem, 2.1vw, 3rem); }
-  .tulip p { line-height: 1.35; }
+  .bloom li::after { inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--bed) 94%, transparent), color-mix(in srgb, var(--bed) 80%, transparent) 38%, transparent 66%); }
+  .bloom b { top: 0; font-size: min(38vw, 66svh); line-height: 0.95; }
+  .bloom .text { max-width: 58vw; padding-bottom: clamp(3rem, 9svh, 6rem); gap: 1rem; font-size: clamp(1.25rem, 1.6vw, 2rem); }
+  .bloom h3 { font-size: clamp(3.5rem, min(6vw, 11svh), 8rem); }
 }
 
-.amen { display: grid; gap: 2rem; padding: clamp(4rem, 14svh, 9rem) var(--gutter) 9rem; }
-.gloria { font-size: clamp(3.5rem, 11vw, 14rem); line-height: 0.9; letter-spacing: -0.02em; color: #8f0f1e; }
-@media (min-width: 60rem) { .amen { grid-template-columns: repeat(12, 1fr); align-content: center; min-height: 80svh; } .gloria { grid-column: 1 / -1; white-space: nowrap; } .amen .text { grid-column: 6 / 12; } }
+/* The page Bach wrote on. The staff is ruled first, and the Latin is written on it. */
+.amen { --ground: #d8bd92; --focus: #7d1220; color: #24150a; }
+.gloria { font: 500 clamp(2.75rem, 12vw, 3.75rem)/0.98 "Cinzel", serif; color: #7d1220; text-wrap: balance; }
+.staff { position: absolute; inset: 24% 0 auto; width: 100%; height: 26%; fill: none; stroke: #3a2210; stroke-width: 2; }
+.staff path { vector-effect: non-scaling-stroke; }
+@media (min-width: 60rem) {
+  .staff { inset: 9svh 0 auto; height: 26svh; }
+  .amen .words { --scrim: linear-gradient(0deg, var(--ground) 34%, var(--g96) 52%, var(--g60) 78%, var(--g60)); grid-template-rows: auto minmax(0, 1fr); }
+  .gloria { grid-column: 1 / 13; font-size: clamp(5rem, min(10.4vw, 21svh), 14rem); line-height: 1; white-space: nowrap; }
+  .amen .text { grid-area: 2 / 1 / 3 / 13; align-self: end; grid-template-columns: 1fr 1fr; gap: 1rem 5vw; }
+  #faith .amen .lead { font-size: clamp(2.25rem, 3.6vw, 4.5rem); line-height: 1; }
+}
 
-/* 04 Connecting dots: a keynote, then the night sky */
+/* 04 Connecting dots: a keynote, then one thread through past, present, and future */
 #dots { background: #000; color: #f5f5f7; font-family: "Hanken", sans-serif; }
 .keynote { --ground: #000; }
 .keynote .scene img { object-position: 52% 40%; }
-#dots h2, .slide .line { max-width: 13ch; font-size: clamp(2.5rem, 11vw, 4rem); font-weight: 600; line-height: 1; letter-spacing: -0.038em; text-wrap: balance; }
-#dots .text p { max-width: 40ch; font-weight: 300; color: #dfe2ea; }
+#dots h2 { max-width: 13ch; font-size: clamp(2.5rem, 11vw, 4rem); font-weight: 600; line-height: 1; letter-spacing: -0.038em; }
+#dots .text p { max-width: 40ch; }
 @media (min-width: 60rem) {
   .keynote .scene .photo { left: 24%; mask: linear-gradient(90deg, transparent, #000 26%); }
   .keynote .words { --scrim: none; }
   #dots h2 { grid-column: 1 / 9; max-width: 11ch; font-size: clamp(4rem, min(7.4vw, 15svh), 10rem); }
   #dots .text { font-size: clamp(1.25rem, 1.7vw, 2.125rem); line-height: 1.4; }
 }
-.constellation { height: 260svh; }
-.pinned { position: sticky; top: 0; display: grid; gap: 1.5rem; align-content: center; justify-items: center; height: 100svh; padding: 2rem var(--gutter) 6rem; overflow: clip; }
-.pinned .fill { opacity: 0.85; }
-.pinned .fill::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / 0.8)); }
-.pinned .fill img { width: 300%; max-width: none; object-position: 50% 60%; }
-.pinned svg { position: relative; width: 100%; max-height: 66svh; overflow: visible; }
-.pinned p { position: relative; max-width: 40ch; padding: 0.75rem 1rem; background: rgb(0 0 0 / 0.72); font-weight: 300; text-align: center; }
-.thread { fill: none; stroke: #ffd9a0; stroke-width: 3; stroke-dasharray: 1; }
-.pinned circle { fill: #fff; r: 11px; }
-.pinned text { fill: #fff; font-size: 32px; font-weight: 600; text-anchor: middle; paint-order: stroke; stroke: rgb(0 0 0 / 0.7); stroke-width: 6px; }
-@media (max-width: 40rem) { .pinned text { font-size: 48px; } .pinned circle { r: 17px; } .thread { stroke-width: 6; } }
+.eras { --panels: 3; }
+.eras li:is(.past, .present, .future) { --tone: #170b04; grid-template-rows: auto 1fr auto auto; align-content: stretch; gap: 1rem; padding: 2.5rem var(--gutter) 7rem; }
+.eras .present { --tone: #06121c; } .eras .future { --tone: #080a1c; }
+.eras .reel-track > li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--tone) 80%, transparent), color-mix(in srgb, var(--tone) 35%, transparent) 34%, color-mix(in srgb, var(--tone) 40%, transparent) 52%, color-mix(in srgb, var(--tone) 94%, transparent) 76%); }
+.eras .past > .photo { filter: sepia(0.5); }
+.eras h3, .eras .lead, .eras .verse { position: relative; z-index: 2; }
+.eras h3 { grid-row: 1; font-size: clamp(4rem, 20vw, 6.5rem); font-weight: 600; line-height: 0.9; letter-spacing: -0.05em; }
+.eras .lead { grid-row: 3; font-weight: 600; } .eras .verse { grid-row: 4; }
+.eras svg { position: absolute; z-index: 1; top: 26svh; left: 0; width: 100%; height: 36svh; overflow: visible; fill: none; stroke: #ffd38a; stroke-width: 4; stroke-linecap: round; }
+.eras path { vector-effect: non-scaling-stroke; }
+.eras .future path { stroke-dasharray: 0.5 14; }
+.eras ul { position: absolute; z-index: 2; top: 26svh; left: 0; width: 100%; height: 36svh; }
+.eras ul li { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) / 3 * 1%); padding: 1rem 0 0; transform: translateX(-50%); width: max-content; max-width: 5rem; font-size: 1.0625rem; font-weight: 600; line-height: 1.15; text-align: center; text-shadow: 0 0 0.5rem var(--tone), 0 0 0.25rem var(--tone); }
+.eras ul li::before { content: ""; position: absolute; left: 50%; top: 0; width: 1.125rem; height: 1.125rem; margin: -0.5625rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0.3125rem rgb(255 211 138 / 0.45); }
+.eras .future ul li::before { background: var(--tone); box-shadow: 0 0 0 2px #ffd38a; }
+.past ul li { --x: 13; --y: 63; } .past ul li:nth-child(2) { --x: 35; --y: 124; } .past ul li:nth-child(3) { --x: 60; --y: 122; } .past ul li:nth-child(4) { --x: 85; --y: 47; }
+.present ul li { --x: 13; --y: 159; } .present ul li:nth-child(2) { --x: 37; --y: 43; } .present ul li:nth-child(3) { --x: 60; --y: 126; } .present ul li:nth-child(4) { --x: 84; --y: 162; }
+.future ul li { --x: 18; --y: 50; } .future ul li:nth-child(2) { --x: 46; --y: 135; } .future ul li:nth-child(3) { --x: 72; --y: 145; }
 @media (min-width: 60rem) {
-  .constellation { height: 200svh; }
-  .pinned { align-content: end; justify-items: start; padding-bottom: 2.75rem; }
-  .pinned .fill img { width: 200%; }
-  .pinned svg { max-height: 78svh; }
-  .pinned p { max-width: 46ch; padding: 0; background: none; text-align: left; font-size: clamp(1.5rem, 2.2vw, 2.75rem); line-height: 1.25; text-shadow: 0 0 1rem #000, 0 0 0.25rem #000; }
-}
-.slide { display: grid; gap: 2rem; align-content: center; min-height: 100svh; padding: 5rem var(--gutter) 8rem; background: radial-gradient(ellipse 90% 80% at 85% 20%, #22386a, #000 70%); }
-.slide .line { max-width: 15ch; }
-@media (min-width: 60rem) { .slide { align-content: space-between; padding-block: clamp(3rem, 10svh, 7rem); } .slide .line { font-size: clamp(4rem, min(8vw, 16svh), 11rem); } }
-
-/* 05 Teaching: a voice in a dark studio */
-#teaching { --focus: #bfe9ff; --ground: #02283c; color: #e9f7ff; }
-#teaching .scene img { object-position: 68% 40%; }
-@media (max-width: 40rem) { #teaching .scene img { object-position: 45% 50%; } .shade .scene img { object-position: 40% 50%; } }
-#teaching .words { --drop: 48svh; }
-.voice { position: absolute; top: 12svh; left: var(--gutter); right: var(--gutter); display: flex; align-items: center; justify-content: space-between; height: 24svh; }
-.voice i { width: 3px; height: 100%; border-radius: 3px; background: #7fd4ff; opacity: 0.55; transform: scaleY(0.3); }
-.voice i:nth-child(3n) { transform: scaleY(0.62); } .voice i:nth-child(4n + 1) { transform: scaleY(0.16); } .voice i:nth-child(7n + 2) { transform: scaleY(0.9); }
-#teaching h2 { display: flex; align-items: flex-end; margin-left: -0.05em; font: 400 clamp(3rem, 16.5vw, 7rem)/1 "Andika", sans-serif; letter-spacing: -0.04em; }
-#teaching h2 span + span::before { content: "\B7"; position: relative; top: -0.13em; color: #7fd4ff; }
-.sound { font: 400 clamp(1.25rem, 1.9vw, 2.25rem)/1.4 "Andika", sans-serif; color: #a9deff; }
-.sound i { font-family: var(--text); }
-.senses { counter-reset: sense; display: grid; gap: 1.25rem 3rem; }
-.senses li { counter-increment: sense; position: relative; max-width: 46ch; padding-left: 2.25rem; }
-.senses li::before { content: counter(sense); position: absolute; left: 0; font-weight: 800; color: #7fd4ff; }
-#teaching .usage { font: 400 clamp(1.375rem, min(2.3vw, 4.6svh), 2.75rem)/1.25 "Andika", sans-serif; text-wrap: balance; }
-@media (min-width: 60rem) {
-  #teaching .words { --scrim: none; }
-  #teaching .scene .photo { left: 32%; mask: linear-gradient(90deg, transparent, #000 34%); }
-  #teaching h2 { grid-column: 1 / -1; font-size: clamp(5.5rem, min(11.4vw, 23svh), 17rem); line-height: 0.95; }
-  #teaching .text { grid-column: 1 / 9; gap: 1.75rem; }
-  .senses { grid-template-columns: 1fr 1fr; }
-  .voice { top: 38svh; right: 42%; height: 13svh; }
+  .eras li:is(.past, .present, .future) { padding-block: clamp(2.5rem, 7svh, 5rem) clamp(3rem, 8svh, 6rem); }
+  .eras h3 { font-size: clamp(7rem, min(15vw, 27svh), 19rem); }
+  .eras ul li { max-width: none; font-size: clamp(1.25rem, 1.7vw, 2.25rem); }
+  .eras .lead { max-width: 24ch; font-size: clamp(2rem, min(3.4vw, 6.4svh), 4.25rem); line-height: 1.05; }
 }
 
-/* 06 Computers: the machine itself, then a slow pass along its sockets */
-#computers { --focus: #ff8a3d; background: #17181b; color: #f1efe9; }
-#computers h2 { font: 400 clamp(3.75rem, 17vw, 5.5rem)/0.8 "Jersey", monospace; color: #ff8a3d; }
-.museum > .photo { height: 60svh; }
-.bench { display: grid; gap: 1.25rem; align-content: center; padding: 2.5rem var(--gutter); }
-.bench p { max-width: 46ch; }
-.board { position: relative; display: grid; gap: 2.5rem; }
-.ports { height: 46svh; overflow: clip; }
-.ports .photo { width: 132%; height: 100%; }
-.ports img { object-position: 50% 46%; }
-.machines { position: relative; display: grid; gap: 2rem; padding: 0 var(--gutter); }
-.machines dt { font: 400 3rem/0.9 "Jersey", monospace; color: #ff8a3d; }
-.machines dd { padding: 0.5rem 0; border-top: 1px solid #55575f; }
+/* The idea first, in pencil on paper. Scroll, and it gets built. */
+.vision { display: grid; background: #f3f0e8; color: #17181b; --focus: #17181b; }
+.easel { position: sticky; top: 0; grid-area: 1 / 1; display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100svh; }
+.easel .photo { grid-area: 2 / 1; }
+.easel .built { position: relative; }
+.easel .line { grid-area: 1 / 1; padding: clamp(2rem, 6svh, 4rem) var(--gutter) 1.5rem; font-size: clamp(2.5rem, 11vw, 3.75rem); font-weight: 600; line-height: 1; letter-spacing: -0.038em; text-wrap: balance; }
+.vision > .text { position: relative; grid-area: 1 / 1; align-self: end; margin-top: 230svh; padding: 3rem var(--gutter) 7rem; background: #17181b; color: #f5f5f7; --focus: #fff; }
+@media (min-width: 60rem) {
+  .easel .line { font-size: clamp(3.5rem, min(6vw, 12svh), 8rem); }
+  .vision > .text { grid-template-columns: repeat(3, 1fr); gap: 4vw; padding-block: clamp(4rem, 12svh, 8rem); }
+}
+
+/* 05 Teaching: the board, the word of the day, then the table where people stay to talk */
+#teaching { --focus: #ffe08a; background: #12241d; color: #f3f7ee; }
+.lesson { --ground: #0f1513; }
+#teaching :is(h2, .mentor h3) { font: 400 clamp(2.5rem, 11vw, 3.75rem)/1.02 "Andika", sans-serif; letter-spacing: -0.03em; }
+.todays-word { display: grid; gap: 0.75rem; align-content: center; justify-items: center; min-height: 100svh; padding: 4rem var(--gutter) 6rem; background: radial-gradient(ellipse at 30% 20%, #2f5a48, #1c3b2f 55%, #14291f); text-align: center; }
+.today { color: #ffe08a; font: 400 1.25rem/1.3 "Andika", sans-serif; }
+.todays-word h3 { display: flex; font: 400 clamp(3.5rem, 18vw, 6rem)/1.1 "Andika", sans-serif; letter-spacing: -0.04em; }
+.todays-word h3 span + span::before { content: "\B7"; position: relative; top: -0.1em; color: #ffe08a; }
+.sound { font: 400 clamp(1.25rem, 1.9vw, 2.25rem)/1.4 "Andika", sans-serif; }
+.usage { max-width: 34ch; font: 400 clamp(1.25rem, min(2vw, 4svh), 2.375rem)/1.35 "Andika", sans-serif; text-wrap: balance; }
+.mentor { --ground: #1c120c; }
+@media (min-width: 60rem) {
+  .lesson h2 { grid-column: 1 / 8; }
+  #teaching :is(h2, .mentor h3) { font-size: clamp(3.5rem, min(5.4vw, 11svh), 7.25rem); }
+  #teaching .mentor h3 { grid-column: 8 / 13; font-size: clamp(2.5rem, min(3.4vw, 7svh), 4.75rem); }
+  .todays-word h3 { font-size: clamp(8rem, min(17vw, 34svh), 24rem); line-height: 1; }
+}
+
+/* 06 Computers: inside the case, then the parts, one by one, on a clean bench */
+#computers { --focus: #ff8a3d; background: #e9e7e2; color: #17181b; }
+.inside { --ground: #0b0f14; color: #f1f4f6; }
+#computers :is(h2, h3) { font: 600 clamp(3rem, 13vw, 4.25rem)/0.98 "Plex", sans-serif; letter-spacing: -0.035em; }
+.workbench { display: grid; gap: 2.5rem; padding: 4rem var(--gutter) 8rem; --focus: #a13c00; }
+#computers .workbench h3 { max-width: 18ch; font-size: clamp(2.25rem, 9.6vw, 3.25rem); }
+.parts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1rem; }
+.parts li { display: grid; grid-template-rows: 1fr auto auto; line-height: 1.3; }
+.parts .photo { align-self: center; aspect-ratio: 4 / 3; mix-blend-mode: multiply; }
+.parts img { object-fit: contain; }
+.parts b { font: 600 1.1875rem/1.3 "Plex", sans-serif; }
+.parts li:first-child { grid-column: 1 / -1; }
+.machines { display: grid; gap: 2rem; }
+.machines dt { font: 600 2rem/1 "Plex", sans-serif; }
+.machines dd { padding: 0.5rem 0; border-top: 1px solid #a9a59b; }
 .machines dt + dd { margin-top: 0.75rem; }
-.advice { position: relative; max-width: 26ch; padding: 0 var(--gutter) 8rem; box-sizing: content-box; font-size: var(--lead); line-height: 1.2; text-wrap: balance; }
 @media (min-width: 60rem) {
-  .museum { display: grid; grid-template-columns: 58fr 42fr; min-height: 100svh; }
-  .museum > .photo { height: 100svh; }
-  .museum img { object-position: 46% 50%; }
-  .bench { gap: 1.75rem; padding: 3rem var(--gutter) 5rem 4vw; }
-  #computers h2 { font-size: clamp(5.5rem, min(9.4vw, 19svh), 13rem); }
-  .board { grid-template-columns: repeat(12, 1fr); align-content: end; min-height: 100svh; padding: 0 var(--gutter) clamp(3rem, 8svh, 6rem); }
-  .ports { position: absolute; inset: 0; height: 100%; }
-  .ports::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(23 24 27 / 0.97), rgb(23 24 27 / 0.88) 45%, transparent 92%); }
-  .advice { grid-area: 1 / 1 / 2 / 9; padding: 0; font-size: clamp(2.5rem, 4.4vw, 5.5rem); line-height: 1; letter-spacing: -0.02em; }
-  .machines { grid-area: 2 / 1 / 3 / 11; grid-template-columns: repeat(3, 1fr); gap: 3rem; padding: 0; }
-  .machines dt { font-size: clamp(3rem, 4vw, 5rem); }
+  #computers h2 { font-size: clamp(5rem, min(8.6vw, 17svh), 12rem); line-height: 0.92; }
+  .workbench { gap: clamp(2rem, 5svh, 4rem); padding-block: clamp(4rem, 10svh, 7rem); }
+  #computers .workbench h3 { max-width: 22ch; font-size: clamp(3.25rem, min(5.2vw, 11svh), 7rem); }
+  .parts { grid-template-columns: repeat(5, 1fr); gap: 2rem 2.5vw; }
+  .parts li:first-child { grid-area: 1 / 1 / 3 / 3; }
+  .parts li:first-child .photo { aspect-ratio: 1; }
+  .parts b { font-size: clamp(1.25rem, 1.5vw, 2rem); }
+  .machines { grid-template-columns: repeat(3, 1fr); gap: 3rem; }
 }
 
-/* 07 Small things: a left hand and a pen, then a reader in the sun */
+/* 07 Small things: five strengths in the four colors CliftonStrengths sorts them by, a left hand, and a reader */
 #habits { --focus: #15151a; background: #f4f1ea; color: #15151a; }
+.top-five-head { display: grid; gap: 1rem; padding: 4rem var(--gutter) 2rem; }
+#habits h2 { font: 700 clamp(3rem, 13vw, 4rem)/0.96 "Shantell", sans-serif; }
+.strengths { display: grid; }
+.strengths li { --domain: #0b6f9f; position: relative; display: grid; align-content: end; min-height: 74svh; overflow: clip; color: #fff; }
+.strengths .influencing { --domain: #a8480a; } .strengths .strategic { --domain: #15693a; } .strengths .executing { --domain: #6c2a80; }
+.strengths .photo { position: absolute; inset: 0; }
+.strengths li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--domain) 12%, transparent) 20%, var(--domain) 70%); }
+.strengths li > div { position: relative; z-index: 1; display: grid; gap: 0.5rem; padding: 1.5rem var(--gutter) 2rem; }
+.strengths h3 { font: 800 clamp(2rem, 9.4vw, 3rem)/1 var(--text); letter-spacing: -0.03em; }
+.strengths small { font-size: 1rem; font-weight: 700; }
+.desk-side { display: grid; align-items: center; }
 .pen { height: 52svh; }
 .pen img { object-position: 50% 40%; }
-.notes { display: grid; gap: 1.5rem; align-content: center; padding: 2.5rem var(--gutter) 3.5rem; }
-.notes h2, .notes dt { font-family: "Shantell", sans-serif; }
-#habits h2 { font-size: clamp(2.75rem, 12vw, 3.5rem); font-weight: 700; line-height: 0.98; }
-.notes dl { display: grid; gap: 1.125rem 2.5rem; }
-.notes dt { width: fit-content; font-size: 1.625rem; font-weight: 600; line-height: 1.2; }
-.notes dt svg { width: 100%; height: 8px; overflow: visible; }
-.notes dt path { fill: none; stroke: #15151a; stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.notes p { max-width: 54ch; }
-.shade { --ground: #22301b; --focus: #fff; color: #f0f3e6; }
-.shade .lead { font: 400 clamp(2rem, min(3.4vw, 7svh), 4.25rem)/1.05 "Fell", serif; }
+.desk-side p { padding: 2.5rem var(--gutter) 3.5rem; font-size: var(--lead); font-weight: 600; line-height: 1.25; text-wrap: balance; }
 @media (min-width: 60rem) {
-  .desk-side { display: grid; grid-template-columns: 45fr 55fr; min-height: 100svh; }
-  .pen { height: 100%; position: relative; } .pen img { position: absolute; object-position: 42% 50%; }
-  .notes { padding: 3rem var(--gutter) 5.5rem 4vw; }
-  #habits h2 { font-size: clamp(3.5rem, min(5.6vw, 11svh), 7rem); }
-  .notes dl { grid-template-columns: 1fr 1fr; }
-  .notes dt { font-size: clamp(1.625rem, 2vw, 2.5rem); }
-  .shade > .words > .text { grid-area: 1 / 8 / 3 / 13; align-self: center; }
-  .shade .scene .kindle { right: 34%; mask: linear-gradient(270deg, transparent, #000 30%); } .kindle img { object-position: 60% 50%; }
+  .top-five { display: grid; }
+  .top-five-head { grid-template-columns: 1.6fr 1fr; align-items: end; gap: 4rem; padding-block: clamp(3rem, 8svh, 6rem) clamp(1.5rem, 4svh, 3rem); }
+  #habits h2 { font-size: clamp(5rem, min(8.4vw, 17svh), 12rem); }
+  .top-five-head p { font-size: clamp(1.25rem, 1.7vw, 2.25rem); line-height: 1.35; }
+  .strengths { display: flex; height: 100svh; }
+  .strengths li { flex: 1 1 0; min-width: 0; min-height: 0; }
+  .strengths li::after { transition: opacity 0.6s var(--out); }
+  .strengths li:hover::after { opacity: 0.82; }
+  .strengths li > div { min-height: 14.5rem; align-content: start; padding: 0 1.25rem 5rem; }
+  .strengths h3 { font-size: clamp(1.625rem, 2.25vw, 3.25rem); }
+  .desk-side { grid-template-columns: 1fr 1fr; min-height: 80svh; }
+  .pen { height: 100%; position: relative; } .pen img { position: absolute; }
+  .desk-side p { padding-left: 5vw; font-size: clamp(2rem, 3vw, 4rem); line-height: 1.12; }
+}
+.reader { --ground: #0f1217; --focus: #fff; color: #f3f1ea; }
+/* The Oasis, to its real proportions: 159 by 141 mm, a 7 inch screen pushed to one side, and two buttons under the thumb. */
+.oasis { position: relative; width: min(100%, 24rem); aspect-ratio: 159 / 141; padding: 3.4% 22.5% 3.4% 3.4%; border-radius: 4% / 4.5%; background: linear-gradient(90deg, #2b2d31 76%, #45484e 78%, #36393e); box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.5), inset 0 0 0 1px #5d6168; }
+.oasis > i { position: absolute; right: 9%; width: 2.6%; height: 13%; border-radius: 1rem; background: #1b1c1f; box-shadow: 0 0 0 1px #5d6168; }
+.oasis > i:nth-of-type(1) { top: 33%; } .oasis > i:nth-of-type(2) { top: 52%; }
+.pages { position: relative; height: 100%; overflow: clip; background: #e9e7df; color: #1b1b1b; container-type: inline-size; }
+.pages p { position: absolute; inset: 0; display: grid; place-content: center; background: repeating-linear-gradient(transparent 0 1.05rem, #cfccc2 1.05rem 1.125rem) 50% 100% / 78% 34% no-repeat #e9e7df; font: 500 12cqi/1.1 "Garamond", serif; padding-bottom: 28%; text-align: center; }
+@media (min-width: 60rem) {
+  .reader .oasis { grid-area: 1 / 1 / 3 / 7; align-self: end; justify-self: center; width: min(100%, 62svh); }
+  .reader.right > .words > .text { grid-area: 1 / 8 / 3 / 13; align-self: end; }
 }
 
 /* 34 Connect: the same coast, later */
@@ -246,8 +327,7 @@
 .socials a:hover { border-color: #ffd9a0; background: #1d100b; }
 .socials a:hover svg { transform: translateY(-4px); }
 .socials a:active svg { transform: none; }
-.again a { display: inline-block; padding: 0.625rem 0; } .fine-print a { padding-block: 0.625rem; }
-.fine-print { max-width: 74ch; font-size: 1rem; line-height: 1.55; color: #ecd6c3; }
+.again a { display: inline-block; padding: 0.625rem 0; }
 @media (min-width: 60rem) {
   #find-me .words { --scrim: linear-gradient(0deg, var(--g96) 30%, var(--g84) 55%, transparent 92%); grid-template-rows: minmax(0, 1fr) auto auto; gap: clamp(1.25rem, 3svh, 3rem) 2rem; padding-top: 2rem; }
   #find-me h2 { grid-area: 1 / 1 / 2 / 9; align-self: end; font-size: clamp(4rem, min(7.8vw, 13.5svh), 11rem); }
@@ -258,61 +338,77 @@
   .socials a { padding-block: 1.75rem 1.25rem; font-size: 1.25rem; }
   .socials svg { width: 4.5rem; height: 4.5rem; } .socials a { gap: 2.25rem; }
   .again { grid-area: 3 / 1 / 4 / 4; }
-  .fine-print { grid-area: 3 / 4 / 4 / 9; font-size: 0.9375rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .tube-view { animation: open-out both var(--even); animation-timeline: --world; animation-range: entry 45% entry 100%; }
-    .tube-view img { animation: settle both var(--even); animation-timeline: --world; }
+    .lights-on { animation: appear both var(--even); animation-timeline: --world; animation-range: contain 5% contain 70%; }
     .facts li { animation: slide-up both var(--out); animation-timeline: view(); animation-range: entry 0% entry 140%; }
-    .church .scene .photo { animation: morning-light both var(--even); animation-timeline: --world; animation-range: entry 20% entry 100%; }
-    .years::before { animation: draw-road both var(--even); animation-timeline: --world; animation-range: entry 55% entry 100%; }
+    .leaf .scene img { animation: unroll both var(--even); animation-timeline: --world; animation-range: entry 0% entry 100%; }
+    .tongue { animation: write both var(--even); animation-timeline: view(); animation-range: entry 20% cover 30%; }
+    .tongue[lang="he"] { animation-name: write-back; }
+    .solas li { animation: daylight both var(--even); animation-timeline: view(); animation-range: entry 20% entry 110%; }
+    .years { view-timeline: --road; }
+    .years::before { animation: draw-road both var(--even); animation-timeline: --road; animation-range: entry 40% cover 45%; }
     .stop .scene img { animation: settle both var(--even); animation-timeline: --world; animation-range: entry 0% entry 100%; }
     .stop .words::before { animation: draw-down both var(--even); animation-timeline: --world; animation-range: entry 30% entry 100%; transform-origin: 0 0; }
     .when { animation: slide-up both var(--out); animation-timeline: --world; animation-range: entry 45% entry 95%; }
+    .doctrine article { view-timeline: --question; }
+    .doctrine img { animation: settle both var(--even); animation-timeline: --question; animation-range: entry 0% entry 100%; }
+    .doctrine article:nth-child(2) img { animation-name: two-ways; }
+    .doctrine article:nth-child(3) img { animation-name: give-way; }
     .dort img { animation: open-page both var(--even); animation-timeline: view(); animation-range: entry 10% entry 90%; }
-    .tulip b { view-timeline: --bed; }
-    .tulip b span { animation: grow-up both var(--out); animation-timeline: --bed; animation-range: entry 0% entry 130%; }
-    @media (min-width: 60rem) {
-      .tulip b span { animation-range: entry 40% entry 80%; }
-      .tulip li:nth-child(2) span { animation-range: entry 45% entry 85%; } .tulip li:nth-child(3) span { animation-range: entry 50% entry 90%; }
-      .tulip li:nth-child(4) span { animation-range: entry 55% entry 95%; } .tulip li:nth-child(5) span { animation-range: entry 60% entry 100%; }
-    }
+    .bloom .photo { animation: lean both var(--even); animation-timeline: --reel; }
+    .bloom b { animation: pass-by both var(--even); animation-timeline: --reel; }
+    .staff { animation: write both var(--even); animation-timeline: --world; animation-range: entry 30% entry 100%; }
+    .gloria { animation: write both var(--even); animation-timeline: --world; animation-range: entry 60% contain 10%; }
     .keynote .scene .photo { animation: spotlight both var(--even); animation-timeline: --world; animation-range: entry 30% entry 100%; }
-    .constellation { view-timeline: --dots; }
-    .pinned .fill img { animation: turn-sky both var(--even); animation-timeline: --dots; }
-    .thread { animation: draw both var(--even); animation-timeline: --dots; animation-range: contain 0% contain 80%; }
-    .pinned g { animation: light both var(--even); animation-timeline: --dots; animation-range: contain var(--from) contain calc(var(--from) + 8%); }
-    .pinned g:nth-of-type(1) { --from: 0%; } .pinned g:nth-of-type(2) { --from: 13%; } .pinned g:nth-of-type(3) { --from: 27%; }
-    .pinned g:nth-of-type(4) { --from: 43%; } .pinned g:nth-of-type(5) { --from: 58%; } .pinned g:nth-of-type(6) { --from: 72%; }
-    #teaching h2 { view-timeline: --word; }
-    #teaching h2 span { animation: speak both var(--even); animation-timeline: --word; animation-range: cover 6% cover 18%; }
-    #teaching h2 span:nth-child(2) { animation-range: cover 12% cover 24%; } #teaching h2 span:nth-child(3) { animation-range: cover 18% cover 30%; }
-    .ports { view-timeline: --ports; }
-    .ports .photo { animation: track-shot both var(--even); animation-timeline: --ports; }
+    .eras .photo { animation: lean both var(--even); animation-timeline: --reel; }
+    .past svg { animation: thread both var(--even); animation-timeline: --reel; animation-range: entry 40% contain 12%; }
+    .present svg { animation: thread both var(--even); animation-timeline: --reel; animation-range: contain 16% contain 56%; }
+    .future svg { animation: thread both var(--even); animation-timeline: --reel; animation-range: contain 50% contain 100%; }
+    .vision { view-timeline: --vision; }
+    .easel .built { animation: build both var(--even); animation-timeline: --vision; animation-range: contain 4% contain 52%; }
+    .easel img { animation: settle both var(--even); animation-timeline: --vision; animation-range: entry 0% contain 60%; }
+    .lesson .scene img, .mentor .scene img { animation: settle both var(--even); animation-timeline: --world; animation-range: entry 0% entry 100%; }
+    .todays-word { view-timeline: --word; }
+    .todays-word h3 span { animation: speak both var(--even); animation-timeline: --word; animation-range: cover 30% cover 42%; }
+    .todays-word h3 span:nth-child(2) { animation-range: cover 37% cover 49%; } .todays-word h3 span:nth-child(3) { animation-range: cover 44% cover 56%; }
+    .inside .scene img { animation: move-in both var(--even); animation-timeline: --world; }
+    .parts { view-timeline: --bench; }
+    .parts li { --from: -60%, -30%; animation: fit both var(--out); animation-timeline: --bench; animation-range: entry 0% entry 90%; }
+    .parts li:nth-child(even) { --from: 90%, -70%; } .parts li:nth-child(3n) { --from: 40%, 90%; } .parts li:nth-child(5) { --from: 120%, 40%; }
+    .strengths li > div { animation: slide-up both var(--out); animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .strengths img { animation: settle both var(--even); animation-timeline: view(); }
     .pen { view-timeline: --pen; }
     .pen img { animation: track-hand both var(--even); animation-timeline: --pen; }
-    .notes dt svg { animation: write both var(--even); animation-timeline: view(); animation-range: entry 60% cover 32%; }
+    .evening { animation: appear both var(--even); animation-timeline: --world; animation-range: contain 10% contain 70%; }
+    .pages p + p { animation: turn both var(--even); animation-timeline: --world; animation-range: contain 0% contain 14%; }
+    .pages p:nth-child(3) { animation-range: contain 14% contain 28%; } .pages p:nth-child(4) { animation-range: contain 28% contain 42%; }
+    .pages p:nth-child(5) { animation-range: contain 42% contain 56%; } .pages p:nth-child(6) { animation-range: contain 56% contain 70%; } .pages p:nth-child(7) { animation-range: contain 70% contain 84%; }
     #find-me .scene img { animation: settle both var(--even); animation-timeline: --world; animation-range: entry 0% entry 100%; }
   }
-  .voice i { animation: talk 1.1s ease-in-out infinite alternate; }
-  .voice i:nth-child(2n) { animation-duration: 0.8s; animation-delay: -0.4s; } .voice i:nth-child(3n) { animation-duration: 1.4s; animation-delay: -0.9s; } .voice i:nth-child(5n) { animation-duration: 0.65s; }
 }
-@keyframes open-out { from { clip-path: inset(22% 14% 26% round 2.5rem); } to { clip-path: inset(0 0 0 round 0); } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 @keyframes settle { from { transform: scale(1.25); } to { transform: scale(1.02); } }
 @keyframes slide-up { from { opacity: 0; transform: translateY(2rem); } }
-@keyframes morning-light { from { filter: brightness(0.3) contrast(1.15); transform: scale(1.12); } to { filter: brightness(1); transform: none; } }
+@keyframes unroll { from { transform: scale(1.2) translateY(-6%); filter: brightness(0.4); } to { transform: scale(1.02); filter: brightness(1); } }
+@keyframes write { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -2% -10% 0); } }
+/* Hebrew is read from the right, so it is written from the right. */
+@keyframes write-back { from { clip-path: inset(-10% 0 -10% 100%); } to { clip-path: inset(-10% 0 -10% -2%); } }
+@keyframes daylight { from { filter: brightness(0.45) saturate(0.6); } to { filter: none; } }
 @keyframes draw-road { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes draw-down { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes two-ways { from { transform: scale(1.3) translateX(9%); } to { transform: scale(1.3) translateX(-9%); } }
+@keyframes give-way { from { transform: scale(1.5) rotate(-7deg); } 60% { transform: scale(1.12) rotate(2deg); } to { transform: scale(1.04); } }
 @keyframes open-page { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
-@keyframes grow-up { from { transform: translateY(105%); } }
+@keyframes lean { from { transform: scale(1.14) translateX(-5%); } to { transform: scale(1.14) translateX(5%); } }
+@keyframes pass-by { from { transform: translateX(-14%); } to { transform: translateX(22%); } }
 @keyframes spotlight { from { filter: brightness(0); } to { filter: brightness(1); } }
-@keyframes turn-sky { from { transform: translateX(-20%); } to { transform: translateX(-46%); } }
-@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes light { from { opacity: 0.2; } }
+@keyframes thread { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0 -10% 0); } }
+@keyframes build { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes speak { from { opacity: 0.35; transform: none; } 50% { opacity: 1; transform: translateY(-0.2em); } to { opacity: 1; transform: none; } }
-@keyframes track-shot { from { transform: translateX(0); } to { transform: translateX(-24%); } }
+@keyframes move-in { from { transform: scale(1); } to { transform: scale(1.3); } }
+@keyframes fit { from { transform: translate(var(--from)) rotate(16deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes track-hand { from { transform: scale(1.18) translate(-4%, 3%); } to { transform: scale(1.18) translate(4%, -3%); } }
-@keyframes write { from { clip-path: inset(-6px 100% -6px 0); } to { clip-path: inset(-6px 0 -6px 0); } }
-@keyframes talk { to { transform: scaleY(1); } }
+@keyframes turn { from { transform: translateX(100%); } to { transform: none; } }

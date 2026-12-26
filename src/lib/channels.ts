@@ -13,7 +13,7 @@ export const groups: { label: string; channels: Channel[] }[] = [
   {
     label: "Me",
     channels: [
-      { id: "top", name: "Six games" },
+      { id: "top", name: "Nine games" },
       { id: "about", name: "Hello" },
       { id: "faith", name: "Faith" },
       { id: "dots", name: "Connecting dots" },
@@ -25,11 +25,12 @@ export const groups: { label: string; channels: Channel[] }[] = [
   {
     label: "Shows",
     channels: [
-      { id: "shows", name: "All twelve shows", short: "Twelve shows" },
+      { id: "shows", name: "All thirteen shows", short: "Thirteen shows" },
       { id: "stranger-things", name: "Stranger Things", by: "Netflix", years: "2016 to 2025" },
       { id: "dark", name: "Dark", by: "Netflix", years: "2017 to 2020" },
       { id: "airbender", name: "Avatar: The Last Airbender", short: "Avatar", by: "Netflix", years: "2024 to now" },
       { id: "designated-survivor", name: "Designated Survivor", short: "Desig. Survivor", by: "ABC, then Netflix", years: "2016 to 2019" },
+      { id: "touch", name: "Touch", by: "Fox", years: "2012 to 2013" },
       { id: "house-of-cards", name: "House of Cards", by: "Netflix", years: "2013 to 2018" },
       { id: "newsroom", name: "The Newsroom", by: "HBO", years: "2012 to 2014" },
       { id: "morning-show", name: "The Morning Show", short: "Morning Show", by: "Apple TV", years: "2019 to now" },
