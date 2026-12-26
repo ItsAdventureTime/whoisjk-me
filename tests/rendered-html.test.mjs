@@ -122,6 +122,19 @@ test("builds the personal site as a complete static document", async () => {
   assert.doesNotMatch(html, /<style| style=| on[a-z]+="/i);
 });
 
+test("the sitemap lists every page once, by its canonical address", async () => {
+  const pages = [];
+  for (const file of await readdir(new URL("../dist/client/", import.meta.url), { recursive: true })) {
+    if (file.endsWith(".html")) pages.push((await read(`../dist/client/${file}`)).match(/<link rel="canonical" href="([^"]+)"/)?.[1]);
+  }
+  const sitemap = await read("../dist/client/sitemap.xml");
+  const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)];
+  assert.deepEqual(listed.map(([, url]) => url).sort(), pages.sort());
+  // A day of slack, because the build server and the Philippines are not always on the same date.
+  for (const [, url, date] of listed) assert.ok(Date.parse(date) < Date.now() + 86_400_000, `${url} has a date in the future`);
+  assert.match(await read("../dist/client/robots.txt"), /^Sitemap: https:\/\/whoisjk\.me\/sitemap\.xml$/m);
+});
+
 test("has no contact form, endpoint, or mail binding", async () => {
   const html = await read("../dist/client/index.html");
   assert.doesNotMatch(html, /<form|<input|<textarea|turnstile/i);

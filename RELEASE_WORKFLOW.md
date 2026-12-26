@@ -17,7 +17,9 @@ the push; they do not deploy production.
    change.
 3. Preserve the Cloudflare adapter, security headers, reduced-motion behavior,
    and accessibility unless the change explicitly targets them.
-4. Keep secrets, `.env*` and `.dev.vars*` files, generated output,
+4. If the words, pictures, or links on a page changed, set that page's `lastmod`
+   in `public/sitemap.xml` to today.
+5. Keep secrets, `.env*` and `.dev.vars*` files, generated output,
    dependencies, and agent metadata out of Git. `.gitignore` covers these.
 
 ## 2. Run the local release gate
@@ -31,8 +33,8 @@ git diff --check
 ```
 
 `pnpm run check` validates the generated Worker types and Astro project.
-`pnpm test` builds the site, then checks the output, the security headers, and the motion
-rules. Do not run this gate on macOS itself. Then run the privacy scan in [`SECURITY.md`](SECURITY.md#privacy-scan).
+`pnpm test` builds the site, then checks the output, the sitemap, the security headers,
+and the motion rules. Do not run this gate on macOS itself. Then run the privacy scan in [`SECURITY.md`](SECURITY.md#privacy-scan).
 
 ## 3. Confirm the GitHub remote
 

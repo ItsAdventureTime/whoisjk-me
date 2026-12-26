@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Change a lastmod date only when that page's words, pictures, or links change. Search engines stop trusting dates that move for no reason. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://whoisjk.me/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://whoisjk.me/credits/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+</urlset>

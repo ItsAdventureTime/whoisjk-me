@@ -63,6 +63,22 @@ Domain**. Enter `whoisjk.me` and confirm the DNS record and certificate are
 created by Cloudflare. Remove any obsolete Pages custom-domain attachment
 before adding the Worker custom domain if Cloudflare reports a conflict.
 
+## Search engines and AI agents
+
+The build publishes `public/sitemap.xml` and `public/robots.txt`. Cloudflare
+adds its managed rules above ours, so the live `robots.txt` is longer than the
+file in this repository. On 2026-12-26 those rules allowed search and told AI
+training crawlers, such as GPTBot, ClaudeBot, and Google-Extended, to stay away.
+
+To change them, go to **Security** → **Settings**, filter by **Bot traffic**,
+and open **AI Crawler and Agent access policies**. Search, Agent, and Training
+each have their own setting. Do not copy Cloudflare's rules into
+`public/robots.txt`.
+
+A sitemap is a hint, and no search engine promises to index a page because of
+it. Submit `https://whoisjk.me/sitemap.xml` once in Google Search Console and
+once in Bing Webmaster Tools to see when it was read and whether it had errors.
+
 ## Normal release
 
 Run the deterministic local gate before publishing a release:
@@ -85,7 +101,7 @@ git push origin main
 The push triggers Workers Builds. Follow the build in the Cloudflare Dashboard
 or the GitHub check run, then verify `https://whoisjk.me/`: the games screen,
 the remote, the guide, the photographs, and the five social links. Open
-`https://whoisjk.me/credits/` too.
+`https://whoisjk.me/credits/` and `https://whoisjk.me/sitemap.xml` too.
 
 The build converts 147 photographs to AVIF and WebP. Without a cache that takes
 a few minutes, and Workers Builds stops a build after 20 minutes. With a warm
@@ -107,5 +123,8 @@ goes live.
 
 - [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/)
 - [Workers Builds configuration](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
+- [Managed robots.txt](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/)
+- [AI Crawler and Agent access policies](https://developers.cloudflare.com/bots/additional-configurations/block-ai-bots/)
+- [Build and submit a sitemap, Google Search Central](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
 - [Workers GitHub integration](https://developers.cloudflare.com/workers/ci-cd/builds/git-integration/github-integration/)
 - [Workers Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)

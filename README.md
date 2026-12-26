@@ -34,7 +34,8 @@ The page is a family TV with 35 channels. Every section fills the screen with it
 | `src/scripts/camera.ts` | Leans the pictures with the mouse and brings titles up word by word |
 | `src/scripts/air.ts` | Dust, spores, embers, and pixie dust, on a canvas over a scene |
 | `src/middleware.ts`, `public/_headers` | Security headers |
-| `tests/rendered-html.test.mjs` | Checks on the built page, the games screen, privacy, and headers |
+| `public/sitemap.xml`, `public/robots.txt` | The list of pages for search engines and AI agents, and the file that points to it |
+| `tests/rendered-html.test.mjs` | Checks on the built page, the sitemap, the games screen, privacy, and headers |
 
 ## Change a channel
 
@@ -46,6 +47,12 @@ The page is a family TV with 35 channels. Every section fills the screen with it
 ```bash
 python3 scripts/fetch-fonts.py orbitron
 ```
+
+## Keep the sitemap current
+
+`public/sitemap.xml` lists the two pages by hand. After a change to the words, pictures, or links on a page, set its `lastmod` to that day. Leave the date alone for styling and code, because Google ignores dates that move without a real change. If you add a page, add it here with its canonical address. A test fails when the sitemap and the built pages differ.
+
+Cloudflare puts its own rules above ours in the live `robots.txt`. [CLOUDFLARE_WORKERS_DEPLOYMENT.md](CLOUDFLARE_WORKERS_DEPLOYMENT.md#search-engines-and-ai-agents) explains them.
 
 ## Run the checks
 
