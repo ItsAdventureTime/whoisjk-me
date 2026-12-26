@@ -1,0 +1,24 @@
+name: A fact or a credit is wrong
+description: A date, a name, a verse, or the author or license of a picture
+labels: [documentation]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      placeholder: 18 The Wonder Years, or the credits page
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What does it say, and what should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where can I check it?
+      description: A link to an official or reliable source.
+    validations:
+      required: true

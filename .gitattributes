@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+*.avif binary
+*.jpg binary
+*.png binary
+*.webp binary
+*.woff2 binary
+
+# Written by tools. GitHub folds them in a diff and leaves them out of the language bar.
+pnpm-lock.yaml linguist-generated
+worker-configuration.d.ts linguist-generated

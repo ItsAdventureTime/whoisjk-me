@@ -174,6 +174,7 @@ test("security headers and motion rules stay in step", async () => {
 
   // The pause button stops the pictures too, not only the loops.
   assert.match(await read("../app/motion.css"), /\.still :is\(\.scene, \.ground, \.photo img\)/);
+  for (const name of ["air", "camera"]) assert.match(await read(`../src/scripts/${name}.ts`), /\.light/, `${name}.ts keeps running on a device that can't keep up`);
   for (const name of ["air", "camera", "remote"]) assert.match(await read(`../src/scripts/${name}.ts`), /prefers-reduced-motion: reduce/, `${name}.ts ignores reduced motion`);
 
   // The Kindle turns its pages by the clock. Tied to the scroll, one flick skipped five of them.
@@ -192,12 +193,12 @@ test("security headers and motion rules stay in step", async () => {
 test("no file in this public repository has a private word", async () => {
   const secret = await privateWords();
   const files = (await readdir(new URL("../", import.meta.url), { withFileTypes: true })).filter((entry) => entry.isFile()).map(({ name }) => name);
-  for (const folder of ["app", "docs", "public", "scripts", "src", "tests", ".impeccable"]) {
+  for (const folder of [".github", "app", "docs", "public", "scripts", "src", "tests"]) {
     for (const name of await readdir(new URL(`../${folder}/`, import.meta.url), { recursive: true })) files.push(`${folder}/${name}`);
   }
   for (const file of files) {
     // The logo credits quote the titles of files on Wikimedia Commons, and those may hold any year.
-    if (file === "private-words.txt" || file === "src/logos/credits.json" || !/\.(md|astro|ts|mjs|css|json|jsonc|html|txt|xml|py|yaml)$/.test(file) || file.includes("lock")) continue;
+    if (file === "private-words.txt" || file === "src/logos/credits.json" || !/\.(md|astro|ts|mjs|css|json|jsonc|html|txt|xml|py|yaml|yml)$/.test(file) || file.includes("lock")) continue;
     const text = (await read(`../${file}`)).toLowerCase();
     assert.ok(!secret.some((word) => text.includes(word)), `${file} has a word from private-words.txt`);
   }

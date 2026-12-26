@@ -38,7 +38,7 @@ pnpm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Tools and agents on this machine
+# Tools, agents, and their notes on this machine
 .agents/
 .serena/
 .openai/
@@ -49,10 +49,8 @@ yarn-error.log*
 .claude/worktrees/
 skills-lock.json
 
-# Impeccable working files. design.json and surfaces/ stay in the repository.
-.impeccable/mocks/
-.impeccable/questions/
-.impeccable/review/
+.impeccable/
+/docs/ai/
 
 # Scratch work: one-off scripts, their pictures, and exports
 /review-*
@@ -64,6 +62,7 @@ test-results/
 
 # Editors and operating systems
 .DS_Store
+._*
 Thumbs.db
 .idea/
 .vscode/

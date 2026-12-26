@@ -1,0 +1,70 @@
+# Maintaining the site
+
+How to change the content without breaking the page. [DESIGN.md](../DESIGN.md) covers how it should look, and [PRODUCT.md](../PRODUCT.md) covers what it may say.
+
+## Change a channel
+
+1. Add or edit its row in `src/lib/channels.ts`. The remote, the guide, and the numbering follow that list.
+2. Put its content in a `<Channel id="...">` block in the matching component: `Me.astro`, `Shows.astro`, or `Films.astro`.
+3. Give it one style block in `app/me.css`, `app/shows.css`, or `app/films.css`, with its own scroll motion in the block at the end of the same file. The shared depth comes from `app/motion.css` by itself.
+4. If you change a title, check its row in `scripts/fetch-fonts.py`.
+
+## Write
+
+Use first person and American English, with no em or en dashes in public copy. Give a show or film its context first, then the link to Juan Karlo. Do not add a fact about Juan Karlo that Juan Karlo has not supplied.
+
+The facts about all 28 titles were checked on the web on December 26, 2026. Three of them will go out of date:
+
+| Channel | Text to revisit | When |
+| --- | --- | --- |
+| The Morning Show | The final season "starts on March 31, 2027" | After that date |
+| Avatar: The Last Airbender | The last season is "due in 2027", and its years read "2024 to now" | When Netflix releases it |
+| Beavis and Butt-Head | New episodes "still arriving in 2026" | When the next season starts or the show ends |
+
+## Add a photograph or a logo
+
+Astro turns each photograph into AVIF and WebP files in several widths, so visitors download only the size they need.
+
+1. Pick a file with an open license or in the public domain. Read its page, because some files carry a watermark or a doubtful license.
+2. Remove the camera data. Blur license plates, and blur anything that names a place in the Philippines.
+3. Save it as a JPEG, 1920 to 2560 pixels wide, in `src/photos/`. Use a WebP when part of the picture is transparent, like the plastic chair, or the cloud tops that fade out at the top.
+4. Add its title, author, license, source, and your edits to `src/photos/credits.json`. A test fails when a picture has no credit. Logos work the same way in `src/logos/`.
+5. Place it with `<Photo name="..." />`, and set `sizes` to the width it really takes up. Add `tall` when a wide photo fills a phone screen, so phones get a sharp portrait crop.
+
+When a moving photo needs a tint or a faded edge, edit the file. A CSS `filter` or `mask` on a moving picture is slow on a phone.
+
+Inside `Photo.astro`, read the size of a photo from `size` and never from the import. Astro publishes the full original of any import whose width or height was read, and that added 70 MB of unused files to the build.
+
+Do not add film stills, posters, or character art. A line such as "no copyright infringement intended" gives no permission. Official posters and websites are a reference for the lettering, the colors, and the choice of photograph, and nothing from them goes on the page.
+
+## Change a typeface
+
+All typefaces are self-hosted under the SIL Open Font License 1.1. A channel's typeface loads when the visitor gets near that channel. Most title typefaces are cut to the letters of that title, so a new letter needs a new download:
+
+```bash
+python3 scripts/fetch-fonts.py orbitron
+```
+
+## Keep the sitemap current
+
+`public/sitemap.xml` lists the two pages by hand. After a change to the words, pictures, or links on a page, set its `lastmod` to that day. Leave the date alone for styling and code, because Google ignores dates that move without a real change. If you add a page, add it here with its canonical address. A test fails when the sitemap and the built pages differ.
+
+## Before you commit
+
+Run the checks:
+
+```bash
+pnpm check
+```
+
+```bash
+pnpm test
+```
+
+On Juan Karlo's machine, project code runs in a container, so each command goes through a launcher:
+
+```bash
+jk-sbx-project implement 'pnpm test'
+```
+
+After a visual change, also look at the page on a phone, at 320 pixels wide, on a desktop at 1280 and 1920 pixels wide, with the keyboard alone, with the pause button pressed, and with reduced motion turned on. Then run the [privacy scan](../SECURITY.md#privacy-scan).

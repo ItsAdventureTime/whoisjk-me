@@ -1,0 +1,37 @@
+name: Something is broken
+description: A layout, a button, the motion, speed, or accessibility
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for telling me. Issues are public, so please leave out personal details.
+  - type: input
+    id: channel
+    attributes:
+      label: Where on the site?
+      description: The channel number or name, shown on the remote in the corner.
+      placeholder: 31 Interstellar
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: iPhone 15, Safari
+    validations:
+      required: true
+  - type: checkboxes
+    id: settings
+    attributes:
+      label: Were any of these on?
+      options:
+        - label: Reduced motion
+        - label: The site's pause button
+        - label: Low power mode or battery saver
+        - label: A screen reader or keyboard only

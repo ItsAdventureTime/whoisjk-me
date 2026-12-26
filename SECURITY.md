@@ -1,6 +1,14 @@
 # Security and privacy
 
-Reviewed 2026-12-26. This covers the public page and releases.
+Reviewed December 27, 2026.
+
+## Report a problem
+
+If you find a security problem on [whoisjk.me](https://whoisjk.me) or in this code, please don't open a public issue. Send Juan Karlo a message through one of the [social profiles on the site](https://whoisjk.me/#find-me). Say where the problem is, how to repeat it, and what someone could do with it.
+
+Only the version that is live now gets fixes. The site has no accounts, forms, or database, so the most useful reports are about the security headers, the build, a vulnerable dependency, or private information that got published by mistake.
+
+The rest of this page is for anyone who changes the site.
 
 ## What must never be published
 
@@ -24,7 +32,7 @@ rg -n -i 'mailto:|[[:alnum:]._%+-]+@[[:alnum:].-]+\.[[:alpha:]]{2,}' src app pub
 rg -n -i 'mailto:|[[:alnum:]._%+-]+@[[:alnum:].-]+\.[[:alpha:]]{2,}' dist/client
 ```
 
-A clean scan catches email-shaped text only. Read new copy yourself for everything else on the list. The tests also look for each line of `private-words.txt`, a file Git ignores, on the page and in the files of this repository. Run them before you push. Keep private words there and never in a test or a document, because this repository is public. Package names with a version, such as `pnpm@11`, do not match because the pattern needs a letter ending.
+A clean scan catches email-shaped text only. Read new copy yourself for everything else on the list. The tests also look for each line of `private-words.txt`, a file Git ignores, on the page and in the files of this repository. That file exists only on Juan Karlo's machine, so the check on GitHub can't do this part. Run the tests before you push. Keep private words there and never in a test or a document, because this repository is public. Package names with a version, such as `pnpm@11`, do not match because the pattern needs a letter ending.
 
 ## What the site collects
 
@@ -46,7 +54,7 @@ The photographs are resized copies without camera data or location tags. License
 
 The site needs no secrets or variables. Never put a credential in Git, in `wrangler.jsonc`, or in a build log.
 
-`.gitignore` keeps out `.env*`, `.dev.vars*`, key files, the old server details, logs, and the working folders of local tools. It only helps with files Git does not track yet, so read `git status` before each commit.
+`.gitignore` keeps out `.env*`, `.dev.vars*`, key files, logs, and the working folders of local tools. It only helps with files Git does not track yet, so read `git status` before each commit.
 
 If a real credential reaches Git, revoke it first. Deleting the file does not remove it from the history. Rewriting history needs Juan Karlo's approval, because it affects every copy of the repository.
 
