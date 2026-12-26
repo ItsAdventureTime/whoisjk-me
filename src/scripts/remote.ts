@@ -113,6 +113,8 @@ export function setUpRemote() {
     show(linked);
     land(linked, true);
   }
+  // Someone edits the address, or opens a second link, while the page is already up.
+  addEventListener("hashchange", () => tune(sections.findIndex((section) => `#${section.id}` === location.hash), true));
   motion.addEventListener("click", () => {
     const still = root.classList.toggle("still");
     motion.setAttribute("aria-pressed", String(still));
