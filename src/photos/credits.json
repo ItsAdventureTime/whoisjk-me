@@ -23,6 +23,14 @@
     "source": "https://commons.wikimedia.org/wiki/File:Leafs_in_the_winter_fog_-_Flickr_-_Gael_Varoquaux.jpg",
     "edits": "resized"
   },
+  "stranger-below": {
+    "title": "Leafs in the winter fog - Flickr - Gael Varoquaux",
+    "by": "Gael Varoquaux from Paris, France",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Leafs_in_the_winter_fog_-_Flickr_-_Gael_Varoquaux.jpg",
+    "edits": "a second copy, darkened, recolored, resized"
+  },
   "bulbs": {
     "title": "Fairy lights (27027098343)",
     "by": "arbitragery",
@@ -266,7 +274,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:St_Peter_Square_-_view_from_Michelangelo%27s_dome_(July_2019).jpg",
-    "edits": "resized"
+    "edits": "resized, darkened, color reduced"
   },
   "angel": {
     "title": "Angel with the Superscription-Ponte Sant Angelo",
@@ -274,7 +282,7 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Angel_with_the_Superscription-Ponte_Sant_Angelo.jpg",
-    "edits": "resized"
+    "edits": "resized, darkened, color reduced"
   },
   "find-me": {
     "title": "A Philippine city at night",
@@ -520,7 +528,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Finestra_de_la_casa_t%C3%ADpica_del_segle_XVIII,_museu_Etnol%C3%B2gic,_el_Castell_de_Guadalest.JPG",
-    "edits": "resized"
+    "edits": "resized, darkened, color reduced"
   },
   "galleon": {
     "title": "Galeón Andalucía, en el puerto del Grao de Castellón",
@@ -552,7 +560,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:2021-10-05_13_33_05_Cumulonimbus_clouds_over_northern_Arizona,_viewed_from_an_airplane_heading_for_Los_Angeles_International_Airport.jpg",
-    "edits": "resized"
+    "edits": "resized, recolored"
   },
   "hogwarts": {
     "title": "Universal Studios Orlando - June 2018 (0211)",
@@ -632,7 +640,7 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:%D0%A6%D0%9A%D0%A1_%D0%94%D1%83%D0%B1%D0%BD%D0%B0_%D0%93%D0%9F%D0%9A%D0%A1_-2.jpg",
-    "edits": "resized"
+    "edits": "resized, recolored"
   },
   "stars": {
     "title": "Arizona Field of Stars (3S8A6815)",
@@ -988,7 +996,7 @@
     "license": "Public domain",
     "licenseUrl": null,
     "source": "https://commons.wikimedia.org/wiki/File:NASA%E2%80%99s_Webb_Reveals_Cosmic_Cliffs,_Glittering_Landscape_of_Star_Birth.jpg",
-    "edits": "resized"
+    "edits": "resized, recolored"
   },
   "athens": {
     "title": "Acropolis from Areopagus",
@@ -1218,7 +1226,7 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Sv%C3%ADnafellsj%C3%B6kull_(26915561094).jpg",
-    "edits": "cropped, resized"
+    "edits": "cropped, resized, darkened, color reduced"
   },
   "bookshelf": {
     "title": "Books",
@@ -1234,7 +1242,7 @@
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Rue_Bouchut,_Paris_2010-07-24_n1.jpg",
-    "edits": "resized, license plates and a phone number blurred"
+    "edits": "resized, license plates and a phone number blurred, darkened, color reduced"
   },
   "dream-rain": {
     "title": "A city street in the rain",
@@ -1242,7 +1250,7 @@
     "license": "CC BY-SA 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:54525452215_-_Flickr_-_mirrors_are_more_fun.jpg",
-    "edits": "resized"
+    "edits": "resized, darkened"
   },
   "dream-hotel": {
     "title": "Hotel Hallway",
@@ -1274,7 +1282,7 @@
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "source": "https://commons.wikimedia.org/wiki/File:Linnahall.jpg",
-    "edits": "resized"
+    "edits": "resized, darkened, color reduced"
   },
   "sator": {
     "title": "Sator Square at Oppède",
@@ -1290,6 +1298,6 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Middelgrunden_wind_farm_2009-07-01_edit_filtered.jpg",
-    "edits": "resized"
+    "edits": "resized, darkened"
   }
 }

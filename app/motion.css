@@ -1,6 +1,7 @@
 /* Depth. Every channel is a set you look into: a picture at the back, a title in front of it, and words closest to you.
    Each moves at its own speed. Loaded last, so it can lean on what the channels already do.
-   Transform, translate, and opacity only: the browser moves those without repainting the page. */
+   Transform, translate, and opacity only: the browser moves those without repainting the page.
+   Keep filters and masks off anything that moves, or the browser works them out again on every frame. */
 
 /* The floor of a photo: the same picture again, cut at the horizon and hinged there, so it can tip toward you without a seam. */
 .ground { --horizon: 55%; clip-path: inset(var(--horizon) 0 0); transform-origin: 50% var(--horizon); }
@@ -73,7 +74,7 @@
       .ground { --tip: 14deg; }
       /* These channels are barely taller than a phone, so a change that only runs while they fill the screen is over in one flick. Start it sooner or end it later. */
       :is(#house-of-cards, .castle) .nightfall { animation-range: contain 0% exit 30%; }
-      .upside { animation-range: contain 0% exit 20%; }
+      .upside, .upside img { animation-range: contain 0% exit 20%; }
       .source span { animation-range: entry calc(40% + var(--line) * 5%) entry calc(52% + var(--line) * 5%); }
       .fate path { animation-range: entry 40% contain 40%; }
       .fate g:nth-of-type(1) { animation-range: entry 45% entry 60%; } .fate g:nth-of-type(2) { animation-range: entry 57% entry 72%; }
@@ -90,10 +91,14 @@
 @keyframes open-up { from { transform: scale(1.35); } to { transform: scale(1.02); } }
 @keyframes swing-in { from { opacity: 0; transform: perspective(70rem) translateY(18%) rotateY(var(--from, -34deg)); } }
 @keyframes swing-up { from { transform: perspective(70rem) rotateX(-38deg) scale(0.86); } }
-@keyframes set-down { from { transform: translateY(-14%) scale(1.18); } }
+@keyframes set-down { from { transform: translateY(-14%) scale(1.18); opacity: 0; } }
 @keyframes open-window { from { clip-path: inset(22% 16% 0); } to { clip-path: inset(0); } }
 
 /* The pause button also stops the pictures. Someone who gets dizzy shouldn't have to look for a setting. */
-.still :is(.scene, .ground, .photo img), .still :is(.ride, .seat, .seat .photo, .afar, .signs li, #about h2 span, .duststorm, .saturn, .gargantua, .icefield p, .shelf > div, .overhead, .half .photo, .square-words p, .stone, .tide .lead, #inception h3), .still :is(.route, .altars, .celluloid) li, .still :is(.strengths li, .act) > .photo, .still .props figure, .still .pages p, .still .world > .words > :is(h2, h3, h4, .text) { animation: none !important; }
+.still :is(.scene, .ground, .photo img), .still :is(.ride, .seat, .seat .photo, .afar, .signs li, #about h2 span, .duststorm, .saturn, .gargantua, .icefield p, .shelf > div, .overhead, .half .photo, .square-words p, .stone, .tide .lead, #inception h3), .still :is(.route, .altars, .celluloid) li, .still :is(.strengths li, .act) > .photo, .still .props figure, .still :is(.elements, .altars, .dort) .photo, .still .pages p, .still .world > .words > :is(h2, h3, h4, .text) { animation: none !important; }
 /* The three dreams sit one inside the other. Paused, they fade instead of flying at you. */
 @supports (animation-timeline: view()) { .still .dream-one { animation: none; } .still .dream-two { animation-name: fall; animation-range: contain 28% contain 33%; } .still .dream-three { animation-name: fall; animation-range: contain 64% contain 69%; } }
+/* The upside-down woods slide in with a frame and a picture. Paused, the picture stays put, so the whole layer fades in instead. */
+@supports (animation-timeline: view()) { .still .upside { animation-name: fall; } }
+/* The floor is a second full-size copy of the photo. A small phone screen can do without it, and saves the memory. */
+@media (max-width: 40rem) { .photo.ground { display: none; } }

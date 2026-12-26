@@ -40,16 +40,18 @@
 
 /* Stranger Things: the woods, the same woods underneath, and the Christmas lights that answer */
 #stranger-things { --ground: #05070c; --focus: #ff4a3d; }
-#stranger-things .scene > .photo:first-child { filter: brightness(0.62); }
-.scene > .upside { filter: grayscale(0.7) brightness(0.42) sepia(1) hue-rotate(170deg) saturate(2.4); }
+#stranger-things .scene > .photo:first-child { opacity: 0.62; }
 .upside img { transform: scaleY(-1); }
-.scene > .bulbs { inset: 0 0 auto; height: 62svh; mix-blend-mode: screen; mask: linear-gradient(#000 60%, transparent); }
+.scene > .bulbs { inset: 0 0 auto; height: 62svh; mix-blend-mode: screen; }
+/* Black adds nothing in screen mode, so the edge fades out without a mask. */
+.bulbs::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 60%, #000); }
 #stranger-things h3 { width: min(100%, 34rem); margin-bottom: 1.5rem; }
 /* The title is one piece, always whole, with the red glow of the opening titles. */
 #stranger-things .logo { filter: drop-shadow(0 0 1.25rem rgb(229 9 20 / 0.55)); }
 @media (min-width: 60rem) {
   #stranger-things .words { --scrim: linear-gradient(90deg, var(--g84), var(--g60) 45%, transparent 75%); }
-  .scene > .bulbs { inset: 0 0 0 auto; width: 52%; height: 100%; mask: linear-gradient(90deg, transparent, #000 45%); }
+  .scene > .bulbs { inset: 0 0 0 auto; width: 52%; height: 100%; }
+  .bulbs::after { background: linear-gradient(90deg, #000, transparent 45%); }
   .bulbs img { object-position: 50% 40%; }
   #stranger-things h3 { grid-column: 1 / 9; width: min(100%, 104svh); margin: 0; }
 }
@@ -124,7 +126,6 @@
 }
 
 /* The Morning Show: the sunrise comes in through a field of dots */
-@property --dot { syntax: "<length>"; inherits: false; initial-value: 0px; }
 #morning-show { --focus: #2a1206; background: #ffc93c; color: #2a1206; }
 .daybreak { position: relative; height: 62svh; overflow: clip; }
 @media (max-width: 40rem) { .daybreak img { object-position: 30% 50%; } }
@@ -218,9 +219,7 @@
 /* Beavis and Butt-Head: a title card out of the show, with its storm-colored sky, then the couch */
 #beavis { --focus: #fff; background: #120c1f; }
 .title-card { position: relative; display: grid; align-content: center; justify-items: center; gap: 2rem; min-height: 74svh; padding: 3rem var(--gutter); overflow: clip; background: #2b1a55; }
-/* The purple and blue of the cards, laid over a real sky. */
-.title-card > .fill { filter: grayscale(1) contrast(1.5) brightness(0.8); }
-.title-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, #6a2bb0, #1f3aa8 60%, #10204f); mix-blend-mode: hard-light; opacity: 0.84; }
+/* A real sky. The purple and blue of the cards are in the photo file. */
 .title-card :is(h3, .episode) { position: relative; z-index: 1; }
 .title-card h3 { width: min(100%, 34rem); rotate: -3deg; }
 .title-card .logo { width: 100%; height: auto; }
@@ -250,15 +249,17 @@
     #touch h3 span:nth-child(2) { animation-range: entry 56% entry 86%; } #touch h3 span:nth-child(3) { animation-range: entry 62% entry 92%; }
     #touch h3 span:nth-child(4) { animation-range: entry 68% entry 98%; } #touch h3 span:nth-child(5) { animation-range: entry 74% entry 104%; }
     #stranger-things .scene > .photo:first-child img { animation: push-in both var(--even); animation-timeline: --world; }
-    .upside { animation: swallow both var(--even); animation-timeline: --world; animation-range: contain 20% contain 75%; }
+    /* The frame slides in and the picture slides back by the same amount, so it looks like a wipe. The browser can do that without repainting. */
+    .upside { animation: wipe-frame both var(--even); animation-timeline: --world; animation-range: contain 20% contain 75%; }
+    .upside img { animation: wipe-back both var(--even); animation-timeline: --world; animation-range: contain 20% contain 75%; }
     .bulbs { animation: blinkers both var(--even); animation-timeline: --world; animation-range: entry 40% contain 60%; }
-    #stranger-things .logo { animation: title-glow both var(--even); animation-timeline: --world; animation-range: entry 45% entry 100%; }
+    #stranger-things h3 { animation: near-in both var(--even), near-out forwards var(--even), fall both var(--even); animation-timeline: --world, --world, --world; animation-range: entry 0% entry 100%, exit 0% exit 100%, entry 45% entry 100%; }
     .mirror .photo { animation: fold both var(--even); animation-timeline: --world; animation-range: entry 10% entry 100%; }
     .mirror img { animation: tunnel both var(--even); animation-timeline: --world; }
     .elements { view-timeline: --bend; }
-    .elements .photo { animation: bend-up both var(--out); animation-timeline: --bend; animation-range: entry 10% entry 95%; }
-    .elements .photo:nth-child(even) { animation-name: bend-down; }
-    .elements img { animation: drift both var(--even); animation-timeline: --bend; }
+    .elements .photo { animation: wipe-frame both var(--out); animation-timeline: --bend; animation-range: entry 10% entry 95%; }
+    .elements img { animation: drift both var(--even), wipe-back both var(--out); animation-timeline: --bend, --bend; animation-range: cover 0% cover 100%, entry 10% entry 95%; }
+    .elements .photo:nth-child(even), .elements .photo:nth-child(even) img { --wipe: 0 -100%; --back: 0 100%; }
     #designated-survivor .scene .photo { animation: power-up both var(--even); animation-timeline: --world; animation-range: entry 45% entry 100%; }
     #designated-survivor .scene img { animation: push-in both var(--even); animation-timeline: --world; }
     .nightfall { animation: fall both var(--even); animation-timeline: --world; animation-range: contain 10% contain 70%; }
@@ -267,7 +268,7 @@
     #newsroom .scene img { animation: dolly both var(--even); animation-timeline: --world; }
     .lower-third { animation: wipe-on both var(--out); animation-timeline: view(); animation-range: entry 0% entry 140%; }
     .daybreak { view-timeline: --daybreak; }
-    .daybreak .fill { mask: radial-gradient(circle, #000 var(--dot), transparent calc(var(--dot) + 1px)) 50% 50% / 8vw 8vw; animation: dots-open both var(--even); animation-timeline: --daybreak; animation-range: entry 15% entry 100%; }
+    .daybreak .fill::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, transparent 2.2vw, #ffc93c calc(2.2vw + 1px)) 50% 50% / 8vw 8vw; animation: dots-open both var(--even); animation-timeline: --daybreak; animation-range: entry 15% entry 100%; }
     .daybreak img { animation: sun-up both var(--even); animation-timeline: --daybreak; }
     #silicon-valley .scene img { animation: pull-out both var(--even); animation-timeline: --world; animation-range: entry 0% entry 100%; }
     .film { animation: pull-film both var(--even); animation-timeline: --world; animation-range: entry 60% exit 80%; }
@@ -289,27 +290,25 @@
   .tube li.live .photo img { animation: settle 4.5s var(--out) both; }
 }
 /* The lights answer one letter at a time. */
-@keyframes blinkers { 0% { filter: brightness(0.1); } 18% { filter: brightness(1.4); } 26% { filter: brightness(0.25); } 44% { filter: brightness(1.5); } 54% { filter: brightness(0.4); } 72%, 100% { filter: brightness(1.15); } }
-@keyframes title-glow { from { opacity: 0; filter: drop-shadow(0 0 0 rgb(229 9 20 / 0)); } to { opacity: 1; filter: drop-shadow(0 0 1.25rem rgb(229 9 20 / 0.55)); } }
-@keyframes rack-focus { from { filter: blur(10px); opacity: 0.2; } to { filter: blur(0); opacity: 1; } }
+@keyframes blinkers { 0% { opacity: 0.08; } 18% { opacity: 0.95; } 26% { opacity: 0.2; } 44% { opacity: 1; } 54% { opacity: 0.3; } 72%, 100% { opacity: 1; } }
+@keyframes rack-focus { from { transform: scale(1.12); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes burst { from { transform: scale(0.3) rotate(-24deg); } 70% { transform: scale(1.1) rotate(4deg); } to { transform: none; } }
 @keyframes bounce-in { from { transform: translateY(30%) rotate(14deg); } to { transform: none; } }
 @keyframes settle { from { transform: scale(1.14); } to { transform: none; } }
 @keyframes push-in { from { transform: scale(1); } to { transform: scale(1.3); } }
 @keyframes pull-out { from { transform: scale(1.7); } to { transform: scale(1); } }
-@keyframes swallow { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes wipe-frame { from { translate: var(--wipe, 0 100%); } to { translate: 0 0; } }
+@keyframes wipe-back { from { translate: var(--back, 0 -100%); } to { translate: 0 0; } }
 @keyframes wipe-on { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes fold { from { transform: translateX(38%); opacity: 0.2; } }
 @keyframes tunnel { from { transform: scale(1.5) rotate(-5deg); } to { transform: scale(1.05); } }
-@keyframes bend-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes bend-down { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes drift { from { transform: scale(1.26) translateY(-9%); } to { transform: scale(1.26) translateY(9%); } }
-@keyframes power-up { from { filter: brightness(0.05); } 30% { filter: brightness(0.5); } 38% { filter: brightness(0.15); } to { filter: brightness(1); } }
+@keyframes power-up { from { opacity: 0.05; } 30% { opacity: 0.5; } 38% { opacity: 0.15; } to { opacity: 1; } }
 @keyframes fall { from { opacity: 0; } to { opacity: 1; } }
-@keyframes develop { from { opacity: 0; filter: blur(14px); } to { opacity: 1; filter: blur(0); } }
+@keyframes develop { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: none; } }
 @keyframes dolly { from { transform: scale(1.22) translateX(6%); } to { transform: scale(1.22) translateX(-6%); } }
-@keyframes dots-open { from { --dot: 0.5vw; } to { --dot: 5.8vw; } }
-@keyframes sun-up { from { transform: scale(1.15) translateY(7%); filter: brightness(0.6); } 50% { filter: brightness(1.1); } to { transform: scale(1.15) translateY(-5%); filter: brightness(1.1); } }
+@keyframes dots-open { from { transform: none; opacity: 1; } 55% { opacity: 0.9; } to { transform: scale(1.9); opacity: 0; } }
+@keyframes sun-up { from { transform: scale(1.15) translateY(7%); } to { transform: scale(1.15) translateY(-5%); } }
 @keyframes pull-film { from { transform: none; } to { transform: translateX(calc(-100% + 100vw)); } }
 @keyframes roll-by { from { transform: scale(1.2) translateX(-7%); } to { transform: scale(1.2) translateX(7%); } }
 @keyframes drop-print { from { transform: translateY(-30%) rotate(-12deg); opacity: 0; } }
@@ -320,4 +319,4 @@
 @keyframes roll-in { from { transform: translateX(70%); } to { transform: none; } }
 @keyframes lash { from { transform: scale(0.6); } to { transform: none; } }
 /* A set from those years: it jumps, it flares, then the picture holds. */
-@keyframes tune-in { 0% { opacity: 1; transform: translateY(-34%) scaleY(1.7); filter: grayscale(1) contrast(2.6) brightness(2.2); } 35% { transform: translateY(18%) skewX(-14deg); filter: grayscale(1) contrast(2) brightness(1.7); } 70% { transform: translateY(-5%) skewX(5deg); filter: contrast(1.4) brightness(1.3); } 100% { transform: none; filter: none; } }
+@keyframes tune-in { 0% { opacity: 1; transform: translateY(-34%) scaleY(1.7); } 35% { opacity: 0.6; transform: translateY(18%) skewX(-14deg); } 70% { opacity: 1; transform: translateY(-5%) skewX(5deg); } 100% { transform: none; } }

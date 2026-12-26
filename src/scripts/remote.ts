@@ -12,6 +12,7 @@ export function setUpRemote() {
   const root = document.documentElement;
   let current = 0;
   let shown = 0;
+  let watched: HTMLElement | null = null;
   let running: ViewTransition | null = null;
   let last = -Infinity;
 
@@ -29,23 +30,32 @@ export function setUpRemote() {
     // Fetch the neighbors early, so the next press never opens on an empty screen.
     if (index) for (const near of [sections[index - 1], sections[index + 1]]) near?.querySelectorAll("img").forEach((img) => { img.loading = "eager"; });
     // Loops run only on the channel you're watching.
-    sections.forEach((section) => section.classList.toggle("on", section.id === id));
+    if (watched !== sections[index]) {
+      watched?.classList.remove("on");
+      watched = sections[index];
+      watched.classList.add("on");
+    }
     guide.querySelector("[aria-current]")?.removeAttribute("aria-current");
     guide.querySelector(`a[href="#${id}"]`)?.setAttribute("aria-current", "true");
   };
 
   // Skipped channels only have a guessed height, so a far jump measures them all first.
   // That also loads their typefaces, which can nudge the page once more. Then it lands again,
-  // unless the visitor has already moved on.
+  // unless the visitor has already moved on. The browser remembers the heights, so after that it can
+  // skip the far channels again. If they all stayed drawn, a phone would run out of memory.
+  let known = 0;
   const land = (index: number, far: boolean) => {
     const settle = () => sections[index].scrollIntoView({ behavior: "instant" });
-    if (far && !root.classList.contains("measured")) {
+    if (far && known !== innerWidth) {
+      known = innerWidth;
       root.classList.add("measured");
       const moved = new AbortController();
       for (const type of ["wheel", "touchstart", "keydown"]) addEventListener(type, () => moved.abort(), { signal: moved.signal, passive: true });
       requestAnimationFrame(() => document.fonts.ready.then(() => {
         if (!moved.signal.aborted && current === index) settle();
         moved.abort();
+        // Two frames, so the last heights are in before the far channels go.
+        requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("measured")));
       }));
     }
     settle();

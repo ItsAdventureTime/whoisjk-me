@@ -54,10 +54,40 @@ function dot(color: string) {
   return canvas;
 }
 
+/** Dust drifts slowly, so 30 frames a second look the same as 120 and cost a quarter. */
+const beat = 1000 / 30;
+/** Soft dots don't need every pixel of a large screen. This keeps one canvas at 2 MB or less. */
+const most = 500_000;
+
 export function setUpAir() {
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   if (calm.matches) return;
   const wrap = (value: number, size: number) => ((value % size) + size) % size;
+
+  // One clock for every scene. It stops when no scene is on screen.
+  const live = new Set<(now: number, passed: number, stirred: number) => void>();
+  let [frame, before, scrolled] = [0, 0, 0];
+  const tick = (now: number) => {
+    frame = requestAnimationFrame(tick);
+    // A little early is fine. Otherwise a 60 Hz screen would skip two frames out of three.
+    if (now - before < beat - 4) return;
+    const passed = Math.min(now - before, 50) / 1000;
+    const y = scrollY;
+    for (const draw of live) draw(now, passed, scrolled - y);
+    before = now;
+    scrolled = y;
+  };
+  const update = () => {
+    const run = live.size > 0 && !document.hidden && !calm.matches && !document.documentElement.classList.contains("still");
+    if (run && !frame) {
+      before = performance.now();
+      scrolled = scrollY;
+      frame = requestAnimationFrame(tick);
+    } else if (!run && frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+  };
 
   for (const [where, air] of scenes) {
     const scene = document.querySelector(where);
@@ -65,18 +95,16 @@ export function setUpAir() {
     const canvas = document.createElement("canvas");
     canvas.className = "specks";
     canvas.ariaHidden = "true";
+    canvas.width = canvas.height = 0;
     const pen = canvas.getContext("2d");
     if (!pen) continue;
     let specks: { x: number; y: number; near: number; turn: number }[] = [];
     let speck: HTMLCanvasElement | undefined;
-    let [wide, high, before, moved, scrolled, frame, visible] = [0, 0, 0, 0, 0, 0, false];
+    let [wide, high, moved] = [0, 0, 0];
 
-    const draw = (now: number) => {
-      const passed = Math.min(now - before, 50) / 1000;
-      before = now;
+    const draw = (now: number, passed: number, stirred: number) => {
       // Scrolling stirs the air: the near specks go past faster than the picture does.
-      moved += (scrolled - scrollY) * 0.25;
-      scrolled = scrollY;
+      moved += stirred * 0.25;
       pen.clearRect(0, 0, wide, high);
       for (const one of specks) {
         const speed = 0.4 + one.near;
@@ -87,36 +115,40 @@ export function setUpAir() {
         pen.globalAlpha = (0.25 + one.near * 0.6) * (1 - air.glint * (0.5 + 0.5 * Math.sin(time * (0.7 + one.near))));
         pen.drawImage(speck!, wrap(one.x + Math.sin(time * 0.6) * air.sway, wide + 40) - 20, wrap(one.y + moved * one.near, high + 40) - 20, size, size);
       }
-      frame = requestAnimationFrame(draw);
     };
-    const update = () => {
-      const run = visible && !document.hidden && !calm.matches && !document.documentElement.classList.contains("still");
-      if (run && !frame) {
-        before = performance.now();
-        scrolled = scrollY;
-        frame = requestAnimationFrame(draw);
-      } else if (!run && frame) {
-        cancelAnimationFrame(frame);
-        frame = 0;
-      }
-    };
-    const fit = () => {
-      wide = canvas.width = canvas.clientWidth;
-      high = canvas.height = canvas.clientHeight;
+    const fit = (width: number, height: number) => {
+      if (!width || !height) return;
+      const shrink = Math.min(1, Math.sqrt(most / (width * height)));
+      canvas.width = Math.ceil(width * shrink);
+      canvas.height = Math.ceil(height * shrink);
+      pen.scale(shrink, shrink);
+      if (width === wide && height === high) return;
+      [wide, high] = [width, height];
       const count = wide < 960 ? air.count / 2 : air.count;
       // Most specks are far away. A few are close.
       specks = Array.from({ length: count }, () => ({ x: Math.random() * (wide + 40), y: Math.random() * (high + 40), near: Math.random() ** 2, turn: Math.random() * 60 }));
     };
 
     scene.append(canvas);
+    // Only a real change of size counts. A phone also reports a resize each time its address bar slides away.
+    const resized = new ResizeObserver(() => {
+      if (canvas.clientWidth !== wide || canvas.clientHeight !== high) fit(canvas.clientWidth, canvas.clientHeight);
+    });
     new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      speck ??= dot(air.color);
-      if (visible && (canvas.clientWidth !== wide || canvas.clientHeight !== high)) fit();
+      if (entry.isIntersecting) {
+        speck ??= dot(air.color);
+        fit(canvas.clientWidth, canvas.clientHeight);
+        resized.observe(canvas);
+        live.add(draw);
+      } else {
+        live.delete(draw);
+        resized.disconnect();
+        // An empty canvas hands its memory back. Safari closes a page that keeps too much of it.
+        canvas.width = canvas.height = 0;
+      }
       update();
     }).observe(canvas);
-    addEventListener("resize", () => { if (visible) fit(); });
-    document.addEventListener("visibilitychange", update);
-    document.addEventListener("motionchange", update);
   }
+  document.addEventListener("visibilitychange", update);
+  document.addEventListener("motionchange", update);
 }

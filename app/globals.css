@@ -202,8 +202,8 @@ html:not(.measured) .channel:not(#top) { content-visibility: auto; contain-intri
 @keyframes frame-in { from { transform: translateY(var(--go)); } }
 @keyframes walk-through { to { transform: scale(var(--to)); opacity: 0; } }
 @keyframes arrive-in { from { transform: scale(var(--to)); opacity: 0; } }
-@keyframes tube-off { to { transform: scaleY(0.006); filter: brightness(3); } }
-@keyframes tube-on { 0% { transform: scaleY(0.006); filter: brightness(3); opacity: 0; } 1% { opacity: 1; } }
+@keyframes tube-off { to { transform: scaleY(0.006); } }
+@keyframes tube-on { 0% { transform: scaleY(0.006); opacity: 0; } 1% { opacity: 1; } }
 
 /* One switch stops every loop. */
 /* Only the loops: a paused scroll animation would leave its picture half drawn. */

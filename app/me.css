@@ -15,7 +15,8 @@
 .ride.far { z-index: 2; bottom: 27svh; width: min(88vw, 62svh); }
 .ride.far .photo { transform: scaleX(-1); }
 .porch { position: relative; display: grid; gap: 2.5rem; padding: 6svh var(--gutter) 9rem; overflow: clip; background: linear-gradient(#100d16, #21172a 45%, #35221f); }
-.porch > .afar { opacity: 0.6; mask: linear-gradient(transparent, #000 22%, transparent 94%); }
+.porch > .afar { opacity: 0.6; }
+.porch > .afar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#100d16, transparent 22%, transparent 60%, #35221f 94%); }
 .afar img { filter: blur(9px) brightness(0.55) saturate(1.2); }
 .seat { position: relative; justify-self: center; width: min(62vw, 21rem); }
 .seat::before { content: ""; position: absolute; left: -22%; right: -22%; bottom: -5%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 200 130 / 0.42), transparent); }
@@ -234,7 +235,8 @@
 #dots h2 { max-width: 13ch; font-size: clamp(2.5rem, 11vw, 4rem); font-weight: 600; line-height: 1; letter-spacing: -0.038em; }
 #dots .text p { max-width: 40ch; }
 @media (min-width: 60rem) {
-  .keynote .scene .photo { left: 24%; mask: linear-gradient(90deg, transparent, #000 26%); }
+  .keynote .scene .photo { left: 24%; }
+  .keynote .scene .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #000, transparent 26%); }
   .keynote .words { --scrim: none; }
   #dots h2 { grid-column: 1 / 9; max-width: 11ch; font-size: clamp(4rem, min(7.4vw, 15svh), 10rem); }
   #dots .text { font-size: clamp(1.25rem, 1.7vw, 2.125rem); line-height: 1.4; }
@@ -243,7 +245,6 @@
 .eras li:is(.past, .present, .future) { --tone: #170b04; grid-template-rows: auto 1fr auto auto; align-content: stretch; gap: 1rem; padding: 2.5rem var(--gutter) 7rem; }
 .eras .present { --tone: #06121c; } .eras .future { --tone: #080a1c; }
 .eras .reel-track > li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--tone) 80%, transparent), color-mix(in srgb, var(--tone) 35%, transparent) 34%, color-mix(in srgb, var(--tone) 40%, transparent) 52%, color-mix(in srgb, var(--tone) 94%, transparent) 76%); }
-.eras .past > .photo { filter: sepia(0.5); }
 .eras h3, .eras .lead, .eras .verse { position: relative; z-index: 2; }
 .eras h3 { grid-row: 1; font-size: clamp(4rem, 20vw, 6.5rem); font-weight: 600; line-height: 0.9; letter-spacing: -0.05em; }
 .eras .lead { grid-row: 3; font-weight: 600; } .eras .verse { grid-row: 4; }
@@ -446,7 +447,6 @@
     .ride.far { animation: cross-street both var(--even); animation-timeline: --street; animation-range: entry 70% contain 38%; }
     .porch { view-timeline: --porch; }
     .porch > .afar { animation: float-by both var(--even); animation-timeline: --porch; --by: 7svh; }
-    .afar img { animation: lean both var(--even); animation-timeline: --porch; }
     .seat { animation: drag-in both var(--even); animation-timeline: --porch; animation-range: entry 10% entry 105%; transform-origin: 40% 100%; }
     .seat .photo { --by: 2.5rem; animation: float-by both var(--even); animation-timeline: --porch; }
     #about .lead span { animation: slide-over both var(--out); animation-timeline: view(); animation-range: entry 0% cover 40%; }
@@ -470,7 +470,9 @@
     .checklist path { animation: tick both var(--even); animation-timeline: --world; animation-range: contain 6% contain 18%; }
     .checklist li:nth-child(2) path { animation-range: contain 24% contain 36%; } .checklist li:nth-child(3) path { animation-range: contain 42% contain 54%; }
     .double .scene::after { animation: half-dark both var(--even); animation-timeline: --world; animation-range: contain 0% contain 80%; }
-    .dort .photo { animation: open-page both var(--even); animation-timeline: view(); animation-range: entry 10% entry 90%; }
+    .dort { view-timeline: --dort; }
+    .dort .photo { --wipe: 100% 0; animation: wipe-frame both var(--even); animation-timeline: --dort; animation-range: entry 10% entry 90%; }
+    .dort .photo img { --back: -100% 0; animation: wipe-back both var(--even); animation-timeline: --dort; animation-range: entry 10% entry 90%; }
     .bloom .photo { animation: lean both var(--even); animation-timeline: --reel; }
     .bloom b { animation: pass-by both var(--even); animation-timeline: --reel; }
     .staff { animation: write both var(--even); animation-timeline: --world; animation-range: entry 30% entry 100%; }
@@ -523,7 +525,7 @@
 @keyframes from-left { from { transform: translateX(-9vw); } to { transform: none; } }
 @keyframes from-right { from { transform: translateX(9vw); } to { transform: none; } }
 /* The light in the doorway comes up as you arrive. */
-@keyframes come-home { from { filter: brightness(0.25); } to { filter: brightness(1.12); } }
+@keyframes come-home { from { opacity: 0.25; } to { opacity: 1; } }
 @keyframes answer { from { opacity: 0.25; } to { opacity: 1; } }
 @keyframes tick { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes ink { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -533,10 +535,9 @@
 @keyframes write-back { from { clip-path: inset(-10% 0 -10% 100%); } to { clip-path: inset(-10% 0 -10% -2%); } }
 @keyframes draw-road { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes draw-down { from { transform: scaleY(0); } to { transform: none; } }
-@keyframes open-page { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
 @keyframes lean { from { transform: scale(1.22) translateX(-8%); } to { transform: scale(1.22) translateX(8%); } }
 @keyframes pass-by { from { transform: translateX(-26%); } to { transform: translateX(38%); } }
-@keyframes spotlight { from { filter: brightness(0); } to { filter: brightness(1); } }
+@keyframes spotlight { from { opacity: 0; } to { opacity: 1; } }
 @keyframes thread { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0 -10% 0); } }
 @keyframes build { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes speak { from { opacity: 0.35; transform: none; } 50% { opacity: 1; transform: translateY(-0.2em); } to { opacity: 1; transform: none; } }

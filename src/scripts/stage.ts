@@ -13,8 +13,11 @@ const mazeHeight = 19;
 const fort = ["TT.BB.SS..BBWW.T", "TT.B...S.BB.WW.T", ".SSB..BB.BB....B"];
 
 export function setUpStage(canvas: HTMLCanvasElement, button: HTMLButtonElement, score: HTMLElement, machines: HTMLButtonElement[]) {
-  const context = canvas.getContext("2d");
-  if (!context) return;
+  const context = canvas.getContext("2d", { alpha: false });
+  // The games are painted on a tiny canvas, one dot for each big pixel, then copied to the screen in one go.
+  const small = document.createElement("canvas");
+  const pen = small.getContext("2d", { alpha: false });
+  if (!context || !pen) return;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const stage = createStage();
   // A few ticks in, so the first picture already has everybody in place.
@@ -33,16 +36,31 @@ export function setUpStage(canvas: HTMLCanvasElement, button: HTMLButtonElement,
   let chosen = false;
 
   const box = (color: string, x: number, y: number, w: number, h: number) => {
-    context.fillStyle = color;
-    context.fillRect(Math.round(x), Math.round(y), w, h);
+    pen.fillStyle = color;
+    pen.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
   };
-  const draw = (name: Sprite, x: number, y: number, tint?: string) => {
+  /** Each sprite is painted dot by dot once, in each color it needs, and copied after that. */
+  const painted = new Map<string, HTMLCanvasElement>();
+  const paintSprite = (name: Sprite, tint?: string) => {
+    const sheet = document.createElement("canvas");
+    sheet.width = Math.max(...sprites[name].map((line) => line.length));
+    sheet.height = sprites[name].length;
+    const brush = sheet.getContext("2d");
     sprites[name].forEach((line, row) => {
       for (let col = 0; col < line.length; col += 1) {
         const mark = line[col];
-        if (mark !== ".") box(tint && mark !== "W" && mark !== "K" ? tint : palette[mark], x + col, y + row, 1, 1);
+        if (mark === "." || !brush) continue;
+        brush.fillStyle = tint && mark !== "W" && mark !== "K" ? tint : palette[mark];
+        brush.fillRect(col, row, 1, 1);
       }
     });
+    return sheet;
+  };
+  const draw = (name: Sprite, x: number, y: number, tint?: string) => {
+    const key = `${name} ${tint ?? ""}`;
+    let sheet = painted.get(key);
+    if (!sheet) painted.set(key, (sheet = paintSprite(name, tint)));
+    pen.drawImage(sheet, Math.round(x), Math.round(y));
   };
   /** One ten-pixel tile: trees, steel, brick, or water. */
   const tile = (mark: string, x: number, y: number) => {
@@ -80,11 +98,12 @@ export function setUpStage(canvas: HTMLCanvasElement, button: HTMLButtonElement,
 
   function paint() {
     if (!context) return;
-    context.setTransform(scale, 0, 0, scale, 0, 0);
     if (world === "dos") paintPalace(kit, stage, width, height);
     else if (world === "sims") paintHouse(kit, stage, width, height);
     else paintLevel();
     if (starting) paintStart();
+    context.imageSmoothingEnabled = false;
+    context.drawImage(small, 0, 0, width * scale, height * scale);
   }
 
   /** The start screen types one line, then falls away in blocks. */
@@ -253,6 +272,8 @@ export function setUpStage(canvas: HTMLCanvasElement, button: HTMLButtonElement,
     height = Math.ceil((clientHeight * ratio) / scale);
     canvas.width = clientWidth * ratio;
     canvas.height = clientHeight * ratio;
+    small.width = width;
+    small.height = height;
     paint();
   }
 

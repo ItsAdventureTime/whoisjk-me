@@ -153,7 +153,7 @@ Colors listed are the main ground. "Scroll" means the motion follows scroll posi
 | 13 | Touch | `#0a0d13` | Hanken 600 in five photo tiles | City lights across Europe from space, with one red thread over them | Scroll: the thread ties five numbers together |
 | 14 | House of Cards | `#0b0d14` | Logo | The Capitol on the left, the text on the right | Scroll: dusk turns to night while the text waits |
 | 15 | The Newsroom | `#0a1c2e` | Raleway 300, uppercase | A television control room, thin white capitals, a lower third, a ticker | Loop: the ticker crawls. Scroll: the title comes into focus like a camera |
-| 16 | The Morning Show | `#ffc93c` | Logo | Yellow on the left, Manhattan at sunrise on the right | Scroll: the picture opens through a field of dots |
+| 16 | The Morning Show | `#ffc93c` | Logo | Yellow on the left, Manhattan at sunrise on the right | Scroll: a field of dots grows and clears off the picture |
 | 17 | Silicon Valley | `#0d2415` | Logo | Apple Park from the air, with the red letters standing on it | Scroll: the camera pulls out |
 | 18 | The Wonder Years | `#1a100b` | Logo | A home-movie strip as tall as the window | Scroll: the film is pulled through |
 | 19 | Pete & Pete | `#2f6b2a` | Logo | A house with a front lawn, an ice cream truck, one big note and one little | Scroll: the truck rolls by and the little note drops in |
@@ -304,7 +304,7 @@ Channels take their corners from the object they show. The town sign on 27 has t
 
 ### Photographs
 
-`Photo.astro` prints every photograph as AVIF in up to four widths, 640 to 2400 pixels, and one WebP file for browsers without AVIF. The AVIF quality is 46. Pass a lower `quality` for stars, leaves, or engraved lines, which weigh the most and hide compression well: the engraving on 03, the motherboard on 06, and the city lights on 13 are at 34, and the star field on 31 and 36 is at 32. The source files are 1920 to 2560 pixels wide. Set `sizes` to the width the photo takes up, or the browser fetches a file that is too small and the picture looks soft. Count the zoom in: a photo that a motion scales by 1.2 needs a file 1.2 times as wide. A wide photo that fills a phone screen takes the `tall` prop. Phones then get the middle of it, cropped three by four, so the picture stays sharp. When the subject sits off center, use `tall="left"` or `tall="right"`, and move `object-position` in the 40rem block of the stylesheet.
+`Photo.astro` prints every photograph as AVIF in up to four widths, 640 to 2400 pixels, and one WebP file for browsers without AVIF. The AVIF quality is 46. Pass a lower `quality` for stars, leaves, or engraved lines, which weigh the most and hide compression well: the engraving on 03, the motherboard on 06, and the city lights on 13 are at 34, and the star field on 31 and 36 is at 32. The source files are 1920 to 2560 pixels wide. When a moving photo needs a tint, the tint goes into the file, not into a CSS `filter`. Set `sizes` to the width the photo takes up, or the browser fetches a file that is too small and the picture looks soft. Count the zoom in: a photo that a motion scales by 1.2 needs a file 1.2 times as wide. A wide photo that fills a phone screen takes the `tall` prop. Phones then get the middle of it, cropped three by four, so the picture stays sharp. When the subject sits off center, use `tall="left"` or `tall="right"`, and move `object-position` in the 40rem block of the stylesheet.
 
 **The Real Photograph Rule.** Every channel after the first uses real photographs of real places and things. The picture is taken from the world of the title: a cave for Dark, a trestle for Stand by Me. Channels 03 and 04 also use old paintings, because no camera was there. It is never a still, a poster, or character art.
 
@@ -373,8 +373,8 @@ The visitor moves the picture by reading. Almost everything runs on native scrol
 
 Every channel is a set you look into, and three things in it move at different speeds. The picture is furthest away: it arrives late, and on the way out it sinks into the dark while the next channel slides over it. The title is closer and the text is closest. Both rise into place from below, the text with the longest way to go, and on the way out they pull ahead of the picture. `app/motion.css` holds all of this and loads last, on top of what each channel already does. On a phone the same moves are about half as long.
 
-- **The floor.** Nine photographs have a real floor: a street, a lawn, a railroad bridge, a field of canola. A second copy of the photograph, class `ground`, is cut at the horizon and hinged there, and it tips toward the visitor during the scroll. The hinge never moves, so there is no seam. Each channel sets its own `--horizon`.
-- **The air.** `src/scripts/air.ts` draws dust in a beam of light, spores over the woods on 09, embers above the campfire on 28, dust on 31, rain and snow on 32, and pixie dust on 36. Each scene has its own color, speed, and amount. A scene stops drawing when it leaves the screen, and a phone gets half as many specks.
+- **The floor.** Nine photographs have a real floor: a street, a lawn, a railroad bridge, a field of canola. A second copy of the photograph, class `ground`, is cut at the horizon and hinged there, and it tips toward the visitor during the scroll. The hinge never moves, so there is no seam. Each channel sets its own `--horizon`. At 40rem and below the copy is left out, which saves a full-size layer.
+- **The air.** `src/scripts/air.ts` draws dust in a beam of light, spores over the woods on 09, embers above the campfire on 28, dust on 31, rain and snow on 32, and pixie dust on 36. Each scene has its own color, speed, and amount. All scenes share one clock at 30 frames a second. A scene that leaves the screen stops and gives its canvas memory back, one canvas holds at most half a million pixels, and a phone gets half as many specks.
 - **The camera.** With a mouse, the picture leans up to 15 pixels away from the pointer, and things in front of it lean the other way. Prints in a list turn toward the pointer like a photo in the hand. `src/scripts/camera.ts` does both.
 - **The titles.** A plain title comes up word by word from behind its own line, once. Logos keep the entrance their channel gives them.
 
@@ -382,13 +382,23 @@ Every channel is a set you look into, and three things in it move at different s
 
 On top of the depth, each channel has one motion that comes from its title: the film is pulled through the gate on 18, the camera racks focus on 15, the letters are typed on 25 and brushed on 27. If the same move would suit any other channel, look for a better one.
 
-Entrances ease with `--out` (`cubic-bezier(0.16, 1, 0.3, 1)`), and the film cut uses `--pull` (`cubic-bezier(0.7, 0, 0.18, 1)`). Motion that tracks the scroll evenly uses `--even`, which is `linear`. Animate `transform`, `translate`, `scale`, `opacity`, and `clip-path` only.
+Entrances ease with `--out` (`cubic-bezier(0.16, 1, 0.3, 1)`), and the film cut uses `--pull` (`cubic-bezier(0.7, 0, 0.18, 1)`). Motion that tracks the scroll evenly uses `--even`, which is `linear`. Animate `transform`, `translate`, `scale`, and `opacity`. `clip-path` is for small things such as handwriting, because it repaints.
 
 ### Stopping it
 
 Parallax makes some people dizzy, so there are two ways to turn it off, as WCAG 2.3.3 asks. The pause button puts `.still` on the root element. That stops the loops, the canvases, the depth, the camera, and the channel cuts. The signature motions still follow the scroll, because some of them carry content: without its motion, a strip would stay on its first panel. With `prefers-reduced-motion: reduce`, none of this is applied, signature motions included, and the strips stack. Channels change with a plain jump, and on 01 each press of the A button shows its result as a still picture.
 
-Loops run only on the channel being watched, which carries the class `on`. The canvas on 01 watches its own visibility and draws about 30 frames a second.
+Loops run only on the channel being watched, which carries the class `on`. The canvas on 01 watches its own visibility and draws about 30 frames a second. It paints on a tiny canvas, one dot for each big pixel, and copies that to the screen once.
+
+### Keeping it light
+
+A phone has little memory for pictures, and a hot phone slows down. These rules follow the web.dev guides on [animation](https://web.dev/articles/animations-guide) and [`content-visibility`](https://web.dev/articles/content-visibility).
+
+- A moving photo gets no `filter`, `mask`, or blend mode if there is another way. A gradient in the background color does the work of a mask. The few that are left are on 02, 03, 09, 31, 32, 35, 36, and 37.
+- A large picture is wiped in with `wipe-frame` on the frame and `wipe-back` on the picture. They move in opposite directions, so the picture seems to stand still. Give both the same timeline and range.
+- `transform-origin` stays out of keyframes, since it takes the whole motion off the fast path.
+- The browser skips channels that are off screen. A long jump draws them all once to learn their heights, and then they are skipped again.
+- `will-change` isn't used. Each layer it makes costs memory for as long as it's there.
 
 ### Named Rules
 
