@@ -89,7 +89,12 @@ git push origin main
 
 The push triggers Workers Builds. Follow the build in the Cloudflare Dashboard
 or the GitHub check run, then verify `https://whoisjk.me/`: the games screen,
-the remote, the guide, and the five social links.
+the remote, the guide, the photographs, and the five social links. Open
+`https://whoisjk.me/credits/` too.
+
+The build converts 58 photographs to AVIF and WebP. Without a cache that takes
+a few minutes, and Workers Builds stops a build after 20 minutes. With a warm
+cache it takes seconds.
 
 Do not run `wrangler deploy` locally as part of the normal release path. The
 `cf:deploy` script remains available for intentional manual diagnostics, but

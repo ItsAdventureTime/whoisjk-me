@@ -1,22 +1,25 @@
 # whoisjk.me
 
-The personal website of Juan Karlo "JK" de Guzman. It introduces the person: the games he grew up on, his faith, his teaching, how he thinks, and the shows and films he loves. Professional work belongs on onekarlo.com.
+The personal website of Juan Karlo de Guzman. It introduces the person: the games he grew up on, his faith, his teaching, how he thinks, and the shows and films he loves. Professional work belongs on onekarlo.com.
 
-The page is a family TV with 34 channels. Every section fills the screen with its own colors, typeface, layout, and motion, and a small remote stays in the corner to move between them. The first channel is one game screen shared by six Family Computer games, all driven by one button.
+The page is a family TV with 34 channels. Every section fills the screen with its own colors, typeface, layout, and motion. Every channel after the first is built on real photographs, and a small remote stays in the corner to move between them. The first channel is one game screen shared by six Family Computer games, all driven by one button.
 
 ## How it is built
 
-- Astro 7.2.9 with the Cloudflare Workers adapter. The one page is prerendered.
+- Astro 7.2.9 with the Cloudflare Workers adapter. Both pages are prerendered.
 - TypeScript 6.0.3, Wrangler 4.127.1, pnpm 11.15.1, Node 24.18.0 or later.
-- There is no form, database, analytics, tracker, animation library, or remote font. Visitors reach JK through his social profiles.
+- There is no form, database, analytics, tracker, animation library, or remote font. Visitors reach Juan Karlo through his social profiles.
 
 | Path | What it holds |
 | --- | --- |
 | `src/pages/index.astro` | Metadata and the order of the parts |
+| `src/pages/credits.astro` | The credits page, built from the two credit lists |
 | `src/lib/channels.ts` | The list of channels: id, name, and group |
 | `src/components/Me.astro` | The games screen, the introduction, faith, dots, teaching, computers, and habits |
 | `src/components/Shows.astro` | The show listings and the twelve shows |
 | `src/components/Films.astro` | The film board, the twelve films, and the social links |
+| `src/components/Photo.astro`, `src/photos/` | Photographs, and `credits.json` with their sources and licenses |
+| `src/components/Logo.astro`, `src/logos/` | Title logos, and their `credits.json` |
 | `src/components/Remote.astro`, `src/scripts/remote.ts` | The remote, the guide, and the pause button |
 | `src/lib/stage.ts` | The rules of the games screen, with no browser code |
 | `src/lib/sprites.ts` | Its pixel art |
@@ -67,7 +70,7 @@ The files in `deploy/` and `scripts/deploy-vps.sh` belong to a retired VPS setup
 - [DESIGN.md](DESIGN.md) describes the visual system.
 - [SECURITY.md](SECURITY.md) lists what must never be published.
 
-Write in first person and American English, with no em or en dashes in public copy. Give a show or film its context first, then the link to JK. Do not add a fact about JK that JK has not supplied.
+Write in first person and American English, with no em or en dashes in public copy. Give a show or film its context first, then the link to Juan Karlo. Do not add a fact about Juan Karlo that Juan Karlo has not supplied.
 
 The facts about all 24 titles were checked on the web on December 26, 2026. Three of them will go out of date:
 
@@ -77,8 +80,17 @@ The facts about all 24 titles were checked on the web on December 26, 2026. Thre
 | Avatar: The Last Airbender | The last season is "due in 2027", and its years read "2024 to now" | When Netflix releases it |
 | Beavis and Butt-Head | New episodes "still arriving in 2026" | When the next season starts or the show ends |
 
-The drawings are original. Do not add logos, stills, or character art from the games, shows, or films.
+## Photos and logos
+
+Astro turns each photograph into AVIF and WebP files in several widths during the build, so visitors download only the size they need. To add one:
+
+1. Pick a file with an open license or in the public domain. Read its page, because some files carry a watermark or a doubtful license.
+2. Save it as a JPEG, at most 1920 pixels wide, in `src/photos/`.
+3. Add its title, author, license, and source to `src/photos/credits.json`. A test fails when a picture has no credit.
+4. Place it with `<Photo name="..." />`, and set `sizes` to the width it really takes up. Add `tall` when a wide photo fills a phone screen, so phones get a sharp portrait crop.
+
+Do not add film stills, posters, clips, or character art. A copyright notice does not make that allowed.
 
 ## Fonts
 
-All thirty typefaces are self-hosted and licensed under the SIL Open Font License 1.1. A channel's typeface loads when the visitor gets near that channel.
+All nineteen typefaces are self-hosted and licensed under the SIL Open Font License 1.1. A channel's typeface loads when the visitor gets near that channel.

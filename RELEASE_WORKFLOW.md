@@ -17,8 +17,8 @@ the push; they do not deploy production.
    change.
 3. Preserve the Cloudflare adapter, security headers, reduced-motion behavior,
    and accessibility unless the change explicitly targets them.
-4. Keep secrets, `.env*` files, generated output, dependencies, and agent
-   metadata out of Git.
+4. Keep secrets, `.env*` and `.dev.vars*` files, generated output,
+   dependencies, and agent metadata out of Git. `.gitignore` covers these.
 
 ## 2. Run the local release gate
 
@@ -73,12 +73,16 @@ git config --local commit.gpgSign false
 git add <reviewed-files>
 git diff --cached --check
 git diff --cached
-git commit -m "Describe the change"
+git commit -m "feat: describe the change"
 git push origin main
 git status --porcelain
 git rev-parse HEAD
 git ls-remote origin refs/heads/main
 ```
+
+Start the subject with a [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
+type such as `feat`, `fix`, or `docs`, and use the body to say what changed for
+visitors.
 
 Confirm the working tree is clean and the remote `main` SHA matches local HEAD.
 SSH commit signing is optional and must not block a release when signing keys
@@ -112,7 +116,8 @@ The custom domain is configured at Workers & Pages → `whoisjk-me` →
 
 After a successful build, check `https://whoisjk.me/` on a phone and a desktop:
 the games screen and its A button, the remote, the guide, the pause button, the
-reduced-motion version, and the five social links.
+reduced-motion version, the photographs, the five social links, and
+`https://whoisjk.me/credits/`.
 
 For the complete one-time setup and rollback runbook, see
 [`CLOUDFLARE_WORKERS_DEPLOYMENT.md`](CLOUDFLARE_WORKERS_DEPLOYMENT.md).
