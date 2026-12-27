@@ -3,7 +3,7 @@ import Channel from "./Channel.astro";
 import Photo from "./Photo.astro";
 import Verse from "./Verse.astro";
 
-const menu = [["about", "Who I am"], ["faith", "What I believe"], ["dots", "How I think"], ["teaching", "What I teach"], ["computers", "My computers"], ["shows", "Thirteen shows"], ["films", "Fifteen films"], ["find-me", "Connect with me"]];
+const menu = [["about", "Who I am"], ["dots", "How I think"], ["teaching", "What I teach"], ["computers", "My computers"], ["faith", "What I believe"], ["shows", "Thirteen shows"], ["films", "Fifteen films"], ["find-me", "Connect with me"]];
 
 /** The three machines under the first screen. Each one changes the picture above it. */
 const consoles = [
@@ -16,9 +16,9 @@ const facts = [
   "City kid from the Philippines",
   "Born on November 21. Scorpio. Year of the Dragon.",
   "English, Filipino, and a lot of Taglish",
-  "Only child. I love company, then I need quiet.",
+  "Only child. Introvert, until I miss people.",
   "Teaching English online since 2019",
-  "Always asking how it works",
+  "Always asking why. Then why again.",
 ];
 
 /** Five lines to hold on to, each with its own picture. */
@@ -83,17 +83,17 @@ const tulip = [
 ];
 
 const eras = [
-  { when: "Past", photo: "famicom", line: "I thought I was only playing.", dots: ["Family Computer", "MS-DOS", "Windows 95", "PHP and MySQL"] },
-  { when: "Present", photo: "dots-now", line: "A game explains a lesson, and a film explains a friend. I do this all day.", dots: ["Teaching", "Keynotes", "Stories", "Linux, soon"] },
-  { when: "Future", photo: "dots-next", line: "The next dots are out there. I can't see them yet, and I'm fine with that. Finding them is the fun part.", dots: ["?", "?", "?"] },
+  { when: "Past", photo: "famicom", line: "I thought I was only playing.", dots: ["Family Computer", "MS-DOS", "Windows 95", "Hating math"] },
+  { when: "Present", photo: "dots-now", line: "A game explains a lesson, and a film explains a friend. I do this all day.", dots: ["Teaching", "Keynotes", "Quantum physics", "Liking calculus"] },
+  { when: "Future", photo: "dots-next", line: "The next dots are out there. I can't see them yet. If time travel ever works, I'll go and check.", dots: ["?", "?", "?"] },
 ];
 
 /** How I work through anything, in order. */
 const steps = [
   ["touch-city", "See the whole thing", "What connects to what? I like to know that before I touch anything."],
-  ["network", "Find the edges", "Which part is mine to fix, and which part isn't?"],
-  ["altair", "Try the small version", "If it breaks, it breaks small. Then I know more than I did."],
-  ["galileo", "Leave a clear trail", "I write it down, so the next person doesn't get lost. Often that's me."],
+  ["clockwork", "Take it apart", "What does each piece do? What happens if I pull this one out?"],
+  ["galileo", "Ask why, twice", "The first reason is rarely the real one. I want the reason behind it."],
+  ["left-hand", "Leave a clear trail", "I write it down, so the next person doesn't get lost. Often that's me."],
 ];
 
 /** What's lying around in a classroom. */
@@ -102,7 +102,7 @@ const supplies = [["chalk", "Chalk"], ["notebook", "Notebooks"], ["whiteboard", 
 const strengths = [
   { name: "Maximizer", domain: "Influencing", photo: "str-maximizer", means: "Take something good and make it excellent.", line: "I can't leave a good sentence at good. Ask my students." },
   { name: "Connectedness", domain: "Relationship Building", photo: "str-connectedness", means: "Everything is linked, and it's linked for a reason.", line: "Tell me two random things about you. I'll go looking for the thread." },
-  { name: "Input", domain: "Strategic Thinking", photo: "str-input", means: "Collect it now. It'll be useful one day.", line: "Mine are books, words, notes, and phone specs nobody asked for." },
+  { name: "Input", domain: "Strategic Thinking", photo: "str-input", means: "Collect it now. It'll be useful one day.", line: "Mine are books, words, notes, and time travel theories nobody asked for." },
   { name: "Belief", domain: "Executing", photo: "str-belief", means: "A few values that don't move.", line: "When things get messy, I go back to those first. Then I decide." },
   { name: "Individualization", domain: "Relationship Building", photo: "str-individualization", means: "Nobody is a type.", line: "No two jeepneys are painted alike, and no two students are either. I look for the paint." },
 ];
@@ -173,10 +173,165 @@ const machines = [
     <div class="text">
       <p class="lead">Call me Juan Karlo. <span>Pull up a chair.</span></p>
       <p>This isn't a résumé. It's more like flipping through channels with a friend.</p>
-      <p>Every game, show, film, and old computer in here connects to me somehow. I'll show you where.</p>
-      <p>Skip what you like. We may share a favorite.</p>
+      <p>I'm an introvert most of the time. Then the quiet gets old, and I miss people. Some call that an ambivert.</p>
+      <p>So I'm glad you came. Everything in here connects to me somehow, and you can skip what you like.</p>
     </div>
     <ul class="signs">{facts.map((fact) => <li><p>{fact}</p></li>)}</ul>
+  </div>
+</Channel>
+
+<Channel id="dots">
+  <div class="world keynote">
+    <div class="scene"><Photo name="keynote" alt="Steve Jobs in a black turtleneck, speaking on a dark stage in 2007." /></div>
+    <div class="words">
+      <h2 id="dots-title">You can't connect the dots looking forward.</h2>
+      <div class="text">
+        <p>Steve Jobs told a graduating class that at Stanford in 2005. The line only shows when you look back.</p>
+        <p>So I look back a lot. This whole website is me doing it.</p>
+      </div>
+    </div>
+  </div>
+  <div class="reel eras">
+    <div class="reel-view">
+      <ol class="reel-track">
+        {eras.map(({ when, photo, line, dots }) => (
+          <li class={when.toLowerCase()}>
+            <Photo tall name={photo} />
+            <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d={when === "Future" ? "M0 110C140 20 260 40 400 110S720 190 1000 30" : when === "Past" ? "M0 170C120 20 220 30 330 110S540 180 640 90 880 40 1000 110" : "M0 110C100 170 190 190 290 90S490 60 590 120 830 190 1000 110"} /></svg>
+            <h3>{when}</h3>
+            <ul>{dots.map((dot) => <li>{dot === "?" ? <><span aria-hidden="true">?</span><span class="unseen">A dot I can't see yet</span></> : dot}</li>)}</ul>
+            <p class="lead">{line}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+  <div class="vision">
+    <div class="easel">
+      <Photo tall name="athens" alt="The Acropolis in Athens today, with its ruins, seen from the rock of the Areopagus." />
+      <Photo tall name="athens-whole" class="built" alt="The same hill in an 1846 painting, with every temple and statue standing again." />
+      <p class="line">I see what it could become before I know how to build it.</p>
+    </div>
+    <div class="text">
+      <div>
+        <p>That's Athens. In 1846 the painter Leo von Klenze looked at these broken stones and saw all of it standing.</p>
+      </div>
+      <div>
+        <p>My head does that too. A shy student, a broken thing, a blank page: I see it finished first. The how comes later.</p>
+      </div>
+      <div>
+        <p>It's why I love presentations. I get to show you the thing before it exists.</p>
+        <p>What are you looking at that nobody else sees yet?</p>
+      </div>
+    </div>
+  </div>
+  <div class="route">
+    <h3>Then I work backward, until I find the why.</h3>
+    <ol>{steps.map(([photo, step, line]) => <li><Photo name={photo} sizes="(min-width: 60rem) 34vw, 100vw" /><b>{step}</b><span>{line}</span></li>)}</ol>
+  </div>
+</Channel>
+
+<Channel id="teaching">
+  <div class="world lesson">
+    <div class="scene"><Photo tall name="teach" alt="A hand pointing at a row of numbers on a blackboard." /></div>
+    <div class="words">
+      <h2 id="teaching-title">I teach the lesson. Then I stick around.</h2>
+      <div class="text">
+        <p>I've taught English online since 2019: real conversations, clear sounds, honest sentences.</p>
+        <p>I start with the person. What makes you laugh? What do you wish you could say?</p>
+        <p>If you're stuck, I go looking for the reason. The lesson comes out of that.</p>
+      </div>
+    </div>
+  </div>
+  <div class="todays-word">
+    <p class="today">Today's word</p>
+    <h3 aria-label="confidence"><span>con</span><span>fi</span><span>dence</span></h3>
+    <p class="sound"><span>/ˈkɑnfədəns/</span> <i>noun</i></p>
+    <p class="usage">What shows up when you stop translating in your head and just talk.</p>
+    <p class="usage">I speak English, Filipino, and a lot of Taglish, so mixing is fine with me. You don't need a perfect accent. You need one more try.</p>
+  </div>
+  <div class="mentor">
+    <Photo tall name="classroom" class="fill" alt="An empty classroom with rows of desks facing the board." />
+    <div class="words-over">
+      <h3>A teacher answers the question. A mentor remembers you asked.</h3>
+      <div class="text">
+        <p>The class record says who was there. I remember who was scared to talk, and who did it anyway.</p>
+        <p>I notice what you're good at before you do, and I tell you. That's Individualization and Maximizer, two of my top strengths. I can't help it.</p>
+        <p>I've had mentors too. Has somebody done that for you? Do it for the next one.</p>
+      </div>
+    </div>
+    <ul class="supplies">{supplies.map(([photo, name]) => <li><Photo name={photo} sizes="(min-width: 60rem) 26vw, 60vw" widths={[480, 960]} /><span>{name}</span></li>)}</ul>
+  </div>
+</Channel>
+
+<Channel id="computers">
+  <div class="world inside">
+    <div class="scene"><Photo tall name="inside" quality={34} alt="The board of a 1990s PC, close up, with its chips and slots." /></div>
+    <div class="words">
+      <h2 id="computers-title">I like to see the parts.</h2>
+      <div class="text">
+        <p>I reverse engineer things without meaning to. Show me a finished one, and I start guessing how it was made.</p>
+        <p>Windows 95 gave most people a Start button. It gave me the Registry and batch files.</p>
+        <p>Apple came in 2013. It just works, and I got tired of that. So Linux is next.</p>
+      </div>
+    </div>
+  </div>
+  <div class="workbench">
+    <h3>Break something small, then fix it. You'll remember it.</h3>
+    <ul class="parts">
+      {parts.map(([photo, name, line]) => <li><Photo name={photo} sizes="(min-width: 60rem) 30vw, 50vw" widths={[480, 960]} /><b>{name}</b><span>{line}</span></li>)}
+    </ul>
+    <dl class="machines">
+      {machines.map(([when, list]) => <div><dt>{when}</dt>{list.map((item) => <dd>{item}</dd>)}</div>)}
+    </dl>
+  </div>
+</Channel>
+
+<Channel id="habits">
+  <div class="top-five">
+    <div class="top-five-head">
+      <h2 id="habits-title">The <span>small</span> stuff counts</h2>
+      <p>CliftonStrengths asked me 177 quick questions and handed back five words. I kept them.</p>
+    </div>
+    <ol class="strengths">
+      {strengths.map(({ name, domain, photo, means, line }) => (
+        <li class={domain.split(" ")[0].toLowerCase()}>
+          <Photo name={photo} sizes="(min-width: 60rem) 34vw, 100vw" />
+          <div><h3>{name}</h3><p class="means">{means}</p><p>{line}</p><small>{domain}</small></div>
+        </li>
+      ))}
+    </ol>
+    <div class="world hold desk-side">
+      <div class="scene frames"><Photo tall name="pen" alt="Two black gel pens, one a little smaller than the other." /><Photo tall name="left-hand" alt="A left hand writing in a notebook." /></div>
+      <div class="words">
+        <svg class="scribble" viewBox="0 0 1200 260" aria-hidden="true">
+          <path pathLength="1" d={scribble(80)} /><text x="1120" y="90">0.4</text>
+          <path pathLength="1" d={scribble(200)} /><text x="1120" y="210">0.5</text>
+        </svg>
+        <p>I'm also left-handed, and loyal to a black gel pen, 0.4 or 0.5 mm. Small, yes. I'd still notice if you swapped it.</p>
+      </div>
+    </div>
+  </div>
+  <div class="world right reader hold">
+    <div class="scene frames">
+      <Photo tall name="read-shelf" alt="Shelves full of books." />
+      <Photo tall name="read-person" alt="Someone reading a book." />
+      <Photo tall name="read-page" alt="The pages of an open book, close up." />
+    </div>
+    <div class="words">
+      <div class="oasis" role="img" aria-label="A Kindle Oasis: a square screen, and one wide side with two buttons to turn the page.">
+        <div class="pages" aria-hidden="true">{["Psychology", "Philosophy", "History", "Physics", "Quantum physics", "Neuroscience", "Calculus"].map((subject) => <p>{subject}</p>)}</div>
+        <i></i><i></i>
+      </div>
+      <div class="text">
+        <p class="lead">My Kindle Oasis has a bit of everything.</p>
+        <p><cite>Angels &amp; Demons</cite> was the first book I ever finished.</p>
+        <p>Now I read psychology, philosophy, and physics. They keep asking the same thing I do: why?</p>
+        <p>I'm a fan of quantum physics and time travel theory. Ask me about either one, and bring snacks.</p>
+        <p>I hated math, though. Then one video lit a spark. <a href="#jack">That story is over at Jack.</a></p>
+        <p>Got an odd little interest? Keep it.</p>
+      </div>
+    </div>
   </div>
 </Channel>
 
@@ -317,161 +472,6 @@ const machines = [
           <p>Are you still keeping a list of your own? You can put it down.</p>
           <p>God takes people in. He took me.</p>
         </div>
-      </div>
-    </div>
-  </div>
-</Channel>
-
-<Channel id="dots">
-  <div class="world keynote">
-    <div class="scene"><Photo name="keynote" alt="Steve Jobs in a black turtleneck, speaking on a dark stage in 2007." /></div>
-    <div class="words">
-      <h2 id="dots-title">You can't connect the dots looking forward.</h2>
-      <div class="text">
-        <p>Steve Jobs told a graduating class that at Stanford in 2005. The line only shows when you look back.</p>
-        <p>So I look back a lot. This whole website is me doing it.</p>
-      </div>
-    </div>
-  </div>
-  <div class="reel eras">
-    <div class="reel-view">
-      <ol class="reel-track">
-        {eras.map(({ when, photo, line, dots }) => (
-          <li class={when.toLowerCase()}>
-            <Photo tall name={photo} />
-            <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d={when === "Future" ? "M0 110C140 20 260 40 400 110S720 190 1000 30" : when === "Past" ? "M0 170C120 20 220 30 330 110S540 180 640 90 880 40 1000 110" : "M0 110C100 170 190 190 290 90S490 60 590 120 830 190 1000 110"} /></svg>
-            <h3>{when}</h3>
-            <ul>{dots.map((dot) => <li>{dot === "?" ? <><span aria-hidden="true">?</span><span class="unseen">A dot I can't see yet</span></> : dot}</li>)}</ul>
-            <p class="lead">{line}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </div>
-  <div class="vision">
-    <div class="easel">
-      <Photo tall name="athens" alt="The Acropolis in Athens today, with its ruins, seen from the rock of the Areopagus." />
-      <Photo tall name="athens-whole" class="built" alt="The same hill in an 1846 painting, with every temple and statue standing again." />
-      <p class="line">I see what it could become before I know how to build it.</p>
-    </div>
-    <div class="text">
-      <div>
-        <p>That's Athens. In 1846 the painter Leo von Klenze looked at these broken stones and saw all of it standing.</p>
-      </div>
-      <div>
-        <p>My head does that too. A shy student, an old computer, a blank page: I see it finished first, and I work out the how later.</p>
-      </div>
-      <div>
-        <p>It's why I love presentations. I get to show you the thing before it exists.</p>
-        <p>What are you looking at that nobody else sees yet?</p>
-      </div>
-    </div>
-  </div>
-  <div class="route">
-    <h3>Then I take it one step at a time.</h3>
-    <ol>{steps.map(([photo, step, line]) => <li><Photo name={photo} sizes="(min-width: 60rem) 34vw, 100vw" /><b>{step}</b><span>{line}</span></li>)}</ol>
-  </div>
-</Channel>
-
-<Channel id="teaching">
-  <div class="world lesson">
-    <div class="scene"><Photo tall name="teach" alt="A hand pointing at a row of numbers on a blackboard." /></div>
-    <div class="words">
-      <h2 id="teaching-title">I teach the lesson. Then I stick around.</h2>
-      <div class="text">
-        <p>I've taught English online since 2019: real conversations, clear sounds, honest sentences.</p>
-        <p>I start with the person. What makes you laugh? What do you wish you could say?</p>
-        <p>The lesson comes out of that.</p>
-      </div>
-    </div>
-  </div>
-  <div class="todays-word">
-    <p class="today">Today's word</p>
-    <h3 aria-label="confidence"><span>con</span><span>fi</span><span>dence</span></h3>
-    <p class="sound"><span>/ˈkɑnfədəns/</span> <i>noun</i></p>
-    <p class="usage">What shows up when you stop translating in your head and just talk.</p>
-    <p class="usage">I speak English, Filipino, and a lot of Taglish, so mixing is fine with me. You don't need a perfect accent. You need one more try.</p>
-  </div>
-  <div class="mentor">
-    <Photo tall name="classroom" class="fill" alt="An empty classroom with rows of desks facing the board." />
-    <div class="words-over">
-      <h3>A teacher answers the question. A mentor remembers you asked.</h3>
-      <div class="text">
-        <p>The class record says who was there. I remember who was scared to talk, and who did it anyway.</p>
-        <p>I notice what you're good at before you do, and I tell you. That's Individualization and Maximizer, two of my top strengths. I can't help it.</p>
-        <p>I've had mentors too. Has somebody done that for you? Do it for the next one.</p>
-      </div>
-    </div>
-    <ul class="supplies">{supplies.map(([photo, name]) => <li><Photo name={photo} sizes="(min-width: 60rem) 26vw, 60vw" widths={[480, 960]} /><span>{name}</span></li>)}</ul>
-  </div>
-</Channel>
-
-<Channel id="computers">
-  <div class="world inside">
-    <div class="scene"><Photo tall name="inside" quality={34} alt="The board of a 1990s PC, close up, with its chips and slots." /></div>
-    <div class="words">
-      <h2 id="computers-title">I like to see the parts.</h2>
-      <div class="text">
-        <p>Windows 95 gave most people a Start button. It gave me the Registry and batch files.</p>
-        <p>PHP, HTML, and MySQL came next.</p>
-        <p>I've used Apple since 2013. It just works, and I got tired of that.</p>
-        <p>In May 2026 I moved to a Nothing Phone (3). Linux is next for the desk.</p>
-      </div>
-    </div>
-  </div>
-  <div class="workbench">
-    <h3>Break something small, then fix it. You'll remember it.</h3>
-    <ul class="parts">
-      {parts.map(([photo, name, line]) => <li><Photo name={photo} sizes="(min-width: 60rem) 30vw, 50vw" widths={[480, 960]} /><b>{name}</b><span>{line}</span></li>)}
-    </ul>
-    <dl class="machines">
-      {machines.map(([when, list]) => <div><dt>{when}</dt>{list.map((item) => <dd>{item}</dd>)}</div>)}
-    </dl>
-  </div>
-</Channel>
-
-<Channel id="habits">
-  <div class="top-five">
-    <div class="top-five-head">
-      <h2 id="habits-title">The <span>small</span> stuff counts</h2>
-      <p>CliftonStrengths asked me 177 quick questions and handed back five words. I kept them.</p>
-    </div>
-    <ol class="strengths">
-      {strengths.map(({ name, domain, photo, means, line }) => (
-        <li class={domain.split(" ")[0].toLowerCase()}>
-          <Photo name={photo} sizes="(min-width: 60rem) 34vw, 100vw" />
-          <div><h3>{name}</h3><p class="means">{means}</p><p>{line}</p><small>{domain}</small></div>
-        </li>
-      ))}
-    </ol>
-    <div class="world hold desk-side">
-      <div class="scene frames"><Photo tall name="pen" alt="Two black gel pens, one a little smaller than the other." /><Photo tall name="left-hand" alt="A left hand writing in a notebook." /></div>
-      <div class="words">
-        <svg class="scribble" viewBox="0 0 1200 260" aria-hidden="true">
-          <path pathLength="1" d={scribble(80)} /><text x="1120" y="90">0.4</text>
-          <path pathLength="1" d={scribble(200)} /><text x="1120" y="210">0.5</text>
-        </svg>
-        <p>I'm also left-handed, and loyal to a black gel pen, 0.4 or 0.5 mm. Small, yes. I'd still notice if you swapped it.</p>
-      </div>
-    </div>
-  </div>
-  <div class="world right reader hold">
-    <div class="scene frames">
-      <Photo tall name="read-shelf" alt="Shelves full of books." />
-      <Photo tall name="read-person" alt="Someone reading a book." />
-      <Photo tall name="read-page" alt="The pages of an open book, close up." />
-    </div>
-    <div class="words">
-      <div class="oasis" role="img" aria-label="A Kindle Oasis: a square screen, and one wide side with two buttons to turn the page.">
-        <div class="pages" aria-hidden="true">{["Psychology", "Philosophy", "History", "Physics", "Math", "Neuroscience", "Computer science"].map((subject) => <p>{subject}</p>)}</div>
-        <i></i><i></i>
-      </div>
-      <div class="text">
-        <p class="lead">My Kindle Oasis has a bit of everything.</p>
-        <p>The first book I ever finished was <cite>Angels &amp; Demons</cite>. Now it's psychology, philosophy, and history, and physics, math, and neuroscience keep sneaking in.</p>
-        <p>I still love paper, and I love carrying a whole shelf in one hand.</p>
-        <p>I also miss the Netscape years, and I compare phones nobody asked me to compare.</p>
-        <p>Got an odd little interest? Keep it.</p>
       </div>
     </div>
   </div>

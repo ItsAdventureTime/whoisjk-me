@@ -12,7 +12,7 @@ Working assumption, not yet confirmed by Juan Karlo: people who already have a r
 
 ## Product Purpose
 
-whoisjk.me introduces Juan Karlo de Guzman as a whole person: the games he grew up on, his Reformed Christian faith, his habit of connecting dots, teaching English online, computers, small daily habits, and the shows and films he loves.
+whoisjk.me introduces Juan Karlo de Guzman as a whole person: the games he grew up on, his habit of connecting dots, teaching English online, computers, small daily habits, his Reformed Christian faith, and the shows and films he loves.
 
 It works when a visitor leaves able to describe Juan Karlo in their own words and knows where to find him online.
 
@@ -47,6 +47,8 @@ A personal website, closer to an autobiography than to a profile. It is not a fa
 - A section takes the visitor somewhere. Its photograph fills the window on a desktop too, with large text on it, and never sits as a small picture in the middle of the page. Phones get the same care.
 - Every section has its own layout and design, on phones and on desktops. Every favorite show and film has its own section that reflects that title.
 - Faith has its own section, and it stays there. Every other section connects to his personality, how he thinks, or what he has lived through, and never to faith. The site is about a person, not about Christianity.
+- Faith comes after Small things and before the shows, so a visitor meets the person first.
+- The connections vary. Don't lean on computers for all of them. His quiet side, his need for the reason behind the reason, time, physics, and calculus are on the list below.
 - Every subject connects to Juan Karlo, and the copy says how. Most visitors scan, so each channel opens with one line that holds the point. Short paragraphs follow, with one idea in each. The tone is a friend talking: warm, plain, and encouraging.
 - The first screen welcomes people and shows the full name, Juan Karlo de Guzman, in letters anyone can read.
 - The faith section tells his path as a timeline in years, and each stop has its own place, light, and lettering: Roman Catholic childhood, born again in 2016, into theology around 2020, Reformed and Calvinist by 2022 to 2023. Every part goes both ways: what God says to Juan Karlo, and what he says back. It opens on his life verse, Psalm 27:10. The years around 2020 center on predestination, double predestination, and free will. It ends with the Synod of Dort, the five points of TULIP, and Soli Deo gloria. The lettering has to feel holy, never eerie.
@@ -64,6 +66,10 @@ A personal website, closer to an autobiography than to a profile. It is not a fa
 - Details: left-handed; black 0.4 or 0.5 mm gel pen; Kindle Oasis and a paper pad; an only child who needs quiet after company; English, Filipino, and Taglish.
 - Dots: Juan Karlo likes to connect the dots, calls himself a visionary, and loves presentations and keynotes.
 - How he works, in four steps: see the whole system, find its boundaries, try the practical version, leave a clearer trail.
+- Personality: an introvert most of the time. When he gets tired of it, he misses people. Some call that an ambivert.
+- Thinking: he reverse engineers things without trying, wants the root cause and the reason behind the reason, and often asks what things are for, what we live for, and what time is.
+- Interests: time travel theory and quantum physics.
+- Math: he hated it, and it made no sense to him. Then a YouTube video explained calculus as something practical, and it lit a spark. State the math correctly: calculus studies how fast something changes at one moment, and how small changes add up.
 - Favorite fictional worlds: Interstellar, Dark, Touch, Inception, and Angels & Demons.
 - AI: it should assist people, not erase the value of human work.
 - Games on a Family Computer: Battle City, Pac-Man, Galaga, Super Mario, Circus Charlie, Karateka. As a teenager: Prince of Persia 1 and 2 on MS-DOS, and The Sims.

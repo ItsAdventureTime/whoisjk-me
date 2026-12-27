@@ -102,7 +102,7 @@ test("builds the personal site as a complete static document", async () => {
 
   // Faith has its own section. The rest of the page is about the person.
   const visible = (part) => part.replace(/<[^>]+>/g, " ");
-  const rest = visible(html.slice(html.indexOf('<section id="top"'), html.indexOf('<section id="faith"')) + html.slice(html.indexOf('<section id="dots"'), html.indexOf("<footer")));
+  const rest = visible(html.slice(html.indexOf('<section id="top"'), html.indexOf('<section id="faith"')) + html.slice(html.indexOf('<section id="shows"'), html.indexOf("<footer")));
   assert.doesNotMatch(rest, /\b(God|Jesus|Christ|Bible|Scripture|Psalm|Acts \d|gospel|sermon|theology|Catholic|Calvinist|faith)\b/i, "faith is mentioned outside its section");
 
   // Privacy and voice.

@@ -46,7 +46,7 @@
   .signs p { font-size: clamp(1.75rem, min(3vw, 5.6svh), 3.75rem); }
 }
 
-/* 03 Faith: a father and a son, a letter, a gift, five lines, a road with four stops and three questions, a synod, five letters, and Bach.
+/* 07 Faith: a father and a son, a letter, a gift, five lines, a road with four stops and three questions, a synod, five letters, and Bach.
    EB Garamond is cut from the book types the Reformers printed with. Cinzel is the capitals of Roman stone, for the Latin.
    It is a conversation: a verse is God's side, and the reply under it is mine. */
 #faith { --focus: #ffd98a; --mine: #ffd98a; background: #14100b; color: #fbf3e2; font-size: 1.0625em; }
@@ -229,7 +229,7 @@
   #faith .amen .lead { font-size: clamp(2rem, 2.8vw, 3.5rem); line-height: 1.04; }
 }
 
-/* 04 Connecting dots: a keynote, then one thread through past, present, and future */
+/* 03 Connecting dots: a keynote, then one thread through past, present, and future */
 #dots { background: #000; color: #f5f5f7; font-family: "Hanken", sans-serif; }
 .keynote { --ground: #000; }
 .keynote .scene img { object-position: 52% 40%; }
@@ -293,7 +293,7 @@
   .route b { font-size: clamp(1.75rem, 2.2vw, 3rem); }
 }
 
-/* 05 Teaching: the board, the word of the day, then the table where people stay to talk */
+/* 04 Teaching: the board, the word of the day, then the table where people stay to talk */
 #teaching { --focus: #ffe08a; background: #12241d; color: #f3f7ee; }
 .lesson { --ground: #0f1513; }
 #teaching :is(h2, .mentor h3) { font: 400 clamp(2.375rem, 10.4vw, 3.75rem)/1.02 "Andika", sans-serif; letter-spacing: -0.03em; }
@@ -326,7 +326,7 @@
   .todays-word h3 { font-size: clamp(8rem, min(17vw, 34svh), 24rem); line-height: 1; }
 }
 
-/* 06 Computers: inside the case, then the parts, one by one, on a clean bench */
+/* 05 Computers: inside the case, then the parts, one by one, on a clean bench */
 #computers { --focus: #ff8a3d; background: #e9e7e2; color: #17181b; }
 .inside { --ground: #0b0f14; color: #f1f4f6; }
 #computers :is(h2, h3) { font: 600 clamp(3rem, 13vw, 4.25rem)/0.98 "Plex", sans-serif; letter-spacing: -0.035em; }
@@ -353,7 +353,7 @@
   .machines { grid-template-columns: repeat(3, 1fr); gap: 3rem; }
 }
 
-/* 07 Small things: five strengths in the four colors CliftonStrengths sorts them by, a left hand, and a reader */
+/* 06 Small things: five strengths in the four colors CliftonStrengths sorts them by, a left hand, and a reader */
 #habits { --focus: #15151a; background: #f4f1ea; color: #15151a; }
 .top-five-head { display: grid; gap: 1rem; padding: 4rem var(--gutter) 2rem; }
 #habits h2 { font: 400 clamp(3.25rem, 14.6vw, 4.75rem)/0.94 "Young", serif; letter-spacing: -0.03em; }

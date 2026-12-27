@@ -114,7 +114,7 @@ There is no shared card, section header, or page accent. A new channel starts fr
 - 38 channels on one page, in a fixed running order
 - Pictures from edge to edge at every size, with large text on them along one side
 - One line per channel that holds the point, for people who scan
-- Two pinned strips that move sideways as the visitor scrolls: TULIP on 03 and past, present, future on 04
+- Two pinned strips that move sideways as the visitor scrolls: past, present, future on 03 and TULIP on 07
 - One remote and one guide, unchanged on every channel
 - Real photographs on every channel but the first, which is a pixel canvas
 - The title's own logo where an openly licensed file exists, and a close typeface where it doesn't
@@ -140,11 +140,11 @@ Colors listed are the main ground. "Scroll" means the motion follows scroll posi
 | --- | --- | --- | --- | --- | --- |
 | 01 | Nine games | `#05060f` | Jersey, white and gold | Pixel canvas on one of three machines, three machine buttons with a photograph each, the full name, the A button, a cartridge menu | Loop: the games play at once and answer the A button. The Family Computer tank lights up the WELCOME sign |
 | 02 | Hello | `#100d16` | Atkinson 800 | A Philippine city street with the name across it, then a porch with a plastic chair and six painted signboards | Scroll: one jeepney crosses behind the name and another in front of it, day turns to night, somebody drags the chair over, and the signs swing into place |
-| 03 | Faith | `#14100b` | Cinzel for titles, Garamond for text, Hebrew for one line, Petit, Franklin, Plex | The father embracing his son in Rembrandt's painting, a page of Greek, a wrapped gift, five solas, a timeline, four stops, three hard questions, the Synod of Dort, TULIP on a strip, a Bach manuscript | Scroll: the light comes up, a checklist ticks itself off, one line runs through the years, pictures change inside a stop, five panels pass by sideways, the staff is ruled |
-| 04 | Connecting dots | `#000000` | Hanken 600 | A keynote, a strip with past, present, and future, the Acropolis in ruins and in a painting of its best days, then four Greek cities from Acts | Scroll: one line runs through every dot, then the ruins become the city |
-| 05 | Teaching | `#12241d` | Andika | A blackboard lesson, one very large word, then an empty classroom with five snapshots: chalk, notebooks, whiteboard, test, class record | Scroll: the word is sounded out in three parts, and the snapshots drop into place |
-| 06 | Computers | `#e9e7e2` | Plex 600 | Inside a PC, then seven parts laid out on a workbench, then three columns: then, now, next | Scroll: each part drops onto the bench |
-| 07 | Small things | `#f4f1ea` | Young Serif | Five tall strengths in the four CliftonStrengths colors, two photographs of a hand with a pen, a drawn Kindle Oasis among books and readers | Scroll: the strengths rise, and the pen scribbles. Loop: the Kindle turns a page every 3.5 seconds |
+| 03 | Connecting dots | `#000000` | Hanken 600 | A keynote, a strip with past, present, and future, the Acropolis in ruins and in a painting of its best days, then four photographs for how he gets to the bottom of things | Scroll: one line runs through every dot, then the ruins become the city |
+| 04 | Teaching | `#12241d` | Andika | A blackboard lesson, one very large word, then an empty classroom with five snapshots: chalk, notebooks, whiteboard, test, class record | Scroll: the word is sounded out in three parts, and the snapshots drop into place |
+| 05 | Computers | `#e9e7e2` | Plex 600 | Inside a PC, then seven parts laid out on a workbench, then three columns: then, now, next | Scroll: each part drops onto the bench |
+| 06 | Small things | `#f4f1ea` | Young Serif | Five tall strengths in the four CliftonStrengths colors, two photographs of a hand with a pen, a drawn Kindle Oasis among books and readers | Scroll: the strengths rise, and the pen scribbles. Loop: the Kindle turns a page every 3.5 seconds |
+| 07 | Faith | `#14100b` | Cinzel for titles, Garamond for text, Hebrew for one line, Petit, Franklin, Plex | The father embracing his son in Rembrandt's painting, a page of Greek, a wrapped gift, five solas, a timeline, four stops, three hard questions, the Synod of Dort, TULIP on a strip, a Bach manuscript | Scroll: the light comes up, a checklist ticks itself off, one line runs through the years, pictures change inside a stop, five panels pass by sideways, the staff is ruled |
 | 08 | All thirteen shows | `#171009` | Franklin 900 | A photograph of an old TV beside the list of shows. The glass shows a set, the cast, or a place from the show, with its title in the corner | The set tunes to the show a visitor points at. On a phone it follows the scroll |
 | 09 | Stranger Things | `#05070c` | Logo, whole, with a red glow | Foggy woods with colored Christmas lights | Scroll: the lights blink in turn, and the woods flip upside down |
 | 10 | Dark | `#050605` | Logo | One cave photo, mirrored down the middle | Scroll: the halves fold together |
@@ -219,7 +219,7 @@ The site ships 26 self-hosted font files. Atkinson Hyperlegible Next sets most r
 
 ### Hierarchy
 
-- **Channel title** (face and size per channel, a `clamp()` that follows both the width and the height of the window, from about 2.75rem on phones to between 5rem and 16rem on desktops. The five letters on 03 go higher): the largest type on its channel. Channel 01 has the only `h1`. The other channels about Juan Karlo and the two listings use `h2`. Each show and film uses `h3`.
+- **Channel title** (face and size per channel, a `clamp()` that follows both the width and the height of the window, from about 2.75rem on phones to between 5rem and 16rem on desktops. The five letters on 07 go higher): the largest type on its channel. Channel 01 has the only `h1`. The other channels about Juan Karlo and the two listings use `h2`. Each show and film uses `h3`.
 - **Game title** (Jersey 400, 1): "Hi, I'm Juan Karlo de Guzman" on channel 01. The name is white on black, on one line on desktops. Press Start was dropped here because the name was hard to read in it.
 - **Lead** (600, `--lead`, 1.18. From 1.375rem on phones to 3.5rem on a large monitor): the first line of a story. It says what the title is about, or the one thing to take away.
 - **Body** (400, `--body`, 1.55): running text. It is 1.125rem on phones. On desktops it grows from 1.1875rem to 1.875rem, with the width and the height of the window.
@@ -234,7 +234,7 @@ The root size is the browser's own at every width. A desktop is read from farthe
 
 Paragraphs stop at 62ch, and the columns usually stop them sooner. Copy is set left.
 
-A channel may set running text in its own face when the subject calls for it. Hanken does this on 04 and 24, and Garamond sets the Bible quotations on 03. Those faces keep basic Latin in their files. A decorative title face never sets a paragraph.
+A channel may set running text in its own face when the subject calls for it. Hanken does this on 03 and 24, and Garamond sets the Bible quotations on 07. Those faces keep basic Latin in their files. A decorative title face never sets a paragraph.
 
 ### Writing for people who scan
 
@@ -264,7 +264,7 @@ On a phone the title starts at `--drop`, low enough that the picture is seen fir
 
 Channels 02, 31, 32, and 33 open on a sticky window inside a taller block, from 260 to 460svh tall. The block carries a named view timeline (`--street`, `--voyage`, `--fold`, `--descent`, `--pincer`), and every layer in the window has its own range on it. That is how one window holds a whole trip. Each block has a second part that scrolls past normally, so the visitor is never pinned for the length of a channel.
 
-`.reel` pins a window and moves a row of full-width panels past it while the visitor scrolls down. Set the number of panels in `--panels`. TULIP has five, and the timeline on 04 has three. With reduced motion, or without scroll timelines, the panels stack.
+`.reel` pins a window and moves a row of full-width panels past it while the visitor scrolls down. Set the number of panels in `--panels`. TULIP has five, and the timeline on 03 has three. With reduced motion, or without scroll timelines, the panels stack.
 
 Some channels split the window in two halves that both reach the edges: 08, 16, 24, 26, 30, the camps on 23, and the couch on 21. Those have no `.scene`.
 
@@ -274,7 +274,7 @@ The remote is fixed at the bottom right and covers whatever is behind it, so tex
 
 ### The faith timeline
 
-Channel 03 is the longest channel and gets the most care. It tells how God found Juan Karlo, and it never turns into a lesson about terms. Each part has a verse, which is God speaking to him, and a `.reply` under it, which is Juan Karlo answering in one line of gold. Keep that pair on every part, and explain a term only through what it did to him.
+Channel 07 is the longest channel and gets the most care. It tells how God found Juan Karlo, and it never turns into a lesson about terms. Each part has a verse, which is God speaking to him, and a `.reply` under it, which is Juan Karlo answering in one line of gold. Keep that pair on every part, and explain a term only through what it did to him.
 
 It opens on Rembrandt's prodigal son with his life verse, Psalm 27:10, and its last words in Hebrew. Ephesians 2:8 follows in Greek over a papyrus from about the year 200, then a wrapped gift. The five solas have one photograph each. The road has four years on one line, and each year links to its stop: a dark church, candles, and a checklist for the Catholic childhood; the sea and a worship service for 2016; books, a laptop, and friends with open Bibles for the years around 2020; the stone Calvin in Geneva for 2022 to 2023.
 
@@ -308,7 +308,7 @@ Channels take their corners from the object they show. The town sign on 27 has t
 
 `Photo.astro` prints every photograph as AVIF in up to four widths, 640 to 2400 pixels, and one WebP file for browsers without AVIF. The AVIF quality is 46. Six photographs of leaves, old paper, and water are at 36, and `Photo.astro` lists them. Pass a lower `quality` for stars, leaves, or engraved lines, which weigh the most and hide compression well: the engraving on 03, the motherboard on 06, and the city lights on 13 are at 34, and the star field on 31 and 36 is at 32. The source files are 1920 to 2560 pixels wide. When a moving photo needs a tint, the tint goes into the file, not into a CSS `filter`. Set `sizes` to the width the photo takes up, or the browser fetches a file that is too small and the picture looks soft. The component works out the phone's size from the last width in `sizes`, so a photo that takes half a phone screen gets a file for half a screen. Photographs load when the visitor gets near them. Only the three machines on the first screen take `eager`. Count the zoom in: a photo that a motion scales by 1.2 needs a file 1.2 times as wide. A wide photo that fills a phone screen takes the `tall` prop. Phones then get the middle of it, cropped three by four, so the picture stays sharp. When the subject sits off center, use `tall="left"` or `tall="right"`, and move `object-position` in the 40rem block of the stylesheet.
 
-**The Real Photograph Rule.** Every channel after the first uses real photographs of real places and things. The picture is taken from the world of the title: a cave for Dark, a trestle for Stand by Me. Channels 03 and 04 also use old paintings, because no camera was there. It is never a still, a poster, or character art.
+**The Real Photograph Rule.** Every channel after the first uses real photographs of real places and things. The picture is taken from the world of the title: a cave for Dark, a trestle for Stand by Me. Channels 03 and 07 also use old paintings, because no camera was there. It is never a still, a poster, or character art.
 
 **The Say What It Is Rule.** The photograph has to match the words beside it. A Windows 95 paragraph needs a machine that runs Windows 95, and the picture for a show has to come from that show's world: Christmas lights for Stranger Things, an ice cream truck for Pete & Pete, a control room for The Newsroom. The pictures about Juan Karlo show a city, because he grew up in one. Look at the official poster and opening titles before choosing. Alt text names the real place or object, not the fictional one.
 
@@ -412,7 +412,7 @@ A phone has little memory for pictures, and a hot phone slows down. Safari on an
 
 **The Finished Picture Rule.** The CSS outside the motion query shows the finished state. Keyframes say where a thing comes from. A browser without scroll timelines, or a visitor who asked for less motion, then sees a complete picture.
 
-**The Reading Time Rule.** Scrolling never swaps one word for another, because the visitor sets that speed and may flick past five of them. Words that take turns run on a clock and stay still for at least two seconds each, as on the Kindle on 07. Pictures may follow the scroll, but give a change to a whole picture at least 120 pixels of it. Check this on a phone, where a channel is often barely taller than the screen.
+**The Reading Time Rule.** Scrolling never swaps one word for another, because the visitor sets that speed and may flick past five of them. Words that take turns run on a clock and stay still for at least two seconds each, as on the Kindle on 06. Pictures may follow the scroll, but give a change to a whole picture at least 120 pixels of it. Check this on a phone, where a channel is often barely taller than the screen.
 
 **The Loop Register Rule.** Anything new that moves by itself or with the scroll is added to a `.still` selector in the same change: loops in `globals.css`, depth in `motion.css`. A script checks for `.still` before it moves something. Otherwise the pause button misses it.
 
@@ -437,7 +437,7 @@ A phone has little memory for pictures, and a hot phone slows down. Safari on an
 - Do check every change at 1280 by 720, at a normal laptop window of about 1440 by 800, at 1920 by 1080, and on a phone. Both have to be good, and neither is a smaller copy of the other.
 - Do let the photograph fill the window, and put large text on its quiet side.
 - Do keep the remote, tile lettering, and channel cuts as they are on every channel.
-- Do keep faith, Bible verses, and church words on channel 03. The film Angels & Demons may name places in its own story.
+- Do keep faith, Bible verses, and church words on channel 07. The film Angels & Demons may name places in its own story.
 - Do connect every show, film, and machine to a fact about Juan Karlo from PRODUCT.md: his personality, how he thinks, or something he has lived through. A channel that only explains its subject isn't finished.
 - Do leave `alt` empty on a photograph that only sets the mood, and describe one that carries meaning.
 - Do keep primary controls at 44px or more.

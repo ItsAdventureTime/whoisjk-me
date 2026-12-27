@@ -15,11 +15,11 @@ export const groups: { label: string; channels: Channel[] }[] = [
     channels: [
       { id: "top", name: "Nine games" },
       { id: "about", name: "Hello" },
-      { id: "faith", name: "Faith" },
       { id: "dots", name: "Connecting dots" },
       { id: "teaching", name: "Teaching" },
       { id: "computers", name: "Computers" },
       { id: "habits", name: "Small things" },
+      { id: "faith", name: "Faith" },
     ],
   },
   {
