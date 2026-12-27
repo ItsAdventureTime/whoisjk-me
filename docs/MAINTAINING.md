@@ -49,6 +49,10 @@ python3 scripts/fetch-fonts.py orbitron
 
 `public/sitemap.xml` lists the two pages by hand. After a change to the words, pictures, or links on a page, set its `lastmod` to that day. Leave the date alone for styling and code, because Google ignores dates that move without a real change. If you add a page, add it here with its canonical address. A test fails when the sitemap and the built pages differ.
 
+## Update a package
+
+Dependabot alerts are on, so GitHub lists packages with a known security problem under the repository's security tab. It doesn't open pull requests by itself. Update the package, run the checks below, and push the new `pnpm-lock.yaml` with `package.json`.
+
 ## Before you commit
 
 Run the checks:

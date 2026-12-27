@@ -4,5 +4,5 @@ contact_links:
     url: https://whoisjk.me/#find-me
     about: For anything that isn't about the code, message Juan Karlo on one of the networks on the site.
   - name: Report a security problem
-    url: https://github.com/ItsAdventureTime/whoisjk-me/blob/main/SECURITY.md
-    about: Please don't open a public issue for this.
+    url: https://github.com/ItsAdventureTime/whoisjk-me/security/advisories/new
+    about: Send it privately. Please don't open a public issue for this.

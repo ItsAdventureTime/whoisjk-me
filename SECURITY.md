@@ -4,7 +4,9 @@ Reviewed December 27, 2026.
 
 ## Report a problem
 
-If you find a security problem on [whoisjk.me](https://whoisjk.me) or in this code, please don't open a public issue. Send Juan Karlo a message through one of the [social profiles on the site](https://whoisjk.me/#find-me). Say where the problem is, how to repeat it, and what someone could do with it.
+If you find a security problem on [whoisjk.me](https://whoisjk.me) or in this code, please don't open a public issue. Use the [private report form](https://github.com/ItsAdventureTime/whoisjk-me/security/advisories/new) on GitHub. Say where the problem is, how to repeat it, and what someone could do with it. Only you and Juan Karlo can read the report.
+
+The form needs a GitHub account. Without one, send Juan Karlo a message through one of the [social profiles on the site](https://whoisjk.me/#find-me).
 
 Only the version that is live now gets fixes. The site has no accounts, forms, or database, so the most useful reports are about the security headers, the build, a vulnerable dependency, or private information that got published by mistake.
 
