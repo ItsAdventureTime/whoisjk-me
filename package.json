@@ -26,13 +26,13 @@
     "test": "pnpm run build && node --test tests/rendered-html.test.mjs"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.9",
-    "astro": "7.2.9",
+    "@astrojs/check": "0.9.12",
+    "astro": "7.5.3",
     "typescript": "6.0.3",
-    "wrangler": "4.127.1"
+    "wrangler": "4.177.0"
   },
   "type": "module",
   "dependencies": {
-    "@astrojs/cloudflare": "14.2.5"
+    "@astrojs/cloudflare": "14.4.11"
   }
 }

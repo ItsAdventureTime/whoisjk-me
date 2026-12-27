@@ -51,7 +51,12 @@ python3 scripts/fetch-fonts.py orbitron
 
 ## Update a package
 
-Dependabot alerts are on, so GitHub lists packages with a known security problem under the repository's security tab. It doesn't open pull requests by itself. Update the package, run the checks below, and push the new `pnpm-lock.yaml` with `package.json`.
+Dependabot alerts are on, so GitHub lists packages with a known security problem under the repository's security tab. It doesn't open pull requests by itself. Update the package, run the checks below, and push the new `pnpm-lock.yaml` with `package.json`. After a new version of Wrangler, run `pnpm cf:types` first.
+
+Two things to know, as of December 27, 2026:
+
+- `@astrojs/cloudflare` stays on version 14. Version 15 replaces `wrangler.jsonc` with `cloudflare.config.ts` and Wrangler with a new tool called `cf`, so the deploy command in Cloudflare has to change in the same step.
+- The alerts for `css-what` and `domutils` stay open. They come with SVGO, which Astro installs and this site doesn't use, and SVGO has no version with the fix yet.
 
 ## Before you commit
 
