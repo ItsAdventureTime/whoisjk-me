@@ -76,7 +76,7 @@ test("builds the personal site as a complete static document", async () => {
 
   const first = html.slice(html.indexOf('<section id="top"'), html.indexOf('<section id="about"'));
   for (const game of ["Battle City", "Pac-Man", "Galaga", "Super Mario", "Circus Charlie", "Karateka", "Family Computer", "Prince of Persia 1 and 2", "The Sims"]) assert.ok(first.includes(game), `first screen misses ${game}`);
-  for (const fact of ["Philippines", "November 21", "Scorpio", "Dragon", "raised Catholic", "2016", "2020", "2022", "Reformed", "Calvinist", "Synod of Dort", "Psalm 27:10", "Knight of the Altar", "Oceans",
+  for (const fact of ["Philippines", "November 21", "Scorpio", "Dragon", "Raised Roman Catholic", "2016", "2020", "2022", "Reformed", "Calvinist", "Synod of Dort", "Psalm 27:10", "Knight of the Altar", "Oceans",
     "Perseverance of the saints", "since 2019", "Windows 95", "Nothing Phone (3)", "CMF Buds Pro 2", "Fedora Kinoite", "Podman",
     "CliftonStrengths", "Maximizer", "Connectedness", "Input", "Belief", "Individualization"]) {
     assert.ok(html.includes(fact), `missing: ${fact}`);
@@ -100,6 +100,11 @@ test("builds the personal site as a complete static document", async () => {
   assert.deepEqual(years, ["faith-childhood", "faith-2016", "faith-2020", "faith-2022"]);
   assert.ok(years.every((id, index) => index === 0 || html.indexOf(`id="${id}"`) > html.indexOf(`id="${years[index - 1]}"`)));
 
+  // Faith has its own section. The rest of the page is about the person.
+  const visible = (part) => part.replace(/<[^>]+>/g, " ");
+  const rest = visible(html.slice(html.indexOf('<section id="top"'), html.indexOf('<section id="faith"')) + html.slice(html.indexOf('<section id="dots"'), html.indexOf("<footer")));
+  assert.doesNotMatch(rest, /\b(God|Jesus|Christ|Bible|Scripture|Psalm|Acts \d|gospel|sermon|theology|Catholic|Calvinist|faith)\b/i, "faith is mentioned outside its section");
+
   // Privacy and voice.
   // The words themselves are private too, so they sit in an ignored file on Juan Karlo's machine, one per line.
   const secret = await privateWords();
@@ -118,7 +123,7 @@ test("builds the personal site as a complete static document", async () => {
   assert.match(html, /© 2026 Juan Karlo de Guzman[^]*href="\/credits\/"/);
   for (const folder of ["photos", "logos"]) {
     const listed = JSON.parse(await read(`../src/${folder}/credits.json`));
-    const files = (await readdir(new URL(`../src/${folder}/`, import.meta.url))).filter((name) => name !== "credits.json").map((name) => name.replace(/\.\w+$/, ""));
+    const files = (await readdir(new URL(`../src/${folder}/`, import.meta.url))).filter((name) => name !== "credits.json" && !name.startsWith(".")).map((name) => name.replace(/\.\w+$/, ""));
     assert.deepEqual(Object.keys(listed).sort(), files.sort(), `${folder} and credits.json differ`);
     for (const { source, license } of Object.values(listed)) assert.ok(license && credits.includes(source.replaceAll("&", "&amp;")), `no credit for ${source}`);
   }

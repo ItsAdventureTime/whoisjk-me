@@ -55,6 +55,9 @@ skills-lock.json
 /review-motion.mjs
 /review-serve.mjs
 /docs/ai/
+/src/photos/philippi.jpg
+/src/photos/thessalonica.jpg
+/src/photos/corinth.jpg
 .deploy-vps.conf
 
 # Scratch work: one-off scripts, their pictures, and exports

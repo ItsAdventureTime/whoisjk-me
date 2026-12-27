@@ -84,16 +84,16 @@ const tulip = [
 
 const eras = [
   { when: "Past", photo: "famicom", line: "I thought I was only playing.", dots: ["Family Computer", "MS-DOS", "Windows 95", "PHP and MySQL"] },
-  { when: "Present", photo: "dots-now", line: "A game explains a lesson, and a sermon explains a film. I do this all day.", dots: ["Teaching", "Faith", "Stories", "Linux, soon"] },
-  { when: "Future", photo: "dots-next", line: "The next dots are out there. I can't see them yet, and I'm fine with that. God can.", dots: ["?", "?", "?"] },
+  { when: "Present", photo: "dots-now", line: "A game explains a lesson, and a film explains a friend. I do this all day.", dots: ["Teaching", "Keynotes", "Stories", "Linux, soon"] },
+  { when: "Future", photo: "dots-next", line: "The next dots are out there. I can't see them yet, and I'm fine with that. Finding them is the fun part.", dots: ["?", "?", "?"] },
 ];
 
-/** Where Paul went in Greece, in the order Acts tells it. */
-const route = [
-  ["philippi", "Philippi", "Acts 16. A jailer asks how to be saved."],
-  ["thessalonica", "Thessalonica", "Acts 17. Three Sabbaths, then a mob."],
-  ["athens", "Athens", "Acts 17. Paul speaks at the Areopagus."],
-  ["corinth", "Corinth", "Acts 18. He stays a year and six months."],
+/** How I work through anything, in order. */
+const steps = [
+  ["touch-city", "See the whole thing", "What connects to what? I like to know that before I touch anything."],
+  ["network", "Find the edges", "Which part is mine to fix, and which part isn't?"],
+  ["altair", "Try the small version", "If it breaks, it breaks small. Then I know more than I did."],
+  ["galileo", "Leave a clear trail", "I write it down, so the next person doesn't get lost. Often that's me."],
 ];
 
 /** What's lying around in a classroom. */
@@ -101,9 +101,9 @@ const supplies = [["chalk", "Chalk"], ["notebook", "Notebooks"], ["whiteboard", 
 
 const strengths = [
   { name: "Maximizer", domain: "Influencing", photo: "str-maximizer", means: "Take something good and make it excellent.", line: "I can't leave a good sentence at good. Ask my students." },
-  { name: "Connectedness", domain: "Relationship Building", photo: "str-connectedness", means: "Everything is linked, and it's linked for a reason.", line: "I see threads between people, ideas, and films. I think God is holding the other end." },
+  { name: "Connectedness", domain: "Relationship Building", photo: "str-connectedness", means: "Everything is linked, and it's linked for a reason.", line: "Tell me two random things about you. I'll go looking for the thread." },
   { name: "Input", domain: "Strategic Thinking", photo: "str-input", means: "Collect it now. It'll be useful one day.", line: "Mine are books, words, notes, and phone specs nobody asked for." },
-  { name: "Belief", domain: "Executing", photo: "str-belief", means: "A few values that don't move.", line: "When things get messy, I check what I believe first. Then I decide." },
+  { name: "Belief", domain: "Executing", photo: "str-belief", means: "A few values that don't move.", line: "When things get messy, I go back to those first. Then I decide." },
   { name: "Individualization", domain: "Relationship Building", photo: "str-individualization", means: "Nobody is a type.", line: "No two jeepneys are painted alike, and no two students are either. I look for the paint." },
 ];
 
@@ -111,7 +111,7 @@ const strengths = [
 const scribble = (y: number) => "M20 " + y + Array.from({ length: 26 }, () => "c46 -6 60 -70 34 -72s-34 78 6 72").join("");
 
 const parts = [
-  ["part-board", "Motherboard", "Everything plugs in here. In me, that's my faith."],
+  ["part-board", "Motherboard", "Everything plugs in here. I always start with what connects to what."],
   ["part-chipset", "Chipset", "It connects everybody. My favorite job."],
   ["part-cpu", "Intel processor", "It does the thinking. Mine likes a quiet room."],
   ["part-ram", "RAM", "Quick, and quick to forget. So I carry a pen."],
@@ -173,7 +173,7 @@ const machines = [
     <div class="text">
       <p class="lead">Call me Juan Karlo. <span>Pull up a chair.</span></p>
       <p>This isn't a résumé. It's more like flipping through channels with a friend.</p>
-      <p>Every game, verse, show, and old computer in here connects to me somehow. I'll show you where.</p>
+      <p>Every game, show, film, and old computer in here connects to me somehow. I'll show you where.</p>
       <p>Skip what you like. We may share a favorite.</p>
     </div>
     <ul class="signs">{facts.map((fact) => <li><p>{fact}</p></li>)}</ul>
@@ -343,7 +343,6 @@ const machines = [
             <h3>{when}</h3>
             <ul>{dots.map((dot) => <li>{dot === "?" ? <><span aria-hidden="true">?</span><span class="unseen">A dot I can't see yet</span></> : dot}</li>)}</ul>
             <p class="lead">{line}</p>
-            {when === "Future" && <Verse at="Psalm 139:16" link={false}>in your book were written, every one of them</Verse>}
           </li>
         ))}
       </ol>
@@ -358,25 +357,19 @@ const machines = [
     <div class="text">
       <div>
         <p>That's Athens. In 1846 the painter Leo von Klenze looked at these broken stones and saw all of it standing.</p>
-        <p>I do a small version of that with a shy student, an old computer, or a blank page.</p>
-        <p>I see it finished first, and I work out the how later.</p>
       </div>
       <div>
-        <p>The apostle Paul stood on this side of the hill and talked about Jesus to people who'd never heard of him.</p>
-        <p>God told Paul to look at people that way. In Corinth, with most of the city still not listening, he said:</p>
-        <Verse at="Acts 18:10">for I have many in this city who are my people</Verse>
+        <p>My head does that too. A shy student, an old computer, a blank page: I see it finished first, and I work out the how later.</p>
       </div>
       <div>
-        <p>Many people, before most of them knew it themselves.</p>
-        <p>That's how I want to see the person in front of me.</p>
+        <p>It's why I love presentations. I get to show you the thing before it exists.</p>
         <p>What are you looking at that nobody else sees yet?</p>
       </div>
     </div>
   </div>
   <div class="route">
-    <h3>Paul walked it one city at a time.</h3>
-    <p>That's how I teach, too: one person, one lesson, then the next.</p>
-    <ol>{route.map(([photo, city, story]) => <li><Photo name={photo} sizes="(min-width: 60rem) 34vw, 100vw" /><b>{city}</b><span>{story}</span></li>)}</ol>
+    <h3>Then I take it one step at a time.</h3>
+    <ol>{steps.map(([photo, step, line]) => <li><Photo name={photo} sizes="(min-width: 60rem) 34vw, 100vw" /><b>{step}</b><span>{line}</span></li>)}</ol>
   </div>
 </Channel>
 
@@ -406,7 +399,7 @@ const machines = [
       <div class="text">
         <p>The class record says who was there. I remember who was scared to talk, and who did it anyway.</p>
         <p>I notice what you're good at before you do, and I tell you. That's Individualization and Maximizer, two of my top strengths. I can't help it.</p>
-        <p>I had mentors too, when my questions about God got hard. Has somebody done that for you? Do it for the next one.</p>
+        <p>I've had mentors too. Has somebody done that for you? Do it for the next one.</p>
       </div>
     </div>
     <ul class="supplies">{supplies.map(([photo, name]) => <li><Photo name={photo} sizes="(min-width: 60rem) 26vw, 60vw" widths={[480, 960]} /><span>{name}</span></li>)}</ul>
@@ -470,12 +463,12 @@ const machines = [
     </div>
     <div class="words">
       <div class="oasis" role="img" aria-label="A Kindle Oasis: a square screen, and one wide side with two buttons to turn the page.">
-        <div class="pages" aria-hidden="true">{["Theology", "Psychology", "Philosophy", "History", "Physics", "Math", "Neuroscience"].map((subject) => <p>{subject}</p>)}</div>
+        <div class="pages" aria-hidden="true">{["Psychology", "Philosophy", "History", "Physics", "Math", "Neuroscience", "Computer science"].map((subject) => <p>{subject}</p>)}</div>
         <i></i><i></i>
       </div>
       <div class="text">
         <p class="lead">My Kindle Oasis has a bit of everything.</p>
-        <p>The first book I ever finished was <cite>Angels &amp; Demons</cite>. Now it's theology, psychology, philosophy, and history, and physics, math, and neuroscience keep sneaking in.</p>
+        <p>The first book I ever finished was <cite>Angels &amp; Demons</cite>. Now it's psychology, philosophy, and history, and physics, math, and neuroscience keep sneaking in.</p>
         <p>I still love paper, and I love carrying a whole shelf in one hand.</p>
         <p>I also miss the Netscape years, and I compare phones nobody asked me to compare.</p>
         <p>Got an odd little interest? Keep it.</p>

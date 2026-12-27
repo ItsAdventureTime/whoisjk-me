@@ -5,7 +5,7 @@ import { getImage } from "astro:assets";
 const files = import.meta.glob<{ default: ImageMetadata }>("../photos/*.{jpg,webp}", { eager: true });
 
 /** Leaves, grass, old paper, and small waves weigh twice as much as other photos and hide compression best. */
-const dense = ["air", "eden", "glacier", "river-above", "scripture-greek", "thessalonica", "vatican-archive"];
+const dense = ["air", "eden", "glacier", "river-above", "scripture-greek", "vatican-archive"];
 
 interface Props {
   /** File name in src/photos, without the extension. A WebP there is a cutout with nothing behind it. Its credit lives in src/photos/credits.json. */

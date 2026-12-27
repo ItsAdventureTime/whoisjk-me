@@ -46,6 +46,7 @@ A personal website, closer to an autobiography than to a profile. It is not a fa
 - The first screen is the only drawn one. It holds nine games on three machines. The Family Computer has Battle City, Pac-Man, Galaga, Super Mario, Circus Charlie, and Karateka. MS-DOS has Prince of Persia 1 and 2, and Windows has The Sims. There is no separate games section.
 - A section takes the visitor somewhere. Its photograph fills the window on a desktop too, with large text on it, and never sits as a small picture in the middle of the page. Phones get the same care.
 - Every section has its own layout and design, on phones and on desktops. Every favorite show and film has its own section that reflects that title.
+- Faith has its own section, and it stays there. Every other section connects to his personality, how he thinks, or what he has lived through, and never to faith. The site is about a person, not about Christianity.
 - Every subject connects to Juan Karlo, and the copy says how. Most visitors scan, so each channel opens with one line that holds the point. Short paragraphs follow, with one idea in each. The tone is a friend talking: warm, plain, and encouraging.
 - The first screen welcomes people and shows the full name, Juan Karlo de Guzman, in letters anyone can read.
 - The faith section tells his path as a timeline in years, and each stop has its own place, light, and lettering: Roman Catholic childhood, born again in 2016, into theology around 2020, Reformed and Calvinist by 2022 to 2023. Every part goes both ways: what God says to Juan Karlo, and what he says back. It opens on his life verse, Psalm 27:10. The years around 2020 center on predestination, double predestination, and free will. It ends with the Synod of Dort, the five points of TULIP, and Soli Deo gloria. The lettering has to feel holy, never eerie.
@@ -62,6 +63,9 @@ A personal website, closer to an autobiography than to a profile. It is not a fa
 - CliftonStrengths: Maximizer, Connectedness, Input, Belief, Individualization.
 - Details: left-handed; black 0.4 or 0.5 mm gel pen; Kindle Oasis and a paper pad; an only child who needs quiet after company; English, Filipino, and Taglish.
 - Dots: Juan Karlo likes to connect the dots, calls himself a visionary, and loves presentations and keynotes.
+- How he works, in four steps: see the whole system, find its boundaries, try the practical version, leave a clearer trail.
+- Favorite fictional worlds: Interstellar, Dark, Touch, Inception, and Angels & Demons.
+- AI: it should assist people, not erase the value of human work.
 - Games on a Family Computer: Battle City, Pac-Man, Galaga, Super Mario, Circus Charlie, Karateka. As a teenager: Prince of Persia 1 and 2 on MS-DOS, and The Sims.
 - Angels & Demons is the first book Juan Karlo ever finished.
 - Shows: Stranger Things, Dark, Avatar: The Last Airbender (Netflix), Designated Survivor, Touch, House of Cards, The Newsroom, The Morning Show, Silicon Valley, The Wonder Years, The Adventures of Pete & Pete, All That, Beavis and Butt-Head.

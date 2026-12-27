@@ -11,7 +11,7 @@ How to change the content without breaking the page. [DESIGN.md](../DESIGN.md) c
 
 ## Write
 
-Use first person and American English, with no em or en dashes in public copy. Say early how the subject connects to Juan Karlo, and give only as much of its story as that needs. Keep each paragraph to one idea and one to three short sentences. Do not add a fact about Juan Karlo that Juan Karlo has not supplied.
+Use first person and American English, with no em or en dashes in public copy. Faith stays in the Faith section. Everywhere else, connect the subject to his personality, how he thinks, or his experiences. Say early how it connects to Juan Karlo, and give only as much of its story as that needs. Keep each paragraph to one idea and one to three short sentences. Do not add a fact about Juan Karlo that Juan Karlo has not supplied.
 
 The facts about all 28 titles were checked on the web on December 26, 2026. Three of them will go out of date:
 
