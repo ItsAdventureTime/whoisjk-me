@@ -388,7 +388,7 @@
   .bearing { top: 7svh; bottom: auto; right: 50%; font-size: clamp(1.75rem, 2.7vw, 3.5rem); line-height: 1.1; }
   .landing { padding-block: 8rem clamp(3rem, 9svh, 6rem); }
   .landing .text { grid-template-columns: 1.2fr 1fr 1fr; gap: 0.5rem 3rem; }
-  .landing .lead { grid-row: span 2; } .landing .more { grid-column: 2; }
+  .landing .lead { grid-row: span 2; }
 }
 
 /* Angels & Demons: the square, the archives, then the four altars, and a title that turns over like an ambigram */

@@ -215,7 +215,7 @@ The set uses few colors. The channels use many, and those stay inside their own 
 **Set Font:** Press Start (with monospace)
 **Text Font:** Atkinson (with sans-serif)
 
-The site ships 26 self-hosted font files. Atkinson Hyperlegible Next sets most running text and is the only preloaded face. Press Start is the voice of the set and of the small labels on channel 01. The other 24 belong to channels, and most weigh under 4 KB.
+The site ships 26 self-hosted font files. Atkinson Hyperlegible Next sets most running text. Press Start is the voice of the set and of the small labels on channel 01, and Jersey sets the name there. Those three are on the first screen, so they are the only preloaded faces. The other 23 belong to channels, and most weigh under 4 KB.
 
 ### Hierarchy
 
@@ -238,7 +238,9 @@ A channel may set running text in its own face when the subject calls for it. Ha
 
 ### Writing for people who scan
 
-Most visitors read a fifth of a page. So the lead line comes first and holds the point, a paragraph has at most three or four short sentences, and each paragraph has one idea: first the title, then Juan Karlo. The facts line under it gives the network or the years. Keep that order on a new channel.
+Most visitors read a fifth of a page. So the lead line comes first and holds the point. Each paragraph after it has one idea and one to three short sentences, and a new idea starts a new paragraph.
+
+Every channel says how its subject connects to Juan Karlo, in the lead or in the paragraph right after it. The story gets a line or two, only as much as that connection needs. Most channels end with a question or a small push for the visitor. The facts line at the bottom gives the network or the years.
 
 ### Named Rules
 
@@ -304,7 +306,7 @@ Channels take their corners from the object they show. The town sign on 27 has t
 
 ### Photographs
 
-`Photo.astro` prints every photograph as AVIF in up to four widths, 640 to 2400 pixels, and one WebP file for browsers without AVIF. The AVIF quality is 46. Pass a lower `quality` for stars, leaves, or engraved lines, which weigh the most and hide compression well: the engraving on 03, the motherboard on 06, and the city lights on 13 are at 34, and the star field on 31 and 36 is at 32. The source files are 1920 to 2560 pixels wide. When a moving photo needs a tint, the tint goes into the file, not into a CSS `filter`. Set `sizes` to the width the photo takes up, or the browser fetches a file that is too small and the picture looks soft. Count the zoom in: a photo that a motion scales by 1.2 needs a file 1.2 times as wide. A wide photo that fills a phone screen takes the `tall` prop. Phones then get the middle of it, cropped three by four, so the picture stays sharp. When the subject sits off center, use `tall="left"` or `tall="right"`, and move `object-position` in the 40rem block of the stylesheet.
+`Photo.astro` prints every photograph as AVIF in up to four widths, 640 to 2400 pixels, and one WebP file for browsers without AVIF. The AVIF quality is 46. Seven photographs of leaves, old paper, and water are at 36, and `Photo.astro` lists them. Pass a lower `quality` for stars, leaves, or engraved lines, which weigh the most and hide compression well: the engraving on 03, the motherboard on 06, and the city lights on 13 are at 34, and the star field on 31 and 36 is at 32. The source files are 1920 to 2560 pixels wide. When a moving photo needs a tint, the tint goes into the file, not into a CSS `filter`. Set `sizes` to the width the photo takes up, or the browser fetches a file that is too small and the picture looks soft. The component works out the phone's size from the last width in `sizes`, so a photo that takes half a phone screen gets a file for half a screen. Photographs load when the visitor gets near them. Only the three machines on the first screen take `eager`. Count the zoom in: a photo that a motion scales by 1.2 needs a file 1.2 times as wide. A wide photo that fills a phone screen takes the `tall` prop. Phones then get the middle of it, cropped three by four, so the picture stays sharp. When the subject sits off center, use `tall="left"` or `tall="right"`, and move `object-position` in the 40rem block of the stylesheet.
 
 **The Real Photograph Rule.** Every channel after the first uses real photographs of real places and things. The picture is taken from the world of the title: a cave for Dark, a trestle for Stand by Me. Channels 03 and 04 also use old paintings, because no camera was there. It is never a still, a poster, or character art.
 
@@ -435,7 +437,7 @@ A phone has little memory for pictures, and a hot phone slows down. Safari on an
 - Do check every change at 1280 by 720, at a normal laptop window of about 1440 by 800, at 1920 by 1080, and on a phone. Both have to be good, and neither is a smaller copy of the other.
 - Do let the photograph fill the window, and put large text on its quiet side.
 - Do keep the remote, tile lettering, and channel cuts as they are on every channel.
-- Do give the context of a show or film before Juan Karlo's connection to it.
+- Do connect every show, film, verse, and machine to a fact about Juan Karlo from PRODUCT.md. A channel that only explains its subject isn't finished.
 - Do leave `alt` empty on a photograph that only sets the mood, and describe one that carries meaning.
 - Do keep primary controls at 44px or more.
 - Do keep the faith channel reverent. It is never styled as a game or a joke.

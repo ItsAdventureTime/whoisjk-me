@@ -5,6 +5,8 @@ import "../../app/shows.css";
 import "../../app/films.css";
 import "../../app/motion.css";
 import textFont from "../../app/fonts/atkinson-hyperlegible-next-latin.woff2?url";
+import nameFont from "../../app/fonts/jersey.woff2?url";
+import buttonFont from "../../app/fonts/press-start.woff2?url";
 import Colophon from "../components/Colophon.astro";
 import Films from "../components/Films.astro";
 import Me from "../components/Me.astro";
@@ -30,7 +32,8 @@ const description = "Hi, I'm Juan Karlo, from the Philippines. The games I grew 
     <meta name="theme-color" content="#05060f" />
     <link rel="canonical" href="https://whoisjk.me/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+    {/* The three faces on the first screen, so my name never changes its lettering while you read it. */}
+    {[textFont, nameFont, buttonFont].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
   </head>
   <body>
     <a class="skip" href="#about">Skip to content</a>

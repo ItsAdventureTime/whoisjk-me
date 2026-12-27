@@ -4,6 +4,9 @@ import { getImage } from "astro:assets";
 
 const files = import.meta.glob<{ default: ImageMetadata }>("../photos/*.{jpg,webp}", { eager: true });
 
+/** Leaves, grass, old paper, and small waves weigh twice as much as other photos and hide compression best. */
+const dense = ["air", "eden", "glacier", "river-above", "scripture-greek", "thessalonica", "vatican-archive"];
+
 interface Props {
   /** File name in src/photos, without the extension. A WebP there is a cutout with nothing behind it. Its credit lives in src/photos/credits.json. */
   name: string;
@@ -16,8 +19,10 @@ interface Props {
   tall?: boolean | "left" | "right";
   /** Lower it for grain, stars, or engraved lines, which weigh a lot and hide compression well. */
   quality?: number;
+  /** Only for a photo on the first screen. The rest wait until you get near them. */
+  eager?: boolean;
 }
-const { name, alt = "", class: className, sizes = "100vw", widths = [640, 1080, 1600, 2400], tall = false, quality = 46 } = Astro.props;
+const { name, alt = "", class: className, sizes = "100vw", widths = [640, 1080, 1600, 2400], tall = false, quality = dense.includes(Astro.props.name) ? 36 : 46, eager = false } = Astro.props;
 const file = (files[`../photos/${name}.jpg`] ?? files[`../photos/${name}.webp`])?.default;
 if (!file) throw new Error(`Unknown photo: ${name}`);
 // Reading a size from the import itself makes Astro publish the untouched original too, 70 MB of files nobody downloads.
@@ -31,10 +36,13 @@ const height = Math.min(1440, size.height);
 const crop = tall && (await getImage({ src: file, format: "avif", quality: quality + 2, width: Math.round(height * 0.75), height, fit: "cover", position: tall === true ? "center" : tall }));
 // Phones pack three pixels into one. Two are plenty for a photograph, so they are offered a smaller file.
 // A tablet has a sharp screen and little memory, so it gets the size in between.
-const fit = `(max-width: 40rem) 62vw, ${sizes === "100vw" ? "(max-width: 64rem) 78vw, " : ""}${sizes}`;
+// The last size is the phone's. A photo that takes half the screen gets a file for half the screen.
+const [, slot] = sizes.match(/([\d.]+)vw$/) ?? [];
+const phone = slot ? `(max-width: 40rem) ${Math.min(62, Math.round(Number(slot) * 0.62))}vw, ` : "";
+const fit = `${phone}${sizes === "100vw" ? "(max-width: 64rem) 78vw, " : ""}${sizes}`;
 ---
 <picture class:list={["photo", className]}>
   {crop && <source media="(max-width: 40rem)" srcset={crop.src} type="image/avif" />}
   <source srcset={avif.srcSet.attribute} type="image/avif" sizes={fit} />
-  <img src={webp.src} alt={alt} width={size.width} height={size.height} loading="lazy" decoding="async" />
+  <img src={webp.src} alt={alt} width={size.width} height={size.height} loading={eager ? "eager" : "lazy"} decoding="async" />
 </picture>

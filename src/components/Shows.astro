@@ -26,7 +26,8 @@ const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silic
     </div></div>
     <div class="guide-list">
       <h2 id="shows-title">"One episode," I said.</h2>
-      <p>I've said that about thirteen shows. Most of them are about the same thing: people who keep showing up for each other.</p>
+      <p>I've said that about thirteen shows.</p>
+      <p>Look for the dot that connects them. Most are about people who keep showing up for each other, and I never get tired of that.</p>
       <ul class="lineup">
         {listings.map(({ id, name, by, years }) => <li><a href={`#${id}`} data-tune={id}><strong>{name}</strong><span>{by}, {years}</span></a></li>)}
       </ul>
@@ -43,9 +44,10 @@ const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silic
   <div class="words">
     <h3 id="stranger-things-title"><Logo name="stranger-things" alt="Stranger Things" /></h3>
     <div class="text">
-      <p class="lead">A boy vanishes. His friends get on their bikes.</p>
-      <p>It's the 1980s in Hawkins, Indiana, and a girl with strange powers has just turned up. The Duffer Brothers told it in five seasons.</p>
-      <p>I'm an only child, so I know what a full basement is worth. Has somebody saved you a seat like that? Tell them it mattered.</p>
+      <p class="lead">An only child knows what a full basement is worth.</p>
+      <p>That's me, so I was always going to love this one. A boy vanishes, and his friends get on their bikes.</p>
+      <p>It's the 1980s in Hawkins, Indiana, and a girl with strange powers has just turned up to help.</p>
+      <p>Has somebody saved you a seat like that? Tell them it mattered.</p>
       <More id="stranger-things" />
     </div>
   </div>
@@ -58,9 +60,10 @@ const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silic
   <div class="words">
     <h3 id="dark-title"><Logo name="dark" alt="Dark" /></h3>
     <div class="text">
-      <p class="lead">Past, present, and future, tied in one knot.</p>
-      <p>A child disappears in Winden, Germany. Four families find out why. Baran bo Odar and Jantje Friese made it in German.</p>
-      <p>You have to keep the whole map in your head, and I'm happy to try. Lost by episode five? Good. Everybody is.</p>
+      <p class="lead">Past, present, and future, tied in one knot. That's my kind of show.</p>
+      <p>I kept asking if my will is really free. Dark asks it too, for three seasons, in German.</p>
+      <p>A child disappears in Winden, Germany, and four families find out why. You have to keep the whole map in your head, and I'm happy to try.</p>
+      <p>Lost by episode five? Everybody is. Keep going.</p>
       <More id="dark" />
     </div>
   </div>
@@ -76,9 +79,10 @@ const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silic
   <div class="scroll">
     <h3 id="airbender-title"><Logo name="airbender" alt="Avatar: The Last Airbender" /></h3>
     <div class="text">
-      <p class="lead">Four nations, four elements, and one boy who has to learn them all.</p>
-      <p>Season two of the live-action version arrived in June 2026. The last season is due in 2027.</p>
-      <p>Aang doesn't start out ready. He learns. I teach, so I love that. Pick your element and begin.</p>
+      <p class="lead">Aang doesn't start out ready. He learns. I teach, so I love that.</p>
+      <p>Four nations, four elements, and one boy who has to learn them all.</p>
+      <p>I'm still learning mine. The next one is Linux.</p>
+      <p>Season two of the live-action version arrived in June 2026, and the last season is due in 2027. Pick your element and begin.</p>
       <More id="airbender" />
     </div>
   </div>
@@ -91,9 +95,10 @@ const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silic
   <div class="words">
     <h3 id="designated-survivor-title"><Logo name="designated-survivor" alt="Designated Survivor" /></h3>
     <div class="text">
-      <p class="lead">The Capitol explodes. The housing secretary is now president.</p>
-      <p>Tom Kirkman was the one cabinet member kept somewhere else, just in case. He never asked for that chair.</p>
-      <p>He sits in it anyway and tries to do right. That works on a normal Tuesday too: know what you won't trade.</p>
+      <p class="lead">Know what you won't trade before the hard day comes.</p>
+      <p>The Capitol explodes, and Tom Kirkman, the housing secretary, is now president. He never asked for that chair.</p>
+      <p>He sits in it anyway and tries to do right. When things get messy, I check what I believe first, so I'm on his side.</p>
+      <p>It works on a normal Tuesday too.</p>
       <More id="designated-survivor" />
     </div>
   </div>
@@ -108,11 +113,12 @@ const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silic
     </svg>
   </div>
   <div class="words">
-    <h3 id="touch-title" aria-label="Touch">{tiles.map(([letter, photo]) => <span><Photo name={photo} sizes="12rem" widths={[320, 640]} /><b>{letter}</b></span>)}</h3>
+    <h3 id="touch-title" aria-label="Touch">{tiles.map(([letter, photo]) => <span><Photo name={photo} sizes="(min-width: 60rem) 12rem, 18vw" widths={[320, 640]} /><b>{letter}</b></span>)}</h3>
     <div class="text">
-      <p class="lead">A boy who doesn't speak sees how everybody is connected.</p>
-      <p>Jake is eleven, and he shows it in numbers. His father Martin, played by Kiefer Sutherland, follows them to strangers who need each other. Tim Kring created it.</p>
-      <p>My test says Connectedness, and I read math for fun. Of course I love this one. Here's a dot for you: Kiefer Sutherland is also the president in Designated Survivor and the bully in Stand by Me.</p>
+      <p class="lead">If one show here could explain me, it's this one.</p>
+      <p>Jake is eleven and doesn't speak. He sees how everybody is connected, and he shows it in numbers.</p>
+      <p>His father Martin follows the numbers to strangers who need each other. My test says Connectedness, and I read math for fun. Of course I love it.</p>
+      <p>Here's a dot for you: Kiefer Sutherland plays Martin. He's also the president in Designated Survivor and the bully in Stand by Me.</p>
       <More id="touch" />
     </div>
   </div>
@@ -127,8 +133,9 @@ const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silic
     <h3 id="house-of-cards-title"><Logo name="house-of-cards" alt="House of Cards" /></h3>
     <div class="text">
       <p class="lead">Learn to hold a room. Then make sure you mean it.</p>
-      <p>In this Washington, every favor has a price. It grew out of Michael Dobbs's novel and a British series.</p>
-      <p>I love a strong speaker, and this show knows the danger in one.</p>
+      <p>I love a strong speaker and a good keynote, and this show knows the danger in both.</p>
+      <p>In this Washington, every favor has a price. I once kept a list of favors I thought God owed me, so I know that kind of math.</p>
+      <p>I like grace better.</p>
       <More id="house-of-cards" />
     </div>
   </div>
@@ -139,9 +146,10 @@ const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silic
   <div class="words">
     <h3 id="newsroom-title"><small>The</small> Newsroom</h3>
     <div class="text">
-      <p class="lead">A cable channel decides to do the news properly.</p>
-      <p>Will McAvoy and his team do it even when it costs them viewers. Aaron Sorkin wrote it, in 25 episodes.</p>
-      <p>They talk very fast. My English lessons go slower, but we want the same thing: words that say what you mean.</p>
+      <p class="lead">Words should say what you mean. I teach that, and this show runs on it.</p>
+      <p>Will McAvoy and his team decide to do the news properly, even when it costs them viewers.</p>
+      <p>They talk very fast. My English lessons go slower.</p>
+      <p>Aaron Sorkin wrote it. He also wrote Steve Jobs, which is on my film list. Same pen, two favorites.</p>
       <More id="newsroom" />
     </div>
     <div class="lower-third">
@@ -158,8 +166,9 @@ const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silic
     <h3 id="morning-show-title"><Logo name="morning-show" alt="The Morning Show" /></h3>
     <div class="text">
       <p class="lead">Be the same person on camera and in the hallway.</p>
-      <p>A New York host is fired for sexual misconduct, and everyone left has to decide who they are. The final season starts on March 31, 2027.</p>
       <p>I teach through a screen, so I think about this one a lot.</p>
+      <p>A New York host is fired for sexual misconduct, and everyone left has to decide who they are. The final season starts on March 31, 2027.</p>
+      <p>Who are you when the camera goes off? Work on that one first.</p>
       <More id="morning-show" />
     </div>
   </div>
@@ -173,8 +182,9 @@ const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silic
     <h3 id="silicon-valley-title"><Logo name="silicon-valley" alt="Silicon Valley" /></h3>
     <div class="text">
       <p class="lead">The code was the easy part.</p>
+      <p>I came up on batch files, PHP, and MySQL, so I speak some of the language.</p>
       <p>Richard Hendricks writes a brilliant compression algorithm and starts a company called Pied Piper. Then everything goes wrong.</p>
-      <p>I came up on batch files, PHP, and MySQL, so I speak some of the language. Want to make something? Build the small version first.</p>
+      <p>Want to make something? Build the small version first. That's how I learn anything.</p>
       <More id="silicon-valley" />
     </div>
   </div>
@@ -192,8 +202,9 @@ const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silic
     <h3 id="wonder-years-title"><Logo name="wonder-years" alt="The Wonder Years" /></h3>
     <div class="text">
       <p class="lead">You may be living in your good old days right now.</p>
-      <p>Kevin Arnold grows up in a suburb in the late 1960s and early 1970s. His older self tells us what it all meant.</p>
-      <p>I get sentimental about small things too, like an old browser window or a game cartridge. Look around while you're in them.</p>
+      <p>I get sentimental about small things, like an old browser window or a game cartridge.</p>
+      <p>Kevin Arnold grows up in the late 1960s and early 1970s, and his older self tells us what it all meant. This website is me trying the same thing.</p>
+      <p>Look around while you're in them.</p>
       <More id="wonder-years" />
     </div>
   </div>
@@ -205,10 +216,10 @@ const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silic
     <h3 id="pete-and-pete-title"><Logo name="pete-and-pete" alt="The Adventures of Pete & Pete" /></h3>
     <div class="text big">
       <p class="lead">Two brothers, both named Pete, in a town that's slightly magic.</p>
-      <p>Will McRobb and Chris Viscardi began it in 1989 as one-minute shorts between Nickelodeon shows.</p>
+      <p>It began in 1989 as one-minute shorts between Nickelodeon shows. I'm a fan of small things that keep going.</p>
       <More id="pete-and-pete" />
     </div>
-    <p class="little">I don't have a brother, let alone one with my name. But I'm all for treating one small street like the whole world. Stay a little weird.</p>
+    <p class="little">I'm an only child, so I never had a Pete of my own. Stay a little weird. Yours will find you.</p>
     <div class="truck"><Photo name="truck" quality={42} sizes="(min-width: 60rem) 34vw, 90vw" alt="A white ice cream truck covered in stickers, parked beside a suburban lawn." /></div>
   </div>
 </Channel>
@@ -226,11 +237,11 @@ const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silic
     </h3>
     <Photo name="burger" class="burger" sizes="(min-width: 60rem) 34vw, 80vw" alt="A tall cheeseburger with lettuce, tomato, and onion on a sesame bun." />
     <div class="text one">
-      <p class="lead">Kids doing sketch comedy for kids.</p>
-      <p>A young cast played every ridiculous character, with a musical guest each week. One sketch about a hopeless burger place became a film, Good Burger.</p>
+      <p class="lead">People learn faster when they're laughing.</p>
+      <p>Here, kids did sketch comedy for kids. One sketch about a hopeless burger place even became a film, Good Burger.</p>
       <More id="all-that" />
     </div>
-    <p class="two">Teaching taught me the same thing: people learn faster when they're laughing. Say the wrong word, laugh, and say it again.</p>
+    <p class="two">I see it when I teach English. Say the wrong word, laugh, and say it again.</p>
   </div>
 </Channel>
 
@@ -243,9 +254,10 @@ const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silic
   <div class="couch-side">
     <Photo name="couch" sizes="(min-width: 60rem) 56vw, 100vw" alt="A dim living room with a couch, a lamp, and a messy coffee table." />
     <div class="text couch">
-      <p class="lead">Two teenagers, one couch, and too many opinions about music videos.</p>
-      <p>Mike Judge made it for MTV in 1993. New episodes were still arriving in 2026, now on Comedy Central. Yes, the same Mike Judge who co-created Silicon Valley.</p>
-      <p>The dumbest show on my list and one of the smartest share a creator. Don't judge a mind by its first joke.</p>
+      <p class="lead">The dumbest show on my list and one of the smartest share a creator.</p>
+      <p>Mike Judge made this one for MTV in 1993, and years later he co-created Silicon Valley.</p>
+      <p>It's two teenagers, one couch, and too many opinions about music videos. Mine are about phones.</p>
+      <p>Don't judge a mind by its first joke.</p>
       <More id="beavis" />
     </div>
   </div>

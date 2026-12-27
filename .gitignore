@@ -27,9 +27,6 @@ id_ed25519*
 # Words that must never be on the page. The test reads them from here.
 private-words.txt
 
-# Details of the retired server. The file may still exist on this machine.
-.deploy-vps.conf
-
 # Logs
 *.log
 npm-debug.log*
@@ -48,14 +45,21 @@ yarn-error.log*
 .claude/settings.local.json
 .claude/worktrees/
 skills-lock.json
-
 .impeccable/
+
+# Things the site no longer needs. They sit in not-needed/ on this machine, and each one
+# is also listed at its old place, so it can't come back into the repository by accident.
+/not-needed/
+/work/
+/review-contrast.mjs
+/review-motion.mjs
+/review-serve.mjs
 /docs/ai/
+.deploy-vps.conf
 
 # Scratch work: one-off scripts, their pictures, and exports
 /review-*
 /outputs/
-/work/
 /tmp/
 playwright-report/
 test-results/
