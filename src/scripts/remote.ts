@@ -52,10 +52,20 @@ export function setUpRemote() {
       const moved = new AbortController();
       for (const type of ["wheel", "touchstart", "keydown"]) addEventListener(type, () => moved.abort(), { signal: moved.signal, passive: true });
       requestAnimationFrame(() => document.fonts.ready.then(() => {
-        if (!moved.signal.aborted && current === index) settle();
-        moved.abort();
-        // Two frames, so the last heights are in before the far channels go.
-        requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("measured")));
+        const here = () => !moved.signal.aborted && current === index;
+        if (here()) settle();
+        // Two frames, so the browser has the last heights before the far channels go.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          root.classList.remove("measured");
+          // A browser that kept a guess has just changed the page's length. So land again now,
+          // and once more after the channel above is drawn. With the heights kept, neither moves anything.
+          const stay = here();
+          if (stay) settle();
+          requestAnimationFrame(() => {
+            if (stay && !moved.signal.aborted) settle();
+            moved.abort();
+          });
+        }));
       }));
     }
     settle();

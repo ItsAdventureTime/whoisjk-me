@@ -125,6 +125,12 @@ test("builds the personal site as a complete static document", async () => {
   for (const [tag] of html.matchAll(/<img[^>]*>/g)) assert.match(tag, /width="\d+"[^>]*height="\d+"[^>]*/, `no size: ${tag}`);
   for (const [tag] of html.matchAll(/<img[^>]*>/g)) assert.match(tag, / alt(=|\s|>)/, `no alt: ${tag}`);
 
+  // A far jump lifts content-visibility for a moment. The heights must not go with it, or the page shrinks and the visitor lands on the credits.
+  const styles = await read("../app/globals.css");
+  const heights = [...styles.matchAll(/^(.*)\{[^{}]*contain-intrinsic-[^{}]*\}/gm)].map(([, selector]) => selector);
+  assert.ok(heights.length >= 4);
+  for (const selector of heights) assert.ok(!selector.includes(".measured"), `forgets its height during a jump: ${selector}`);
+
   // The Content Security Policy blocks inline scripts, handlers, and styles.
   for (const [tag] of html.matchAll(/<script[^>]*>/g)) assert.match(tag, / src="\/_astro\/[^"]+\.js"/);
   assert.doesNotMatch(html, /<style| style=| on[a-z]+="/i);
