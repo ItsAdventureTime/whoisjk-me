@@ -8,8 +8,10 @@ import Photo from "./Photo.astro";
 const listings = groups[1].channels.slice(1);
 /** What the big TV shows while a title in the list has the attention: a set, a cast, or a place that belongs to the show. */
 const preview: Record<string, string> = {
-  "stranger-things": "tv-stranger", "airbender": "tv-airbender", "designated-survivor": "oval", "house-of-cards": "tv-cards", "newsroom": "control", "silicon-valley": "tv-valley", "wonder-years": "wagon", "pete-and-pete": "tv-petes", "all-that": "tv-all-that", "beavis": "tv-beavis", "touch": "touch-city",
+  "stranger-things": "tv-stranger", "designated-survivor": "oval", "house-of-cards": "tv-cards", "newsroom": "control", "silicon-valley": "tv-valley", "wonder-years": "wagon", "pete-and-pete": "tv-petes", "all-that": "tv-all-that", "beavis": "tv-beavis", "touch": "touch-city",
 };
+/** The leads of the Netflix version, as themselves. The poster belongs to Netflix, so their own photographs stand in for it. */
+const cast = [["cast-aang", "Aang"], ["cast-zuko", "Zuko"], ["cast-sokka", "Sokka"]];
 /** These three have no logo file, so their mark on the screen is set in type. */
 const typed = ["touch", "newsroom", "all-that"];
 const ticker = ["Juan Karlo takes his notes with a 0.4 mm pen", "Only child asks for five quiet minutes", "Local man asks why, again", "Forecast: a good night to stay in and read"];
@@ -21,7 +23,7 @@ const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silic
     <div class="telly"><div class="telly-set">
       <Photo name="telly" class="cabinet" sizes="(min-width: 60rem) 60vw, 100vw" alt="An old television set." />
       <ul class="tube" aria-hidden="true">
-        {listings.map(({ id, name }, index) => <li class:list={[index === 0 && "live"]} data-screen={id}><Photo name={preview[id] ?? id} sizes="(min-width: 60rem) 45vw, 80vw" widths={[640, 1080]} />{typed.includes(id) ? <b class="bug">{name}</b> : <Logo name={id} alt="" class="bug" />}</li>)}
+        {listings.map(({ id, name }, index) => <li class:list={[index === 0 && "live"]} data-screen={id}>{id === "airbender" ? <div class="cast">{cast.map(([photo, role]) => <div><Photo name={photo} sizes="(min-width: 60rem) 15vw, 27vw" widths={[320, 640]} /><span>{role}</span></div>)}</div> : <Photo name={preview[id] ?? id} sizes="(min-width: 60rem) 45vw, 80vw" widths={[640, 1080]} />}{typed.includes(id) ? <b class="bug">{name}</b> : <Logo name={id} alt="" class="bug" />}</li>)}
       </ul>
     </div></div>
     <div class="guide-list">
@@ -44,10 +46,10 @@ const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silic
   <div class="words">
     <h3 id="stranger-things-title"><Logo name="stranger-things" alt="Stranger Things" /></h3>
     <div class="text">
-      <p class="lead">An only child knows what a full basement is worth.</p>
-      <p>My quiet side loves a night in. My other side wants a seat at that noisy table.</p>
-      <p>It's the 1980s in Hawkins, Indiana. A boy vanishes, and his friends get on their bikes to find him.</p>
-      <p>Has somebody saved you a seat like that? Tell them it mattered.</p>
+      <p class="lead">I never had a basement full of friends. So I borrow theirs.</p>
+      <p>I was the quiet kid at home, taping songs off the radio and pretending to be the DJ.</p>
+      <p>This is Hawkins, Indiana, in the 1980s. A boy vanishes, and his friends get on their bikes to find him. Part of me rides along every time.</p>
+      <p>Is there room at your table? Save a seat for the quiet one.</p>
       <More id="stranger-things" />
     </div>
   </div>
@@ -204,8 +206,8 @@ const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silic
     <div class="text">
       <p class="lead">You may be living in your good old days right now.</p>
       <p>Kevin Arnold's older self looks back at the 1960s and 1970s and tells us what it all meant.</p>
-      <p>I ask that too. What was it for? What are we here for?</p>
-      <p>Some answers only show up later. Look around while you're in them.</p>
+      <p>I look back too, and I wonder what could have been. I spent most of those years indoors.</p>
+      <p>Then I remember I'm still here. There are days left to fill, and this is one of them.</p>
       <More id="wonder-years" />
     </div>
   </div>
@@ -217,11 +219,11 @@ const tiles = [["T", "earth"], ["O", "city-night"], ["U", "water"], ["C", "silic
     <h3 id="pete-and-pete-title"><Logo name="pete-and-pete" alt="The Adventures of Pete & Pete" /></h3>
     <div class="text big">
       <p class="lead">Two brothers, both named Pete, in a town that's slightly magic.</p>
-      <p>I'd notice if you swapped my pen. So a show that treats one small street like the whole world is made for me.</p>
+      <p>I didn't have friends on my street. This show treats one small street like the whole world, and it lets me in on every adventure.</p>
       <More id="pete-and-pete" />
     </div>
     <p class="little">It began in 1989 as one-minute shorts. Small and a little weird is a fine way to start.</p>
-    <div class="truck"><Photo name="truck" quality={42} sizes="(min-width: 60rem) 34vw, 90vw" alt="A white ice cream truck covered in stickers, parked beside a suburban lawn." /></div>
+    <div class="truck"><Photo name="truck" sizes="(min-width: 60rem) 34vw, 90vw" alt="A white ice cream truck covered in stickers, parked beside a suburban lawn." /></div>
   </div>
 </Channel>
 

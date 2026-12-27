@@ -62,8 +62,8 @@
 }
 
 /* The Steve Jobs films: three machines, three launches */
-#jobs { --focus: #06c; background: #fff; color: #161617; font-family: "Hanken", sans-serif; }
-.act { display: grid; gap: 1.5rem; align-content: center; padding: 3rem var(--gutter); background: #fff; }
+#jobs { --focus: #004a99; background: #d5d2cb; color: #161617; font-family: "Hanken", sans-serif; }
+.act { display: grid; gap: 1.5rem; align-content: center; padding: 3rem var(--gutter); background: #d5d2cb; }
 .act > .photo { height: 46svh; }
 .act > .photo img { object-fit: contain; }
 .act h3 { font-size: clamp(2.75rem, 12vw, 3.75rem); font-weight: 600; line-height: 0.96; letter-spacing: -0.038em; }
@@ -77,6 +77,7 @@
 /* The studio grounds of these two photos melt into the page. */
 .first > .photo img { filter: contrast(1.25) brightness(0.92); }
 .second > .photo img { filter: brightness(1.12); }
+:is(.second, .third) > .photo { mix-blend-mode: multiply; }
 .third { padding-bottom: 8rem; }
 @media (min-width: 60rem) {
   .act { grid-template-columns: 58fr 42fr; align-items: center; column-gap: 4vw; min-height: 100svh; padding: 0 var(--gutter) 0 0; }
@@ -106,17 +107,17 @@
 }
 
 /* BlackBerry: the phone itself, still asking for attention */
-#blackberry { --focus: #111; align-items: start; background: #d9d8d6; color: #17181b; }
+#blackberry { --focus: #111; align-items: start; background: #c3c2c1; color: #17181b; }
 .handset { position: relative; width: 100%; aspect-ratio: 1; overflow: clip; }
-.handset::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 82%, #d9d8d6); }
-.handset .photo { height: 100%; }
+.handset::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 82%, #c3c2c1); }
+.handset .photo { height: 100%; } .handset img { filter: brightness(0.9); }
 .led { position: absolute; left: 78%; top: 7%; width: 0.75rem; height: 0.5rem; border-radius: 50%; background: #ff2a1a; box-shadow: 0 0 1.25rem 0.375rem rgb(255 42 26 / 0.7); }
 .inbox { display: grid; gap: 1.5rem; padding: 1rem var(--gutter) 8rem; }
 .inbox .logo { width: 100%; height: auto; }
 @media (min-width: 60rem) {
   #blackberry { grid-template-columns: minmax(0, 1fr) auto; }
   .handset { order: 2; width: auto; height: 100svh; aspect-ratio: 0.95; }
-  .handset::after { background: linear-gradient(90deg, #d9d8d6, transparent 20%); }
+  .handset::after { background: linear-gradient(90deg, #c3c2c1, transparent 20%); }
   .inbox { align-self: stretch; align-content: space-between; min-height: 100svh; padding: clamp(2.5rem, 9svh, 6rem) 0 clamp(2.75rem, 8svh, 6rem) var(--gutter); }
   .inbox .lead { font-size: calc(var(--lead) * 1.15); }
 }
@@ -288,7 +289,7 @@
 }
 
 /* Tenet: a concrete concert hall cut in two, one half walking in while the other walks out backward, and five Latin words that read the same in every direction */
-#tenet { --focus: #a3201a; background: #e7e6e1; color: #14181c; }
+#tenet { --focus: #a3201a; background: #cdcbc4; color: #14181c; }
 .inversion { position: relative; }
 .pivot { --focus: #fff; position: relative; height: 100vh; height: 100svh; overflow: clip; background: #14181c; }
 .half { position: absolute; left: 0; right: 0; height: 50%; overflow: clip; }

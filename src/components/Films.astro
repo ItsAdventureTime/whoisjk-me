@@ -49,7 +49,7 @@ const socials = [
     </div>
   </div>
   <div class="cutting-room">
-    <Photo name="film-reel" class="fill" />
+    <Photo tall name="film-reel" class="fill" />
     <ol class="celluloid">
       {program.map(({ id, name, years }) => <li><a href={`#${id}`}><Photo name={frame[id]} sizes="(min-width: 60rem) 24vw, 45vw" widths={[320, 640]} /><strong>{name}</strong><span>{years}</span></a></li>)}
     </ol>
@@ -158,9 +158,9 @@ const socials = [
     <div class="text">
       <p class="lead">The right friend makes a long road feel short.</p>
       <p>Two outsiders, one stolen Lada, and no map worth trusting.</p>
-      <p>I'm a city kid, and I'm quiet most of the time. I'd still want a seat in that car.</p>
+      <p>I had the mixtapes. I recorded them off the radio, one cassette at a time. I never had the road trip.</p>
       <p>Wolfgang Herrndorf wrote the novel in 2010, and Fatih Akın turned it into this film.</p>
-      <p>Say yes to one small adventure this month. A legal one.</p>
+      <p>I still can, and so can you. Say yes to one small adventure this month. A legal one.</p>
       <More id="tschick" />
     </div>
     <ul class="editions">
@@ -188,8 +188,8 @@ const socials = [
     <div class="words">
       <div class="text">
         <p class="lead">Four boys follow the railroad. They come home older.</p>
+        <p>I missed that part of growing up. So I walk the tracks with them, and for an hour and a half I'm the fifth one.</p>
         <p>Here's a dot I love: the Duffer Brothers had boys read lines from this film when they were casting Stranger Things.</p>
-        <p>So two of my favorites are really one long friendship story.</p>
         <p>This half happens in Castle Rock, Oregon, in 1959. Rob Reiner directed it from a Stephen King story called <cite>The Body</cite>.</p>
         <More id="stand-by-me" />
       </div>
@@ -199,7 +199,7 @@ const socials = [
     <Photo name="campfire" sizes="(min-width: 60rem) 42vw, 100vw" alt="A campfire burning in the dark." />
     <Photo name="boys" sizes="(min-width: 60rem) 34vw, 100vw" alt="Two boys in silhouette against the evening sky." />
     <Photo name="treehouse" sizes="(min-width: 60rem) 25vw, 100vw" alt="A wooden treehouse high in a big tree." />
-    <p class="lead">Did a friend from back then just come to mind? Message them today.</p>
+    <p class="lead">Did a friend from back then come to mind? Message them. If nobody did, same here. It's not too late to make one.</p>
   </div>
 </Channel>
 
@@ -213,8 +213,9 @@ const socials = [
     <div class="text">
       <p class="lead">Go see the thing. Bring your friends. Save a copy.</p>
       <p>Caleb takes one last rover ride across the moon to find the crater his father told him about.</p>
-      <p>I'd have gone too, and I'd have asked about everything. What hit it? How long ago? Why here?</p>
-      <p>Disney+ pulled the film after seven weeks, and it came back in September 2023. I keep notes, books, and old things for a reason.</p>
+      <p>My own expeditions went inside a computer. Then I put the memory in backward and burned the motherboard. I stuck to software after that.</p>
+      <p>I'd still get in that rover. One burned board shouldn't end the exploring.</p>
+      <p>Disney+ pulled the film after seven weeks, and it came back in September 2023. So yes, save a copy.</p>
       <More id="crater" />
     </div>
   </div>
@@ -245,7 +246,7 @@ const socials = [
     </div>
   </div>
   <div class="icefield">
-    <Photo name="glacier" class="fill" alt="Svínafellsjökull, a glacier in Iceland, behind a dark lake." />
+    <Photo tall name="glacier" class="fill" alt="Svínafellsjökull, a glacier in Iceland, behind a dark lake." />
     <p class="lead">They spend a few hours on one planet. Back on the ship, 23 years go by.</p>
     <p>That part is real physics: strong gravity slows time down. The physicist Kip Thorne kept an eye on the science.</p>
     <p>Which of your hours are worth years? I'd pick the ones with people in them.</p>
@@ -338,7 +339,8 @@ const socials = [
       <h3 id="harry-potter-title"><Logo name="harry-potter" alt="Harry Potter" /></h3>
       <div class="text">
         <p class="lead">A boy in a cupboard gets a letter, and a whole new world opens up.</p>
-        <p>My first question is how the magic works. Who made the rules, and why those?</p>
+        <p>I was a kid in his room too. No owl came, so a computer was my magic. I poked at it until I knew how the trick worked.</p>
+        <p>Then Harry gets on a train and finds his friends. That's the part I come back for.</p>
         <p>You can still walk up to Hogwarts. One is a theme park, and one is the model they filmed, at the studio near London.</p>
         <More id="harry-potter" />
       </div>
@@ -375,8 +377,8 @@ const socials = [
     <div class="text">
       <p class="lead">You're not late. You're on your own clock.</p>
       <p>Jack grows four times faster than everyone else. At ten, he looks forty.</p>
-      <p>I used to hate math. Then a YouTube video explained calculus: it's about how fast something is changing, right now.</p>
-      <p>That's Jack. So how fast are you changing? Slow still counts.</p>
+      <p>I'm the reverse: a grown-up with a kid inside who still wants to go out and play.</p>
+      <p>I hated math until a YouTube video explained calculus: how fast something is changing, right now. How fast are you? Slow still counts.</p>
       <More id="jack" />
     </div>
   </div>
@@ -395,12 +397,13 @@ const socials = [
     </div>
   </div>
   <div class="landing">
-    <Photo name="galleon" class="fill" sizes="100vw" alt="A wooden galleon with its sails tied up." />
+    <Photo tall name="galleon" class="fill" sizes="100vw" alt="A wooden galleon with its sails tied up." />
     <div class="text">
       <p class="lead">Grow up, and still leave the window open.</p>
-      <p>I did grow up. I just kept the games, the stories, and the habit of asking why.</p>
+      <p>I grew up mostly indoors, so I missed a lot of the flying. Films like this let me go back for it.</p>
+      <p>Some people call that healing your inner child. I call it hope. I'm alive, so it's not too late.</p>
       <p>The Darling children fly out of a London window to a place where nobody has to. Jason Isaacs plays both Captain Hook and their father.</p>
-      <p>What did you keep? Go play with it this week.</p>
+      <p>What did you miss out on? Go and do it this week.</p>
       <More id="peter-pan" />
     </div>
   </div>

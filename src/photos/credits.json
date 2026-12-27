@@ -870,12 +870,11 @@
     "source": "https://commons.wikimedia.org/wiki/File:Elecampane_(Inula)._Love_for_life.JPG",
     "edits": "resized"
   },
-  "lighthouse": {
-    "title": "Moonrise at Norah Head Lighthouse - panoramio",
-    "by": "Annette Teng",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Moonrise_at_Norah_Head_Lighthouse_-_panoramio.jpg",
+  "apostles": {
+    "title": "Vor Frue Kirke Copenhagen interior right",
+    "by": "Ib Rasmussen",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Vor_Frue_Kirke_Copenhagen_interior_right.jpg",
     "edits": "resized"
   },
   "sola-faith": {
@@ -1038,12 +1037,12 @@
     "source": "https://commons.wikimedia.org/wiki/File:Left-handed_writing_with_wristwatch.jpg",
     "edits": "resized"
   },
-  "adopted": {
-    "title": "Father and child 1",
-    "by": "Marie-Sophie Mejan",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Father_and_child_1.jpg",
+  "chosen": {
+    "title": "The Calling of Saint Matthew, by Caravaggio",
+    "by": "Gleb Simonov",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Caravaggio_%E2%80%94_The_Calling_of_Saint_Matthew.jpg",
     "edits": "resized"
   },
   "film-camera": {
@@ -1102,12 +1101,28 @@
     "source": "https://commons.wikimedia.org/wiki/File:Stranger_Things_booth_at_Gamescom_2023_(53154629978).jpg",
     "edits": "resized"
   },
-  "tv-airbender": {
-    "title": "Avatar (24484015170)",
-    "by": "Oliver Ayala",
+  "cast-aang": {
+    "title": "Gordon Cormier (53973371878)",
+    "by": "Tim Blackmon for GalaxyCon",
     "license": "CC BY 2.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Avatar_(24484015170).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gordon_Cormier_(53973371878).jpg",
+    "edits": "resized"
+  },
+  "cast-zuko": {
+    "title": "Dallas Liu (53973566095)",
+    "by": "Tim Blackmon for GalaxyCon",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dallas_Liu_(53973566095).jpg",
+    "edits": "resized"
+  },
+  "cast-sokka": {
+    "title": "Ian Ousley (54004764354)",
+    "by": "John Manard for Super Festivals",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ian_Ousley_(54004764354).jpg",
     "edits": "resized"
   },
   "tv-cards": {

@@ -137,10 +137,12 @@
 #faith-2020 :is(.when, h3) { font-family: "Garamond", serif; }
 #faith-2020 .when { color: #f0d6a4; }
 /* Sunlit stone, so here the words are cut dark into the wall. */
-#faith-2022 { --ground: #e9e3d6; --line: #8f0f1e; --mine: #8f0f1e; color: #2a2119; --focus: #8f0f1e; }
+#faith-2022 { --ground: #cdc3b0; --line: #8f0f1e; --mine: #8f0f1e; color: #2a2119; --focus: #8f0f1e; }
 #faith-2022 :is(.when, h3) { font-family: "Marcellus", serif; }
-#faith-2022 .when { color: #8f0f1e; text-shadow: 0 1px 0 #fff; }
-@media (max-width: 40rem) { #faith-childhood .photo:first-child img { object-position: 78% 50%; } #faith-2022 img { object-position: 100% 50%; } }
+#faith-2022 .when { color: #8f0f1e; text-shadow: 0 1px 0 rgb(255 255 255 / 0.4); }
+@media (max-width: 40rem) { #faith-childhood .photo:first-child img { object-position: 78% 50%; } }
+/* Farel and Calvin stand at the right end of the photo, with their heads near its top edge. It hangs from there and only ever moves closer, so nobody loses a head. */
+#faith-2022 .scene img { object-position: 100% 0; transform-origin: 80% 6%; }
 /* The list I kept in my head. Three boxes get their tick. The last one never does. */
 .asks { display: grid; gap: 0.25rem; padding-left: 1.5em; list-style: decimal; font-weight: 600; }
 .checklist { display: grid; gap: 0.25rem; }
@@ -152,14 +154,15 @@
   .stop .words { display: flex; flex-direction: column; gap: 1rem; justify-content: end; padding: 4rem var(--gutter) clamp(3rem, 8svh, 6rem) calc(var(--gutter) + 5rem); background: linear-gradient(90deg, var(--g96), var(--g84) 38%, transparent 74%); }
   .when { font-size: clamp(4.5rem, min(9vw, 17svh), 11rem); line-height: 0.9; white-space: nowrap; }
   #faith-childhood .when { font-size: clamp(3.5rem, min(6.4vw, 12svh), 8rem); line-height: 1.1; }
-  :is(#faith-2020, #faith-2022) .when { font-size: clamp(4rem, min(8vw, 15svh), 10rem); }
+  #faith-2020 .when { font-size: clamp(4rem, min(8vw, 15svh), 10rem); }
+  #faith-2022 .when { font-size: clamp(3rem, min(4.9vw, 12svh), 7rem); }
   .when::before { left: calc(-5rem - 3px); width: 20px; height: 20px; margin-top: -10px; }
   .stop h3 { font-size: clamp(2rem, min(3.2vw, 6.2svh), 4rem); }
   .stop .text { gap: 0.75rem; font-size: clamp(1.125rem, min(1.45vw, 2.7svh), 1.875rem); line-height: 1.42; }
   .stop .text p { max-width: 42ch; }
   .checklist { grid-template-columns: auto auto; justify-content: start; gap: 0.125rem 2.5rem; }
   .checklist li { font-size: 1.2em; }
-  #faith-2022 .words { background: linear-gradient(90deg, var(--g96), var(--g84) 40%, transparent 64%); }
+  #faith-2022 .words { background: linear-gradient(90deg, var(--g96), var(--g84) 34%, transparent 50%); }
 }
 
 /* Three questions. Before the stars, a moon that borrows its light, and a river seen twice. */
@@ -180,7 +183,7 @@
   .free-will .words > .text { grid-area: 2 / 1 / 3 / 13; grid-template-columns: 1fr 1fr; column-gap: 5vw; }
 }
 
-.dort { position: relative; display: grid; background: #e6dcc3; color: #221a10; --focus: #7d1220; }
+.dort { position: relative; display: grid; background: #d2c5a6; color: #221a10; --focus: #7d1220; }
 .dort > .photo { height: 62svh; }
 .dort img { object-position: 50% 30%; }
 .dort .text { align-content: center; padding: 2.5rem var(--gutter) 3.5rem; font-size: 1.1em; }
@@ -193,12 +196,14 @@
   .dort h3 { font-size: clamp(3.5rem, 5.4vw, 6.75rem); line-height: 0.94; }
 }
 
-/* One letter, one picture, one screen: a tree, a door, a shepherd, a flower, a lighthouse. */
+/* One letter, one picture, one screen: a tree, a tax collector, a shepherd, a flower, and the same tax collector in marble. */
 .bloom { --panels: 5; background: #0a0506; }
 .bloom li { --bed: #0c0f06; background: var(--bed); }
 .bloom li::after { content: ""; position: absolute; inset: 22% 0 0; background: linear-gradient(transparent, color-mix(in srgb, var(--bed) 84%, transparent) 34%, var(--bed) 72%); }
-.bloom li:nth-child(2) { --bed: #140c06; } .bloom li:nth-child(3) { --bed: #10130a; } .bloom li:nth-child(4) { --bed: #16100c; } .bloom li:nth-child(5) { --bed: #0a111a; }
+.bloom li:nth-child(2) { --bed: #0b0705; } .bloom li:nth-child(3) { --bed: #10130a; } .bloom li:nth-child(4) { --bed: #16100c; } .bloom li:nth-child(5) { --bed: #17100a; }
 @media (max-width: 59.99rem) { .bloom li > .photo { bottom: 40%; } .bloom li:first-child img { scale: 1.12; transform-origin: 0 100%; }
+  /* The painting is nearly square. A phone shows all of it, so the hand that points and the man it points at are both there. */
+  .bloom li:nth-child(2) > .photo { bottom: auto; aspect-ratio: 1920 / 1813; } .bloom li:nth-child(2)::after { inset: 30% 0 0; }
   .solas li > .photo { inset: -5% 0 32%; } .solas li:nth-child(2) > .photo { inset: -50% 0 28%; } .solas li:nth-child(2) img { object-position: 100% 100%; }
   .solas li::after { background: linear-gradient(transparent 18%, color-mix(in srgb, var(--ground) 78%, transparent) 46%, var(--ground) 60%); } }
 .bloom b { position: absolute; z-index: 1; top: 0.06em; left: calc(var(--gutter) - 0.05em); font: 500 clamp(9rem, 46vw, 15rem)/1 "Cinzel", serif; color: rgb(255 255 255 / 0.44); }
@@ -209,6 +214,7 @@
   .bloom b { top: 0; font-size: min(34vw, 58svh); line-height: 0.95; }
   .bloom .text { max-width: 58vw; padding-bottom: clamp(3rem, 9svh, 6rem); gap: 0.875rem; font-size: clamp(1.25rem, min(1.6vw, 3svh), 2rem); }
   .bloom h3 { font-size: clamp(3rem, min(5.4vw, 10svh), 7rem); }
+  .bloom li:nth-child(2) > .photo { left: auto; width: min(68vw, 106svh); } .bloom li:nth-child(2) .text { max-width: 40vw; }
   /* Adam and Eve stand on the left of the painting, so this one is laid out the other way round. */
   .bloom li:first-child::after { background: linear-gradient(270deg, color-mix(in srgb, var(--bed) 94%, transparent), color-mix(in srgb, var(--bed) 80%, transparent) 38%, transparent 60%); }
   .bloom li:first-child .text { max-width: 50vw; margin-left: 50vw; }
@@ -308,7 +314,7 @@
 .mentor > .fill { position: absolute; inset: 0; opacity: 0.34; }
 .words-over { position: relative; z-index: 2; display: grid; gap: 1.5rem; padding-inline: var(--gutter); }
 .supplies { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem 0; padding-inline: 0.75rem; }
-.supplies li { grid-column: span 3; padding: 0.5rem 0.5rem 0.25rem; background: #fdfcf6; color: #17211c; rotate: -2deg; }
+.supplies li { grid-column: span 3; padding: 0.5rem 0.5rem 0.25rem; background: #dcd6c6; color: #17211c; rotate: -2deg; }
 .supplies li:nth-child(even) { margin-top: 2.5rem; rotate: 2.5deg; } .supplies li:nth-child(3n) { rotate: 1deg; }
 .supplies li:last-child { grid-column: 2 / 6; }
 .supplies .photo { aspect-ratio: 4 / 3; overflow: clip; }
@@ -327,7 +333,7 @@
 }
 
 /* 05 Computers: inside the case, then the parts, one by one, on a clean bench */
-#computers { --focus: #ff8a3d; background: #e9e7e2; color: #17181b; }
+#computers { --focus: #ff8a3d; background: #cfccc4; color: #17181b; }
 .inside { --ground: #0b0f14; color: #f1f4f6; }
 #computers :is(h2, h3) { font: 600 clamp(3rem, 13vw, 4.25rem)/0.98 "Plex", sans-serif; letter-spacing: -0.035em; }
 .workbench { display: grid; gap: 2.5rem; padding: 4rem var(--gutter) 8rem; --focus: #a13c00; }
@@ -340,7 +346,7 @@
 .parts li:first-child { grid-column: 1 / -1; }
 .machines { display: grid; gap: 2rem; }
 .machines dt { font: 600 2rem/1 "Plex", sans-serif; }
-.machines dd { padding: 0.5rem 0; border-top: 1px solid #a9a59b; }
+.machines dd { padding: 0.5rem 0; border-top: 1px solid #8c887d; }
 .machines dt + dd { margin-top: 0.75rem; }
 @media (min-width: 60rem) {
   #computers h2 { font-size: clamp(5rem, min(8.6vw, 17svh), 12rem); line-height: 0.92; }
@@ -354,7 +360,7 @@
 }
 
 /* 06 Small things: five strengths in the four colors CliftonStrengths sorts them by, a left hand, and a reader */
-#habits { --focus: #15151a; background: #f4f1ea; color: #15151a; }
+#habits { --focus: #15151a; background: #d6cebd; color: #15151a; }
 .top-five-head { display: grid; gap: 1rem; padding: 4rem var(--gutter) 2rem; }
 #habits h2 { font: 400 clamp(3.25rem, 14.6vw, 4.75rem)/0.94 "Young", serif; letter-spacing: -0.03em; }
 /* The word is as small as it says, and it still holds the line together. */
@@ -368,7 +374,7 @@
 .strengths h3 { font: 800 clamp(2rem, 9.4vw, 3rem)/1 var(--text); letter-spacing: -0.03em; }
 .strengths .means { font-size: 1.1875em; font-weight: 700; line-height: 1.25; }
 .strengths small { font-size: 1rem; font-weight: 700; }
-.desk-side { --ground: #f4f1ea; --focus: #15151a; color: #15151a; }
+.desk-side { --ground: #d6cebd; --focus: #15151a; color: #15151a; }
 .desk-side p { font-size: var(--lead); font-weight: 600; line-height: 1.25; text-wrap: balance; }
 /* Two rows of loops, the way everyone tries a pen, at the two widths I buy. */
 .scribble { width: 100%; height: auto; }
@@ -395,8 +401,8 @@
 .oasis { position: relative; width: min(100%, 24rem); aspect-ratio: 159 / 141; padding: 3.4% 22.5% 3.4% 3.4%; border-radius: 4% / 4.5%; background: linear-gradient(90deg, #2b2d31 76%, #45484e 78%, #36393e); box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.5), inset 0 0 0 1px #5d6168; }
 .oasis > i { position: absolute; right: 9%; width: 2.6%; height: 13%; border-radius: 1rem; background: #1b1c1f; box-shadow: 0 0 0 1px #5d6168; }
 .oasis > i:nth-of-type(1) { top: 33%; } .oasis > i:nth-of-type(2) { top: 52%; }
-.pages { position: relative; height: 100%; overflow: clip; background: #e9e7df; color: #1b1b1b; container-type: inline-size; }
-.pages p { position: absolute; inset: 0; display: grid; place-content: center; background: repeating-linear-gradient(transparent 0 1.05rem, #cfccc2 1.05rem 1.125rem) 50% 100% / 78% 34% no-repeat #e9e7df; font: 500 12cqi/1.1 "Garamond", serif; padding-bottom: 28%; text-align: center; }
+.pages { position: relative; height: 100%; overflow: clip; background: #d0cdc2; color: #1b1b1b; container-type: inline-size; }
+.pages p { position: absolute; inset: 0; display: grid; place-content: center; background: repeating-linear-gradient(transparent 0 1.05rem, #b3afa2 1.05rem 1.125rem) 50% 100% / 78% 34% no-repeat #d0cdc2; font: 500 12cqi/1.1 "Garamond", serif; padding-bottom: 28%; text-align: center; }
 @media (min-width: 60rem) {
   .reader .oasis { grid-area: 1 / 1 / 3 / 7; align-self: end; justify-self: center; width: min(100%, 62svh); }
   .reader.right > .words > .text { grid-area: 1 / 8 / 3 / 13; align-self: end; }
@@ -430,8 +436,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* The Kindle turns its own page every 3.5 seconds, however fast you scroll, so each word can be read. */
-  .pages p { --page: 0; animation: turn 24.5s var(--out) calc(var(--page) * 3.5s - 0.7s) infinite both; }
+  /* The Kindle turns its own page every second and a half, however fast you scroll. Seven subjects take 10.5 seconds. */
+  .pages p { --page: 0; animation: turn 10.5s var(--out) calc(var(--page) * 1.5s - 0.3s) infinite both; }
   .pages p:nth-child(2) { --page: 1; } .pages p:nth-child(3) { --page: 2; } .pages p:nth-child(4) { --page: 3; }
   .pages p:nth-child(5) { --page: 4; } .pages p:nth-child(6) { --page: 5; } .pages p:nth-child(7) { --page: 6; }
 
@@ -475,6 +481,9 @@
     .dort .photo { --wipe: 100% 0; animation: wipe-frame both var(--even); animation-timeline: --dort; animation-range: entry 10% entry 90%; }
     .dort .photo img { --back: -100% 0; animation: wipe-back both var(--even); animation-timeline: --dort; animation-range: entry 10% entry 90%; }
     .bloom .photo { animation: lean both var(--even); animation-timeline: --reel; }
+    /* These two keep somebody at the edge of the picture, so they come closer and don't slide. */
+    .bloom li:is(:nth-child(2), :nth-child(5)) .photo { animation-name: lean-in; } .bloom li:nth-child(5) .photo { transform-origin: 88% 30%; }
+    #faith-2022 .scene img { animation-name: lean-in; }
     .bloom b { animation: pass-by both var(--even); animation-timeline: --reel; }
     .staff { animation: write both var(--even); animation-timeline: --world; animation-range: entry 30% entry 100%; }
     .gloria { animation: write both var(--even); animation-timeline: --world; animation-range: entry 60% contain 10%; }
@@ -537,6 +546,7 @@
 @keyframes draw-road { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes draw-down { from { transform: scaleY(0); } to { transform: none; } }
 @keyframes lean { from { transform: scale(1.22) translateX(-8%); } to { transform: scale(1.22) translateX(8%); } }
+@keyframes lean-in { from { transform: scale(1); } to { transform: scale(1.1); } }
 @keyframes pass-by { from { transform: translateX(-26%); } to { transform: translateX(38%); } }
 @keyframes spotlight { from { opacity: 0; } to { opacity: 1; } }
 @keyframes thread { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0 -10% 0); } }

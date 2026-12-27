@@ -51,8 +51,9 @@ A personal website, closer to an autobiography than to a profile. It is not a fa
 - The connections vary. Don't lean on computers for all of them. His quiet side, his need for the reason behind the reason, time, physics, and calculus are on the list below.
 - Every subject connects to Juan Karlo, and the copy says how. Most visitors scan, so each channel opens with one line that holds the point. Short paragraphs follow, with one idea in each. The tone is a friend talking: warm, plain, and encouraging.
 - The first screen welcomes people and shows the full name, Juan Karlo de Guzman, in letters anyone can read.
-- The faith section tells his path as a timeline in years, and each stop has its own place, light, and lettering: Roman Catholic childhood, born again in 2016, into theology around 2020, Reformed and Calvinist by 2022 to 2023. Every part goes both ways: what God says to Juan Karlo, and what he says back. It opens on his life verse, Psalm 27:10. The years around 2020 center on predestination, double predestination, and free will. It ends with the Synod of Dort, the five points of TULIP, and Soli Deo gloria. The lettering has to feel holy, never eerie.
+- The faith section tells his path as a timeline in years, and each stop has its own place, light, and lettering: Roman Catholic childhood, born again in 2016, into theology around 2020, Reformed and Calvinist by 2022 to 2023. Every part goes both ways: what God says to Juan Karlo, and what he says back. It opens on his life verse, Psalm 27:10, and the verse's promise, that the LORD takes him in, runs through every stop. The page quotes only that promise. The years around 2020 center on predestination, double predestination, and free will. It ends with the Synod of Dort, the five points of TULIP, and Soli Deo gloria. The lettering has to feel holy, never eerie.
 - The dots section takes after a Steve Jobs keynote and then runs as past, present, and future.
+- Juan Karlo doesn't like white backgrounds, because they hurt his eyes. Light channels use muted paper colors, and nothing turns dark because of it.
 - Juan Karlo grew up in a city. Pictures about him show city life, not beaches, mountains, or countryside. A place to read may look out over nature.
 - The closing credits name what is borrowed and who owns it.
 
@@ -66,6 +67,8 @@ A personal website, closer to an autobiography than to a profile. It is not a fa
 - Details: left-handed; black 0.4 or 0.5 mm gel pen; Kindle Oasis and a paper pad; an only child who needs quiet after company; English, Filipino, and Taglish.
 - Dots: Juan Karlo likes to connect the dots, calls himself a visionary, and loves presentations and keynotes.
 - How he works, in four steps: see the whole system, find its boundaries, try the practical version, leave a clearer trail.
+- Growing up: a quiet kid at home. He recorded mixtapes off the radio onto cassettes and played DJ. He took his computers apart, software first, until he put a memory module in backward, burned the motherboard, and left hardware alone. He had no friends in the neighborhood and feels he missed the adventures.
+- Coming-of-age stories: they let him go back and see what could have been. Some call that healing the inner child. He believes that as long as he's alive, it's not too late to do what he missed. This connects Stranger Things, The Wonder Years, Pete & Pete, Tschick, Stand by Me, Crater, Harry Potter, Jack, and Peter Pan.
 - Personality: an introvert most of the time. When he gets tired of it, he misses people. Some call that an ambivert.
 - Thinking: he reverse engineers things without trying, wants the root cause and the reason behind the reason, and often asks what things are for, what we live for, and what time is.
 - Interests: time travel theory and quantum physics.
