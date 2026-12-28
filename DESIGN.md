@@ -168,7 +168,7 @@ Colors listed are the main ground. "Scroll" means the motion follows scroll posi
 | 28 | Stand by Me | `#101b33` | Alfa, uppercase | A ridge at sunset, a wooden railroad bridge, a campfire, two boys in silhouette, and a treehouse | Scroll: the title sinks behind the hill, then you walk out onto the trestle |
 | 29 | Crater | `#06080b` | Montserrat 500, spaced capitals | Words in the black sky, Earth in a ring of blue light, a lunar rover, and the title along the ground | Scroll: Earth rises |
 | 30 | The Goldfinch | `#0f0c09` | Rock Salt, ochre | A dark gallery with the painting at full height | Scroll: one light finds the bird, the title is brushed on |
-| 31 | Interstellar | `#03050a` | Logo, white | A dust storm, Saturn, and a black hole in one window, a glacier, then a tunnel of bookshelves around the text | Scroll: the dust falls away, Saturn passes, and the black hole grows. The shelves run past, and STAY lights up in Morse code |
+| 31 | Interstellar | `#03050a` | The film's lettering, white, from gutter to gutter | A dust storm, Saturn, and a black hole in one window, a glacier, then a tunnel of bookshelves around the text | Scroll: the dust falls away, Saturn passes, and the black hole grows. The shelves run past, and STAY lights up in Morse code |
 | 32 | Inception | `#0b1418` | Archivo Black, red | A Paris street, then a rainy city, a hotel hallway, and a snowy mountain inside each other, then a spinning top beside the text | Scroll: the street folds over itself, and each dream opens inside the last one. Loop: the top wobbles |
 | 33 | Tenet | `#cdcbc4` | Logo, printed twice | One concert hall in red and the same hall upside down in blue, five Latin words as a grid, a carved stone, wind turbines | Scroll: the logo arrives from both ends, the rows slide in from opposite sides, and TENET stays when the other letters step back |
 | 34 | Harry Potter | `#0d0a08` | Logo, in parchment gold | Hogwarts by day and by night, the Great Hall, wands, broomsticks, and the train | Scroll: night falls on the castle and the broom flies past |
@@ -240,9 +240,15 @@ A channel may set running text in its own face when the subject calls for it. Ha
 
 ### Writing for people who scan
 
-Most visitors read a fifth of a page. So the lead line comes first and holds the point. Each paragraph after it has one idea and one to three short sentences, and a new idea starts a new paragraph.
+Most visitors scan. [Nielsen Norman Group](https://www.nngroup.com/articles/how-people-read-online/) has said so since 1997, and its eye-tracking studies still show it: many people jump from heading to heading and stop where a line catches them. So the title and the lead line have to make sense with nothing else read.
 
-Every channel says how its subject connects to Juan Karlo, in the lead or in the paragraph right after it. The story gets a line or two, only as much as that connection needs. Most channels end with a question or a small push for the visitor. The facts line at the bottom gives the network or the years.
+- The lead comes first and holds the point.
+- Two to four short lines follow it. Each is its own paragraph with one idea, in one sentence or two very short ones.
+- A line has at most 18 words. On a phone 375px wide it takes three rows or fewer.
+- The connection to Juan Karlo goes before the plot. Cast lists, directors, and dates are the first to go, unless the line is about them.
+- Bold stays with leads, labels, and names. Inside a sentence it isn't needed, because the line is already short.
+
+Every channel says how its subject connects to Juan Karlo, in the lead or in the paragraph right after it. The story gets one line, only as much as that connection needs. Most channels end with a question or a small push for the visitor. The facts line at the bottom gives the network or the years.
 
 ### Named Rules
 
@@ -322,7 +328,9 @@ Channels take their corners from the object they show. The town sign on 27 has t
 
 ### Logos
 
-`Logo.astro` prints a title logo from `src/logos/`. A logo is used only when an openly licensed or public domain file exists. It may be recolored in one flat color, or lose its background, so it can be read on the photograph. It is never redrawn. The closing credits under channel 38 carry the copyright and trademark notices and link to the credits page.
+`Logo.astro` prints a title logo from `src/logos/`. A logo is used only when an openly licensed or public domain file exists. It may be recolored in one flat color, or lose its background, so it can be read on the photograph. Its shapes are never redesigned.
+
+Use an SVG when there is one. A title can be 1,300 pixels wide on a desktop, twice that on a sharp screen, and a small PNG looks blurred there. Without an SVG, find the largest file and trace it. Interstellar (31), Jack (35), and Silicon Valley (17) were traced this way. The two Steve Jobs logos on 24 stay small PNG files, because they are shown small and a trace made them rougher. The Interstellar lettering comes from The Movie Database, since the file on Commons is only 720 pixels wide. The closing credits under channel 38 carry the copyright and trademark notices and link to the credits page.
 
 The 01 sprites are character grids in `src/lib/sprites.ts`, painted at a whole-number scale so every pixel is the same size. They are original drawings of the six Family Computer games. The MS-DOS palace and The Sims house are drawn in `src/scripts/worlds.ts`.
 
@@ -403,7 +411,7 @@ A phone has little memory for pictures, and a hot phone slows down. Safari on an
 - `src/scripts/ease.ts` puts `light` on the root element when a device has 3 GB of memory or less, asks for less data, or stutters while scrolling: 15 frames slower than 50 ms out of 90. The dust, the floor, the camera, and the moving text then stop. The pictures still travel, and nothing a visitor reads goes away.
 - Every element that moves is a layer in graphics memory: its width times its height, times the square of the pixel density, times 4 bytes. A phone screen is about 12 MB. Count the layers before you add a full-screen one.
 
-- A moving photo gets no `filter`, `mask`, or blend mode if there is another way. A gradient in the background color does the work of a mask. The few that are left are on 02, 08, 09, 32, 35, and 37. The cloud tops on 36 and the dust on 31 fade out inside their own files.
+- A moving photo gets no `filter`, `mask`, or blend mode if there is another way. A gradient in the background color does the work of a mask. The few that are left are on 02, 08, 09, 32, 35, and 37. The cloud tops on 36 and the dust on 31 fade out inside their own files. The frame around the dust doesn't clip it, or the soft edge would be cut into a hard line.
 - A large picture is wiped in with `wipe-frame` on the frame and `wipe-back` on the picture. They move in opposite directions, so the picture seems to stand still. Give both the same timeline and range.
 - `transform-origin` stays out of keyframes, since it takes the whole motion off the fast path.
 - The browser skips channels that are off screen. A long jump draws them all once to learn their heights, and then they are skipped again.

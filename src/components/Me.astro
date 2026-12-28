@@ -23,8 +23,8 @@ const facts = [
 
 /** Five lines to hold on to, each with its own picture. */
 const solas = [
-  ["sola-scripture", "Sola Scriptura", "Scripture alone", "I read a bit of everything. This is the book that told me I'd be taken in, so it gets the last word.", "All Scripture is breathed out by God", "2 Timothy 3:16"],
-  ["sola-grace", "Sola gratia", "Grace alone", "God didn't wait for me to fix myself first. He took me in as I was.", "it is no longer on the basis of works", "Romans 11:6"],
+  ["sola-scripture", "Sola Scriptura", "Scripture alone", "This book told me I'd be taken in, so it gets the last word.", "All Scripture is breathed out by God", "2 Timothy 3:16"],
+  ["sola-grace", "Sola gratia", "Grace alone", "God didn't wait for me to fix myself. He took me in.", "it is no longer on the basis of works", "Romans 11:6"],
   ["sola-faith", "Sola fide", "Faith alone", "My hands are empty. All I'm holding is his promise.", "The righteous shall live by faith.", "Romans 1:17"],
   ["sola-christ", "Solus Christus", "Christ alone", "I don't need a backup plan. Jesus is the way in.", "I am the way, and the truth, and the life.", "John 14:6"],
   ["sola-glory", "Soli Deo gloria", "Glory to God alone", "If something good comes out of me, he gets the credit.", "To him be glory forever.", "Romans 11:36"],
@@ -38,80 +38,80 @@ const path = [
   { id: "faith-childhood", when: "Childhood", short: "Raised Roman Catholic",
     photos: [["faith-catholic", "People sitting in the dark pews of a Catholic church in the Philippines, with a golden altar glowing behind them."], ["candles", "Small candles burning in the dark of a church."]],
     title: "Raised Roman Catholic",
-    lines: ["I was a Knight of the Altar. I served God at Mass, and I kept a list in my head while I did it.", "Enough good deeds, and he'd owe me. Then I could ask for anything and get it."],
-    after: ["One thing from those years never changed: one God, who is Father, Son, and Holy Spirit."],
+    lines: ["I was a Knight of the Altar, and I kept a list in my head.", "Enough good deeds, and God would owe me."],
+    after: ["One thing never changed: one God, who is Father, Son, and Holy Spirit."],
     verse: ["I desire steadfast love and not sacrifice", "Hosea 6:6"], reply: "I brought you a list. You wanted me." },
   { id: "faith-2016", when: "2016", short: "Evangelical and born again",
     photos: [["sea", "Dark waves far out at sea."], ["worship", "Hillsong on stage under bright lights, with hands raised in the crowd."]],
     title: "Born again",
-    lines: ["I was brokenhearted, and I kept going back to one song: \"Oceans\" by Hillsong UNITED.", "It's a prayer for the kind of trust that steps out of the boat when Jesus calls, the way Peter did one night on the water.", "I knew the next part better, where Peter starts to sink. That was me.", "Jesus didn't let Peter go under, and he didn't let me. That's when I became a born-again Christian."],
+    lines: ["I was brokenhearted, and I kept going back to one song: \"Oceans\" by Hillsong UNITED.", "In it, somebody steps out on the water to Jesus, the way Peter did.", "Peter started to sink. So did I. Jesus caught us both."],
     verse: ["Jesus immediately reached out his hand and took hold of him", "Matthew 14:31"], reply: "You reached for me first. Then you took me in." },
   { id: "faith-2020", when: "Around 2020", short: "Into Reformed theology",
     photos: [["study-books", "A desk piled with open books."], ["study-screen", "A laptop glowing on a desk at night."], ["study-friends", "Friends around a table with their Bibles open."]],
     title: "Into the hard chapters",
-    lines: ["I read theology books, and I watched a lot of teaching on YouTube.", "I also had people: Christians more mature than me, who mentored me. God took me in, and he used them to do it.", "Then three questions wouldn't leave me alone."],
+    lines: ["I read theology books and watched a lot of teaching on YouTube.", "Christians more mature than me took the time to mentor me.", "Then three questions wouldn't leave me alone."],
     asks: ["Did God choose me?", "What about the people he didn't choose?", "Is my will really free?"],
     verse: ["Iron sharpens iron, and one man sharpens another.", "Proverbs 27:17"], reply: "Thank you for every one of them." },
   { id: "faith-2022", when: "2022 to 2023", short: "Reformed and Calvinist",
     photos: [["faith-geneva", "Tall stone figures of William Farel and John Calvin on the Reformation Wall in Geneva, in dappled sunlight."]],
     title: "Reformed, and a Calvinist",
-    lines: ["The boy with the list finally put it down.", "God saves me from the first step to the last one, and I don't add a thing. Read my life verse again. The LORD does the taking in.", "John Calvin taught that in Geneva. He's still there in stone, holding a book. You'd find me about the same way, with a Kindle."],
+    lines: ["The boy with the list finally put it down.", "God saves me from the first step to the last, and I don't add a thing.", "Calvin taught that in Geneva. He's still there, in stone, holding a book."],
     verse: ["not on human will or exertion, but on God, who has mercy", "Romans 9:16"], reply: "It was you the whole way." },
 ];
 
 const questions = [
   { id: "predestination", title: "Predestination",
     photos: [["before", "Newborn stars and clouds of gas, seen by the James Webb Space Telescope."], ["creation", "The whole Earth in sunlight, seen from space."], ["life", "A newborn's hand wrapped around a grown-up's finger."]],
-    lines: ["Before the first star, God had already set his love on me.", "There wasn't a me yet to like or dislike. That's what the word means: chosen beforehand.", "He'd decided to take me in before there was a world to get lost in. I can't take credit for that."],
+    lines: ["Before the first star, God had already set his love on me.", "That's what the word means: chosen beforehand.", "There wasn't a me yet, so I can't take credit."],
     verse: ["he chose us in him before the foundation of the world", "Ephesians 1:4"], reply: "You knew me before there was a sky." },
   { id: "double", title: "Double predestination",
     photos: [["moon", "The full moon against a black sky."]],
-    lines: ["This is the hard one, and it broke my pride.", "Before the world began, God chose the people he'd save. He also chose to pass over the others and leave them condemned for their sin. That's called reprobation.", "I wasn't wiser or kinder than anyone he left. The moon makes no light of its own, and neither do I."],
+    lines: ["This is the hard one, and it broke my pride.", "Before the world began, God chose the people he'd save.", "He also chose to pass over the others, and leave them condemned for their sin.", "I wasn't wiser or kinder. The moon makes no light of its own, and neither do I."],
     verse: ["he has mercy on whomever he wills, and he hardens whomever he wills", "Romans 9:18"], reply: "Why take me in? I still don't know. Thank you." },
   { id: "free-will", title: "Free will",
     photos: [["river-boat", "A river seen from the front of a small boat, with the next bend ahead."], ["river-above", "The same kind of river from high above, with every bend in view."]],
-    lines: ["I make choices all day, and I answer for them.", "But is my will free? In my opinion, maybe not.", "God knows the past, the present, and the future. He doesn't wait to see what I'll do and then adjust.", "From the boat I see the next bend. He sees the whole river, and he's the one who took me in."],
+    lines: ["I make choices all day, and I answer for them.", "But is my will free? In my opinion, maybe not.", "From the boat, I see the next bend. God sees the whole river."],
     verse: ["declaring the end from the beginning", "Isaiah 46:10"], reply: "You already know tomorrow. Walk me there." },
 ];
 
 const tulip = [
-  { photo: "eden", name: "Total depravity", lines: ["Adam and Eve took the fruit, and the Bible never says it was an apple.", "I'd like to think I'd have said no. I'd have asked how it works.", "Sin got into all of me: what I think, what I want, what I do. I was outside the garden, and I couldn't let myself back in."], verse: ["you were dead in the trespasses and sins", "Ephesians 2:1"], reply: "I can't fix me. You can." },
-  { photo: "chosen", name: "Unconditional election", lines: ["Caravaggio painted the moment Jesus picks Matthew, a tax collector. \"Who, me?\"", "God didn't read my résumé either. Nothing in me made him do it.", "He just chose me, and an only child got taken into a very big family."], verse: ["he predestined us for adoption to himself as sons", "Ephesians 1:5"], reply: "You picked me, and you took me in." },
-  { photo: "shepherd", name: "Limited atonement", lines: ["Jesus didn't die for a maybe. He died for his own sheep, and it worked.", "I'm one of them. He came out to get me, and he brought me in."], verse: ["The good shepherd lays down his life for the sheep.", "John 10:11"], reply: "You paid for me by name." },
+  { photo: "eden", name: "Total depravity", lines: ["Adam and Eve took the fruit. I'd like to think I'd have said no.", "But sin got into all of me: what I think, what I want, what I do.", "I couldn't let myself back into the garden."], verse: ["you were dead in the trespasses and sins", "Ephesians 2:1"], reply: "I can't fix me. You can." },
+  { photo: "chosen", name: "Unconditional election", lines: ["Jesus picks Matthew, a tax collector. \"Who, me?\"", "God didn't read my résumé either. He just chose me.", "An only child got taken into a very big family."], verse: ["he predestined us for adoption to himself as sons", "Ephesians 1:5"], reply: "You picked me, and you took me in." },
+  { photo: "shepherd", name: "Limited atonement", lines: ["Jesus died for his own sheep, and it worked.", "I'm one of them. He came out to get me."], verse: ["The good shepherd lays down his life for the sheep.", "John 10:11"], reply: "You paid for me by name." },
   { photo: "stone-flower", name: "Irresistible grace", lines: ["Nobody dragged me in.", "God gave me a new heart, and then I wanted to come in."], verse: ["I will give you a new heart", "Ezekiel 36:26"], reply: "You called, and I ran." },
-  { photo: "apostles", name: "Perseverance of the saints", lines: ["That's Matthew again, writing, in plain marble. The other apostles stand behind him.", "They all ran the night Jesus was arrested. He went and got them back.", "I drift too. I get tired, I doubt, I go quiet. He doesn't let go."], verse: ["no one will snatch them out of my hand", "John 10:28"], reply: "Hold on to me when I forget to hold on to you." },
+  { photo: "apostles", name: "Perseverance of the saints", lines: ["That's Matthew again, with the other apostles behind him.", "They all ran the night Jesus was arrested. He went and got them back.", "I drift too. He doesn't let go."], verse: ["no one will snatch them out of my hand", "John 10:28"], reply: "Hold on to me when I forget to hold on to you." },
 ];
 
 const eras = [
   { when: "Past", photo: "famicom", line: "I thought I was only playing.", dots: ["Family Computer", "MS-DOS", "Windows 95", "Hating math"] },
-  { when: "Present", photo: "dots-now", line: "A game explains a lesson, and a film explains a friend. I do this all day.", dots: ["Teaching", "Keynotes", "Quantum physics", "Liking calculus"] },
-  { when: "Future", photo: "dots-next", line: "The next dots are out there. I can't see them yet. If time travel ever works, I'll go and check.", dots: ["?", "?", "?"] },
+  { when: "Present", photo: "dots-now", line: "A game explains a lesson. A film explains a friend.", dots: ["Teaching", "Keynotes", "Quantum physics", "Liking calculus"] },
+  { when: "Future", photo: "dots-next", line: "I can't see these yet. If time travel ever works, I'll go and check.", dots: ["?", "?", "?"] },
 ];
 
 /** How I work through anything, in order. */
 const steps = [
-  ["touch-city", "See the whole thing", "What connects to what? I like to know that before I touch anything."],
-  ["clockwork", "Take it apart", "What does each piece do? What happens if I pull this one out?"],
-  ["galileo", "Ask why, twice", "The first reason is rarely the real one. I want the reason behind it."],
-  ["left-hand", "Leave a clear trail", "I write it down, so the next person doesn't get lost. Often that's me."],
+  ["touch-city", "See the whole thing", "What connects to what?"],
+  ["clockwork", "Take it apart", "What happens if I pull this piece out?"],
+  ["galileo", "Ask why, twice", "The first reason is rarely the real one."],
+  ["left-hand", "Leave a clear trail", "The next person won't get lost. Often that's me."],
 ];
 
 /** What's lying around in a classroom. */
 const supplies = [["chalk", "Chalk"], ["notebook", "Notebooks"], ["whiteboard", "The whiteboard"], ["exam", "The test"], ["record", "The class record"]];
 
 const strengths = [
-  { name: "Maximizer", domain: "Influencing", photo: "str-maximizer", means: "Take something good and make it excellent.", line: "I can't leave a good sentence at good. Ask my students." },
-  { name: "Connectedness", domain: "Relationship Building", photo: "str-connectedness", means: "Everything is linked, and it's linked for a reason.", line: "Tell me two random things about you. I'll go looking for the thread." },
-  { name: "Input", domain: "Strategic Thinking", photo: "str-input", means: "Collect it now. It'll be useful one day.", line: "Mine are books, words, notes, and time travel theories nobody asked for." },
-  { name: "Belief", domain: "Executing", photo: "str-belief", means: "A few values that don't move.", line: "When things get messy, I go back to those first. Then I decide." },
-  { name: "Individualization", domain: "Relationship Building", photo: "str-individualization", means: "Nobody is a type.", line: "No two jeepneys are painted alike, and no two students are either. I look for the paint." },
+  { name: "Maximizer", domain: "Influencing", photo: "str-maximizer", means: "Take something good and make it excellent.", line: "I can't leave a good sentence at good." },
+  { name: "Connectedness", domain: "Relationship Building", photo: "str-connectedness", means: "Everything is linked, and it's linked for a reason.", line: "Tell me two random things. I'll look for the thread." },
+  { name: "Input", domain: "Strategic Thinking", photo: "str-input", means: "Collect it now. It'll be useful one day.", line: "Books, words, and time travel theories nobody asked for." },
+  { name: "Belief", domain: "Executing", photo: "str-belief", means: "A few values that don't move.", line: "When things get messy, I go back to those first." },
+  { name: "Individualization", domain: "Relationship Building", photo: "str-individualization", means: "Nobody is a type.", line: "No two jeepneys are painted alike. No two students are, either." },
 ];
 
 /** What everybody draws to try a pen in a shop: a row of loops. */
 const scribble = (y: number) => "M20 " + y + Array.from({ length: 26 }, () => "c46 -6 60 -70 34 -72s-34 78 6 72").join("");
 
 const parts = [
-  ["part-board", "Motherboard", "Everything plugs in here. I always start with what connects to what."],
+  ["part-board", "Motherboard", "Everything plugs in here, so I start here."],
   ["part-chipset", "Chipset", "It connects everybody. My favorite job."],
   ["part-cpu", "Intel processor", "It does the thinking. Mine likes a quiet room."],
   ["part-ram", "RAM", "Quick, and quick to forget. So I carry a pen."],
@@ -145,9 +145,9 @@ const machines = [
         <p id="press-hint">Press to play<br />Score <span data-score>00000</span></p>
       </div>
       <div class="played">
-        <p>As a kid I had a Family Computer: Battle City, Pac-Man, Galaga, Super Mario, Circus Charlie, and Karateka.</p>
-        <p>As a teenager I had Prince of Persia 1 and 2 on MS-DOS, and The Sims.</p>
-        <p>Jordan Mechner made both Karateka and Prince of Persia. I love finding a dot like that.</p>
+        <p><b>As a kid:</b> Battle City, Pac-Man, Galaga, Super Mario, Circus Charlie, Karateka.</p>
+        <p><b>As a teenager:</b> Prince of Persia 1 and 2, The Sims.</p>
+        <p>One person made both Karateka and Prince of Persia. I love a dot like that.</p>
       </div>
     </div>
     <ul class="cartridge">
@@ -172,9 +172,9 @@ const machines = [
     <div class="seat"><Photo name="chair" sizes="(min-width: 60rem) 36vw, 70vw" widths={[640, 1145]} alt="A white plastic chair, the kind you'll find outside almost any house in the Philippines." /></div>
     <div class="text">
       <p class="lead">Call me Juan Karlo. <span>Pull up a chair.</span></p>
-      <p>This isn't a résumé. It's more like flipping through channels with a friend.</p>
-      <p>I'm an introvert most of the time. Then the quiet gets old, and I miss people. Some call that an ambivert.</p>
-      <p>So I'm glad you came. Everything in here connects to me somehow, and you can skip what you like.</p>
+      <p>It's like flipping through channels with a friend.</p>
+      <p>I'm an introvert, until the quiet gets old and I miss people.</p>
+      <p>Everything in here connects to me. Skip what you like.</p>
     </div>
     <ul class="signs">{facts.map((fact) => <li><p>{fact}</p></li>)}</ul>
   </div>
@@ -186,8 +186,8 @@ const machines = [
     <div class="words">
       <h2 id="dots-title">You can't connect the dots looking forward.</h2>
       <div class="text">
-        <p>Steve Jobs told a graduating class that at Stanford in 2005. The line only shows when you look back.</p>
-        <p>So I look back a lot. This whole website is me doing it.</p>
+        <p>Steve Jobs said that at Stanford in 2005.</p>
+        <p>So I look back a lot. This website is me doing it.</p>
       </div>
     </div>
   </div>
@@ -214,13 +214,13 @@ const machines = [
     </div>
     <div class="text">
       <div>
-        <p>That's Athens. In 1846 the painter Leo von Klenze looked at these broken stones and saw all of it standing.</p>
+        <p>That's Athens. In 1846, Leo von Klenze painted it whole again.</p>
       </div>
       <div>
-        <p>My head does that too. A shy student, a broken thing, a blank page: I see it finished first. The how comes later.</p>
+        <p>My head does that too. I see it finished first, and the how comes later.</p>
       </div>
       <div>
-        <p>It's why I love presentations. I get to show you the thing before it exists.</p>
+        <p>That's why I love presentations: I can show you a thing before it exists.</p>
         <p>What are you looking at that nobody else sees yet?</p>
       </div>
     </div>
@@ -237,9 +237,9 @@ const machines = [
     <div class="words">
       <h2 id="teaching-title">I teach the lesson. Then I stick around.</h2>
       <div class="text">
-        <p>I've taught English online since 2019: real conversations, clear sounds, honest sentences.</p>
-        <p>I start with the person. What makes you laugh? What do you wish you could say?</p>
-        <p>If you're stuck, I go looking for the reason. The lesson comes out of that.</p>
+        <p>I've taught English online since 2019.</p>
+        <p>I start with you. What do you wish you could say?</p>
+        <p>Stuck? I look for the reason, and the lesson comes out of that.</p>
       </div>
     </div>
   </div>
@@ -248,16 +248,16 @@ const machines = [
     <h3 aria-label="confidence"><span>con</span><span>fi</span><span>dence</span></h3>
     <p class="sound"><span>/ˈkɑnfədəns/</span> <i>noun</i></p>
     <p class="usage">What shows up when you stop translating in your head and just talk.</p>
-    <p class="usage">I speak English, Filipino, and a lot of Taglish, so mixing is fine with me. You don't need a perfect accent. You need one more try.</p>
+    <p class="usage">You don't need a perfect accent. You need one more try.</p>
   </div>
   <div class="mentor">
     <Photo tall name="classroom" class="fill" alt="An empty classroom with rows of desks facing the board." />
     <div class="words-over">
       <h3>A teacher answers the question. A mentor remembers you asked.</h3>
       <div class="text">
-        <p>The class record says who was there. I remember who was scared to talk, and who did it anyway.</p>
-        <p>I notice what you're good at before you do, and I tell you. That's Individualization and Maximizer, two of my top strengths. I can't help it.</p>
-        <p>I've had mentors too. Has somebody done that for you? Do it for the next one.</p>
+        <p>I remember who was scared to talk, and who did it anyway.</p>
+        <p>I notice what you're good at before you do, and I tell you.</p>
+        <p>Has somebody done that for you? Do it for the next one.</p>
       </div>
     </div>
     <ul class="supplies">{supplies.map(([photo, name]) => <li><Photo name={photo} sizes="(min-width: 60rem) 26vw, 60vw" widths={[480, 960]} /><span>{name}</span></li>)}</ul>
@@ -270,9 +270,9 @@ const machines = [
     <div class="words">
       <h2 id="computers-title">I like to see the parts.</h2>
       <div class="text">
-        <p>I reverse engineer things without meaning to. Show me a finished one, and I start guessing how it was made.</p>
-        <p>Windows 95 gave most people a Start button. It gave me the Registry and batch files.</p>
-        <p>Apple came in 2013. It just works, and I got tired of that. So Linux is next.</p>
+        <p>Show me a finished thing, and I start guessing how it was made.</p>
+        <p>Windows 95 gave most people a Start button. It gave me the Registry.</p>
+        <p>Apple just works. I got tired of that, so Linux is next.</p>
       </div>
     </div>
   </div>
@@ -291,7 +291,7 @@ const machines = [
   <div class="top-five">
     <div class="top-five-head">
       <h2 id="habits-title">The <span>small</span> stuff counts</h2>
-      <p>CliftonStrengths asked me 177 quick questions and handed back five words. I kept them.</p>
+      <p>CliftonStrengths asked me 177 questions and handed back five words.</p>
     </div>
     <ol class="strengths">
       {strengths.map(({ name, domain, photo, means, line }) => (
@@ -308,7 +308,7 @@ const machines = [
           <path pathLength="1" d={scribble(80)} /><text x="1120" y="90">0.4</text>
           <path pathLength="1" d={scribble(200)} /><text x="1120" y="210">0.5</text>
         </svg>
-        <p>I'm also left-handed, and loyal to a black gel pen, 0.4 or 0.5 mm. Small, yes. I'd still notice if you swapped it.</p>
+        <p>I'm left-handed, and loyal to a black gel pen, 0.4 or 0.5 mm. Swap it and I'd notice.</p>
       </div>
     </div>
   </div>
@@ -326,10 +326,8 @@ const machines = [
       <div class="text">
         <p class="lead">My Kindle Oasis has a bit of everything.</p>
         <p><cite>Angels &amp; Demons</cite> was the first book I ever finished.</p>
-        <p>Now I read psychology, philosophy, and physics. They keep asking the same thing I do: why?</p>
-        <p>I'm a fan of quantum physics and time travel theory. Ask me about either one, and bring snacks.</p>
-        <p>I hated math, though. Then one video lit a spark. <a href="#jack">That story is over at Jack.</a></p>
-        <p>Got an odd little interest? Keep it.</p>
+        <p>Ask me about quantum physics or time travel. Bring snacks.</p>
+        <p>I hated math, until one video. <a href="#jack">That story is over at Jack.</a></p>
       </div>
     </div>
   </div>
@@ -343,12 +341,12 @@ const machines = [
         <h2 id="faith-title">Grace, from beginning to end</h2>
         <div class="text">
           <p class="lead">I didn't find God. He found me, and he took me in.</p>
-          <p>That's my life verse, Psalm 27:10. It's the one I hold on to. In Hebrew, it ends like this:</p>
+          <p>That's my life verse, Psalm 27:10. In Hebrew, it ends like this:</p>
           <p class="tongue" lang="he" dir="rtl">וַיהוָה יַאַסְפֵנִי</p>
           <Verse at="Psalm 27:10">the LORD will take me in</Verse>
-          <p>The same verb is used for bringing in a harvest. You gather it, and you take it home.</p>
-          <p>Rembrandt painted a son who comes home with nothing, and a father who holds him anyway. I know that son.</p>
-          <p>From here on it goes both ways: a verse where God talks to me, then my answer under it.</p>
+          <p>The same verb is used for bringing in a harvest.</p>
+          <p>Rembrandt painted a son who comes home with nothing. I know that son.</p>
+          <p>From here on, God talks to me in a verse, and I answer under it.</p>
         </div>
       </div>
     </div>
@@ -358,8 +356,8 @@ const machines = [
         <div class="text">
           <p class="tongue" lang="grc">τῇ γὰρ χάριτί ἐστε σεσῳσμένοι διὰ πίστεως</p>
           <Verse at="Ephesians 2:8">For by grace you have been saved through faith.</Verse>
-          <p>Paul wrote that to a church in Ephesus. This papyrus copy of his letters is from about the year 200.</p>
-          <p>I read it in English, all these years later, and it still means me. Grace is why the door was open.</p>
+          <p>This copy of Paul's letters is from about the year 200.</p>
+          <p>All these years later, it still means me.</p>
           <p class="reply">Thank you for having it written down.</p>
         </div>
       </div>
@@ -370,9 +368,9 @@ const machines = [
         <div class="text">
           <p class="tongue">it is the gift of God, not a result of works</p>
           <p class="verse"><a href="https://www.esv.org/Ephesians+2:8-9/">Ephesians 2:8-9</a></p>
-          <p>I can't work my way to God. I tried that as a boy, with a list.</p>
-          <p>Nobody earns a gift. Someone else pays, someone else brings it to you, and all that's left is to take it.</p>
-          <p>So I took it. Then I learned he'd taken me first.</p>
+          <p>I tried to work my way to God as a boy, with a list.</p>
+          <p>Nobody earns a gift. You take it.</p>
+          <p>So I did. Then I learned he'd taken me first.</p>
           <p class="reply">My hands are open.</p>
         </div>
       </div>
@@ -434,10 +432,10 @@ const machines = [
     <Photo name="faith-dort" quality={28} sizes="(min-width: 60rem) 50vw, 100vw" alt="An engraving from the time of the Synod of Dort: rows of churchmen facing each other in a high wooden hall." />
     <div class="text">
       <h3>My questions were four hundred years old.</h3>
-      <p>The argument in my head had already happened, in the Dutch city of Dordrecht, in 1618 and 1619.</p>
-      <p>Reformed churches met there to settle how God saves people. The Synod of Dort gave five answers.</p>
-      <p>Much later, English speakers turned them into a flower: TULIP.</p>
-      <p>I read all five, and I found my life verse in every one.</p>
+      <p>Reformed churches met in Dordrecht in 1618 and argued about the same things.</p>
+      <p>The Synod of Dort gave five answers about how God saves people.</p>
+      <p>Much later, in English, they became a flower: TULIP.</p>
+      <p>I found my life verse in every one.</p>
     </div>
   </div>
   <div class="reel bloom">
@@ -462,14 +460,13 @@ const machines = [
       <p class="gloria" lang="la">Soli Deo gloria</p>
       <div class="text">
         <div>
-          <p class="lead">Bach ended his church music with three letters: S.&nbsp;D.&nbsp;G. Glory to God alone.</p>
-          <p>I'd like to sign an ordinary Tuesday like that: an English lesson, a fixed computer, a silly show with a friend.</p>
-          <p>It came from him, and it goes back to him.</p>
+          <p class="lead">Bach signed his church music S.&nbsp;D.&nbsp;G. Glory to God alone.</p>
+          <p>I'd like to sign an ordinary Tuesday like that.</p>
         </div>
         <div>
           <Verse at="1 Corinthians 10:31">whatever you do, do all to the glory of God</Verse>
           <p class="reply">Then take today, all of it.</p>
-          <p>Are you still keeping a list of your own? You can put it down.</p>
+          <p>Still keeping a list of your own? You can put it down.</p>
           <p>God takes people in. He took me in.</p>
         </div>
       </div>

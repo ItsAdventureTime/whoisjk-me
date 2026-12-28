@@ -46,7 +46,7 @@
     "by": "HBO television network",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Silicon_Valley_logo.png",
-    "edits": "resized"
+    "edits": "traced into a vector file"
   },
   "wonder-years": {
     "title": "The Wonder Years (1988 TV series) logo",
@@ -103,14 +103,14 @@
     "by": "Hollywood Pictures / American Zoetrope",
     "license": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Jack_logo.png",
-    "edits": "resized"
+    "edits": "traced into a vector file"
   },
   "interstellar": {
-    "title": "Interstellar film logo",
+    "title": "Interstellar title lettering",
     "by": "Paramount Pictures / Warner Bros. Pictures",
     "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Interstellar_film_logo.png",
-    "edits": "enlarged, edges sharpened"
+    "source": "https://www.themoviedb.org/movie/157336-interstellar/images/logos",
+    "edits": "traced into a vector file"
   },
   "tenet": {
     "title": "Tenet logo",

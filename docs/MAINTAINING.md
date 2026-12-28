@@ -11,15 +11,14 @@ How to change the content without breaking the page. [DESIGN.md](../DESIGN.md) c
 
 ## Write
 
-Use first person and American English, with no em or en dashes in public copy. Faith stays in the Faith section. Everywhere else, connect the subject to his personality, how he thinks, or his experiences. Say early how it connects to Juan Karlo, and give only as much of its story as that needs. Keep each paragraph to one idea and one to three short sentences. Do not add a fact about Juan Karlo that Juan Karlo has not supplied.
+Use first person and American English, with no em or en dashes in public copy. Faith stays in the Faith section. Everywhere else, connect the subject to his personality, how he thinks, or his experiences. Say early how it connects to Juan Karlo, and give only as much of its story as that needs. Most visitors scan, so open with one line that holds the point, then add two to four short lines. Each is its own paragraph with one idea and at most 18 words. Do not add a fact about Juan Karlo that Juan Karlo has not supplied.
 
-The facts about all 28 titles were checked on the web on December 26, 2026. Three of them will go out of date:
+The facts about all 28 titles were checked on the web on December 26, 2026. Two of them will go out of date:
 
 | Channel | Text to revisit | When |
 | --- | --- | --- |
 | The Morning Show | The final season "starts on March 31, 2027" | After that date |
 | Avatar: The Last Airbender | The last season is "due in 2027", and its years read "2024 to now" | When Netflix releases it |
-| Beavis and Butt-Head | New episodes "still arriving in 2026" | When the next season starts or the show ends |
 
 ## Add a photograph or a logo
 
@@ -28,7 +27,7 @@ Astro turns each photograph into AVIF and WebP files in several widths, so visit
 1. Pick a file with an open license or in the public domain. Read its page, because some files carry a watermark or a doubtful license.
 2. Remove the camera data. Blur license plates, and blur anything that names a place in the Philippines.
 3. Save it as a JPEG, 1920 to 2560 pixels wide, in `src/photos/`. Use a WebP when part of the picture is transparent, like the plastic chair, or the cloud tops that fade out at the top.
-4. Add its title, author, license, source, and your edits to `src/photos/credits.json`. A test fails when a picture has no credit. Logos work the same way in `src/logos/`.
+4. Add its title, author, license, source, and your edits to `src/photos/credits.json`. A test fails when a picture has no credit. Logos work the same way in `src/logos/`, as an SVG whenever you can get one. A small PNG looks blurred at title size.
 5. Place it with `<Photo name="..." />`, and set `sizes` to the width it really takes up. Add `tall` when a wide photo fills a phone screen, so phones get a sharp portrait crop.
 
 When a moving photo needs a tint or a faded edge, edit the file. A CSS `filter` or `mask` on a moving picture is slow on a phone.

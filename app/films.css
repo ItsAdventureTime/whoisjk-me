@@ -205,7 +205,7 @@
 }
 
 /* Interstellar: dust on Earth, then Saturn, then the black hole, then a daughter's bookshelf that goes on forever.
-   The title is the film's own lettering: white on the dark, and black where the light breaks through. */
+   The title is the film's own lettering, plain and white, from one side of the window to the other. */
 #interstellar { --focus: #ffd98a; background: #03050a; }
 .voyage { position: relative; }
 .cosmos { position: relative; height: 100vh; height: 100svh; overflow: clip; background: #03050a; }
@@ -214,9 +214,10 @@
 .gargantua { transform: rotate(-9deg); }
 .cosmos > .saturn, .cosmos > .duststorm { display: none; }
 /* The dust and the cloud tops fade out inside their own files, so nothing has to be masked while it moves. */
-.duststorm { z-index: 2; }
+/* The storm is taller than a wide window and nothing clips it, so its soft top edge is what you see when it falls away. */
+.duststorm { z-index: 2; top: auto; height: max(100%, 65vw); overflow: visible; }
 .duststorm img { transform-origin: 60% 100%; }
-#interstellar h3 { position: absolute; z-index: 4; left: 0; right: 0; bottom: 17svh; }
+#interstellar h3 { position: absolute; z-index: 4; left: var(--gutter); right: var(--gutter); bottom: 17svh; }
 #interstellar h3 .logo { width: 100%; height: auto; }
 .icefield { position: relative; display: grid; align-content: end; gap: 1rem; min-height: 115svh; padding: 40svh var(--gutter) 18svh; overflow: clip; background: #0d1216; }
 .icefield::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(#03050a, transparent 24%, transparent 40%, rgb(6 10 14 / 0.84) 74%, #0a0705); }
@@ -246,7 +247,7 @@
 .morse .dash { width: 1.5rem; }
 @media (min-width: 60rem) {
   .gargantua, .saturn { width: min(96vw, 170svh); top: 43%; }
-  #interstellar h3 { left: 6vw; right: 6vw; bottom: 7svh; }
+  #interstellar h3 { bottom: max(7svh, 6.5rem); }
   .icefield { min-height: 130svh; padding-bottom: 20svh; }
   .icefield .lead { max-width: 20ch; font-size: clamp(4rem, 6.2vw, 8.5rem); line-height: 0.96; }
   .library .words { --scrim: linear-gradient(90deg, var(--g96), var(--g84) 38%, transparent 66%); }

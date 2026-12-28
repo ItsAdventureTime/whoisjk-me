@@ -33,7 +33,7 @@ A personal website, closer to an autobiography than to a profile. It is not a fa
 - Social links are plain links, shown as large buttons with the name of each network and its logo in the shape and colors of that company's brand guide. The handle is never written on the page.
 - No trailers. Naming a title is enough. Official posters and websites are a reference for lettering, colors, and the choice of photograph.
 - Everything except the games screen is photorealistic. It uses real photographs with an open license or in the public domain.
-- A title uses its real logo when Wikimedia Commons lists that logo as public domain or freely licensed. Otherwise it uses the closest open typeface.
+- A title uses its real logo when Wikimedia Commons lists that logo as public domain or freely licensed. A sharper copy of the same lettering may come from another source, with its credit. Otherwise it uses the closest open typeface.
 - Every photo and logo is credited on `/credits/`. No film stills, posters, copied clips, character art, or long quotations. A copyright notice does not replace permission.
 - Never publish: age or birth year, a city or street, any email address or `mailto:` link, health or family-care details, unverified credentials.
 - Allowed: Philippines, November 21, Scorpio, Dragon.
@@ -49,7 +49,7 @@ A personal website, closer to an autobiography than to a profile. It is not a fa
 - Faith has its own section, and it stays there. Every other section connects to his personality, how he thinks, or what he has lived through, and never to faith. The site is about a person, not about Christianity.
 - Faith comes after Small things and before the shows, so a visitor meets the person first.
 - The connections vary. Don't lean on computers for all of them. His quiet side, his need for the reason behind the reason, time, physics, and calculus are on the list below.
-- Every subject connects to Juan Karlo, and the copy says how. Most visitors scan, so each channel opens with one line that holds the point. Short paragraphs follow, with one idea in each. The tone is a friend talking: warm, plain, and encouraging.
+- Every subject connects to Juan Karlo, and the copy says how. Most visitors scan, and long paragraphs tire them. Each channel opens with one line that holds the point, then two to four short lines, with one idea in each and never more than 18 words. The tone is a friend talking: warm, plain, and encouraging.
 - The first screen welcomes people and shows the full name, Juan Karlo de Guzman, in letters anyone can read.
 - The faith section tells his path as a timeline in years, and each stop has its own place, light, and lettering: Roman Catholic childhood, born again in 2016, into theology around 2020, Reformed and Calvinist by 2022 to 2023. Every part goes both ways: what God says to Juan Karlo, and what he says back. It opens on his life verse, Psalm 27:10, and the verse's promise, that the LORD takes him in, runs through every stop. The page quotes only that promise. The years around 2020 center on predestination, double predestination, and free will. It ends with the Synod of Dort, the five points of TULIP, and Soli Deo gloria. The lettering has to feel holy, never eerie.
 - The dots section takes after a Steve Jobs keynote and then runs as past, present, and future.
