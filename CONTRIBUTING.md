@@ -28,7 +28,7 @@ For anything larger than a typo, open an issue first, so you don't spend an even
 5. For a visual change, look at the page on a phone and a desktop, with the pause button pressed, and with reduced motion turned on.
 6. Open a pull request that says what a visitor will notice.
 
-Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), for example `fix: keep the remote clear of the keyboard`.
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/), for example `fix: keep the remote clear of the keyboard`. Keep the title under 60 characters, in words a visitor would understand.
 
 By sending code, you agree that it is published under the [MIT License](LICENSE). A new picture needs an open license and a full entry in `credits.json`.
 

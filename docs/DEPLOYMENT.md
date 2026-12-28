@@ -17,7 +17,7 @@ GitHub Actions runs `pnpm check` and `pnpm test` on the same push. It doesn't de
    git diff --check
    ```
 
-3. Commit with a [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) subject, such as `fix: keep the name clear of the list`. Use the body to say what changed for visitors.
+3. Commit with a [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) subject, such as `fix: keep the name clear of the list`. Start with a verb, use at most 60 characters, and leave out the full stop. When the title isn't enough, add a blank line and up to six short bullets, wrapped at 72 characters. Say what changed for visitors, or why it had to change.
 4. Push:
 
    ```bash
