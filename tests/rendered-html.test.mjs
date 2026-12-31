@@ -90,7 +90,7 @@ test("builds the personal site as a complete static document", async () => {
   }
 
   // The networks are named. The handle is only in the addresses.
-  assert.doesNotMatch(html.replace(/<[^>]+>/g, " "), /trustjkbro/);
+  assert.doesNotMatch(html.replace(/<script[^>]*>.*?<\/script>/gs, "").replace(/<[^>]+>/g, " "), /trustjkbro/);
 
   // Naming a title is enough: no trailers, no players, nothing from a video site.
   assert.doesNotMatch(html, /<iframe|<video|youtube\.com|youtu\.be|ytimg/i);
@@ -137,7 +137,10 @@ test("builds the personal site as a complete static document", async () => {
   for (const selector of heights) assert.ok(!selector.includes(".measured"), `forgets its height during a jump: ${selector}`);
 
   // The Content Security Policy blocks inline scripts, handlers, and styles.
-  for (const [tag] of html.matchAll(/<script[^>]*>/g)) assert.match(tag, / src="\/_astro\/[^"]+\.js"/);
+  // The one tag without an address holds facts for search engines. Browsers never run it.
+  const tags = [...html.matchAll(/<script[^>]*>/g)].map(([tag]) => tag);
+  assert.equal(tags.filter((tag) => tag.includes('type="application/ld+json"')).length, 1);
+  for (const tag of tags) assert.match(tag, / src="\/_astro\/[^"]+\.js"| type="application\/ld\+json"/);
   assert.doesNotMatch(html, /<style| style=| on[a-z]+="/i);
 });
 
@@ -152,6 +155,44 @@ test("the sitemap lists every page once, by its canonical address", async () => 
   // A day of slack, because the build server and the Philippines are not always on the same date.
   for (const [, url, date] of listed) assert.ok(Date.parse(date) < Date.now() + 86_400_000, `${url} has a date in the future`);
   assert.match(await read("../dist/client/robots.txt"), /^Sitemap: https:\/\/whoisjk\.me\/sitemap\.xml$/m);
+});
+
+test("AI assistants get the same words as Markdown", async () => {
+  const [html, page, credits, guide, headers] = await Promise.all(["../dist/client/index.html", "../dist/client/index.md", "../dist/client/credits/index.md", "../dist/client/llms.txt", "../public/_headers"].map(read));
+  const { channels } = await evaluate("../src/lib/channels.ts", "channels");
+
+  // Every channel is in both files, and every paragraph a visitor can read is in the copy.
+  const letters = (text) => text.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, "").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/\]\([^)]*\)/g, "").replace(/[^\p{L}\p{N}]/gu, "");
+  const words = letters(page);
+  for (const { id, name } of channels) assert.ok(guide.includes(`[${name}](https://whoisjk.me/#${id})`), `${name} is not in llms.txt`);
+  const main = html.slice(html.indexOf("<main"), html.indexOf("<dialog")).replace(/<div class="press">.*?<\/div>/s, "").replace(/<(ul|div|p)[^>]* aria-hidden="true">.*?<\/\1>/gs, "");
+  const paragraphs = [...main.matchAll(/<p(?: [^>]*)?>(.*?)<\/p>/gs)].map(([, text]) => letters(text)).filter(Boolean);
+  assert.ok(paragraphs.length > 200);
+  for (const text of paragraphs) assert.ok(words.includes(text), `the Markdown copy misses: ${text}`);
+
+  const secret = await privateWords();
+  for (const text of [page, credits, guide]) {
+    assert.doesNotMatch(text, /<\/?[a-z]+[ >]|&#?\w+;|undefined|\[object/, "markup is left in a Markdown file");
+    assert.doesNotMatch(text, /[\u2013\u2014]|mailto:|\bJK\b/);
+    assert.doesNotMatch(text.replace(/\]\([^)]*\)/g, ""), /trustjkbro/);
+    assert.doesNotMatch(text, /(?<!\/)\b[\w.%+-]+@[\w.-]+\.[A-Z]{2,}\b/i);
+    // The credits quote the titles of files on Wikimedia Commons, and those may hold any year.
+    if (text !== credits) assert.ok(!secret.some((word) => text.toLowerCase().includes(word)), "a Markdown file has a word from private-words.txt");
+  }
+  assert.match(page, /^updated: \d{4}-\d{2}-\d{2}$/m);
+
+  // Each page says where its copy is, and each copy says which page is the real one.
+  for (const [file, path] of [["index.html", "/index.md"], ["credits/index.html", "/credits/index.md"]]) {
+    assert.ok((await read(`../dist/client/${file}`)).includes(`<link rel="alternate" type="text/markdown" href="${path}"`));
+    assert.ok(headers.includes(`<${path}>; rel="alternate"; type="text/markdown"`));
+    assert.ok(headers.includes(`Link: <https://whoisjk.me${path.replace("index.md", "")}>; rel="canonical"`));
+  }
+
+  // What search engines are told is on the page as well.
+  const { mainEntity } = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  assert.equal(mainEntity.name, "Juan Karlo de Guzman");
+  assert.deepEqual(Object.keys(mainEntity).sort(), ["@type", "alternateName", "homeLocation", "name", "sameAs", "url"]);
+  for (const url of mainEntity.sameAs) assert.ok(html.includes(`href="${url}"`));
 });
 
 test("has no contact form, endpoint, or mail binding", async () => {
@@ -183,10 +224,14 @@ test("security headers and motion rules stay in step", async () => {
     if (name !== "globals") assert.doesNotMatch(still, /animation:/, `${name}.css animates outside the motion query`);
   }
 
-  // The pause button stops the pictures too, not only the loops.
-  assert.match(await read("../app/motion.css"), /\.still :is\(\.scene, \.ground, \.photo img\)/);
-  for (const name of ["air", "camera"]) assert.match(await read(`../src/scripts/${name}.ts`), /\.light/, `${name}.ts keeps running on a device that can't keep up`);
-  for (const name of ["air", "camera", "remote"]) assert.match(await read(`../src/scripts/${name}.ts`), /prefers-reduced-motion: reduce/, `${name}.ts ignores reduced motion`);
+  // The pause button stops everything, and the list of exceptions is spelled out.
+  assert.match(await read("../app/motion.css"), /\.still main :not\([^{]+\{[^}]*animation: none !important/);
+  // One file decides whether anything may move, so no script can forget one of the three reasons to stop.
+  for (const name of ["air", "camera", "remote", "stage"]) {
+    const script = await read(`../src/scripts/${name}.ts`);
+    assert.match(script, /from "\.\/motion"/, `${name}.ts moves without asking`);
+    assert.ok(!/prefers-reduced-motion|contains\("(still|light)"\)|"\.(still|light)/.test(script), `${name}.ts has its own idea of when to stop`);
+  }
 
   // The Kindle turns its pages by the clock. Tied to the scroll, one flick skipped five of them.
   const me = await read("../app/me.css");
@@ -199,6 +244,29 @@ test("security headers and motion rules stay in step", async () => {
   assert.ok(built.match(/animation-timeline:/g).length > 20);
   assert.doesNotMatch(built, /url\("?data:/);
   assert.doesNotMatch(built, /animation:[^;}]* (?:view\(|--)/);
+});
+
+test("a motion name means one move on the whole page", async () => {
+  const css = (await Promise.all(["globals", "me", "shows", "films", "motion"].map((name) => read(`../app/${name}.css`)))).join("\n");
+  // The page loads all five files, and with two moves under one name the later one wins without a warning.
+  const moves = [...css.matchAll(/@keyframes ([\w-]+) \{((?:[^{}]|\{[^{}]*\})*)\}/g)].map(([, name, steps]) => [name, steps.replace(/\s+/g, " ").trim()]);
+  const names = moves.map(([name]) => name);
+  assert.deepEqual(names.filter((name, index) => names.indexOf(name) !== index), [], "a name is used twice");
+  const twins = moves.filter(([, steps], index) => moves.findIndex(([, other]) => other === steps) !== index).map(([name]) => name);
+  assert.deepEqual(twins, [], "the same move exists under another name");
+
+  const rules = css.replace(/@keyframes [\w-]+ \{(?:[^{}]|\{[^{}]*\})*\}/g, "").replace(/\/\*.*?\*\//gs, "");
+  const known = new Set([...names, "none", "both", "forwards", "reverse", "infinite", "linear", "steps", "var", "calc", "ease-in", "ease-out", "ease-in-out", "cubic-bezier", "important"]);
+  for (const [, value] of rules.matchAll(/animation(?:-name)?: ([^;}]+)/g)) {
+    for (const [word] of value.replace(/--[\w-]+/g, "").matchAll(/(?<![\w.-])[a-z][\w-]*/g)) assert.ok(known.has(word), `no such move: ${word}`);
+  }
+  for (const name of names) assert.match(rules, new RegExp(`animation(-name)?:[^;}]*(?<![\\w-])${name}(?![\\w-])`), `nothing uses ${name}`);
+  const declared = new Set([...rules.matchAll(/view-timeline: (--[\w-]+)/g)].map(([, name]) => name));
+  for (const [, value] of rules.matchAll(/animation-timeline: ([^;})]+)[;}]/g)) {
+    for (const [name] of value.matchAll(/--[\w-]+/g)) assert.ok(declared.has(name), `no such timeline: ${name}`);
+  }
+  // A transition takes its time from the shared list, so the whole page answers at the same speed.
+  for (const [, value] of rules.matchAll(/transition: ([^;}]+)/g)) assert.doesNotMatch(value, /(?<![\w-])[\d.]+m?s\b/, `its own timing: ${value}`);
 });
 
 test("no file in this public repository has a private word", async () => {
