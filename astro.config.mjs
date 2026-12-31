@@ -1,5 +1,6 @@
 import { defineConfig } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
+import markdown from "./scripts/markdown.mjs";
 
 export default defineConfig({
   output: "server",
@@ -11,6 +12,7 @@ export default defineConfig({
     prerenderEnvironment: "node",
     imageService: "compile",
   }),
+  integrations: [markdown()],
   session: false,
   security: {
     checkOrigin: true,

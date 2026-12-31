@@ -15,6 +15,7 @@ The site is a family TV with 38 channels. It covers the games he grew up on, how
 - **Made for phones too.** Channels off screen are skipped. Phones get fewer moving layers, and a device that stutters gets a lighter version by itself.
 - **Accessible.** The target is WCAG 2.2 AA. There is a pause button, keyboard access throughout, and support for reduced motion.
 - **Private.** There are no cookies, analytics, forms, or trackers. Every file comes from the site itself, under a strict Content Security Policy.
+- **Readable for assistants.** Each build also writes the site as [Markdown](https://whoisjk.me/index.md), with an [`llms.txt`](https://whoisjk.me/llms.txt) that points to it.
 - **Credited.** Every photograph and logo is listed with its author and license on the [credits page](https://whoisjk.me/credits/).
 
 ## Built with
@@ -48,7 +49,7 @@ Open `http://localhost:4321`. The site needs no environment variables or account
 | `pnpm dev` | Starts a local server that updates as you edit |
 | `pnpm build` | Builds the site into `dist/`. The first build converts more than 160 photographs, which can take 15 minutes. Later builds take seconds |
 | `pnpm check` | Checks the types and the Astro files |
-| `pnpm test` | Builds the site, then tests the pages, the games, the sitemap, the credits, and the security headers |
+| `pnpm test` | Builds the site, then tests the pages, the games, the motion, the sitemap, the Markdown copies, the credits, and the security headers |
 
 ## Where things are
 
@@ -61,7 +62,7 @@ Open `http://localhost:4321`. The site needs no environment variables or account
 | `src/photos/`, `src/logos/` | Pictures, each folder with a `credits.json` |
 | `app/` | Stylesheets and typefaces |
 | `public/` | Security headers, the sitemap, `robots.txt`, and the icon |
-| `scripts/` | The tool that downloads the typefaces |
+| `scripts/` | The tool that downloads the typefaces, and the one that writes the Markdown copies |
 | `tests/` | The tests |
 
 ## Documents

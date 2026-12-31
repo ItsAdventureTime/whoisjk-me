@@ -17,6 +17,29 @@ export const prerender = true;
 
 const title = "Juan Karlo de Guzman | Nine games, thirteen shows, fifteen films";
 const description = "Hi, I'm Juan Karlo, from the Philippines. The games I grew up on, how I think and teach, my faith, and the shows and films I love, one channel at a time.";
+/** Tells search engines whose page this is, in the words of schema.org. Keep it to what the page itself says. */
+const profile = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  url: "https://whoisjk.me/",
+  name: title,
+  description,
+  inLanguage: "en-US",
+  mainEntity: {
+    "@type": "Person",
+    name: "Juan Karlo de Guzman",
+    alternateName: "Juan Karlo",
+    url: "https://whoisjk.me/",
+    homeLocation: { "@type": "Country", name: "Philippines" },
+    sameAs: [
+      "https://www.facebook.com/trustjkbro",
+      "https://www.instagram.com/trustjkbro/",
+      "https://x.com/trustjkbro",
+      "https://t.me/trustjkbro",
+      "https://www.threads.com/@trustjkbro",
+    ],
+  },
+};
 ---
 <!doctype html>
 <html lang="en-US">
@@ -31,9 +54,11 @@ const description = "Hi, I'm Juan Karlo, from the Philippines. The games I grew 
     <meta property="og:url" content="https://whoisjk.me/" />
     <meta name="theme-color" content="#05060f" />
     <link rel="canonical" href="https://whoisjk.me/" />
+    <link rel="alternate" type="text/markdown" href="/index.md" title="This page in Markdown" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {/* The three faces on the first screen, so my name never changes its lettering while you read it. */}
     {[textFont, nameFont, buttonFont].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(profile)} />
   </head>
   <body>
     <a class="skip" href="#about">Skip to content</a>

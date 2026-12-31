@@ -29,6 +29,7 @@
     "@astrojs/check": "0.9.12",
     "astro": "7.5.3",
     "typescript": "6.0.3",
+    "ultrahtml": "1.7.0",
     "wrangler": "4.177.0"
   },
   "type": "module",

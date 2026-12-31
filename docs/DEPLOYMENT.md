@@ -55,6 +55,22 @@ The build publishes `public/sitemap.xml` and `public/robots.txt`. Cloudflare add
 
 To change them, go to **Security** → **Settings**, filter by **Bot traffic**, and open **AI Crawler and Agent access policies**. Do not copy Cloudflare's rules into `public/robots.txt`.
 
+On December 31, 2026, Cloudflare answered GPTBot and ClaudeBot with an error 403. Both collect text for training. The agents that search or read a page for somebody got in: OAI-SearchBot, ChatGPT-User, Claude-User, Claude-SearchBot, PerplexityBot, Googlebot, and Bingbot.
+
+Every build also writes the site for assistants:
+
+| Address | What it is |
+| --- | --- |
+| [`/index.md`](https://whoisjk.me/index.md) | The home page in Markdown, every channel in order |
+| [`/credits/index.md`](https://whoisjk.me/credits/index.md) | The credits in Markdown |
+| [`/llms.txt`](https://whoisjk.me/llms.txt) | What the site is, with a link to each channel, in the format of [llmstxt.org](https://llmstxt.org) |
+
+`scripts/markdown.mjs` makes them from the finished pages, so there is no second text to keep up to date. The pages point to their copies with a `<link rel="alternate">` and a `Link` header, and `public/_headers` names the real page as the canonical address of each copy. The copies stay out of the sitemap for the same reason.
+
+The home page also describes itself in the vocabulary of schema.org, as a `ProfilePage` about a `Person`. Its facts are in `src/pages/index.astro`. Add only what a visitor can also read on the page, and never a birth date.
+
+Google says it [ignores `llms.txt` and Markdown copies](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), so they do nothing for the ranking there. They are for assistants that open the site on somebody's behalf. The pages don't send Markdown from their own address to a program that asks for it, because a Worker would then have to run for every visitor.
+
 ## References
 
 - [Workers Builds configuration](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
