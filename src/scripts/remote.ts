@@ -17,6 +17,7 @@ export function setUpRemote() {
   let watched: HTMLElement | null = null;
   let running: ViewTransition | null = null;
   let last = -Infinity;
+  let faces = 0;
 
   const show = (index: number) => {
     // The readout rolls over like a counter, in the direction you're going.
@@ -31,6 +32,16 @@ export function setUpRemote() {
     // Fetch what the neighbors open on, so the next press never lands on an empty screen. The rest of a long channel can wait:
     // the browser fetches it when the visitor gets near.
     if (index) for (const near of [sections[index - 1], sections[index + 1]]) for (const img of [...(near?.querySelectorAll("img") ?? [])].slice(0, 4)) img.loading = "eager";
+    // The neighbors' title faces too, once the scroll has settled. Otherwise a title could change its lettering while you look at it.
+    clearTimeout(faces);
+    faces = window.setTimeout(() => {
+      for (const near of [sections[index - 1], sections[index + 1]]) {
+        const title = near?.querySelector("h2, h3");
+        if (!title) continue;
+        const { fontWeight, fontFamily } = getComputedStyle(title);
+        document.fonts.load(`${fontWeight} 1em ${fontFamily}`).catch(() => {}); // Without the face, the next one in the list does the job.
+      }
+    }, 200);
     // Loops run only on the channel you're watching.
     if (watched !== sections[index]) {
       watched?.classList.remove("on");

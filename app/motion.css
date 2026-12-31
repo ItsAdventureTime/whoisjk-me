@@ -124,7 +124,6 @@
 .light .world > .words > .text, .light :is(.route, .altars, .celluloid) li { animation: none; }
 /* The title comes from above here, so it never slides over text that stands still. */
 .light .world > .words > :is(.when, h2, h3, h4) { --below: -5svh; }
-.light .afar img { filter: none; opacity: 0.4; }
 .light #stranger-things .logo { filter: none; }
 .light #jack .clockwork { mix-blend-mode: normal; opacity: 0.2; }
 .light .ride img { animation: none; }

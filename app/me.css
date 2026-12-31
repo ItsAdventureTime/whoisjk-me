@@ -5,9 +5,10 @@
 .street::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(transparent 30%, rgb(16 13 22 / 0.6) 58%, rgb(16 13 22 / 0.94) 88%); }
 .street > .fill img { transform-origin: 50% 42%; }
 .street > .lights-on { opacity: 0; }
-#about h2 { position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); bottom: 15svh; font: 800 clamp(3.75rem, 15.5vw, 5.5rem)/0.86 var(--text); letter-spacing: -0.04em; text-shadow: 0 0.02em 0.2em rgb(16 13 22 / 0.6); }
-#about h2 span { display: block; width: fit-content; }
-#about h2 span + span { margin-top: 0.2em; font-size: 0.5em; font-weight: 300; letter-spacing: -0.02em; line-height: 1; }
+#about h2 { position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); bottom: 15svh; font: 400 clamp(3.75rem, 23.5vw, 9rem)/0.86 var(--sign); text-transform: uppercase; color: #ffd23f; text-shadow: 0.035em 0.035em 0 #a81613; }
+/* On a phone the name stands on two lines, so each one can fill the street. */
+#about h2 span { display: block; width: min-content; }
+#about h2 span + span { width: max-content; margin-top: 0.3em; color: #fff; font-size: 0.4em; line-height: 1; text-shadow: 0.05em 0.05em 0 #a81613; }
 /* Two jeepneys: a red one crosses the street behind the name, then a blue one passes in front of it. They only drive, so without motion they stay home. */
 .ride { position: absolute; display: none; left: 0; }
 .ride .photo { overflow: visible; }
@@ -17,7 +18,7 @@
 .porch { position: relative; display: grid; gap: 2.5rem; padding: 6svh var(--gutter) 9rem; overflow: clip; background: linear-gradient(#100d16, #21172a 45%, #35221f); }
 .porch > .afar { opacity: 0.6; }
 .porch > .afar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#100d16, transparent 22%, transparent 60%, #35221f 94%); }
-.afar img { filter: blur(9px) brightness(0.55) saturate(1.2); }
+/* Out of focus and dark in the file itself. A blur in CSS over a whole window costs a phone more than the rest of the porch together. */
 .seat { position: relative; justify-self: center; width: min(62vw, 21rem); }
 .seat::before { content: ""; position: absolute; left: -22%; right: -22%; bottom: -5%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 200 130 / 0.42), transparent); }
 .seat .photo { overflow: visible; mask: linear-gradient(#000 94%, transparent); }
@@ -28,13 +29,14 @@
 .signs { position: relative; display: grid; gap: 1.5rem; }
 .signs li { --in: -70vw; --tilt: -2.5deg; }
 .signs li:nth-child(even) { --in: 70vw; --tilt: 2deg; justify-self: end; }
-.signs p { --paint: #ffd23f; --ink: #1b1408; width: fit-content; max-width: 17ch; padding: 0.7em 0.85em; border-radius: 4px; background: var(--paint); box-shadow: inset 0 0 0 3px var(--paint), inset 0 0 0 5px var(--ink); color: var(--ink); font-size: clamp(1.5rem, 6.6vw, 2rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; rotate: var(--tilt); }
+.signs p { --paint: #ffd23f; --ink: #1b1408; width: fit-content; max-width: 17ch; padding: 0.7em 0.85em; border-radius: 4px; background: var(--paint); box-shadow: inset 0 0 0 3px var(--paint), inset 0 0 0 5px var(--ink); color: var(--ink); font: 400 clamp(1.125rem, 5.2vw, 1.75rem)/1.1 var(--sign); text-transform: uppercase; text-wrap: balance; rotate: var(--tilt); }
 .signs li:nth-child(2) p { --paint: #c3201c; --ink: #fff; } .signs li:nth-child(3) p { --paint: #f6f1e4; --ink: #14328f; }
 .signs li:nth-child(4) p { --paint: #1a45ad; --ink: #fff; } .signs li:nth-child(5) p { --paint: #0b6b3a; --ink: #fff3b8; } .signs li:nth-child(6) p { --paint: #f28a1c; --ink: #1b1408; }
 @media (min-width: 60rem) {
   .street::before { background: linear-gradient(transparent 26%, rgb(16 13 22 / 0.5) 60%, rgb(16 13 22 / 0.94) 96%); }
-  #about h2 { bottom: 9svh; font-size: clamp(6rem, min(14.5vw, 30svh), 20rem); line-height: 0.8; }
-  #about h2 span + span { font-size: 0.42em; }
+  #about h2 { bottom: 9svh; font-size: clamp(5rem, min(12.2vw, 27svh), 18rem); }
+  #about h2 span { width: max-content; }
+  #about h2 span + span { font-size: 0.36em; }
   .ride.near { bottom: -4svh; width: min(66vw, 120svh); }
   .ride.far { bottom: 24svh; width: min(46vw, 78svh); }
   .porch { grid-template-columns: 5fr 7fr; gap: 0 6vw; padding-block: 0 16svh; }
@@ -43,7 +45,7 @@
   #about .lead { font-size: clamp(3.5rem, 6.6vw, 9rem); line-height: 0.92; }
   .porch > .text p:not(.lead) { max-width: 34ch; font-size: 1.25em; }
   .signs { grid-column: 2; gap: clamp(1.5rem, 5svh, 3.5rem); }
-  .signs p { font-size: clamp(1.75rem, min(3vw, 5.6svh), 3.75rem); }
+  .signs p { font-size: clamp(1.5rem, min(2.5vw, 4.8svh), 3.25rem); }
 }
 
 /* 07 Faith: a father and a son, a letter, a gift, five lines, a road with four stops and three questions, a synod, five letters, and Bach.
@@ -419,7 +421,7 @@
 /* 34 Connect: the same coast, later */
 #find-me { --focus: #ffd9a0; --ground: #170d0a; }
 #find-me .words { --drop: 40svh; gap: 2rem; }
-#find-me h2 { max-width: 13ch; font: 800 clamp(3rem, 13vw, 4.25rem)/0.92 var(--text); letter-spacing: -0.04em; }
+#find-me h2 { font: 400 clamp(2.125rem, 10vw, 3.5rem)/0.98 var(--sign); text-transform: uppercase; }
 .follow h3 { margin-bottom: 1.25rem; font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
 /* The five marks as their owners draw them: whole, in their own colors, with half a mark of clear space all around. */
 .socials { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.625rem; }
@@ -431,7 +433,7 @@
 .again a { display: inline-block; padding: 0.625rem 0; }
 @media (min-width: 60rem) {
   #find-me .words { --scrim: linear-gradient(0deg, var(--g96) 30%, var(--g84) 55%, transparent 92%); grid-template-rows: minmax(0, 1fr) auto auto; gap: clamp(1.25rem, 3svh, 3rem) 2rem; padding-top: 2rem; }
-  #find-me h2 { grid-area: 1 / 1 / 2 / 9; align-self: end; font-size: clamp(4rem, min(7.8vw, 13.5svh), 11rem); }
+  #find-me h2 { grid-area: 1 / 1 / 2 / 9; align-self: end; font-size: clamp(3rem, min(5.7vw, 10.5svh), 8.5rem); }
   #find-me .hail { grid-area: 1 / 9 / 2 / 13; align-self: end; }
   .follow { grid-area: 2 / 1 / 3 / 13; }
   .follow h3 { font-size: var(--lead); }

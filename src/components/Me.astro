@@ -1,4 +1,5 @@
 ---
+import channelStyles from "../../app/channels.css?url";
 import Channel from "./Channel.astro";
 import Photo from "./Photo.astro";
 import Verse from "./Verse.astro";
@@ -158,6 +159,9 @@ const machines = [
   </div>
 </Channel>
 
+{/* Here and not in the head: what stands above this line can be painted before the file arrives. */}
+<link rel="stylesheet" href={channelStyles} />
+
 <Channel id="about">
   <div class="arrival">
     <div class="street">
@@ -170,7 +174,7 @@ const machines = [
     </div>
   </div>
   <div class="porch">
-    <Photo name="city-night" class="fill afar" sizes="40vw" widths={[640]} />
+    <Photo name="porch" class="fill afar" widths={[640]} />
     <div class="seat"><Photo name="chair" sizes="(min-width: 60rem) 36vw, 70vw" widths={[640, 1145]} alt="A white plastic chair, the kind you'll find outside almost any house in the Philippines." /></div>
     <div class="text">
       <p class="lead">Call me Juan Karlo. <span>Pull up a chair.</span></p>
@@ -250,7 +254,7 @@ const machines = [
     <h3 aria-label="confidence"><span>con</span><span>fi</span><span>dence</span></h3>
     <p class="sound"><span>/ˈkɑnfədəns/</span> <i>noun</i></p>
     <p class="usage">What shows up when you stop translating in your head and just talk.</p>
-    <p class="usage">You don't need a perfect accent. You need one more try.</p>
+    <p class="usage">Your accent is fine. Say it one more time.</p>
   </div>
   <div class="mentor">
     <Photo tall name="classroom" class="fill" alt="An empty classroom with rows of desks facing the board." />
