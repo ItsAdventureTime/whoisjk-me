@@ -26,9 +26,9 @@ Astro turns each photograph into AVIF and WebP files in several widths, so visit
 
 1. Pick a file with an open license or in the public domain. Read its page, because some files carry a watermark or a doubtful license.
 2. Remove the camera data. Blur license plates, and blur anything that names a place in the Philippines.
-3. Save it as a JPEG, 1920 to 2560 pixels wide, in `src/photos/`. Use a WebP when part of the picture is transparent, like the plastic chair, or the cloud tops that fade out at the top.
+3. Save it as a JPEG, 1920 to 2560 pixels wide, in `src/photos/`. Use a WebP when part of the picture is transparent, like the plastic chair, or the dust storm that fades out at the top.
 4. Add its title, author, license, source, and your edits to `src/photos/credits.json`. A test fails when a picture has no credit. Logos work the same way in `src/logos/`, as an SVG whenever you can get one. A small PNG looks blurred at title size.
-5. Place it with `<Photo name="..." />`, and set `sizes` to the width it really takes up. Add `tall` when a wide photo fills a phone screen, so phones get a sharp portrait crop.
+5. Check that its scene still has two pictures or fewer. Place it with `<Photo name="..." />`, and set `sizes` to the width it really takes up. Add `tall` when a wide photo fills a phone screen, so phones get a sharp portrait crop.
 
 When a moving photo needs a tint or a faded edge, edit the file. A CSS `filter` or `mask` on a moving picture is slow on a phone.
 
@@ -47,6 +47,8 @@ python3 scripts/fetch-fonts.py orbitron
 ## Keep the sitemap current
 
 `public/sitemap.xml` lists the two pages by hand. After a change to the words, pictures, or links on a page, set its `lastmod` to that day. Leave the date alone for styling and code, because Google ignores dates that move without a real change. If you add a page, add it here with its canonical address. A test fails when the sitemap and the built pages differ. List a new page in `scripts/markdown.mjs` too, and give it its `Link` headers in `public/_headers`. The Markdown copies and `llms.txt` update themselves with every build.
+
+The date does two more jobs. The home page repeats it for search engines as `dateModified`, and a push that changes `public/sitemap.xml` starts the workflow in `.github/workflows/indexnow.yml`, which tells Bing and others that the page is new. [Deployment](DEPLOYMENT.md#tell-search-engines-about-a-change) explains how.
 
 ## Update a package
 

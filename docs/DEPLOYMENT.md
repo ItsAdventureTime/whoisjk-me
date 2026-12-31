@@ -67,9 +67,27 @@ Every build also writes the site for assistants:
 
 `scripts/markdown.mjs` makes them from the finished pages, so there is no second text to keep up to date. The pages point to their copies with a `<link rel="alternate">` and a `Link` header, and `public/_headers` names the real page as the canonical address of each copy. The copies stay out of the sitemap for the same reason.
 
-The home page also describes itself in the vocabulary of schema.org, as a `ProfilePage` about a `Person`. Its facts are in `src/pages/index.astro`. Add only what a visitor can also read on the page, and never a birth date.
+The home page also describes itself in the vocabulary of schema.org, as a `ProfilePage` about a `Person`, inside a `WebSite` with the name Google can show above a result. Its facts are in `src/pages/index.astro`. Add only what a visitor can also read on the page, and never a birth date.
 
 Google says it [ignores `llms.txt` and Markdown copies](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), so they do nothing for the ranking there. They are for assistants that open the site on somebody's behalf. The pages don't send Markdown from their own address to a program that asks for it, because a Worker would then have to run for every visitor.
+
+## Tell search engines about a change
+
+Bing, Yandex, Naver, Seznam, and Yep share a system called [IndexNow](https://www.indexnow.org/documentation). A site sends them the address of a changed page, and they can visit it the same day.
+
+A push to `main` that changes `public/sitemap.xml` starts `.github/workflows/indexnow.yml`. It runs `scripts/indexnow.mjs`, which waits up to 20 minutes until the new sitemap is live, then sends the pages with the newest date. To send them again by hand, open **Actions** → **Tell search engines** → **Run workflow**.
+
+The key is the text file with 32 characters in `public/`. It proves that the sender controls the site, and it is meant to be public. To replace it, delete the file and add a new one whose name and content are the same 32 characters, from 0 to 9 and a to f.
+
+Google doesn't take part. It finds changes through the sitemap on its own schedule, which [takes a few days to a few weeks](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl). The only way to ask Google directly is Search Console, with the sitemap report or **Request indexing** on a page.
+
+In **AI Crawler and Agent access policies**, leave training on **Allow** or **Disallow**. Cloudflare's **Block** for training also stops Googlebot and Bingbot, because the same visit serves search and training.
+
+## Addresses
+
+`public/_redirects` sends `/credits` and `/index.html` to their real addresses with a permanent 301. Without it, Cloudflare answers with a temporary redirect. A wrong address gets `src/pages/404.astro` with status 404, and search engines are told to leave that page out.
+
+`public/share.jpg` is the picture that messaging apps and social networks show with a link, 1200 by 630 pixels. After you replace it, change its description in `src/pages/index.astro`.
 
 ## References
 

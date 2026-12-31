@@ -47,7 +47,7 @@ Open `http://localhost:4321`. The site needs no environment variables or account
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Starts a local server that updates as you edit |
-| `pnpm build` | Builds the site into `dist/`. The first build converts more than 160 photographs, which can take 15 minutes. Later builds take seconds |
+| `pnpm build` | Builds the site into `dist/`. The first build converts about 150 photographs, which can take 15 minutes. Later builds take seconds |
 | `pnpm cf:dev` | Builds the site and serves it the way Cloudflare does, headers included |
 | `pnpm check` | Checks the types and the Astro files |
 | `pnpm test` | Builds the site, then tests the pages, the games, the motion, the sitemap, the Markdown copies, the credits, and the security headers |
@@ -62,8 +62,8 @@ Open `http://localhost:4321`. The site needs no environment variables or account
 | `src/scripts/` | What runs in the browser: the games, the remote, the camera, the dust and snow, and the check for slow devices |
 | `src/photos/`, `src/logos/` | Pictures, each folder with a `credits.json` |
 | `app/` | Stylesheets and typefaces |
-| `public/` | Security headers, the sitemap, `robots.txt`, and the icon |
-| `scripts/` | The tool that downloads the typefaces, and the one that writes the Markdown copies |
+| `public/` | Security headers, redirects, the sitemap, `robots.txt`, the icon, and the picture that apps show with a link |
+| `scripts/` | The tools that download the typefaces, write the Markdown copies, and tell search engines about a change |
 | `tests/` | The tests |
 
 ## Documents
