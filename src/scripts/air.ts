@@ -1,3 +1,5 @@
+import { light, onMotionChange, paused } from "./motion";
+
 /** What hangs in the air of a scene. It keeps a set alive while you read, and it reacts when you scroll past. */
 interface Air {
   color: string;
@@ -60,8 +62,6 @@ const beat = 1000 / 30;
 const most = 500_000;
 
 export function setUpAir() {
-  const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  if (calm.matches) return;
   const wrap = (value: number, size: number) => ((value % size) + size) % size;
 
   // One clock for every scene. It stops when no scene is on screen.
@@ -78,7 +78,7 @@ export function setUpAir() {
     scrolled = y;
   };
   const update = () => {
-    const run = live.size > 0 && !document.hidden && !calm.matches && !document.documentElement.matches(".still, .light");
+    const run = live.size > 0 && !document.hidden && !paused();
     if (run && !frame) {
       before = performance.now();
       scrolled = scrollY;
@@ -135,7 +135,7 @@ export function setUpAir() {
       if (live.has(draw) && (canvas.clientWidth !== wide || canvas.clientHeight !== high)) fit(canvas.clientWidth, canvas.clientHeight);
     });
     new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !document.documentElement.classList.contains("light")) {
+      if (entry.isIntersecting && !light()) {
         speck ??= dot(air.color);
         fit(canvas.clientWidth, canvas.clientHeight);
         resized.observe(canvas);
@@ -150,9 +150,9 @@ export function setUpAir() {
     }).observe(canvas);
   }
   document.addEventListener("visibilitychange", update);
-  document.addEventListener("motionchange", () => {
+  onMotionChange(() => {
     // A device that can't keep up gets clean air, and the canvases give their memory back.
-    if (document.documentElement.classList.contains("light")) {
+    if (light()) {
       live.clear();
       for (const canvas of document.querySelectorAll<HTMLCanvasElement>(".specks")) canvas.width = canvas.height = 0;
     }

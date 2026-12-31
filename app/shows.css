@@ -24,10 +24,12 @@
 .guide-list { padding: 1.5rem var(--gutter) 8rem; }
 #shows h2 { font: 900 clamp(2.75rem, 12.4vw, 4rem)/0.96 "Franklin", sans-serif; letter-spacing: -0.035em; }
 .guide-list > p { max-width: 40ch; margin: 1rem 0 1.25rem; }
-.lineup a { display: grid; padding: 0.75rem 0; border-top: 1px solid #5a4630; line-height: 1.25; text-decoration: none; transition: color 0.15s, padding-left 0.3s var(--out); }
+.lineup a { display: grid; padding: 0.75rem 0; border-top: 1px solid #5a4630; line-height: 1.25; text-decoration: none; transition: color var(--quick); }
 .lineup strong { font-size: 1.375rem; }
 .lineup span { color: #e2cfae; font-size: 1rem; }
-.lineup a.tuned { color: #ffcf7a; padding-left: 0.75rem; }
+.lineup a.tuned { color: #ffcf7a; }
+/* The words step aside, the row stays. Moving the padding would lay out the list again on every frame. */
+.lineup a.tuned > * { translate: 0.75rem 0; }
 .lineup a:active { color: #fff; }
 @media (min-width: 60rem) {
   .living-room { grid-template-columns: 56fr 44fr; }
@@ -243,10 +245,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
+  .lineup a > * { transition: translate var(--swap) var(--out); }
+  @supports (animation-timeline: view()) and (animation-range: 0% 100%) {
     #touch .scene img { animation: push-in both var(--even); animation-timeline: --world; }
-    .fate path { animation: tie both var(--even); animation-timeline: --world; animation-range: entry 60% contain 80%; }
-    .fate g { animation: knot both var(--even); animation-timeline: --world; animation-range: contain 0% contain 10%; }
+    .fate path { animation: draw both var(--even); animation-timeline: --world; animation-range: entry 60% contain 80%; }
+    .fate g { animation: appear both var(--even); animation-timeline: --world; animation-range: contain 0% contain 10%; }
     .fate g:nth-of-type(2) { animation-range: contain 14% contain 24%; } .fate g:nth-of-type(3) { animation-range: contain 28% contain 38%; }
     .fate g:nth-of-type(4) { animation-range: contain 42% contain 52%; } .fate g:nth-of-type(5) { animation-range: contain 56% contain 66%; }
     #touch h3 span { animation: arrive both var(--out); animation-timeline: --world; animation-range: entry 50% entry 80%; }
@@ -257,16 +260,16 @@
     .upside { animation: wipe-frame both var(--even); animation-timeline: --world; animation-range: contain 20% contain 75%; }
     .upside img { animation: wipe-back both var(--even); animation-timeline: --world; animation-range: contain 20% contain 75%; }
     .bulbs { animation: blinkers both var(--even); animation-timeline: --world; animation-range: entry 40% contain 60%; }
-    #stranger-things h3 { animation: near-in both var(--even), near-out forwards var(--even), fall both var(--even); animation-timeline: --world, --world, --world; animation-range: entry 0% entry 100%, exit 0% exit 100%, entry 45% entry 100%; }
+    #stranger-things h3 { animation: near-in both var(--even), near-out forwards var(--even), appear both var(--even); animation-timeline: --world, --world, --world; animation-range: entry 0% entry 100%, exit 0% exit 100%, entry 45% entry 100%; }
     .mirror .photo { animation: fold both var(--even); animation-timeline: --world; animation-range: entry 10% entry 100%; }
     .mirror img { animation: tunnel both var(--even); animation-timeline: --world; }
     .elements { view-timeline: --bend; }
     .elements .photo { animation: wipe-frame both var(--out); animation-timeline: --bend; animation-range: entry 10% entry 95%; }
-    .elements img { animation: drift both var(--even), wipe-back both var(--out); animation-timeline: --bend, --bend; animation-range: cover 0% cover 100%, entry 10% entry 95%; }
+    .elements img { animation: travel both var(--even), wipe-back both var(--out); animation-timeline: --bend, --bend; animation-range: cover 0% cover 100%, entry 10% entry 95%; }
     .elements .photo:nth-child(even), .elements .photo:nth-child(even) img { --wipe: 0 -100%; --back: 0 100%; }
     #designated-survivor .scene .photo { animation: power-up both var(--even); animation-timeline: --world; animation-range: entry 45% entry 100%; }
     #designated-survivor .scene img { animation: push-in both var(--even); animation-timeline: --world; }
-    .nightfall { animation: fall both var(--even); animation-timeline: --world; animation-range: contain 10% contain 70%; }
+    .nightfall { animation: appear both var(--even); animation-timeline: --world; animation-range: contain 10% contain 70%; }
     #house-of-cards .logo { animation: develop both var(--even); animation-timeline: --world; animation-range: entry 45% entry 100%; }
     #newsroom h3 { animation: rack-focus both var(--even); animation-timeline: --world; animation-range: entry 50% entry 100%; }
     #newsroom .scene img { animation: dolly both var(--even); animation-timeline: --world; }
@@ -286,39 +289,33 @@
     .title-card { view-timeline: --card; }
     .title-card > .fill img { animation: push-in both var(--even); animation-timeline: --card; }
     .title-card h3 { animation: burst both var(--out); animation-timeline: --card; animation-range: entry 45% entry 100%; }
-    .episode { animation: fall both var(--even); animation-timeline: --card; animation-range: entry 80% contain 5%; }
+    .episode { animation: appear both var(--even); animation-timeline: --card; animation-range: entry 80% contain 5%; }
     .couch-side img { animation: push-in both var(--even); animation-timeline: view(); }
   }
   .ticker ul { animation: crawl 32s linear infinite; }
-  .tube li.live { animation: tune-in 0.45s steps(6); }
-  .tube li.live .photo img { animation: settle 4.5s var(--out) both; }
+  .tube li.live { animation: tune-in var(--cut) steps(6); }
+  .tube li.live .photo img { animation: warm-up 4.5s var(--out) both; }
 }
 /* The lights answer one letter at a time. */
 @keyframes blinkers { 0% { opacity: 0.08; } 18% { opacity: 0.95; } 26% { opacity: 0.2; } 44% { opacity: 1; } 54% { opacity: 0.3; } 72%, 100% { opacity: 1; } }
 @keyframes rack-focus { from { transform: scale(1.12); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes burst { from { transform: scale(0.3) rotate(-24deg); } 70% { transform: scale(1.1) rotate(4deg); } to { transform: none; } }
 @keyframes bounce-in { from { transform: translateY(30%) rotate(14deg); } to { transform: none; } }
-@keyframes settle { from { transform: scale(1.14); } to { transform: none; } }
-@keyframes push-in { from { transform: scale(1); } to { transform: scale(1.3); } }
+@keyframes warm-up { from { transform: scale(1.14); } to { transform: none; } }
 @keyframes pull-out { from { transform: scale(1.7); } to { transform: scale(1); } }
 @keyframes wipe-frame { from { translate: var(--wipe, 0 100%); } to { translate: 0 0; } }
 @keyframes wipe-back { from { translate: var(--back, 0 -100%); } to { translate: 0 0; } }
-@keyframes wipe-on { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes fold { from { transform: translateX(38%); opacity: 0.2; } }
 @keyframes tunnel { from { transform: scale(1.5) rotate(-5deg); } to { transform: scale(1.05); } }
-@keyframes drift { from { transform: scale(1.26) translateY(-9%); } to { transform: scale(1.26) translateY(9%); } }
 @keyframes power-up { from { opacity: 0.05; } 30% { opacity: 0.5; } 38% { opacity: 0.15; } to { opacity: 1; } }
-@keyframes fall { from { opacity: 0; } to { opacity: 1; } }
 @keyframes develop { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: none; } }
 @keyframes dolly { from { transform: scale(1.22) translateX(6%); } to { transform: scale(1.22) translateX(-6%); } }
 @keyframes dots-open { from { transform: none; opacity: 1; } 55% { opacity: 0.9; } to { transform: scale(1.9); opacity: 0; } }
-@keyframes sun-up { from { transform: scale(1.15) translateY(7%); } to { transform: scale(1.15) translateY(-5%); } }
+@keyframes sun-up { from { transform: scale(1.15) translateY(6%); } to { transform: scale(1.15) translateY(-6%); } }
 @keyframes pull-film { from { transform: none; } to { transform: translateX(calc(-100% + 100vw)); } }
 @keyframes roll-by { from { transform: scale(1.2) translateX(-7%); } to { transform: scale(1.2) translateX(7%); } }
 @keyframes drop-print { from { transform: translateY(-30%) rotate(-12deg); opacity: 0; } }
 @keyframes crawl { to { transform: translateX(-100%); } }
-@keyframes tie { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes knot { from { opacity: 0; } to { opacity: 1; } }
 @keyframes arrive { from { transform: translateY(60%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes roll-in { from { transform: translateX(70%); } to { transform: none; } }
 @keyframes lash { from { transform: scale(0.6); } to { transform: none; } }

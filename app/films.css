@@ -21,9 +21,7 @@
 .celluloid .photo { aspect-ratio: 4 / 3; margin-bottom: 0.375rem; border-radius: 6px; overflow: clip; }
 .celluloid .photo { position: relative; }
 /* The warm shade of old film is a sheet on top. Fading a sheet is cheap, and changing a filter is not. */
-.celluloid .photo::after { content: ""; position: absolute; inset: 0; background: rgb(52 28 6 / 0.3); transition: opacity 0.35s; }
-.celluloid img { transition: transform 0.6s var(--out); }
-.celluloid a:is(:hover, :focus-visible) img { transform: scale(1.06); }
+.celluloid .photo::after { content: ""; position: absolute; inset: 0; background: rgb(52 28 6 / 0.3); transition: opacity var(--swap); }
 .celluloid a:is(:hover, :focus-visible) .photo::after { opacity: 0; }
 .celluloid strong { font: 700 1.25rem/1.05 "Rokkitt", serif; }
 .celluloid a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
@@ -265,6 +263,8 @@
 .boulevard::before { content: ""; position: absolute; z-index: 2; inset: 0; background: linear-gradient(rgb(12 34 46 / 0.34), rgb(12 34 46 / 0.2) 50%, rgb(11 20 24 / 0.9) 90%); }
 /* The other half of the city: the same street upside down, hinged to the top of the screen. */
 .overhead { position: absolute; z-index: 1; left: -12%; right: -12%; top: 0; height: 74svh; overflow: clip; transform: rotateX(-34deg); transform-origin: 50% 0; mask: linear-gradient(#000 76%, transparent); }
+/* The street over your head only makes sense while it folds. Without motion you see the street itself. */
+.overhead { display: none; }
 .overhead .photo { position: absolute; inset: 0 0 auto; height: 112svh; transform: scaleY(-1); }
 .overhead img { object-position: 50% 100%; }
 #inception h3 { position: absolute; z-index: 3; left: 0; right: 0; bottom: 15svh; font: 400 13.4vw/0.9 "Archivo", sans-serif; letter-spacing: -0.02em; text-align: center; text-transform: uppercase; color: #f0281e; }
@@ -428,11 +428,14 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
+  .celluloid img { transition: transform var(--glide) var(--out); }
+  .celluloid a:is(:hover, :focus-visible) img { transform: scale(1.06); }
+
+  @supports (animation-timeline: view()) and (animation-range: 0% 100%) {
     .set .scene img { animation: roll-camera both var(--even); animation-timeline: --world; }
     .sticks i:first-child { animation: clap both var(--even); animation-timeline: --world; animation-range: entry 40% contain 12%; }
     .cutting-room { view-timeline: --cutting; }
-    .cutting-room > .fill img { animation: drift both var(--even); animation-timeline: --cutting; }
+    .cutting-room > .fill img { animation: travel both var(--even); animation-timeline: --cutting; }
     .celluloid li { animation: advance both var(--out); animation-timeline: view(); animation-range: entry 0% entry 90%; }
     .binary { view-timeline: --binary; }
     .duel .photo:first-child { animation: square-up both var(--out); animation-timeline: --binary; animation-range: entry 50% contain 0%; }
@@ -464,10 +467,10 @@
     .drive { animation: drive-in both var(--out); animation-timeline: --canola; animation-range: entry 45% contain 0%; }
     .snaps .photo { animation: drop-in both var(--out); animation-timeline: view(); animation-range: entry 0% entry 90%; }
     .ridge { view-timeline: --ridge; }
-    .ridge > .fill img { animation: drift both var(--even); animation-timeline: --ridge; }
+    .ridge > .fill img { animation: travel both var(--even); animation-timeline: --ridge; }
     #stand-by-me h3 { animation: sink both var(--even); animation-timeline: --ridge; animation-range: exit 0% exit 100%; }
     .tracks .scene img { animation: walk-out both var(--even); animation-timeline: --world; animation-range: entry 100% exit 60%; }
-    .campfire img { animation: drift both var(--even); animation-timeline: view(); }
+    .campfire img { animation: travel both var(--even); animation-timeline: view(); }
     .earth-up { animation: rise both var(--even); animation-timeline: --world; animation-range: entry 20% entry 100%; }
     .moonscape img { animation: rover-pan both var(--even); animation-timeline: --world; }
     .painting { view-timeline: --gallery; }
@@ -479,7 +482,7 @@
     .cosmos { position: sticky; top: 0; }
     .cosmos > .fill:not(.duststorm) img { animation: drive-up both var(--even); animation-timeline: --voyage; }
     .cosmos > .duststorm { display: block; animation: lift-off both var(--even); animation-timeline: --voyage; animation-range: contain 2% contain 30%; }
-    .duststorm img { animation: settle reverse both var(--even); animation-timeline: --voyage; animation-range: entry 0% contain 30%; }
+    .duststorm img { animation: billow both var(--even); animation-timeline: --voyage; animation-range: entry 0% contain 30%; }
     .cosmos > .saturn { display: block; z-index: 1; animation: pass-saturn both var(--even); animation-timeline: --voyage; animation-range: contain 20% contain 66%; }
     .gargantua { animation: fall-in both var(--even); animation-timeline: --voyage; animation-range: contain 48% exit 100%; }
     #interstellar h3 { animation: write both var(--even); animation-timeline: --voyage; animation-range: entry 35% entry 100%; }
@@ -488,14 +491,14 @@
     .icefield p { --by: 5svh; animation: float-by both var(--even); animation-timeline: --ice; } .icefield .lead { --by: 12svh; }
     .shelf.left > div { animation: shelf-left both var(--even); animation-timeline: --world; } .shelf.right > div { animation: shelf-left reverse both var(--even); animation-timeline: --world; --to: 33.3%; }
     .shelf.over > div { animation: shelf-up both var(--even); animation-timeline: --world; } .shelf.under > div { animation: shelf-up both var(--even); animation-timeline: --world; --to: 33.3%; }
-    .morse b { animation: fall both var(--even); animation-timeline: --world; animation-range: entry 70% entry 85%; }
+    .morse b { animation: appear both var(--even); animation-timeline: --world; animation-range: entry 70% entry 85%; }
     .morse b:nth-child(2) { animation-range: entry 90% contain 5%; } .morse b:nth-child(3) { animation-range: contain 12% contain 26%; } .morse b:nth-child(4) { animation-range: contain 32% contain 46%; }
     @media (max-width: 59.99rem) { .morse b { animation-range: entry 45% entry 55%; } .morse b:nth-child(2) { animation-range: entry 62% entry 72%; } .morse b:nth-child(3) { animation-range: entry 79% entry 89%; } .morse b:nth-child(4) { animation-range: entry 96% contain 4%; } }
     .folding { height: 270svh; view-timeline: --fold; }
     .boulevard { position: sticky; top: 0; }
     .boulevard > .fill img { animation: street-dive both var(--even); animation-timeline: --fold; }
-    .overhead { animation: fold-over both var(--even); animation-timeline: --fold; animation-range: entry 60% contain 80%; }
-    #inception h3 { animation: loom both var(--even); animation-timeline: --fold; }
+    .overhead { display: block; animation: fold-over both var(--even); animation-timeline: --fold; animation-range: entry 60% contain 80%; }
+    #inception h3 { animation: loom both var(--even); animation-timeline: --fold; animation-range: entry 0% entry 100%; }
     .descent { height: 460svh; view-timeline: --descent; }
     .dream { position: sticky; top: 0; height: 100vh; height: 100svh; }
     .dream > .level { position: absolute; inset: 0; height: auto; }
@@ -525,10 +528,10 @@
     .tide > .ahead img { animation: lean both var(--even); animation-timeline: --tide; }
     .tide > .astern img { animation: lean reverse both var(--even); animation-timeline: --tide; }
     .tide .lead { --shift: 9vw; animation: slip both var(--even); animation-timeline: --tide; }
-    .castle .nightfall { animation: fall both var(--even); animation-timeline: --world; animation-range: contain 10% contain 65%; }
+    .castle .nightfall { animation: appear both var(--even); animation-timeline: --world; animation-range: contain 10% contain 65%; }
     .castle .scene img { animation: look-up both var(--even); animation-timeline: --world; }
     .broom { animation: fly-past both var(--even); animation-timeline: --world; animation-range: entry 30% exit 40%; }
-    .props img { animation: drift both var(--even); animation-timeline: view(); }
+    .props img { animation: travel both var(--even); animation-timeline: view(); }
     #jack .scene img { animation: look-up both var(--even); animation-timeline: --world; }
     .dial .hour { animation: hour-hand both var(--even); animation-timeline: --world; }
     .dial .minute { animation: minute-hand both var(--even); animation-timeline: --world; }
@@ -538,14 +541,14 @@
     .sky { position: sticky; top: 0; }
     .sky > .nursery { display: block; z-index: 1; animation: out-of-window both var(--even); animation-timeline: --flight; animation-range: contain 0% contain 34%; }
     .sky > .cloudtops { animation: cloud-climb both var(--even); animation-timeline: --flight; animation-range: contain 10% contain 72%; }
-    .sky > .neverland { animation: fall both var(--even); animation-timeline: --flight; animation-range: contain 66% contain 86%; }
+    .sky > .neverland { animation: appear both var(--even); animation-timeline: --flight; animation-range: contain 66% contain 86%; }
     .neverland img { animation: look-up both var(--even); animation-timeline: --flight; animation-range: contain 60% contain 100%; }
     .pixie { animation: soar both var(--even); animation-timeline: --flight; animation-range: contain 6% contain 96%; }
-    .landing img { animation: drift both var(--even); animation-timeline: view(); }
+    .landing img { animation: travel both var(--even); animation-timeline: view(); }
     #angels h3 { animation: turn-over both var(--out); animation-timeline: --world; animation-range: entry 50% entry 100%; }
     .square img { animation: wheel both var(--even); animation-timeline: --world; }
-    .statue img { animation: drift both var(--even); animation-timeline: --world; }
-    .archive img { animation: drift both var(--even); animation-timeline: view(); }
+    .statue img { animation: travel both var(--even); animation-timeline: --world; }
+    .archive img { animation: travel both var(--even); animation-timeline: view(); }
     .altars li { view-timeline: --altar; }
     .altars .photo { animation: wipe-frame both var(--even); animation-timeline: --altar; animation-range: entry 10% entry 80%; }
     .altars .photo img { animation: wipe-back both var(--even); animation-timeline: --altar; animation-range: entry 10% entry 80%; }
@@ -554,6 +557,7 @@
   .totem img { animation: wobble 2.8s ease-in-out infinite; }
   .led { animation: blink 2.4s steps(1) infinite; }
 }
+@keyframes billow { from { transform: none; } to { transform: scale(1.14); } }
 @keyframes lift-off { 0% { transform: none; opacity: 1; } 55% { opacity: 1; } 100% { transform: translateY(78%) scale(1.5); opacity: 0; } }
 @keyframes pass-saturn { 0% { transform: translate(16vw, -14svh) rotate(10deg) scale(0.03); opacity: 0; } 12% { opacity: 1; } 55% { transform: translate(4vw, 0) rotate(2deg) scale(0.62); } 100% { transform: translate(-165%, 46svh) rotate(-12deg) scale(1.7); } }
 @keyframes fall-in { 0% { transform: rotate(-26deg) scale(0.02); opacity: 0; } 10% { opacity: 1; } 62% { transform: rotate(-9deg) scale(0.92); } 100% { transform: rotate(-3deg) scale(1.5); } }
@@ -561,7 +565,7 @@
 @keyframes shelf-up { to { transform: translateY(var(--to, -33.3%)); } }
 @keyframes street-dive { from { transform: scale(1); } to { transform: scale(1.7); } }
 @keyframes fold-over { from { transform: translateY(-34%) rotateX(-92deg); } to { transform: rotateX(-34deg); } }
-@keyframes loom { from { transform: scale(0.8); } to { transform: scale(1.06); } }
+@keyframes loom { from { transform: scale(0.8); } to { transform: none; } }
 /* One picture grows inside the other until you're in it. The hallway also turns, because in the film it does. */
 @keyframes dive-one { 0% { transform: scale(1); animation-timing-function: ease-in; } 34%, 100% { transform: scale(2.8); } }
 @keyframes dive-two { 0%, 12% { transform: scale(0); animation-timing-function: ease-in; } 34% { transform: scale(1.02); } 46% { transform: scale(1.25); animation-timing-function: ease-in; } 72%, 100% { transform: rotate(100deg) scale(4); } }

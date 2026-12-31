@@ -1,3 +1,5 @@
+import { tellMotionChange } from "./motion";
+
 /** Watches how the page runs, and drops the extras on a device that can't keep up. The pictures and the words stay the same. */
 interface Device extends Navigator {
   deviceMemory?: number;
@@ -13,7 +15,7 @@ export function setUpEase() {
   const root = document.documentElement;
   const lighten = () => {
     root.classList.add("light");
-    document.dispatchEvent(new Event("motionchange"));
+    tellMotionChange();
   };
   const { deviceMemory = 8, hardwareConcurrency = 8, connection } = navigator as Device;
   if (deviceMemory <= 3 || hardwareConcurrency <= 2 || connection?.saveData) return lighten();

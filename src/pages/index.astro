@@ -46,7 +46,7 @@ const description = "Hi, I'm Juan Karlo, from the Philippines. The games I grew 
     <Remote />
     <script>
       import { setUpAir } from "../scripts/air";
-      import { setUpCamera } from "../scripts/camera";
+      import { setUpCamera, setUpTitles } from "../scripts/camera";
       import { setUpEase } from "../scripts/ease";
       import { setUpLounge } from "../scripts/lounge";
       import { setUpRemote } from "../scripts/remote";
@@ -61,8 +61,11 @@ const description = "Hi, I'm Juan Karlo, from the Philippines. The games I grew 
       if (lounge) setUpLounge(lounge);
       setUpEase();
       setUpRemote();
-      setUpCamera();
-      setUpAir();
+      setUpTitles();
+      // Dust and the mouse camera are extras. They wait until the page is up and the browser has a moment.
+      const extras = () => { setUpCamera(); setUpAir(); };
+      if ("requestIdleCallback" in window) requestIdleCallback(extras, { timeout: 2000 });
+      else setTimeout(extras, 200);
     </script>
   </body>
 </html>

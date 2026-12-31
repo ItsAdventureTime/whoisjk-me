@@ -1,10 +1,10 @@
+import { calmed, onMotionChange, paused } from "./motion";
+
 /** The camera: it leans with the mouse, turns a print toward it, and lets each title rise when you get there. */
 const sets = ".scene, .canola, .ridge, .painting, .easel, .title-card, .landing, .sky, .mentor, .daybreak, .cutting-room, .street, .cosmos, .icefield, .boulevard, .dream, .tide";
 /** Things that stand in front of the picture, so they move the other way. */
 const props = ".earth-up, .dial, .wires, .source, .slate, .oasis, .town-sign, .drive, .truck, .burger, .seat, .totem";
 const prints = ".route li, .strengths li, .parts li, .supplies li, .celluloid a";
-
-const paused = () => document.documentElement.matches(".still, .light");
 
 /** Wraps every word of a plain title, so the words can come up one after the other. The text itself doesn't change. */
 function split(title: HTMLElement) {
@@ -21,9 +21,9 @@ function split(title: HTMLElement) {
   title.classList.add("rise");
 }
 
-export function setUpCamera() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
+/** Hides each plain title behind its own line, and lets it up when it comes into view. This has to run before the first paint. */
+export function setUpTitles() {
+  if (calmed()) return;
   const risen = new IntersectionObserver((entries) => {
     for (const { isIntersecting, target } of entries) {
       if (!isIntersecting) continue;
@@ -36,29 +36,38 @@ export function setUpCamera() {
     split(title);
     risen.observe(title);
   }
+}
 
+export function setUpCamera() {
   if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
   // Only what is on screen moves, and only until it has caught up with the mouse.
   const live = new Map<Element, [HTMLElement, number][]>();
-  let [x, y, toX, toY, frame] = [0, 0, 0, 0, 0];
+  let [x, y, toX, toY, frame, before] = [0, 0, 0, 0, 0, 0];
   // While the page scrolls, the pictures already move. The camera waits its turn, so the two never compete for a frame.
   let scrolling = 0;
   const place = () => {
     for (const layers of live.values()) for (const [layer, depth] of layers) layer.style.translate = `${(x * depth).toFixed(2)}px ${(y * depth * 0.6).toFixed(2)}px`;
   };
   const follow = (now: number) => {
+    // The share of the way it covers depends on the time that passed, so it is as quick on a 120 Hz screen as on a 60 Hz one.
+    const share = 1 - 0.925 ** (Math.min(now - before, 50) / 16.7);
+    before = now;
     if (now - scrolling < 120) {
       frame = requestAnimationFrame(follow);
       return;
     }
-    x += (toX - x) * 0.075;
-    y += (toY - y) * 0.075;
+    x += (toX - x) * share;
+    y += (toY - y) * share;
     const there = Math.abs(toX - x) + Math.abs(toY - y) < 0.01;
     place();
     frame = there ? 0 : requestAnimationFrame(follow);
   };
-  const go = () => { frame ||= requestAnimationFrame(follow); };
+  const go = () => {
+    if (frame) return;
+    before = performance.now();
+    frame = requestAnimationFrame(follow);
+  };
 
   const seen = new IntersectionObserver((entries) => {
     for (const { isIntersecting, target } of entries) {
@@ -99,7 +108,7 @@ export function setUpCamera() {
     photo.style.transform = `rotateY(${(across * 16).toFixed(1)}deg) rotateX(${(down * -12).toFixed(1)}deg)`;
   }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => { letGo(); toX = toY = 0; if (!paused()) go(); });
-  document.addEventListener("motionchange", () => {
+  onMotionChange(() => {
     if (!paused()) return;
     letGo();
     toX = toY = 0;

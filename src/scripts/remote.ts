@@ -1,3 +1,5 @@
+import { calmed, still, tellMotionChange } from "./motion";
+
 /** The set: which channel is on, the remote, the guide, and the tube cut between channels. */
 export function setUpRemote() {
   const sections = [...document.querySelectorAll<HTMLElement>("[data-channel]")];
@@ -16,10 +18,9 @@ export function setUpRemote() {
   let running: ViewTransition | null = null;
   let last = -Infinity;
 
-  const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const show = (index: number) => {
     // The readout rolls over like a counter, in the direction you're going.
-    if (index !== shown && !calm.matches && !root.classList.contains("still")) number.parentElement?.animate([{ transform: `translateY(${index > shown ? 90 : -90}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
+    if (index !== shown && !calmed() && !still()) number.parentElement?.animate([{ transform: `translateY(${index > shown ? 90 : -90}%)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 300, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
     shown = index;
     current = index;
     const { dataset, id } = sections[index];
@@ -27,8 +28,9 @@ export function setUpRemote() {
     name.textContent = dataset.channel ?? "";
     down.disabled = index === 0;
     up.disabled = index === sections.length - 1;
-    // Fetch the neighbors early, so the next press never opens on an empty screen.
-    if (index) for (const near of [sections[index - 1], sections[index + 1]]) near?.querySelectorAll("img").forEach((img) => { img.loading = "eager"; });
+    // Fetch what the neighbors open on, so the next press never lands on an empty screen. The rest of a long channel can wait:
+    // the browser fetches it when the visitor gets near.
+    if (index) for (const near of [sections[index - 1], sections[index + 1]]) for (const img of [...(near?.querySelectorAll("img") ?? [])].slice(0, 4)) img.loading = "eager";
     // Loops run only on the channel you're watching.
     if (watched !== sections[index]) {
       watched?.classList.remove("on");
@@ -93,7 +95,7 @@ export function setUpRemote() {
     running?.skipTransition();
     const rested = performance.now() - last > 600;
     last = performance.now();
-    const cut = rested && "startViewTransition" in document && !calm.matches && !root.classList.contains("still");
+    const cut = rested && "startViewTransition" in document && !calmed() && !still();
     if (cut) {
       const photo = section.querySelector<HTMLImageElement>(".photo img");
       const started = document.startViewTransition(async () => {
@@ -155,8 +157,7 @@ export function setUpRemote() {
   // Someone edits the address, or opens a second link, while the page is already up.
   addEventListener("hashchange", () => tune(sections.findIndex((section) => `#${section.id}` === location.hash), true));
   motion.addEventListener("click", () => {
-    const still = root.classList.toggle("still");
-    motion.setAttribute("aria-pressed", String(still));
-    document.dispatchEvent(new Event("motionchange"));
+    motion.setAttribute("aria-pressed", String(root.classList.toggle("still")));
+    tellMotionChange();
   });
 }

@@ -297,7 +297,7 @@ A Bible verse sits under the claim it supports, in the ESV, in quotation marks, 
 3. Wrap the markup in `<Channel id="...">`, and give the heading the id `...-title`, because the section is labeled by it. Add the class `world`, a `.scene`, and a `.words`, and end the text with `<More id="..." />` for the facts line.
 4. Look for an openly licensed logo and add it to `src/logos/` with its credit. Without one, follow the Real Lettering Rule, and check that no neighbor uses the same face. Add its row to `FACES` in `scripts/fetch-fonts.py` and its `@font-face` rule to `app/globals.css`.
 5. Write the CSS in the stylesheet for its group. Set `--ground`, move the shade with `--scrim` if the subject is not on the right, and set `--focus` when phosphor would be hard to see.
-6. Lay out the finished picture first and add motion afterward. Add any loop to the `.still` selector in `app/globals.css`.
+6. Lay out the finished picture first and add motion afterward. Add any loop to the `.channel:not(.on)` selector in `app/globals.css`.
 7. When the count of shows or films changes, update the copy that names the number and the grids that assume it. A new show also needs a photograph for the TV on 08, which is the channel's own photograph unless `preview` in `Shows.astro` names another. The last section of the guide is placed with a fixed negative margin.
 
 ## Elevation & Depth
@@ -389,7 +389,7 @@ Every channel is a set you look into, and three things in it move at different s
 
 - **The floor.** Nine photographs have a real floor: a street, a lawn, a railroad bridge, a field of canola. A second copy of the photograph, class `ground`, is cut at the horizon and hinged there, and it tips toward the visitor during the scroll. The hinge never moves, so there is no seam. Each channel sets its own `--horizon`. Below 60rem the copy is left out, which saves a full-size layer.
 - **The air.** `src/scripts/air.ts` draws dust in a beam of light, spores over the woods on 09, embers above the campfire on 28, dust on 31, rain and snow on 32, and pixie dust on 36. Each scene has its own color, speed, and amount. All scenes share one clock at 30 frames a second. A scene that leaves the screen stops and gives its canvas memory back, one canvas holds at most half a million pixels, and a phone gets half as many specks.
-- **The camera.** With a mouse, the picture leans up to 15 pixels away from the pointer, and things in front of it lean the other way. Prints in a list turn toward the pointer like a photo in the hand. The camera holds still while the page scrolls. `src/scripts/camera.ts` does all of this.
+- **The camera.** With a mouse, the picture leans up to 15 pixels away from the pointer, and things in front of it lean the other way. Prints in a list turn toward the pointer like a photo in the hand. The camera holds still while the page scrolls, and it catches up with the pointer by the clock, so it feels the same on a 60 Hz and a 120 Hz screen. `src/scripts/camera.ts` does all of this.
 - **The titles.** A plain title comes up word by word from behind its own line, once. Logos keep the entrance their channel gives them.
 
 ### Signature motions
@@ -398,9 +398,20 @@ On top of the depth, each channel has one motion that comes from its title: the 
 
 Entrances ease with `--out` (`cubic-bezier(0.16, 1, 0.3, 1)`), and the film cut uses `--pull` (`cubic-bezier(0.7, 0, 0.18, 1)`). Motion that tracks the scroll evenly uses `--even`, which is `linear`. Animate `transform`, `translate`, `scale`, and `opacity`. `clip-path` is for small things such as handwriting, because it repaints.
 
+Anything that runs on a clock takes its time from four values in `globals.css`. A new transition uses one of them, and a test fails when it brings its own.
+
+| Token | Time | For |
+| --- | --- | --- |
+| `--quick` | 0.12s | The answer to a press or a pointer |
+| `--swap` | 0.3s | A change of state, such as a highlight or a menu row |
+| `--cut` | 0.5s | A change of channel, and the guide sliding in |
+| `--glide` | 0.7s | Something with weight: a photograph, a word of a title |
+
+The tube cut and the camera cut have two parts, an exit and a longer entrance, and both parts together take about half a second. Hover effects move the thing itself and never its neighbors.
+
 ### Stopping it
 
-Parallax makes some people dizzy, so there are two ways to turn it off, as WCAG 2.3.3 asks. The pause button puts `.still` on the root element. That stops the loops, the canvases, the depth, the camera, and the channel cuts. The signature motions still follow the scroll, because some of them carry content: without its motion, a strip would stay on its first panel. With `prefers-reduced-motion: reduce`, none of this is applied, signature motions included, and the strips stack. Channels change with a plain jump, and on 01 each press of the A button shows its result as a still picture.
+Parallax makes some people dizzy, so there are two ways to turn it off, as WCAG 2.3.3 asks. The pause button puts `.still` on the root element. That stops everything: the loops, the canvases, the depth, the camera, the channel cuts, and the signature motions. Each thing rests in its finished place. The exceptions carry something a visitor would miss. The two strips, `.reel-track` and `.film`, still slide, because they show one part at a time. Pictures that lie on top of each other still follow the scroll, but they only fade. With `prefers-reduced-motion: reduce`, none of this is applied, signature motions included, and the strips stack. Channels change with a plain jump, and on 01 each press of the A button shows its result as a still picture.
 
 Loops run only on the channel being watched, which carries the class `on`. The canvas on 01 watches its own visibility and draws about 30 frames a second. It paints on a tiny canvas, one dot for each big pixel, and copies that to the screen once.
 
@@ -408,11 +419,12 @@ Loops run only on the channel being watched, which carries the class `on`. The c
 
 A phone has little memory for pictures, and a hot phone slows down. Safari on an iPhone closes a page that uses too much of it. These rules follow the web.dev guides on [animation](https://web.dev/articles/animations-guide) and [`content-visibility`](https://web.dev/articles/content-visibility).
 
-- `src/scripts/ease.ts` puts `light` on the root element when a device has 3 GB of memory or less, asks for less data, or stutters while scrolling: 15 frames slower than 50 ms out of 90. The dust, the floor, the camera, and the moving text then stop. The pictures still travel, and nothing a visitor reads goes away.
+- `src/scripts/ease.ts` puts `light` on the root element when a device has 3 GB of memory or less, asks for less data, or stutters while scrolling: 15 frames slower than 50 ms out of 90. `src/scripts/motion.ts` answers every script that asks whether it may move. The dust, the floor, the camera, and the moving text then stop. The pictures still travel, and nothing a visitor reads goes away.
 - Every element that moves is a layer in graphics memory: its width times its height, times the square of the pixel density, times 4 bytes. A phone screen is about 12 MB. Count the layers before you add a full-screen one.
 
 - A moving photo gets no `filter`, `mask`, or blend mode if there is another way. A gradient in the background color does the work of a mask. The few that are left are on 02, 08, 09, 32, 35, and 37. The cloud tops on 36 and the dust on 31 fade out inside their own files. The frame around the dust doesn't clip it, or the soft edge would be cut into a hard line.
 - A large picture is wiped in with `wipe-frame` on the frame and `wipe-back` on the picture. They move in opposite directions, so the picture seems to stand still. Give both the same timeline and range.
+- A photograph that travels inside its frame is enlarged first. At `scale(s)` it can move by `(s - 1) / 2s` of its size before a bare edge shows: 9.6% at 1.24, and 6.5% at 1.15.
 - `transform-origin` stays out of keyframes, since it takes the whole motion off the fast path.
 - The browser skips channels that are off screen. A long jump draws them all once to learn their heights, and then they are skipped again.
 - Lines that draw themselves are repainted at every step, so a phone gets 40 steps.
@@ -426,17 +438,20 @@ A phone has little memory for pictures, and a hot phone slows down. Safari on an
 
 **The Reading Time Rule.** Scrolling never swaps one word for another, because the visitor sets that speed and may flick past five of them. Words that take turns run on a clock and stay still for at least two seconds each. The Kindle on 06 is the exception: Juan Karlo asked for 1.5 seconds a page, each page has one or two words, and the pause button stops it. Pictures may follow the scroll, but give a change to a whole picture at least 120 pixels of it. Check this on a phone, where a channel is often barely taller than the screen.
 
-**The Loop Register Rule.** Anything new that moves by itself or with the scroll is added to a `.still` selector in the same change: loops in `globals.css`, depth in `motion.css`. A script checks for `.still` before it moves something. Otherwise the pause button misses it.
+**The Pause Rule.** The pause button stops whatever is new without being told, through one rule in `motion.css`. Add a class to its list of exceptions only when a visitor would lose content without the motion, and then let it fade and not travel. A loop also goes into the `.channel:not(.on)` selector in `globals.css`, so it rests while its channel is off screen. A script asks `motion.ts` before it moves something.
+
+**The One Name Rule.** The page loads all the stylesheets together, so a `@keyframes` name belongs to one move on the whole page. With two, the later one wins without a warning. Moves that several channels share, such as `travel` and `push-in`, are at the end of `motion.css`. A test looks for doubles.
 
 ## Technical Notes
 
 - Write easing as `var(--even)` or `var(--typed)` in any `animation` shorthand that uses a timeline. With a literal `linear` or `steps()`, the CSS minifier folds `animation-timeline` into the shorthand, and browsers reject the result.
 - Set `animation-timeline` after the `animation` shorthand, because the shorthand resets it.
+- Scroll motion sits in `@supports (animation-timeline: view()) and (animation-range: 0% 100%)`. Some browsers know timelines without ranges, and there every entrance would take the whole channel.
 - Channels use `overflow: clip`. With `overflow: hidden` the channel becomes a scroll container, and view timelines inside it follow the channel in place of the page.
 - Every `.world` carries the timeline `--world`. Things in its scene are sticky, so `view()` on them would never move. Refer to `--world` from them.
 - Channels after the first have `content-visibility: auto`, which keeps the first load small. Their heights are guesses until they are drawn, and `globals.css` gives a closer guess for the six longest. A jump past the next channel puts `measured` on the root element. That lifts the rule, and the jump lands exactly. Its typefaces then load and can shift the page, so `land()` in `remote.ts` lands once more when they are ready.
 - Keep `contain-intrinsic-size` and its `auto` out of any `.measured` selector. When an element loses `auto`, the browser forgets the height it measured. The page then shrinks back to the guesses after a jump, by about 40,000 pixels on a desktop, and the visitor ends up at the closing credits. `land()` also lands twice more after `measured` goes, for a browser that kept a guess. `pnpm test` checks the selectors.
-- During a cut the old channel stays up for at most 250ms while the new photograph decodes. The neighbors of the current channel load early.
+- During a cut the old channel stays up for at most 250ms while the new photograph decodes. The first four pictures of the channels on either side load early. The dust and the camera start when the browser is idle, so they never hold up the first screen.
 - Put `mix-blend-mode` on the element that is animated or positioned. On a child, it blends inside that element's own layer and shows a black box.
 - Class names are global across `me.css`, `shows.css`, `films.css`, and `motion.css`. Search all four, plus `globals.css` and the classes that `air.ts` and `camera.ts` add, before adding a name. The same goes for keyframes, timeline names, and SVG ids.
 - The Content Security Policy blocks inline styles, remote fonts, and `data:` fonts. It allows no outside address, not even a frame. `assetsInlineLimit: 0` in `astro.config.mjs` keeps small fonts as files. Pass per-item values with classes, as `.turn-3` and `.at-2` do, and not with a `style` attribute.

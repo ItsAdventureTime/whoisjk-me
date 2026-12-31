@@ -1,5 +1,6 @@
 import { arc, block, cols, createStage, gap, press, rows, step, worlds, type World } from "../lib/stage";
 import { letters, palette, sprites, type Sprite } from "../lib/sprites";
+import { calmed, onMotionChange, still } from "./motion";
 import { paintHouse, paintPalace, type Kit } from "./worlds";
 
 /** What each machine says while it starts, and how long a visitor who picks nothing stays on it. */
@@ -18,7 +19,6 @@ export function setUpStage(canvas: HTMLCanvasElement, button: HTMLButtonElement,
   const small = document.createElement("canvas");
   const pen = small.getContext("2d", { alpha: false });
   if (!context || !pen) return;
-  const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const stage = createStage();
   // A few ticks in, so the first picture already has everybody in place.
   for (let index = 0; index < 24; index += 1) step(stage);
@@ -277,7 +277,7 @@ export function setUpStage(canvas: HTMLCanvasElement, button: HTMLButtonElement,
     paint();
   }
 
-  const running = () => visible && !calm.matches && !document.hidden && !document.documentElement.classList.contains("still");
+  const running = () => visible && !calmed() && !document.hidden && !still();
   function loop(time: number) {
     frame = 0;
     if (!running()) return;
@@ -315,8 +315,7 @@ export function setUpStage(canvas: HTMLCanvasElement, button: HTMLButtonElement,
   }).observe(canvas);
   new ResizeObserver(resize).observe(canvas);
   document.addEventListener("visibilitychange", wake);
-  document.addEventListener("motionchange", wake);
-  calm.addEventListener("change", wake);
+  onMotionChange(wake);
   resize();
   wake();
 }

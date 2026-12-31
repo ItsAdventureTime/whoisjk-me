@@ -388,7 +388,7 @@
   .top-five-head p { font-size: clamp(1.25rem, 1.7vw, 2.25rem); line-height: 1.35; }
   .strengths { display: flex; height: 100svh; }
   .strengths li { flex: 1 1 0; min-width: 0; min-height: 0; }
-  .strengths li::after { transition: opacity 0.6s var(--out); }
+  .strengths li::after { transition: opacity var(--glide) var(--out); }
   .strengths li:hover::after { opacity: 0.82; }
   .strengths li > div { grid-template-columns: minmax(0, 1fr); min-height: 19rem; align-content: start; padding: 0 clamp(0.875rem, 1.4vw, 1.25rem) 5rem; }
   .strengths h3 { font-size: clamp(1.25rem, 2.1vw, 3.25rem); }
@@ -416,12 +416,10 @@
 /* The five marks as their owners draw them: whole, in their own colors, with half a mark of clear space all around. */
 .socials { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.625rem; }
 .socials li { grid-column: span 2; } .socials li:nth-child(n + 4) { grid-column: span 3; }
-.socials a { display: grid; justify-items: center; gap: 1.75rem; padding: 1.75rem 0.5rem 1.25rem; border: 1px solid #6b4a3a; border-radius: 12px; background: #000; font-size: 1rem; font-weight: 700; line-height: 1; text-decoration: none; transition: border-color 0.2s, background-color 0.2s; }
-.socials svg { width: 3.5rem; height: 3.5rem; fill: #fff; transition: transform 0.35s var(--out); }
+.socials a { display: grid; justify-items: center; gap: 1.75rem; padding: 1.75rem 0.5rem 1.25rem; border: 1px solid #6b4a3a; border-radius: 12px; background: #000; font-size: 1rem; font-weight: 700; line-height: 1; text-decoration: none; transition: border-color var(--swap), background-color var(--swap); }
+.socials svg { width: 3.5rem; height: 3.5rem; fill: #fff; }
 .socials .facebook path { fill: #0866ff; }
 .socials a:hover { border-color: #ffd9a0; background: #1d100b; }
-.socials a:hover svg { transform: translateY(-4px); }
-.socials a:active svg { transform: none; }
 .again a { display: inline-block; padding: 0.625rem 0; }
 @media (min-width: 60rem) {
   #find-me .words { --scrim: linear-gradient(0deg, var(--g96) 30%, var(--g84) 55%, transparent 92%); grid-template-rows: minmax(0, 1fr) auto auto; gap: clamp(1.25rem, 3svh, 3rem) 2rem; padding-top: 2rem; }
@@ -436,17 +434,20 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .socials svg { transition: transform var(--swap) var(--out); }
+  @media (hover: hover) { .socials a:hover:not(:active) svg { transform: translateY(-4px); } }
+
   /* The Kindle turns its own page every second and a half, however fast you scroll. Seven subjects take 10.5 seconds. */
   .pages p { --page: 0; animation: turn 10.5s var(--out) calc(var(--page) * 1.5s - 0.3s) infinite both; }
   .pages p:nth-child(2) { --page: 1; } .pages p:nth-child(3) { --page: 2; } .pages p:nth-child(4) { --page: 3; }
   .pages p:nth-child(5) { --page: 4; } .pages p:nth-child(6) { --page: 5; } .pages p:nth-child(7) { --page: 6; }
 
-  @supports (animation-timeline: view()) {
+  @supports (animation-timeline: view()) and (animation-range: 0% 100%) {
     .arrival { height: 280svh; view-timeline: --street; }
     .street { position: sticky; top: 0; }
     .street > .fill:not(.lights-on) img { animation: drive-up both var(--even); animation-timeline: --street; animation-range: entry 0% exit 100%; }
     .street > .lights-on { animation: appear both var(--even); animation-timeline: --street; animation-range: contain 50% contain 72%; }
-    .street > .lights-on img { animation: roll-by both var(--even); animation-timeline: --street; animation-range: contain 46% exit 100%; }
+    .street > .lights-on img { animation: night-ride both var(--even); animation-timeline: --street; animation-range: contain 46% exit 100%; }
     #about h2 span { --shift: -5vw; animation: slip both var(--even); animation-timeline: --street; }
     #about h2 span + span { --shift: 12vw; --end: 0vw; }
     .ride { display: block; transform: translateX(-140%); }
@@ -460,10 +461,10 @@
     .signs li { animation: hang-up both var(--even); animation-timeline: view(); }
     /* Every picture on this page keeps travelling a little for as long as it's on screen, so nothing ever looks frozen. */
     :is(.leaf, .stop, .question, .desk-side, .lesson, .reader) .scene img { animation: travel both var(--even); animation-timeline: --world; }
-    .grace .scene .photo { animation: come-home both var(--even); animation-timeline: --world; animation-range: entry 10% entry 100%; }
+    .grace .scene .photo { animation: brighten both var(--even); animation-timeline: --world; animation-range: entry 10% entry 100%; }
     .tongue { animation: write both var(--even); animation-timeline: view(); animation-range: entry 20% cover 30%; }
     .tongue[lang="he"] { animation-name: write-back; }
-    .reply { animation: answer both var(--even); animation-timeline: view(); animation-range: entry 60% cover 22%; }
+    .reply { animation: brighten both var(--even); animation-timeline: view(); animation-range: entry 60% cover 22%; }
     .solas li { view-timeline: --sola; }
     .solas .photo { animation: slow-drift both var(--even); animation-timeline: --sola; }
     .sola { animation: from-left both var(--even); animation-timeline: --sola; animation-range: cover 0% cover 55%; }
@@ -474,7 +475,7 @@
     .when { animation: slide-up both var(--out); animation-timeline: --world; animation-range: entry 45% entry 95%; }
     .frames > .photo + .photo { animation: appear both var(--even); animation-timeline: --world; animation-range: contain 8% contain 34%; }
     .frames > .photo:nth-child(3) { animation-range: contain 46% contain 72%; }
-    .checklist path { animation: tick both var(--even); animation-timeline: --world; animation-range: contain 6% contain 18%; }
+    .checklist path { animation: draw both var(--even); animation-timeline: --world; animation-range: contain 6% contain 18%; }
     .checklist li:nth-child(2) path { animation-range: contain 24% contain 36%; } .checklist li:nth-child(3) path { animation-range: contain 42% contain 54%; }
     .double .scene::after { animation: half-dark both var(--even); animation-timeline: --world; animation-range: contain 0% contain 80%; }
     .dort { view-timeline: --dort; }
@@ -487,13 +488,13 @@
     .bloom b { animation: pass-by both var(--even); animation-timeline: --reel; }
     .staff { animation: write both var(--even); animation-timeline: --world; animation-range: entry 30% entry 100%; }
     .gloria { animation: write both var(--even); animation-timeline: --world; animation-range: entry 60% contain 10%; }
-    .keynote .scene .photo { animation: spotlight both var(--even); animation-timeline: --world; animation-range: entry 30% entry 100%; }
+    .keynote .scene .photo { animation: appear both var(--even); animation-timeline: --world; animation-range: entry 30% entry 100%; }
     .eras .photo { animation: lean both var(--even); animation-timeline: --reel; }
     .past svg { animation: thread both var(--even); animation-timeline: --reel; animation-range: entry 40% contain 12%; }
     .present svg { animation: thread both var(--even); animation-timeline: --reel; animation-range: contain 16% contain 56%; }
     .future svg { animation: thread both var(--even); animation-timeline: --reel; animation-range: contain 50% contain 100%; }
     .vision { view-timeline: --vision; }
-    .easel .built { animation: build both var(--even); animation-timeline: --vision; animation-range: contain 4% contain 52%; }
+    .easel .built { animation: wipe-on both var(--even); animation-timeline: --vision; animation-range: contain 4% contain 52%; }
     .easel img { animation: settle both var(--even); animation-timeline: --vision; animation-range: entry 0% contain 60%; }
     .route { view-timeline: --route; }
     .route .photo img { animation: travel both var(--even); animation-timeline: view(); }
@@ -504,13 +505,13 @@
     .todays-word { view-timeline: --word; }
     .todays-word h3 span { animation: speak both var(--even); animation-timeline: --word; animation-range: cover 30% cover 42%; }
     .todays-word h3 span:nth-child(2) { animation-range: cover 37% cover 49%; } .todays-word h3 span:nth-child(3) { animation-range: cover 44% cover 56%; }
-    .inside .scene img { animation: move-in both var(--even); animation-timeline: --world; }
+    .inside .scene img { animation: push-in both var(--even); animation-timeline: --world; }
     .parts { view-timeline: --bench; }
     .parts li { --from: -60%, -30%; animation: fit both var(--out); animation-timeline: --bench; animation-range: entry 0% entry 90%; }
     .parts li:nth-child(even) { --from: 90%, -70%; } .parts li:nth-child(3n) { --from: 40%, 90%; } .parts li:nth-child(5) { --from: 120%, 40%; }
     .strengths li > div { animation: slide-up both var(--out); animation-timeline: view(); animation-range: entry 0% entry 100%; }
     .strengths img { animation: travel both var(--even); animation-timeline: view(); }
-    .scribble path { animation: ink both var(--even); animation-timeline: --world; animation-range: entry 45% contain 40%; }
+    .scribble path { animation: draw both var(--even); animation-timeline: --world; animation-range: entry 45% contain 40%; }
     .scribble path:nth-of-type(2) { animation-range: entry 90% contain 90%; }
     #find-me .scene img { animation: settle both var(--even); animation-timeline: --world; animation-range: entry 0% entry 100%; }
   }
@@ -521,24 +522,18 @@
 @keyframes slip { from { transform: translateX(var(--shift)); } to { transform: translateX(var(--end, calc(var(--shift) * -1))); } }
 @keyframes drive-through { from { transform: translateX(-110%) scale(0.78); } to { transform: translateX(118vw) scale(1.12); } }
 @keyframes cross-street { from { transform: translateX(104vw); } to { transform: translateX(-105%); } }
-@keyframes roll-by { from { transform: scale(1.36) translateX(9%); } to { transform: scale(1.14) translateX(-5%); } }
+@keyframes night-ride { from { transform: scale(1.36) translateX(9%); } to { transform: scale(1.14) translateX(-5%); } }
 /* Somebody pulls the chair across the floor: it tips, scrapes, and lands on all four legs. */
 @keyframes drag-in { 0% { transform: translateX(-90vw) rotate(-20deg); } 62% { transform: translateX(3vw) rotate(9deg); } 80% { transform: translateX(-1vw) rotate(-4deg); } 92% { transform: rotate(1.5deg); } 100% { transform: none; } }
 @keyframes slide-over { from { transform: translateX(28vw); } to { transform: none; } }
 @keyframes hang-up { 0% { transform: translateX(var(--in)) rotate(calc(var(--tilt) * 5)); } 34% { transform: translateX(0) rotate(0deg); } 100% { transform: translateX(calc(var(--in) * -0.09)) translateY(-1.5rem) rotate(calc(var(--tilt) * -1)); } }
-@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 @keyframes settle { from { transform: scale(1.25); } to { transform: scale(1.02); } }
 @keyframes slide-up { from { opacity: 0; transform: translateY(2rem); } }
-@keyframes travel { from { transform: scale(1.24) translateY(-8%); } to { transform: scale(1.24) translateY(8%); } }
 @keyframes slow-drift { from { transform: translateY(-5%); } to { transform: translateY(5%); } }
 @keyframes float-by { from { transform: translateY(var(--by)); } to { transform: translateY(calc(var(--by) * -1)); } }
 @keyframes from-left { from { transform: translateX(-9vw); } to { transform: none; } }
 @keyframes from-right { from { transform: translateX(9vw); } to { transform: none; } }
 /* The light in the doorway comes up as you arrive. */
-@keyframes come-home { from { opacity: 0.25; } to { opacity: 1; } }
-@keyframes answer { from { opacity: 0.25; } to { opacity: 1; } }
-@keyframes tick { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes ink { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes half-dark { from { transform: translateX(56%); } to { transform: none; } }
 @keyframes write { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -2% -10% 0); } }
 /* Hebrew is read from the right, so it is written from the right. */
@@ -548,10 +543,7 @@
 @keyframes lean { from { transform: scale(1.22) translateX(-8%); } to { transform: scale(1.22) translateX(8%); } }
 @keyframes lean-in { from { transform: scale(1); } to { transform: scale(1.1); } }
 @keyframes pass-by { from { transform: translateX(-26%); } to { transform: translateX(38%); } }
-@keyframes spotlight { from { opacity: 0; } to { opacity: 1; } }
 @keyframes thread { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0 -10% 0); } }
-@keyframes build { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes speak { from { opacity: 0.35; transform: none; } 50% { opacity: 1; transform: translateY(-0.2em); } to { opacity: 1; transform: none; } }
-@keyframes move-in { from { transform: scale(1); } to { transform: scale(1.3); } }
 @keyframes fit { from { transform: translate(var(--from)) rotate(16deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes turn { 0% { transform: translateX(100%); } 2.86%, 14.29% { transform: none; } 17.15%, 100% { transform: translateX(-100%); } }

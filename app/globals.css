@@ -38,6 +38,11 @@
   --typed: steps(9);
   --out: cubic-bezier(0.16, 1, 0.3, 1);
   --pull: cubic-bezier(0.7, 0, 0.18, 1);
+  /* Four speeds for everything that runs on a clock: an answer to a press, a change of state, a change of channel, and a thing with some weight. */
+  --quick: 0.12s;
+  --swap: 0.3s;
+  --cut: 0.5s;
+  --glide: 0.7s;
   color-scheme: dark;
   accent-color: var(--phosphor);
   scrollbar-color: var(--phosphor) var(--screen);
@@ -118,7 +123,7 @@ svg, .photo, .photo img, .logo { display: block; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
+  @supports (animation-timeline: view()) and (animation-range: 0% 100%) {
     .reel { height: calc(var(--panels) * 100svh); view-timeline: --reel; }
     .reel-view { position: sticky; top: 0; height: 100svh; overflow: clip; }
     .reel-track { display: flex; width: calc(var(--panels) * 100%); height: 100%; }
@@ -138,7 +143,7 @@ html:not(.measured) .channel:not(#top) { content-visibility: auto; }
 .channel:not(#top) { contain-intrinsic-size: auto 100vw auto 100vh; }
 /* The channels that hold still while you scroll are many screens tall. A fair guess keeps the page from jumping in Safari when you scroll back up. */
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
+  @supports (animation-timeline: view()) and (animation-range: 0% 100%) {
     :is(#about, #peter-pan, #tenet):not(#top) { contain-intrinsic-height: auto 480vh; }
     :is(#interstellar, #inception):not(#top) { contain-intrinsic-height: auto 760vh; }
     #faith:not(#top) { contain-intrinsic-height: auto 2000vh; }
@@ -153,7 +158,7 @@ html:not(.measured) .channel:not(#top) { content-visibility: auto; }
   position: fixed; z-index: 10; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom));
   display: flex; max-width: calc(100vw - 2rem); background: var(--screen); border: 2px solid #3b3f55; border-radius: 6px; view-transition-name: remote;
 }
-.remote button { display: grid; place-content: center; min-width: 48px; min-height: 48px; padding: 0; border: 0; background: none; transition: background-color 0.15s; }
+.remote button { display: grid; place-content: center; min-width: 48px; min-height: 48px; padding: 0; border: 0; background: none; transition: background-color var(--quick); }
 .remote button + button { border-left: 2px solid #3b3f55; }
 .remote svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2.5; }
 .remote button:hover { background: #23263a; }
@@ -191,18 +196,18 @@ html:not(.measured) .channel:not(#top) { content-visibility: auto; }
 
 /* Changing channel. The shows are on a tube: the picture collapses to a line and the next one opens from it. */
 ::view-transition { background: var(--screen); }
-::view-transition-group(root) { animation-duration: 0.42s; }
+::view-transition-group(root) { animation-duration: var(--cut); }
 ::view-transition-image-pair(root) { isolation: auto; }
-::view-transition-old(root) { animation: tube-off 0.16s ease-in both; mix-blend-mode: normal; }
-::view-transition-new(root) { animation: tube-on 0.26s var(--out) 0.16s both; mix-blend-mode: normal; }
+::view-transition-old(root) { animation: tube-off 0.18s ease-in both; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: tube-on 0.32s var(--out) 0.18s both; mix-blend-mode: normal; }
 /* The films are on a strip: the next frame is pulled into the gate, up or down. */
-[data-cut="film"]::view-transition-old(root) { --go: -100%; animation: frame-out 0.5s var(--pull) both; }
-[data-cut="film"]::view-transition-new(root) { --go: 100%; animation: frame-in 0.5s var(--pull) both; }
+[data-cut="film"]::view-transition-old(root) { --go: -100%; animation: frame-out var(--cut) var(--pull) both; }
+[data-cut="film"]::view-transition-new(root) { --go: 100%; animation: frame-in var(--cut) var(--pull) both; }
 [data-cut="film"][data-way="back"]::view-transition-old(root) { --go: 100%; }
 [data-cut="film"][data-way="back"]::view-transition-new(root) { --go: -100%; }
 /* My own channels are places: the camera moves through one and into the next. */
-[data-cut="camera"]::view-transition-old(root) { --to: 1.22; animation: walk-through 0.3s ease-in both; }
-[data-cut="camera"]::view-transition-new(root) { --to: 0.9; animation: arrive-in 0.55s var(--out) 0.14s both; }
+[data-cut="camera"]::view-transition-old(root) { --to: 1.22; animation: walk-through var(--swap) ease-in both; }
+[data-cut="camera"]::view-transition-new(root) { --to: 0.9; animation: arrive-in 0.4s var(--out) 0.1s both; }
 [data-cut="camera"][data-way="back"]::view-transition-old(root) { --to: 0.88; }
 [data-cut="camera"][data-way="back"]::view-transition-new(root) { --to: 1.12; }
 /* The channel name flips at once. */
@@ -226,9 +231,9 @@ html:not(.measured) .channel:not(#top) { content-visibility: auto; }
 .consoles { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 4px solid #c8501e; background: #0d0f1c; }
 .consoles button { position: relative; display: grid; grid-template-rows: auto 1fr; gap: 0.5rem; justify-items: center; padding: 0.625rem 0.375rem 0.75rem; border: 0; background: none; font-size: 0.875rem; line-height: 1.25; text-align: center; }
 .consoles button + button { border-left: 2px solid #23263a; }
-.consoles .photo { width: 4.5rem; aspect-ratio: 4 / 3; border-radius: 4px; background: #fff; filter: brightness(0.6); transition: filter 0.2s; }
+.consoles .photo { width: 4.5rem; aspect-ratio: 4 / 3; border-radius: 4px; background: #fff; filter: brightness(0.6); transition: filter var(--swap); }
 .consoles b { display: block; }
-.consoles button::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--phosphor); transform: scaleX(0); transition: transform 0.3s var(--out); }
+.consoles button::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--phosphor); transform: scaleX(0); transition: transform var(--swap) var(--out); }
 .consoles button:hover { background: #1a1d30; }
 .consoles button:active { background: #23263a; }
 .consoles :is([aria-pressed="true"], button:hover) .photo { filter: none; }
@@ -244,7 +249,7 @@ html:not(.measured) .channel:not(#top) { content-visibility: auto; }
 .played { display: grid; gap: 0.5rem; max-width: 52ch; }
 .hello > h1 + p { font-size: 1.375rem; font-weight: 600; line-height: 1.3; }
 .press { display: flex; align-items: center; gap: 1rem; }
-.press button { flex: none; width: 64px; height: 64px; border: 4px solid #7c1210; border-radius: 50%; background: #d42620; font: 400 1.25rem/1 "Press Start", monospace; padding: 4px 0 0 4px; transition: transform 0.08s; touch-action: manipulation; user-select: none; }
+.press button { flex: none; width: 64px; height: 64px; border: 4px solid #7c1210; border-radius: 50%; background: #d42620; font: 400 1.25rem/1 "Press Start", monospace; padding: 4px 0 0 4px; transition: transform var(--quick); touch-action: manipulation; user-select: none; }
 .press button:hover { background: #b9201a; }
 .press button:active { transform: scale(0.9); background: #a81d18; }
 .press p { font: 400 0.75rem/1.9 "Press Start", monospace; }
