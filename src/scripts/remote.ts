@@ -52,10 +52,8 @@ export function setUpRemote() {
     guide.querySelector(`a[href="#${id}"]`)?.setAttribute("aria-current", "true");
   };
 
-  // Skipped channels only have a guessed height, so a far jump measures them all first.
-  // That also loads their typefaces, which can nudge the page once more. Then it lands again,
-  // unless the visitor has already moved on. The browser remembers the heights, so after that it can
-  // skip the far channels again. If they all stayed drawn, a phone would run out of memory.
+  // Skipped channels only have a guessed height, so a far jump draws them all, measures, and lands again.
+  // Afterwards the far ones are skipped once more, or a phone would run out of memory.
   let known = 0;
   const land = (index: number, far: boolean) => {
     const settle = () => sections[index].scrollIntoView({ behavior: "instant" });
