@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { access, readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
+import { brotliDecompressSync } from "node:zlib";
 import { stripTypeScriptTypes } from "node:module";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
@@ -233,12 +234,13 @@ test("has no contact form, endpoint, or mail binding", async () => {
 });
 
 test("security headers and motion rules stay in step", async () => {
-  const policy = /default-src 'none'; script-src 'self';[^"\n]*upgrade-insecure-requests/;
+  const policy = /default-src 'none'; script-src 'self'[^"\n]*upgrade-insecure-requests/;
   const [middleware, staticHeaders] = await Promise.all(["../src/middleware.ts", "../public/_headers"].map(read));
   const [expected] = middleware.match(policy);
   assert.equal(staticHeaders.match(policy)[0], expected);
-  // The page never asks another server for anything.
-  assert.doesNotMatch(expected, /https?:/);
+  // One outside address: Cloudflare adds its visit counter to the page by itself. It reports to /cdn-cgi/rum on this site, which 'self' covers.
+  assert.deepEqual(expected.match(/https?:[^ ;]+/g), ["https://static.cloudflareinsights.com"]);
+  assert.match(expected, /connect-src 'self';/);
   assert.doesNotMatch(expected, /unsafe/);
   assert.match(middleware, /Strict-Transport-Security/);
   assert.match(staticHeaders, /X-Frame-Options: DENY/);
@@ -278,6 +280,99 @@ test("the build keeps the black hole in the middle", async () => {
   const built = (await Promise.all((await readdir(folder)).filter((name) => name.endsWith(".css")).map((name) => readFile(new URL(name, folder), "utf8")))).join("");
   // The minifier drops translate from an element whose own rules also set transform.
   assert.match(built, /\.gargantua\{[^}]*translate:-50% -50%/);
+});
+
+test("the first screen waits for its own styles only", async () => {
+  const html = await read("../dist/client/index.html");
+  const head = html.slice(0, html.indexOf("</head>"));
+  const sheets = [...head.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(([, href]) => href);
+  assert.equal(sheets.length, 1, "one stylesheet in the head");
+  assert.ok((await read(`../dist/client${sheets[0]}`)).length < 25_000, "the first screen's styles have grown");
+  const rest = html.search(/<link rel="stylesheet"[^>]*channels/);
+  assert.ok(rest > html.indexOf('<section id="top"') && rest < html.indexOf('<section id="about"'), "the channels' styles belong right after the first channel");
+  // Nothing on the first screen may lean on the second file.
+  for (const name of ["me", "shows", "films"]) assert.doesNotMatch(await read(`../app/${name}.css`), /#top|\.consoles|\.cartridge|\.title-screen/);
+});
+
+/** The letters a WOFF2 file can draw. Its tables sit in one Brotli stream, in the order of the directory at the front. */
+async function letters(name) {
+  const file = await readFile(new URL(`../app/fonts/${name}.woff2`, import.meta.url));
+  let at = 48;
+  const number = () => { let value = 0; for (;;) { const byte = file[at++]; value = value * 128 + (byte & 127); if (byte < 128) return value; } };
+  let [offset, cmap] = [0, 0];
+  for (let left = file.readUInt16BE(12); left > 0; left -= 1) {
+    const flags = file[at++];
+    const tag = flags & 63;
+    if (tag === 63) at += 4;
+    const plain = number();
+    // glyf and loca arrive transformed unless they say 3. Every other table arrives as it is, unless it says otherwise.
+    const changed = tag === 10 || tag === 11 ? flags >> 6 !== 3 : flags >> 6 !== 0;
+    if (tag === 0) cmap = offset;
+    offset += changed ? number() : plain;
+  }
+  const data = brotliDecompressSync(file.subarray(at, at + file.readUInt32BE(20)));
+  const found = new Set();
+  for (let index = 0; index < data.readUInt16BE(cmap + 2); index += 1) {
+    const table = cmap + data.readUInt32BE(cmap + 4 + index * 8 + 4);
+    const format = data.readUInt16BE(table);
+    if (format === 12) for (let group = 0; group < data.readUInt32BE(table + 12); group += 1) {
+      const row = table + 16 + group * 12;
+      for (let code = data.readUInt32BE(row); code <= data.readUInt32BE(row + 4); code += 1) found.add(code);
+    }
+    if (format !== 4) continue;
+    const segments = data.readUInt16BE(table + 6);
+    for (let step = 0; step < segments; step += 2) {
+      const last = data.readUInt16BE(table + 14 + step);
+      const first = data.readUInt16BE(table + 16 + segments + step);
+      const delta = data.readUInt16BE(table + 16 + segments * 2 + step);
+      const place = table + 16 + segments * 3 + step;
+      const range = data.readUInt16BE(place);
+      for (let code = first; code <= last && code !== 0xffff; code += 1) {
+        const glyph = range ? data.readUInt16BE(place + range + (code - first) * 2) : code;
+        if (glyph && (glyph + delta) & 0xffff) found.add(code);
+      }
+    }
+  }
+  return found;
+}
+
+test("every cut typeface has the letters it sets", async () => {
+  const [html, credits, missing] = await Promise.all(["index", "credits/index", "404"].map((name) => read(`../dist/client/${name}.html`)));
+  const text = (part) => part.replace(/<[^>]+>/g, " ").replaceAll("&amp;", "&").replaceAll("&quot;", '"').replaceAll("&#39;", "'").replaceAll("&nbsp;", " ");
+  const titled = (id) => text(html.match(new RegExp(`<h[1-3][^>]* id="${id}-title"[^>]*>(.*?)</h[1-3]>`, "s"))[1]);
+  const all = (page, pattern) => [...page.matchAll(pattern)].map(([, part]) => text(part)).join(" ");
+  const signs = [titled("about"), titled("find-me"), titled("colophon"), all(html, /<ul class="signs">(.*?)<\/ul>/gs), all(credits, /<h1>(.*?)<\/h1>/gs), all(missing, /<h1>(.*?)<\/h1>/gs)];
+  const jobs = {
+    bungee: signs.join(" ").toUpperCase(),
+    jersey: titled("top"),
+    young: titled("habits"),
+    franklin: titled("shows"),
+    rokkitt: titled("films"),
+    raleway: titled("newsroom").toUpperCase(),
+    luckiest: titled("all-that").toUpperCase(),
+    orbitron: titled("pirates").toUpperCase().replace("OF", "of"),
+    michroma: titled("antitrust"),
+    yellowtail: titled("tschick"),
+    alfa: titled("stand-by-me").toUpperCase(),
+    montserrat: titled("crater").toUpperCase(),
+    "rock-salt": titled("goldfinch"),
+    archivo: titled("inception").toUpperCase(),
+    marcellus: titled("peter-pan"),
+    cormorant: titled("angels") + all(html, /<li class="(?:earth|air|fire|water)">.*?<b>(.*?)<\/b>/gs),
+    cinzel: all(html, /<[^>]* class="(?:sola|gloria)"[^>]*>(.*?)<\//gs) + "TULIP",
+    andika: titled("teaching"),
+    plex: titled("computers"),
+    hanken: titled("dots") + "Touch",
+  };
+  assert.ok(Object.values(signs).every((words) => words.trim()));
+  for (const [name, words] of Object.entries(jobs)) {
+    const has = await letters(name);
+    assert.ok(words.trim(), `${name} sets nothing`);
+    assert.deepEqual([...new Set(words)].filter((letter) => letter.trim() && !has.has(letter.codePointAt(0))), [], `${name}.woff2 misses letters. Change its row in scripts/fetch-fonts.py and run it.`);
+  }
+  // On the TV, a show without a logo wears its own lettering. The set's own face only has the letters of the channel title.
+  const shows = await read("../app/shows.css");
+  for (const [, id] of html.matchAll(/data-screen="([^"]+)"(?:(?!data-screen).)*?<b class="bug"/gs)) assert.match(shows, new RegExp(`\\[data-screen="${id}"\\] \\.bug \\{ font-family`), `${id} has no lettering of its own on the TV`);
 });
 
 test("a motion name means one move on the whole page", async () => {
