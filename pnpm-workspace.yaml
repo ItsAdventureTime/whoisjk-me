@@ -2,3 +2,6 @@ allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
+# Cloudflare's local test server asks for ws 8.23.1, which has four known security problems. Remove this when Wrangler brings 8.23.4 or newer.
+overrides:
+  "ws@>=8.0.0 <8.23.4": 8.23.4
