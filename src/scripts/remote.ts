@@ -124,11 +124,18 @@ export function setUpRemote() {
   };
 
   const watcher = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      // The closing credits belong to the last channel, also when the End key skips past it.
-      const at = sections.indexOf(entry.target as HTMLElement);
-      if (entry.isIntersecting) show(at < 0 ? sections.length - 1 : at);
+    // After a far jump the browser draws the skipped channels, and the page moves under the visitor. One batch can then say that
+    // a channel arrived and also that it left again, so the last word on each one counts.
+    const arrived = new Set<Element>();
+    for (const { target, isIntersecting } of entries) {
+      arrived.delete(target);
+      if (isIntersecting) arrived.add(target);
     }
+    const target = [...arrived].at(-1);
+    if (!target) return;
+    // The closing credits belong to the last channel, also when the End key skips past it.
+    const at = sections.indexOf(target as HTMLElement);
+    show(at < 0 ? sections.length - 1 : at);
   }, { rootMargin: "-50% 0px -50% 0px" });
   sections.forEach((section) => watcher.observe(section));
   const credits = document.querySelector("footer");
