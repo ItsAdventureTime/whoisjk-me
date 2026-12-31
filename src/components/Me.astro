@@ -13,13 +13,14 @@ const consoles = [
   ["sims", "computers", "Windows", "The Sims"],
 ];
 
+/** Six boards for the jeepney window, line by line. Each line is stretched to the full width of its board, in me.css. */
 const facts = [
-  "City kid from the Philippines",
-  "Born on November 21. Scorpio. Year of the Dragon.",
-  "English, Filipino, and a lot of Taglish",
-  "Only child. Introvert, until I miss people.",
-  "Teaching English online since 2019",
-  "Always asking why. Then why again.",
+  ["City kid from", "the Philippines"],
+  ["Born on November 21.", "Scorpio.", "Year of the Dragon."],
+  ["English, Filipino,", "and a lot of", "Taglish"],
+  ["Only child.", "Introvert,", "until I miss people."],
+  ["Teaching English", "online since 2019"],
+  ["Always asking why.", "Then why again."],
 ];
 
 /** Five lines to hold on to, each with its own picture. */
@@ -169,7 +170,7 @@ const machines = [
       <Photo tall name="city" class="fill ground" />
       <Photo tall name="city-night" class="fill lights-on" />
       <div class="ride far"><Photo name="jeepney-red" sizes="(min-width: 60rem) 44vw, 86vw" widths={[640, 1280]} /></div>
-      <h2 id="about-title"><span>Juan Karlo</span> <span>de Guzman</span></h2>
+      <h2 id="about-title"><span><b>Juan</b> <b>Karlo</b></span> <span>de Guzman</span></h2>
       <div class="ride near"><Photo name="jeepney" sizes="(min-width: 60rem) 62vw, 130vw" widths={[640, 1280]} alt="A blue and yellow jeepney with chrome horses on its hood." /></div>
     </div>
   </div>
@@ -182,7 +183,7 @@ const machines = [
       <p>I'm an introvert, until the quiet gets old and I miss people.</p>
       <p>Everything in here connects to me. Skip what you like.</p>
     </div>
-    <ul class="signs">{facts.map((fact) => <li><p>{fact}</p></li>)}</ul>
+    <ul class="signs">{facts.map((fact) => <li><p>{fact.map((line) => <><span>{line}</span>{" "}</>)}</p></li>)}</ul>
   </div>
 </Channel>
 

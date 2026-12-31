@@ -14,10 +14,10 @@ colors:
   pointer-red: "#e4322b"
 typography:
   sign:
-    fontFamily: "Bungee, sans-serif"
-    fontSize: "clamp(5rem, min(12.2vw, 27svh), 18rem)"
+    fontFamily: "Cubao, sans-serif"
+    fontSize: "clamp(5rem, min(13.4vw, 30svh), 20rem)"
     fontWeight: 400
-    lineHeight: 0.86
+    lineHeight: 0.8
   game-title:
     fontFamily: "Jersey, monospace"
     fontSize: "4.25rem"
@@ -144,7 +144,7 @@ Colors listed are the main ground. "Scroll" means the motion follows scroll posi
 | No. | Channel | Ground | Title | Picture and layout | Signature motion |
 | --- | --- | --- | --- | --- | --- |
 | 01 | Nine games | `#05060f` | Jersey, white and gold | Pixel canvas on one of three machines, three machine buttons with a photograph each, the full name, the A button, a cartridge menu | Loop: the games play at once and answer the A button. The Family Computer tank lights up the WELCOME sign |
-| 02 | Hello | `#100d16` | Bungee, yellow with a red drop shade | A Philippine city street with the name across it, then a porch with a plastic chair and six painted signboards | Scroll: one jeepney crosses behind the name and another in front of it, day turns to night, somebody drags the chair over, and the signs swing into place |
+| 02 | Hello | `#100d16` | Cubao Free, yellow with a red drop shade | A Philippine city street with the name across it, then a porch with a plastic chair and six painted signboards | Scroll: one jeepney crosses behind the name and another in front of it, day turns to night, somebody drags the chair over, and the signs swing into place |
 | 03 | Connecting dots | `#000000` | Hanken 600 | A keynote, a strip with past, present, and future, the Acropolis in ruins and in a painting of its best days, then four photographs for how he gets to the bottom of things | Scroll: one line runs through every dot, then the ruins become the city |
 | 04 | Teaching | `#12241d` | Andika | A blackboard lesson, one very large word, then an empty classroom with five snapshots: chalk, notebooks, whiteboard, test, class record | Scroll: the word is sounded out in three parts, and the snapshots drop into place |
 | 05 | Computers | `#cfccc4` | Plex 600 | Inside a PC, then seven parts laid out on a workbench, then three columns: then, now, next | Scroll: each part drops onto the bench |
@@ -180,7 +180,7 @@ Colors listed are the main ground. "Scroll" means the motion follows scroll posi
 | 35 | Jack | `#13251a` | Logo | A treehouse, a clock, and four ages on one line | Scroll: the clock runs four times too fast |
 | 36 | Peter Pan | `#05060c` | Marcellus, gold | A nursery window, an island, and a ship | Scroll: a fairy light leads you out of the window to the island |
 | 37 | Angels & Demons | `#0d1312` | Cormorant 600, red ampersand | Saint Peter's Square, papyrus, a page from the Vatican archives, Galileo's book, and the four altars of science | Scroll: the title turns over like an ambigram, and the altars light up in turn |
-| 38 | Connect with me | `#170d0a` | Bungee, white | A city street after dark, five network buttons, then the closing credits | Scroll: the picture settles |
+| 38 | Connect with me | `#170d0a` | Cubao Free, white | A city street after dark, five network buttons, then the closing credits | Scroll: the picture settles |
 
 The page at `/credits/` is not a channel. It is a plain dark page with one list for photographs and one for logos, and each entry names the author, the license, the source, and the edits.
 
@@ -221,11 +221,13 @@ The set uses few colors. The channels use many, and those stay inside their own 
 
 **Set Font:** Press Start (with monospace)
 **Text Font:** Recursive Casual (with sans-serif)
-**His Own Lettering:** Bungee (with Recursive)
+**His Own Lettering:** Cubao Free (with Recursive)
 
 The site ships 28 self-hosted font files. Recursive sets most running text. Press Start is the voice of the set and of the small labels on channel 01, and Jersey sets the name there. Those three are on the first screen, so they are the only preloaded faces. The other 25 load when a visitor gets near the channel that uses them, and most weigh under 4 KB. `remote.ts` asks for the title faces of the channels on either side, so a title doesn't change its lettering on screen.
 
-Bungee is Juan Karlo's own lettering. David Jonathan Ross drew it for signs, and here it stands for the painted boards in a jeepney window. It sets his name on 02, the six boards, the last title on 38, the closing credits, and the titles of the two small pages. It has capitals only, in one weight, and never sets a paragraph.
+Cubao Free is Juan Karlo's own lettering. Aaron Amar, a Filipino designer, drew it from the signboards that jeepneys and buses carry. It sets his name on 02, the six boards, the last title on 38, the closing credits, and the titles of the two small pages. It is always in capitals, in one weight, and never sets a paragraph.
+
+The font has a width axis, from 64% to 177%, because a sign painter stretches or squeezes each line until it fills the board. The six boards and the three lines of the name on a phone do the same. Each line has its own `font-stretch` in `me.css`, so all the lines of a board end at the same edge. On 38 and the small pages the width stays normal.
 
 The rest of what he says is in [Recursive](https://www.recursive.design/) by Stephen Nixon, with its Casual axis all the way up. That end of the axis comes from [casual sign painting](https://www.recursive.design/process), letters made with single strokes of a brush, so it looks like the small lettering of the painter who did the boards. The shapes are simple enough for a paragraph on a phone. The file has weights 300 to 800. Its accents are in `recursive-accents.woff2`, which only the credits page needs.
 
@@ -267,6 +269,8 @@ Every channel says how its subject connects to Juan Karlo, in the lead or in the
 **The Real Lettering Rule.** A title uses its own logo when an openly licensed file exists. If not, it uses the open face closest to the lettering on its poster or title card, in that title's own colors. Look at the real poster before choosing. A face that only suits the mood is wrong.
 
 **The Cut Letters Rule.** A face that sets only a title is cut to the letters of that title. Change the title, and its row in `scripts/fetch-fonts.py` has to change too. A test reads the font files and fails when a title has a letter that its file lacks.
+
+**The Full Board Rule.** On a painted board every line is as wide as the board. When the words change, measure the line again. [Maintaining the site](docs/MAINTAINING.md#change-the-words-on-a-sign) has the code.
 
 **The Same Name Rule.** A title keeps its lettering wherever it appears. On the TV on 08, Touch, The Newsroom, and All That have no logo, so each name wears the face from its own channel. The four elements on 37 share the face of that title.
 

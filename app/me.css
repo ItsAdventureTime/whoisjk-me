@@ -5,10 +5,11 @@
 .street::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(transparent 30%, rgb(16 13 22 / 0.6) 58%, rgb(16 13 22 / 0.94) 88%); }
 .street > .fill img { transform-origin: 50% 42%; }
 .street > .lights-on { opacity: 0; }
-#about h2 { position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); bottom: 15svh; font: 400 clamp(3.75rem, 23.5vw, 9rem)/0.86 var(--sign); text-transform: uppercase; color: #ffd23f; text-shadow: 0.035em 0.035em 0 #a81613; }
-/* On a phone the name stands on two lines, so each one can fill the street. */
-#about h2 span { display: block; width: min-content; }
-#about h2 span + span { width: max-content; margin-top: 0.3em; color: #fff; font-size: 0.4em; line-height: 1; text-shadow: 0.05em 0.05em 0 #a81613; }
+#about h2 { position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); bottom: 15svh; font: 400 clamp(4.5rem, 29vw, 11rem)/0.8 var(--sign); text-transform: uppercase; color: #ffd23f; text-shadow: 0.035em 0.035em 0 #a81613; }
+/* The name is set the way a jeepney board is: every line is stretched until it fills the same width. On a phone it stands on three lines. */
+#about h2 :is(span, b) { display: block; width: max-content; font-weight: 400; }
+#about h2 b:first-child { font-stretch: 120.5%; } #about h2 b + b { font-stretch: 96.5%; }
+#about h2 span + span { margin-top: 0.12em; color: #fff; font-size: 0.5em; font-stretch: 113%; line-height: 1; text-shadow: 0.05em 0.05em 0 #a81613; }
 /* Two jeepneys: a red one crosses the street behind the name, then a blue one passes in front of it. They only drive, so without motion they stay home. */
 .ride { position: absolute; display: none; left: 0; }
 .ride .photo { overflow: visible; }
@@ -25,18 +26,26 @@
 .porch > .text { position: relative; }
 #about .lead { font-size: clamp(2.25rem, 10vw, 3.25rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
 #about .lead span { display: block; color: #ffd9a0; }
-/* The boards jeepneys carry in the window, painted by hand, each in its own colors. */
+/* The boards jeepneys carry in the window, painted by hand, each in its own colors. The painter stretches or squeezes a line until it fills the board. */
 .signs { position: relative; display: grid; gap: 1.5rem; }
 .signs li { --in: -70vw; --tilt: -2.5deg; }
 .signs li:nth-child(even) { --in: 70vw; --tilt: 2deg; justify-self: end; }
-.signs p { --paint: #ffd23f; --ink: #1b1408; width: fit-content; max-width: 17ch; padding: 0.7em 0.85em; border-radius: 4px; background: var(--paint); box-shadow: inset 0 0 0 3px var(--paint), inset 0 0 0 5px var(--ink); color: var(--ink); font: 400 clamp(1.125rem, 5.2vw, 1.75rem)/1.1 var(--sign); text-transform: uppercase; text-wrap: balance; rotate: var(--tilt); }
+.signs p { --paint: #ffd23f; --ink: #1b1408; width: max-content; padding: 0.6em 0.7em 0.55em; border-radius: 4px; background: var(--paint); box-shadow: inset 0 0 0 3px var(--paint), inset 0 0 0 5px var(--ink); color: var(--ink); font: 400 clamp(1.5rem, 7.8vw, 2.5rem)/0.92 var(--sign); text-transform: uppercase; white-space: nowrap; rotate: var(--tilt); }
+.signs span { display: block; }
+/* Measured line by line. When the words of a board change, measure it again with the code in docs/MAINTAINING.md. */
+.signs li:nth-child(1) span:nth-child(1) { font-stretch: 117%; } .signs li:nth-child(1) span:nth-child(2) { font-stretch: 98%; }
+.signs li:nth-child(2) span:nth-child(1) { font-stretch: 70.7%; } .signs li:nth-child(2) span:nth-child(2) { font-stretch: 175.2%; } .signs li:nth-child(2) span:nth-child(3) { font-stretch: 73.7%; }
+.signs li:nth-child(3) span:nth-child(1) { font-stretch: 77.7%; } .signs li:nth-child(3) span:nth-child(2) { font-stretch: 110.5%; } .signs li:nth-child(3) span:nth-child(3) { font-stretch: 175.5%; }
+.signs li:nth-child(4) span:nth-child(1) { font-stretch: 133.2%; } .signs li:nth-child(4) span:nth-child(2) { font-stretch: 136.5%; } .signs li:nth-child(4) span:nth-child(3) { font-stretch: 75.5%; }
+.signs li:nth-child(5) span:nth-child(1) { font-stretch: 91.5%; } .signs li:nth-child(5) span:nth-child(2) { font-stretch: 91.2%; }
+.signs li:nth-child(6) span:nth-child(1) { font-stretch: 80%; } .signs li:nth-child(6) span:nth-child(2) { font-stretch: 97%; }
 .signs li:nth-child(2) p { --paint: #c3201c; --ink: #fff; } .signs li:nth-child(3) p { --paint: #f6f1e4; --ink: #14328f; }
 .signs li:nth-child(4) p { --paint: #1a45ad; --ink: #fff; } .signs li:nth-child(5) p { --paint: #0b6b3a; --ink: #fff3b8; } .signs li:nth-child(6) p { --paint: #f28a1c; --ink: #1b1408; }
 @media (min-width: 60rem) {
   .street::before { background: linear-gradient(transparent 26%, rgb(16 13 22 / 0.5) 60%, rgb(16 13 22 / 0.94) 96%); }
-  #about h2 { bottom: 9svh; font-size: clamp(5rem, min(12.2vw, 27svh), 18rem); }
-  #about h2 span { width: max-content; }
-  #about h2 span + span { font-size: 0.36em; }
+  #about h2 { bottom: 9svh; font-size: clamp(5rem, min(13.4vw, 30svh), 20rem); }
+  #about h2 b { display: inline; } #about h2 b:is(:first-child, b + b) { font-stretch: 109%; }
+  #about h2 span + span { font-size: 0.4em; font-stretch: 177%; }
   .ride.near { bottom: -4svh; width: min(66vw, 120svh); }
   .ride.far { bottom: 24svh; width: min(46vw, 78svh); }
   .porch { grid-template-columns: 5fr 7fr; gap: 0 6vw; padding-block: 0 16svh; }
@@ -45,7 +54,7 @@
   #about .lead { font-size: clamp(3.5rem, 6.6vw, 9rem); line-height: 0.92; }
   .porch > .text p:not(.lead) { max-width: 34ch; font-size: 1.25em; }
   .signs { grid-column: 2; gap: clamp(1.5rem, 5svh, 3.5rem); }
-  .signs p { font-size: clamp(1.5rem, min(2.5vw, 4.8svh), 3.25rem); }
+  .signs p { font-size: clamp(1.75rem, min(3.3vw, 6.2svh), 4.25rem); }
 }
 
 /* 07 Faith: a father and a son, a letter, a gift, five lines, a road with four stops and three questions, a synod, five letters, and Bach.
@@ -461,7 +470,6 @@
     .street > .lights-on { animation: appear both var(--even); animation-timeline: --street; animation-range: contain 50% contain 72%; }
     .street > .lights-on img { animation: night-ride both var(--even); animation-timeline: --street; animation-range: contain 46% exit 100%; }
     #about h2 span { --shift: -5vw; animation: slip both var(--even); animation-timeline: --street; }
-    #about h2 span + span { --shift: 12vw; --end: 0vw; }
     .ride { display: block; transform: translateX(-140%); }
     .ride.near { animation: drive-through both var(--even); animation-timeline: --street; animation-range: contain 24% contain 68%; }
     .ride.far { animation: cross-street both var(--even); animation-timeline: --street; animation-range: entry 70% contain 38%; }

@@ -58,3 +58,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.swp
+
+# Full copies of fonts whose terms allow use but say nothing about sharing. The cut files are in app/fonts.
+/fonts-source/

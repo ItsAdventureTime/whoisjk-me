@@ -2,7 +2,7 @@
 @font-face { font-family: "Recursive"; font-weight: 300 800; font-display: swap; src: url("./fonts/recursive-accents.woff2") format("woff2"); unicode-range: U+C0-E8, U+EA-FF; }
 /* Arial, set as wide as Recursive. If a slow connection shows it first, the lines break in nearly the same places when Recursive arrives. */
 @font-face { font-family: "Recursive Stand-in"; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 113.5%; ascent-override: 83.7%; descent-override: 22%; line-gap-override: 0%; }
-@font-face { font-family: "Bungee"; font-weight: 400; font-display: swap; src: url("./fonts/bungee.woff2") format("woff2"); }
+@font-face { font-family: "Cubao"; font-weight: 400; font-stretch: 63.7% 177.2%; font-display: swap; src: url("./fonts/cubao.woff2") format("woff2"); }
 @font-face { font-family: "Press Start"; font-weight: 400; font-display: swap; src: url("./fonts/press-start.woff2") format("woff2"); }
 @font-face { font-family: "Garamond"; font-weight: 400 600; font-display: swap; src: url("./fonts/garamond.woff2") format("woff2"); }
 @font-face { font-family: "Cinzel"; font-weight: 500; font-display: swap; src: url("./fonts/cinzel.woff2") format("woff2"); }
@@ -36,7 +36,7 @@
   /* What I say, in the small letters of the same sign painter: every curve is a brush stroke. */
   --text: "Recursive", "Recursive Stand-in", sans-serif;
   /* My own lettering, painted like the boards in a jeepney window. The file has capitals only. */
-  --sign: "Bungee", "Recursive", sans-serif;
+  --sign: "Cubao", "Recursive", sans-serif;
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --body: 1.125rem;
   --lead: clamp(1.375rem, 5.6vw, 1.75rem);

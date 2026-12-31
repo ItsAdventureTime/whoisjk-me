@@ -343,7 +343,7 @@ test("every cut typeface has the letters it sets", async () => {
   const all = (page, pattern) => [...page.matchAll(pattern)].map(([, part]) => text(part)).join(" ");
   const signs = [titled("about"), titled("find-me"), titled("colophon"), all(html, /<ul class="signs">(.*?)<\/ul>/gs), all(credits, /<h1>(.*?)<\/h1>/gs), all(missing, /<h1>(.*?)<\/h1>/gs)];
   const jobs = {
-    bungee: signs.join(" ").toUpperCase(),
+    cubao: signs.join(" ").toUpperCase(),
     // Greek, Hebrew, the phonetic letters, and the program on 25 have faces of their own.
     recursive: all(html.replace(/<pre.*?<\/pre>/gs, ""), /<body[^>]*>(.*)<\/body>/gs).replace(/<\/?[a-z][^>]*>/g, "").replace(/[\u0250-\u05ff\u1f00-\u1fff\u00a0]/g, ""),
     jersey: titled("top"),

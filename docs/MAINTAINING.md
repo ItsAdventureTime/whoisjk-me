@@ -38,11 +38,40 @@ Do not add film stills, posters, or character art. A line such as "no copyright 
 
 ## Change a typeface
 
-All typefaces are self-hosted under the SIL Open Font License 1.1. A channel's typeface loads when the visitor gets near that channel. Most title typefaces are cut to the letters of that title, so a new letter needs a new download:
+All typefaces are self-hosted. They are under the SIL Open Font License 1.1, except Cubao Free, which has a section of its own below. A channel's typeface loads when the visitor gets near that channel. Most title typefaces are cut to the letters of that title, so a new letter needs a new download:
 
 ```bash
 python3 scripts/fetch-fonts.py orbitron
 ```
+
+## Change the words on a sign
+
+The boards on 02 and Juan Karlo's name are in Cubao Free. The full font isn't in Git, because its page allows personal and commercial use but doesn't mention sharing the file. It is in `fonts-source/` on Juan Karlo's machine. Anyone else can get it from [Aaron Amar's page](https://aaronamar.gumroad.com/l/cubaofreev2). `scripts/cut-cubao.py` cuts it to capitals, numbers, and a few marks, so new words need no new file.
+
+Each line of a board is stretched to the same width. To change one:
+
+1. Edit its lines in `facts`, in `src/components/Me.astro`.
+2. Open the site, paste this into the browser console, and put your own lines and width in the last row. The width counts letter heights, and 7 to 8.2 suits a board.
+3. Copy the numbers into the row of that board in `app/me.css`.
+
+```js
+await document.fonts.load("100px Cubao");
+const line = document.querySelector("#find-me h2").appendChild(document.createElement("span"));
+line.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font:400 100px Cubao;text-transform:uppercase";
+const stretch = (words, width) => {
+  let [low, high] = [63.7, 177.2];
+  line.textContent = words;
+  for (let turn = 0; turn < 24; turn += 1) {
+    const middle = (low + high) / 2;
+    line.style.fontStretch = `${middle}%`;
+    if (line.getBoundingClientRect().width / 100 < width) low = middle; else high = middle;
+  }
+  return low.toFixed(1);
+};
+["Teaching English", "online since 2019"].map((words) => stretch(words, 8.2));
+```
+
+An answer of 63.7 or 177.2 means the line can't reach that width. Choose another width for the board, or break the lines elsewhere.
 
 ## Read the visitor numbers
 
