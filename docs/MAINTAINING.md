@@ -57,6 +57,24 @@ Two things to know, as of December 27, 2026:
 - `@astrojs/cloudflare` stays on version 14. Version 15 replaces `wrangler.jsonc` with `cloudflare.config.ts` and Wrangler with a new tool called `cf`, so the deploy command in Cloudflare has to change in the same step.
 - The alerts for `css-what` and `domutils` stay open. They come with SVGO, which Astro installs and this site doesn't use, and SVGO has no version with the fix yet.
 
+## Retire a file
+
+When nothing uses a file any more, move it to `obsolete-for-deletion/`. Git ignores that folder, so the file leaves the repository and stays on your machine until you delete it. Older versions are also in the Git history.
+
+Search for its name first, in the code and in the documents:
+
+```bash
+git grep -n "old-name"
+```
+
+Then run the tests. They fail when a photograph or logo still has an entry in `credits.json` without a file, or the other way around.
+
+If you add a tool that writes files of its own, give them a line in `.gitignore`. This command lists files that are ignored and in the repository at the same time. It should print nothing:
+
+```bash
+git ls-files -ci --exclude-standard
+```
+
 ## Before you commit
 
 Run the checks:
@@ -74,5 +92,7 @@ On Juan Karlo's machine, project code runs in a container, so each command goes 
 ```bash
 jk-sbx-project implement 'pnpm test'
 ```
+
+To see the built site with its real headers, run `pnpm cf:dev`. It starts Cloudflare's own local server.
 
 After a visual change, also look at the page on a phone, at 320 pixels wide, on a desktop at 1280 and 1920 pixels wide, with the keyboard alone, with the pause button pressed, and with reduced motion turned on. Then run the [privacy scan](../SECURITY.md#privacy-scan).

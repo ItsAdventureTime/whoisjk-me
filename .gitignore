@@ -1,8 +1,6 @@
 # Dependencies
 node_modules/
 .pnpm-store/
-.pnp
-.pnp.*
 
 # Build output and caches
 dist/
@@ -17,6 +15,7 @@ coverage/
 .dev.vars*
 !.env.example
 !.dev.vars.example
+.deploy-vps.conf
 *.pem
 *.key
 *.p12
@@ -25,43 +24,28 @@ id_rsa*
 id_ed25519*
 
 # Words that must never be on the page. The test reads them from here.
-private-words.txt
+/private-words.txt
 
-# Logs
-*.log
-npm-debug.log*
-pnpm-debug.log*
-.pnpm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# Files the site no longer uses wait here until Juan Karlo deletes them. The folder stays on his machine.
+/obsolete-for-deletion/
 
 # Tools, agents, and their notes on this machine
 .agents/
 .serena/
-.openai/
-.codex/
+.impeccable/
 .antislop-pixel/
 /anti-slop/
+.openai/
+.codex/
 .claude/settings.local.json
 .claude/worktrees/
-skills-lock.json
-.impeccable/
+/skills-lock.json
 
-# Things the site no longer needs. They sit in not-needed/ on this machine, and each one
-# is also listed at its old place, so it can't come back into the repository by accident.
-/not-needed/
-/work/
-/review-contrast.mjs
-/review-motion.mjs
-/review-serve.mjs
-/docs/ai/
-/src/photos/philippi.jpg
-/src/photos/thessalonica.jpg
-/src/photos/corinth.jpg
-.deploy-vps.conf
-
-# Scratch work: one-off scripts, their pictures, and exports
+# Logs, reports, and scratch work
+*.log
+*.log.*
 /review-*
+/work/
 /outputs/
 /tmp/
 playwright-report/
