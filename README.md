@@ -14,7 +14,7 @@ The site is a family TV with 38 channels. It covers the games he grew up on, how
 - **Motion without a library.** Parallax and scene changes use CSS scroll-driven animations, and the cuts between channels use view transitions.
 - **Made for phones too.** Channels off screen are skipped. Phones get fewer moving layers, and a device that stutters gets a lighter version by itself.
 - **Accessible.** The target is WCAG 2.2 AA. There is a pause button, keyboard access throughout, and support for reduced motion.
-- **Private.** There are no cookies, analytics, forms, or trackers. Every file comes from the site itself, under a strict Content Security Policy.
+- **Private.** There are no cookies, forms, or ads. Pictures, fonts, and styles come from the site itself, under a strict Content Security Policy. The one outside script is Cloudflare Web Analytics, which counts visits without collecting personal data.
 - **Readable for assistants.** Each build also writes the site as [Markdown](https://whoisjk.me/index.md), with an [`llms.txt`](https://whoisjk.me/llms.txt) that points to it.
 - **Credited.** Every photograph and logo is listed with its author and license on the [credits page](https://whoisjk.me/credits/).
 

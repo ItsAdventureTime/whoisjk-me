@@ -38,15 +38,17 @@ A clean scan catches email-shaped text only. Read new copy yourself for everythi
 
 ## What the site collects
 
-Nothing. The site has no form, endpoint, cookie, or analytics, and the Worker has no mail, storage, or rate-limit binding. The only way to reach Juan Karlo from the page is through five links to social profiles.
+The site itself collects nothing. It has no form, endpoint, or cookie, and the Worker has no mail, storage, or rate-limit binding. The only way to reach Juan Karlo from the page is through five links to social profiles.
 
-The page also talks to nobody else. Every file it loads comes from this site.
+Cloudflare Web Analytics counts page views and measures how fast the page loads. Cloudflare adds its script to the HTML on the way to the visitor, so the script isn't in this repository. According to [Cloudflare](https://developers.cloudflare.com/web-analytics/about/), it doesn't collect or use visitors' personal data. The closing credits on the page tell visitors about it.
+
+Every other file the page loads comes from this site.
 
 ## Browser protections
 
 `src/middleware.ts` sets the headers for the Worker, and `public/_headers` sets the same ones for static files. Change them together. A test compares them.
 
-The Content Security Policy allows scripts, styles, fonts, and images from this site only. It blocks frames, inline scripts and styles, `data:` fonts, form submissions, and outgoing requests. Two build settings in `astro.config.mjs` exist for that reason: stylesheets are never inlined, and neither are small fonts.
+The Content Security Policy allows scripts, styles, fonts, and images from this site only. It has one exception, the analytics script from `static.cloudflareinsights.com`. That script reports to `/cdn-cgi/rum` on this site, so `connect-src` is `'self'`. The policy blocks frames, inline scripts and styles, `data:` fonts, form submissions, and requests to any other site. Two build settings in `astro.config.mjs` exist for that reason: stylesheets are never inlined, and neither are small fonts.
 
 ## Photographs
 

@@ -7,7 +7,7 @@ How to change the content without breaking the page. [DESIGN.md](../DESIGN.md) c
 1. Add or edit its row in `src/lib/channels.ts`. The remote, the guide, and the numbering follow that list.
 2. Put its content in a `<Channel id="...">` block in the matching component: `Me.astro`, `Shows.astro`, or `Films.astro`.
 3. Give it one style block in `app/me.css`, `app/shows.css`, or `app/films.css`, with its own scroll motion in the block at the end of the same file. The shared depth comes from `app/motion.css` by itself.
-4. If you change a title, check its row in `scripts/fetch-fonts.py`.
+4. If you change a title, run the tests. They fail when its font file lacks a letter. Then change its row in `scripts/fetch-fonts.py` and fetch it again.
 
 ## Write
 
@@ -44,6 +44,12 @@ All typefaces are self-hosted under the SIL Open Font License 1.1. A channel's t
 python3 scripts/fetch-fonts.py orbitron
 ```
 
+## Read the visitor numbers
+
+Cloudflare has them, on the [Web Analytics page](https://dash.cloudflare.com/?to=/:account/web-analytics) of its dashboard. Cloudflare adds the script by itself, and the Content Security Policy in `src/middleware.ts` and `public/_headers` lets it run.
+
+Ad blockers and some private DNS services block `static.cloudflareinsights.com`. The browser then shows a network error in the console, and that visit isn't counted. The page works the same. To count your own visits, allow that address in the blocker.
+
 ## Keep the sitemap current
 
 `public/sitemap.xml` lists the two pages by hand. After a change to the words, pictures, or links on a page, set its `lastmod` to that day. Leave the date alone for styling and code, because Google ignores dates that move without a real change. If you add a page, add it here with its canonical address. A test fails when the sitemap and the built pages differ. List a new page in `scripts/markdown.mjs` too, and give it its `Link` headers in `public/_headers`. The Markdown copies and `llms.txt` update themselves with every build.
@@ -54,7 +60,7 @@ The date does two more jobs. The home page repeats it for search engines as `dat
 
 Dependabot alerts are on, so GitHub lists packages with a known security problem under the repository's security tab. It doesn't open pull requests by itself. Update the package, run the checks below, and push the new `pnpm-lock.yaml` with `package.json`. After a new version of Wrangler, run `pnpm cf:types` first.
 
-Three things to know, as of December 31, 2026:
+Three things to know, as of January 1, 2027:
 
 - `@astrojs/cloudflare` stays on version 14. Version 15 replaces `wrangler.jsonc` with `cloudflare.config.ts` and Wrangler with a new tool called `cf`, so the deploy command in Cloudflare has to change in the same step.
 - The alerts for `css-what` and `domutils` stay open. They come with SVGO, which Astro installs and this site doesn't use, and SVGO has no version with the fix yet.

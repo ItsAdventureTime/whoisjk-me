@@ -28,8 +28,8 @@ A personal website, closer to an autobiography than to a profile. It is not a fa
 
 ## Capabilities and Constraints
 
-- A strict Content Security Policy: same-origin scripts, styles, fonts, and images, and no outside address at all.
-- No database, analytics, trackers, forms, or remote fonts.
+- A strict Content Security Policy: same-origin scripts, styles, fonts, and images. The one outside address is the script of Cloudflare Web Analytics, which Juan Karlo wants to keep.
+- No database, ads, forms, remote fonts, or other trackers.
 - Social links are plain links, shown as large buttons with the name of each network and its logo in the shape and colors of that company's brand guide. The handle is never written on the page.
 - No trailers. Naming a title is enough. Official posters and websites are a reference for lettering, colors, and the choice of photograph.
 - Everything except the games screen is photorealistic. It uses real photographs with an open license or in the public domain.

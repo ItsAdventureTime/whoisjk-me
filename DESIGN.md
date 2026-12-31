@@ -13,6 +13,11 @@ colors:
   a-red: "#d42620"
   pointer-red: "#e4322b"
 typography:
+  sign:
+    fontFamily: "Bungee, sans-serif"
+    fontSize: "clamp(5rem, min(12.2vw, 27svh), 18rem)"
+    fontWeight: 400
+    lineHeight: 0.86
   game-title:
     fontFamily: "Jersey, monospace"
     fontSize: "4.25rem"
@@ -139,7 +144,7 @@ Colors listed are the main ground. "Scroll" means the motion follows scroll posi
 | No. | Channel | Ground | Title | Picture and layout | Signature motion |
 | --- | --- | --- | --- | --- | --- |
 | 01 | Nine games | `#05060f` | Jersey, white and gold | Pixel canvas on one of three machines, three machine buttons with a photograph each, the full name, the A button, a cartridge menu | Loop: the games play at once and answer the A button. The Family Computer tank lights up the WELCOME sign |
-| 02 | Hello | `#100d16` | Atkinson 800 | A Philippine city street with the name across it, then a porch with a plastic chair and six painted signboards | Scroll: one jeepney crosses behind the name and another in front of it, day turns to night, somebody drags the chair over, and the signs swing into place |
+| 02 | Hello | `#100d16` | Bungee, yellow with a red drop shade | A Philippine city street with the name across it, then a porch with a plastic chair and six painted signboards | Scroll: one jeepney crosses behind the name and another in front of it, day turns to night, somebody drags the chair over, and the signs swing into place |
 | 03 | Connecting dots | `#000000` | Hanken 600 | A keynote, a strip with past, present, and future, the Acropolis in ruins and in a painting of its best days, then four photographs for how he gets to the bottom of things | Scroll: one line runs through every dot, then the ruins become the city |
 | 04 | Teaching | `#12241d` | Andika | A blackboard lesson, one very large word, then an empty classroom with five snapshots: chalk, notebooks, whiteboard, test, class record | Scroll: the word is sounded out in three parts, and the snapshots drop into place |
 | 05 | Computers | `#cfccc4` | Plex 600 | Inside a PC, then seven parts laid out on a workbench, then three columns: then, now, next | Scroll: each part drops onto the bench |
@@ -175,7 +180,7 @@ Colors listed are the main ground. "Scroll" means the motion follows scroll posi
 | 35 | Jack | `#13251a` | Logo | A treehouse, a clock, and four ages on one line | Scroll: the clock runs four times too fast |
 | 36 | Peter Pan | `#05060c` | Marcellus, gold | A nursery window, an island, and a ship | Scroll: a fairy light leads you out of the window to the island |
 | 37 | Angels & Demons | `#0d1312` | Cormorant 600, red ampersand | Saint Peter's Square, papyrus, a page from the Vatican archives, Galileo's book, and the four altars of science | Scroll: the title turns over like an ambigram, and the altars light up in turn |
-| 38 | Connect with me | `#170d0a` | Atkinson 800 | A city street after dark, five network buttons, then the closing credits | Scroll: the picture settles |
+| 38 | Connect with me | `#170d0a` | Bungee, white | A city street after dark, five network buttons, then the closing credits | Scroll: the picture settles |
 
 The page at `/credits/` is not a channel. It is a plain dark page with one list for photographs and one for logos, and each entry names the author, the license, the source, and the edits.
 
@@ -216,8 +221,13 @@ The set uses few colors. The channels use many, and those stay inside their own 
 
 **Set Font:** Press Start (with monospace)
 **Text Font:** Atkinson (with sans-serif)
+**His Own Lettering:** Bungee (with Atkinson)
 
-The site ships 26 self-hosted font files. Atkinson Hyperlegible Next sets most running text. Press Start is the voice of the set and of the small labels on channel 01, and Jersey sets the name there. Those three are on the first screen, so they are the only preloaded faces. The other 23 belong to channels, and most weigh under 4 KB.
+The site ships 27 self-hosted font files. Atkinson Hyperlegible Next sets most running text. Press Start is the voice of the set and of the small labels on channel 01, and Jersey sets the name there. Those three are on the first screen, so they are the only preloaded faces. The other 24 load when a visitor gets near the channel that uses them, and most weigh under 4 KB. `remote.ts` asks for the title faces of the channels on either side, so a title doesn't change its lettering on screen.
+
+Bungee is Juan Karlo's own lettering. David Jonathan Ross drew it for signs, and here it stands for the painted boards in a jeepney window. It sets his name on 02, the six boards, the last title on 38, the closing credits, and the titles of the two small pages. The rest of what he says is in Atkinson, so Bungee is what he paints and Atkinson is how he talks. It has capitals only, in one weight, and never sets a paragraph.
+
+`Atkinson Stand-in` is Arial resized to the width of Atkinson. On a slow connection it can show up first, and the lines then break in nearly the same places. `font-synthesis-weight: none` keeps the browser from faking a weight that a file doesn't have.
 
 ### Hierarchy
 
@@ -254,7 +264,9 @@ Every channel says how its subject connects to Juan Karlo, in the lead or in the
 
 **The Real Lettering Rule.** A title uses its own logo when an openly licensed file exists. If not, it uses the open face closest to the lettering on its poster or title card, in that title's own colors. Look at the real poster before choosing. A face that only suits the mood is wrong.
 
-**The Cut Letters Rule.** A face that sets only a title is cut to the letters of that title. Change the title, and its row in `scripts/fetch-fonts.py` has to change too.
+**The Cut Letters Rule.** A face that sets only a title is cut to the letters of that title. Change the title, and its row in `scripts/fetch-fonts.py` has to change too. A test reads the font files and fails when a title has a letter that its file lacks.
+
+**The Same Name Rule.** A title keeps its lettering wherever it appears. On the TV on 08, Touch, The Newsroom, and All That have no logo, so each name wears the face from its own channel. The four elements on 37 share the face of that title.
 
 **The Reuse Rule.** Two channels may use the same face when they are far apart and it does a different job. Atkinson, Hanken, Franklin, and Marcellus do this today.
 
@@ -431,6 +443,8 @@ A phone has little memory for pictures, and a hot phone slows down. Safari on an
 - `transform-origin` stays out of keyframes, since it takes the whole motion off the fast path.
 - The browser skips channels that are off screen. A long jump draws them all once to learn their heights, and then they are skipped again.
 - Lines that draw themselves are repainted at every step, so a phone gets 40 steps.
+- A picture that is out of focus is blurred in its file. `porch.jpg` on 02 is 640 pixels wide and weighs 18 KB, and a phone has no blur to work out while it scrolls.
+- The first screen waits for `globals.css` only. `channels.css` holds the other four stylesheets, and its `<link>` stands right after channel 01. Keep every rule that the first screen needs in `globals.css`.
 - `will-change` isn't used. Each layer it makes costs memory for as long as it's there.
 
 ### Named Rules
@@ -457,7 +471,7 @@ A phone has little memory for pictures, and a hot phone slows down. Safari on an
 - During a cut the old channel stays up for at most 250ms while the new photograph decodes. The first four pictures of the channels on either side load early. The dust and the camera start when the browser is idle, so they never hold up the first screen.
 - Put `mix-blend-mode` on the element that is animated or positioned. On a child, it blends inside that element's own layer and shows a black box.
 - Class names are global across `me.css`, `shows.css`, `films.css`, and `motion.css`. Search all four, plus `globals.css` and the classes that `air.ts` and `camera.ts` add, before adding a name. The same goes for keyframes, timeline names, and SVG ids.
-- The Content Security Policy blocks inline styles, remote fonts, and `data:` fonts. It allows no outside address, not even a frame. `assetsInlineLimit: 0` in `astro.config.mjs` keeps small fonts as files. Pass per-item values with classes, as `.turn-3` and `.at-2` do, and not with a `style` attribute.
+- The Content Security Policy blocks inline styles, remote fonts, and `data:` fonts. It allows one outside address, the script of Cloudflare Web Analytics, and no frames. `assetsInlineLimit: 0` in `astro.config.mjs` keeps small fonts as files. Pass per-item values with classes, as `.turn-3` and `.at-2` do, and not with a `style` attribute.
 
 ## Do's and Don'ts
 
