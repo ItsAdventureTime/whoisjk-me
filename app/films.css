@@ -408,7 +408,7 @@
 .altars .photo { position: absolute; inset: 0; }
 .altars li::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, #0b0808 78%); }
 .altars li :is(b, span) { position: relative; z-index: 1; }
-.altars b { color: var(--mark); font-size: 1.75rem; line-height: 1.1; }
+.altars b { color: var(--mark); font: 600 2.25rem/1 "Cormorant", serif; }
 @media (min-width: 60rem) {
   .vatican .scene > .statue { width: 40%; }
   .vatican .words { --scrim: linear-gradient(90deg, var(--g96), var(--g84) 46%, transparent 72%); }
@@ -419,7 +419,7 @@
   .altars { align-content: center; gap: clamp(1.5rem, 4svh, 3rem); min-height: 100svh; padding-block: 3rem 6rem; }
   .altars h4 { font-size: clamp(2.75rem, 4.4vw, 5.5rem); }
   .altars ol { grid-template-columns: repeat(4, 1fr); } .altars li { min-height: 54svh; padding: 1.5rem; }
-  .altars b { font-size: clamp(2.5rem, 4vw, 5rem); }
+  .altars b { font-size: clamp(3rem, 5vw, 6rem); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

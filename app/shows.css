@@ -19,6 +19,10 @@
 .tube img.bug { filter: brightness(0) invert(1) drop-shadow(0 0 0.375rem rgb(0 0 0 / 0.8)); }
 .tube [data-screen="beavis"] .bug { filter: none; }
 .tube b.bug { text-shadow: 0 0 0.5rem rgb(0 0 0 / 0.9); }
+/* Three shows have no logo to borrow. On the glass they wear the same lettering as on their own channel. */
+.tube [data-screen="touch"] .bug { font-family: "Hanken", sans-serif; font-weight: 600; }
+.tube [data-screen="newsroom"] .bug { font-family: "Raleway", sans-serif; font-weight: 300; text-transform: uppercase; }
+.tube [data-screen="all-that"] .bug { font-family: "Luckiest", sans-serif; font-weight: 400; text-transform: uppercase; }
 /* Curved glass: darker at the edges, one soft reflection near the top. */
 .tube::after { content: ""; position: absolute; inset: 0; background: linear-gradient(160deg, rgb(255 255 255 / 0.22), transparent 26%); box-shadow: inset 0 0 3.5rem 0.75rem rgb(0 0 0 / 0.72); border-radius: inherit; }
 .guide-list { padding: 1.5rem var(--gutter) 8rem; }
@@ -228,7 +232,7 @@
 .title-card :is(h3, .episode) { position: relative; z-index: 1; }
 .title-card h3 { width: min(100%, 34rem); rotate: -3deg; }
 .title-card .logo { width: 100%; height: auto; }
-.episode { font: 700 clamp(1.625rem, 7vw, 2.5rem)/1.1 "Hanken", sans-serif; text-align: center; text-shadow: 0.08em 0.08em 0 #000; }
+.episode { font: 600 clamp(1.625rem, 7vw, 2.5rem)/1.1 "Hanken", sans-serif; text-align: center; text-shadow: 0.08em 0.08em 0 #000; }
 .episode span { display: block; font-size: 0.65em; }
 .couch-side { position: relative; display: grid; }
 .couch-side > .photo { height: 48svh; }

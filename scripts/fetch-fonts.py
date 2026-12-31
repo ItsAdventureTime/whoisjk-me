@@ -22,7 +22,11 @@ IPA = "\u0251\u0259\u02c8"
 GREEK = "\u03c4\u1fc7 \u03b3\u1f70\u03c1 \u03c7\u03ac\u03c1\u03b9\u03c4\u03af \u1f10\u03c3\u03c4\u03b5 \u03c3\u03b5\u03c3\u1ff3\u03c3\u03bc\u03ad\u03bd\u03bf\u03b9 \u03b4\u03b9\u1f70 \u03c0\u03af\u03c3\u03c4\u03b5\u03c9\u03c2"
 HEBREW = "\u05d5\u05b7\u05d9\u05d4\u05d5\u05b8\u05d4 \u05d9\u05b7\u05d0\u05b7\u05e1\u05b0\u05e4\u05b5\u05e0\u05b4\u05d9"
 
+CAPITALS = "".join(char for char in PLAIN if not char.islower() and char != "\u00e9")
+
 FACES = {
+    # My own lettering: my name, the painted boards, and the two endings. It was drawn for signs, and only ever set in capitals here.
+    "bungee": ("Bungee", CAPITALS),
     "press-start": ("Press Start 2P", LATIN),
     # The faith section: a book face that also speaks Greek, Roman capitals for the Latin, and a Hebrew face with vowel points.
     "garamond": ("EB Garamond:wght@400..600", LATIN + GREEK),
@@ -49,7 +53,7 @@ FACES = {
     "rock-salt": ("Rock Salt", "The Goldfinch THE GOLDFINCH"),
     "marcellus": ("Marcellus SC", "Peter Pan 2022 to 2023 Reformed, and a Calvinist"),
     "archivo": ("Archivo Black", "Inception INCEPTION"),
-    "cormorant": ("Cormorant SC:wght@600", "Angels & Demons"),
+    "cormorant": ("Cormorant SC:wght@600", "Angels & Demons Earth Air Fire Water"),
 }
 
 
