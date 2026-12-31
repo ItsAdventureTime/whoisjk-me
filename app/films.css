@@ -202,16 +202,16 @@
   .label h3 { font-size: clamp(3.5rem, min(6.4vw, 12.5svh), 8.5rem); }
 }
 
-/* Interstellar: dust on Earth, then Saturn, then the black hole, then a daughter's bookshelf that goes on forever.
+/* Interstellar: dust on Earth, then the black hole, then a daughter's bookshelf that goes on forever.
    The title is the film's own lettering, plain and white, from one side of the window to the other. */
 #interstellar { --focus: #ffd98a; background: #03050a; }
 .voyage { position: relative; }
 .cosmos { position: relative; height: 100vh; height: 100svh; overflow: clip; background: #03050a; }
 .cosmos::after { content: ""; position: absolute; z-index: 3; inset: 0; background: linear-gradient(transparent 52%, rgb(3 5 10 / 0.86) 92%); }
-.gargantua, .saturn { position: absolute; left: 50%; top: 40%; width: min(168vw, 130svh); translate: -50% -50%; }
-.gargantua { transform: rotate(-9deg); }
-.cosmos > .saturn, .cosmos > .duststorm { display: none; }
-/* The dust and the cloud tops fade out inside their own files, so nothing has to be masked while it moves. */
+/* No transform here: next to one, the build drops translate, and the black hole leaves the middle. */
+.gargantua { position: absolute; left: 50%; top: 40%; width: min(168vw, 130svh); rotate: -9deg; translate: -50% -50%; }
+.cosmos > .duststorm { display: none; }
+/* The dust fades out inside its own file, so nothing has to be masked while it moves. */
 /* The storm is taller than a wide window and nothing clips it, so its soft top edge is what you see when it falls away. */
 .duststorm { z-index: 2; top: auto; height: max(100%, 65vw); overflow: visible; }
 .duststorm img { transform-origin: 60% 100%; }
@@ -244,7 +244,7 @@
 .morse i { width: 0.5rem; height: 0.5rem; background: #fff3d2; box-shadow: 0 0 1rem 0.125rem rgb(255 214 140 / 0.8); }
 .morse .dash { width: 1.5rem; }
 @media (min-width: 60rem) {
-  .gargantua, .saturn { width: min(96vw, 170svh); top: 43%; }
+  .gargantua { width: min(96vw, 170svh); top: 43%; }
   #interstellar h3 { bottom: max(7svh, 6.5rem); }
   .icefield { min-height: 130svh; padding-bottom: 20svh; }
   .icefield .lead { max-width: 20ch; font-size: clamp(4rem, 6.2vw, 8.5rem); line-height: 0.96; }
@@ -327,8 +327,6 @@
 .castle { --ground: #0b0c14; }
 /* The parchment gold of the film titles. */
 .castle .logo { filter: brightness(0) invert(86%) sepia(38%) saturate(450%) hue-rotate(345deg) brightness(102%); }
-/* One broom, cut out of the studio photo that shows all three further down. */
-.castle .scene > .broom { inset: 2% auto auto 6%; width: 96vw; height: auto; aspect-ratio: 1920 / 1424; clip-path: polygon(10% 26.1%, 14.8% 28.4%, 17.2% 29.8%, 26% 34.9%, 36.5% 41%, 44.4% 45.6%, 45.2% 45.6%, 47.2% 46%, 50% 46.6%, 56.2% 47.3%, 59.9% 49%, 62% 51.4%, 62.4% 54.8%, 61.2% 58.3%, 58.8% 58.8%, 55.2% 57.4%, 50% 53.6%, 46.9% 50.2%, 44.4% 49%, 44.1% 47.8%, 36.5% 43.2%, 26% 37%, 16.6% 31.6%, 14.4% 30.4%, 9.8% 27.4%); }
 .props { display: grid; gap: 1rem; padding: 1rem 0 8rem; }
 .props figure { position: relative; height: 56svh; overflow: clip; }
 .props .photo { height: 100%; }
@@ -336,7 +334,6 @@
 .props .text { padding: 1.5rem var(--gutter) 0; }
 @media (min-width: 60rem) {
   .castle h3 { grid-column: 1 / 9; }
-  .castle .scene > .broom { inset: -6% auto auto 34%; width: 66vw; }
   .props { grid-template: 100svh 72svh minmax(64svh, auto) / repeat(12, 1fr); gap: 1rem; padding-bottom: 1rem; }
   .props figure { height: 100%; }
   .props .wide { grid-column: 1 / -1; }
@@ -367,12 +364,10 @@
   #jack .words > .text { grid-area: 3 / 1 / 4 / 8; gap: 0.75rem; }
 }
 
-/* Peter Pan: out of the window, up through the clouds, and down to an island that isn't on the map */
+/* Peter Pan: out of the window, to an island that isn't on the map */
 #peter-pan { --focus: #f3cf7a; background: #05060c; }
 .flight { position: relative; }
 .sky { position: relative; height: 100vh; height: 100svh; overflow: clip; background: #05060c; }
-.sky > .stars { opacity: 0.8; }
-.sky > .neverland { opacity: 0; }
 .sky > .nursery { display: none; }
 .sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(5 6 12 / 0.62), transparent 42%, transparent 60%, rgb(5 6 12 / 0.82)); }
 /* The fairy light leads the way: a bright point with a fading tail. */
@@ -478,13 +473,11 @@
     .painting .photo { position: relative; }
     /* The dark around the lamp is a layer on top, larger than the picture. Only the layer moves. */
     .painting .photo::after { content: ""; position: absolute; inset: -45%; background: radial-gradient(circle max(56svh, 24rem) at 50% 41.6%, transparent 50%, rgb(15 12 9 / 0.88)); animation: find-light both var(--even); animation-timeline: --gallery; animation-range: entry 0% entry 100%; }
-    .voyage { height: 420svh; view-timeline: --voyage; }
+    .voyage { height: 320svh; view-timeline: --voyage; }
     .cosmos { position: sticky; top: 0; }
-    .cosmos > .fill:not(.duststorm) img { animation: drive-up both var(--even); animation-timeline: --voyage; }
-    .cosmos > .duststorm { display: block; animation: lift-off both var(--even); animation-timeline: --voyage; animation-range: contain 2% contain 30%; }
-    .duststorm img { animation: billow both var(--even); animation-timeline: --voyage; animation-range: entry 0% contain 30%; }
-    .cosmos > .saturn { display: block; z-index: 1; animation: pass-saturn both var(--even); animation-timeline: --voyage; animation-range: contain 20% contain 66%; }
-    .gargantua { animation: fall-in both var(--even); animation-timeline: --voyage; animation-range: contain 48% exit 100%; }
+    .cosmos > .duststorm { display: block; animation: lift-off both var(--even); animation-timeline: --voyage; animation-range: contain 2% contain 44%; }
+    .duststorm img { animation: billow both var(--even); animation-timeline: --voyage; animation-range: entry 0% contain 44%; }
+    .gargantua { animation: fall-in both var(--even); animation-timeline: --voyage; animation-range: contain 26% exit 100%; }
     #interstellar h3 { animation: write both var(--even); animation-timeline: --voyage; animation-range: entry 35% entry 100%; }
     .icefield { view-timeline: --ice; }
     .icefield > .fill img { animation: travel both var(--even); animation-timeline: --ice; }
@@ -499,16 +492,15 @@
     .boulevard > .fill img { animation: street-dive both var(--even); animation-timeline: --fold; }
     .overhead { display: block; animation: fold-over both var(--even); animation-timeline: --fold; animation-range: entry 60% contain 80%; }
     #inception h3 { animation: loom both var(--even); animation-timeline: --fold; animation-range: entry 0% entry 100%; }
-    .descent { height: 460svh; view-timeline: --descent; }
+    .descent { height: 340svh; view-timeline: --descent; }
     .dream { position: sticky; top: 0; height: 100vh; height: 100svh; }
     .dream > .level { position: absolute; inset: 0; height: auto; }
     .dream-one { animation: dive-one both var(--even); animation-timeline: --descent; animation-range: contain 0% contain 100%; }
     .dream-two { animation: dive-two both var(--even); animation-timeline: --descent; animation-range: contain 0% contain 100%; }
-    .dream-three { animation: dive-three both var(--even); animation-timeline: --descent; animation-range: contain 0% contain 100%; }
     .dream::after { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(transparent 34%, rgb(5 9 11 / 0.8) 72%, rgb(5 9 11 / 0.92)); }
     .depths { position: absolute; inset: auto 0 0; padding-bottom: 14svh; }
     .depths li { animation: slide-up both var(--even); animation-timeline: --descent; animation-range: entry 60% entry 100%; }
-    .depths li:nth-child(2) { animation-range: contain 28% contain 34%; } .depths li:nth-child(3) { animation-range: contain 66% contain 73%; }
+    .depths li:nth-child(2) { animation-range: contain 18% contain 26%; } .depths li:nth-child(3) { animation-range: contain 62% contain 72%; }
     .tabletop { view-timeline: --table; }
     /* The film cuts to black before you find out. So does this. */
     .totem .photo { animation: cut-to-black both var(--even); animation-timeline: --table; animation-range: exit 0% exit 100%; }
@@ -530,19 +522,16 @@
     .tide .lead { --shift: 9vw; animation: slip both var(--even); animation-timeline: --tide; }
     .castle .nightfall { animation: appear both var(--even); animation-timeline: --world; animation-range: contain 10% contain 65%; }
     .castle .scene img { animation: look-up both var(--even); animation-timeline: --world; }
-    .broom { animation: fly-past both var(--even); animation-timeline: --world; animation-range: entry 30% exit 40%; }
     .props img { animation: travel both var(--even); animation-timeline: view(); }
     #jack .scene img { animation: look-up both var(--even); animation-timeline: --world; }
     .dial .hour { animation: hour-hand both var(--even); animation-timeline: --world; }
     .dial .minute { animation: minute-hand both var(--even); animation-timeline: --world; }
     .ages li { animation: grow both var(--out); animation-timeline: --world; animation-range: entry 50% entry 100%; transform-origin: 0 100%; }
     .ages li:nth-child(2) { animation-range: entry 70% contain 12%; } .ages li:nth-child(3) { animation-range: entry 85% contain 26%; } .ages li:nth-child(4) { animation-range: contain 0% contain 42%; }
-    .flight { height: 300svh; view-timeline: --flight; }
+    .flight { height: 240svh; view-timeline: --flight; }
     .sky { position: sticky; top: 0; }
-    .sky > .nursery { display: block; z-index: 1; animation: out-of-window both var(--even); animation-timeline: --flight; animation-range: contain 0% contain 34%; }
-    .sky > .cloudtops { animation: cloud-climb both var(--even); animation-timeline: --flight; animation-range: contain 10% contain 72%; }
-    .sky > .neverland { animation: appear both var(--even); animation-timeline: --flight; animation-range: contain 66% contain 86%; }
-    .neverland img { animation: look-up both var(--even); animation-timeline: --flight; animation-range: contain 60% contain 100%; }
+    .sky > .nursery { display: block; z-index: 1; animation: out-of-window both var(--even); animation-timeline: --flight; animation-range: contain 4% contain 62%; }
+    .neverland img { animation: look-up both var(--even); animation-timeline: --flight; animation-range: contain 10% contain 100%; }
     .pixie { animation: soar both var(--even); animation-timeline: --flight; animation-range: contain 6% contain 96%; }
     .landing img { animation: travel both var(--even); animation-timeline: view(); }
     #angels h3 { animation: turn-over both var(--out); animation-timeline: --world; animation-range: entry 50% entry 100%; }
@@ -559,17 +548,15 @@
 }
 @keyframes billow { from { transform: none; } to { transform: scale(1.14); } }
 @keyframes lift-off { 0% { transform: none; opacity: 1; } 55% { opacity: 1; } 100% { transform: translateY(78%) scale(1.5); opacity: 0; } }
-@keyframes pass-saturn { 0% { transform: translate(16vw, -14svh) rotate(10deg) scale(0.03); opacity: 0; } 12% { opacity: 1; } 55% { transform: translate(4vw, 0) rotate(2deg) scale(0.62); } 100% { transform: translate(-165%, 46svh) rotate(-12deg) scale(1.7); } }
-@keyframes fall-in { 0% { transform: rotate(-26deg) scale(0.02); opacity: 0; } 10% { opacity: 1; } 62% { transform: rotate(-9deg) scale(0.92); } 100% { transform: rotate(-3deg) scale(1.5); } }
+@keyframes fall-in { 0% { transform: rotate(-17deg) scale(0.02); opacity: 0; } 10% { opacity: 1; } 62% { transform: scale(0.92); } 100% { transform: rotate(6deg) scale(1.5); } }
 @keyframes shelf-left { to { transform: translateX(var(--to, -33.3%)); } }
 @keyframes shelf-up { to { transform: translateY(var(--to, -33.3%)); } }
 @keyframes street-dive { from { transform: scale(1); } to { transform: scale(1.7); } }
 @keyframes fold-over { from { transform: translateY(-34%) rotateX(-92deg); } to { transform: rotateX(-34deg); } }
 @keyframes loom { from { transform: scale(0.8); } to { transform: none; } }
-/* One picture grows inside the other until you're in it. The hallway also turns, because in the film it does. */
-@keyframes dive-one { 0% { transform: scale(1); animation-timing-function: ease-in; } 34%, 100% { transform: scale(2.8); } }
-@keyframes dive-two { 0%, 12% { transform: scale(0); animation-timing-function: ease-in; } 34% { transform: scale(1.02); } 46% { transform: scale(1.25); animation-timing-function: ease-in; } 72%, 100% { transform: rotate(100deg) scale(4); } }
-@keyframes dive-three { 0%, 50% { transform: scale(0); animation-timing-function: ease-in; } 73% { transform: scale(1.02); } 100% { transform: scale(1.3); } }
+/* The last dream opens inside the first one, and grows until you're in it. */
+@keyframes dive-one { 0% { transform: scale(1); animation-timing-function: ease-in; } 64%, 100% { transform: scale(2.6); } }
+@keyframes dive-two { 0%, 30% { transform: scale(0); animation-timing-function: ease-in; } 64% { transform: scale(1.02); } 100% { transform: scale(1.24); } }
 @keyframes wobble { 0%, 100% { transform: rotate(-4deg); } 22% { transform: rotate(3deg) translateX(1%); } 48% { transform: rotate(5deg); } 74% { transform: rotate(-2deg) translateX(-1%); } }
 @keyframes cut-to-black { 0%, 55% { opacity: 1; } 55.1%, 100% { opacity: 0; } }
 @keyframes sidle { from { translate: -5% 0; scale: 1.12; } to { translate: 5% 0; scale: 1.12; } }
@@ -594,7 +581,6 @@
 @keyframes rover-pan { from { transform: scale(1.12) translateX(5%); } to { transform: scale(1.12) translateX(-5%); } }
 @keyframes find-light { from { transform: translate(-21%, -18.4%); } 45% { transform: translate(5.3%, -5.3%); } to { transform: none; } }
 @keyframes look-up { from { transform: scale(1.25) translateY(-8%); } to { transform: scale(1.02); } }
-@keyframes cloud-climb { from { transform: translateY(60%); } 60% { transform: translateY(0) scale(1.15); } to { transform: translateY(-20%) scale(1.5); opacity: 0; } }
 @keyframes wheel { from { transform: scale(1.5) rotate(-7deg); } to { transform: scale(1.06) rotate(0deg); } }
 @keyframes square-up { from { transform: translateX(-60%); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes square-off { from { transform: translateX(60%); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -602,7 +588,6 @@
 @keyframes track-sky { from { transform: scale(1.3) translateY(6%); } to { transform: scale(1.05); } }
 @keyframes drop-in { from { transform: translateY(-40%) rotate(14deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes sink { to { transform: translateY(40%); } }
-@keyframes fly-past { from { transform: translate(75vw, 34svh) rotate(8deg) scale(0.7); } to { transform: translate(-105vw, -16svh) rotate(-6deg) scale(1.15); } }
 @keyframes hour-hand { to { transform: rotate(360deg); } }
 @keyframes minute-hand { to { transform: rotate(1440deg); } }
 @keyframes grow { from { transform: scale(0.3); opacity: 0; } to { transform: none; opacity: 1; } }

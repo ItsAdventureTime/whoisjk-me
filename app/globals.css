@@ -129,8 +129,17 @@ svg, .photo, .photo img, .logo { display: block; }
     .reel-track { display: flex; width: calc(var(--panels) * 100%); height: 100%; }
     .reel-track > li { flex: 1 0 0; min-width: 0; }
     .reel-track { animation: pull-reel both var(--even); animation-timeline: --reel; animation-range: contain 4% contain 96%; }
+    /* A strip shows two pictures. The second panel's picture moves back as fast as the strip moves on, so it stands still while the later panels slide over it. */
+    .reel-track > .stays { overflow: visible; }
+    .reel-track > .stays > .photo { animation: stay both var(--even); animation-timeline: --reel; animation-range: contain calc(4% + 92% / (var(--panels) - 1)) contain 96%; }
+    .reel-track > .stays > .photo img { animation: lean-in both var(--even); animation-timeline: --reel; }
+    /* The shade belongs to the picture here, or it would slide past in strips. */
+    .reel .reel-track > .stays ~ li { background: none; }
+    .reel .reel-track > .stays::after, .reel .reel-track > .stays ~ li::after { content: none; }
+    .reel-track > .stays > .photo::after { content: ""; position: absolute; inset: 0; background: var(--shade); }
   }
 }
+@keyframes stay { to { transform: translateX(calc((var(--panels) - 2) * 100%)); } }
 @keyframes pull-reel { to { transform: translateX(calc(100% / var(--panels) - 100%)); } }
 
 /* A verse: the words, then where to read the rest of the chapter. */

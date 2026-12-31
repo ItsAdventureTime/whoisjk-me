@@ -47,7 +47,7 @@ const path = [
     lines: ["I was brokenhearted, and I kept going back to one song: \"Oceans\" by Hillsong UNITED.", "In it, somebody steps out on the water to Jesus, the way Peter did.", "Peter started to sink. So did I. Jesus caught us both."],
     verse: ["Jesus immediately reached out his hand and took hold of him", "Matthew 14:31"], reply: "You reached for me first. Then you took me in." },
   { id: "faith-2020", when: "Around 2020", short: "Into Reformed theology",
-    photos: [["study-books", "A desk piled with open books."], ["study-screen", "A laptop glowing on a desk at night."], ["study-friends", "Friends around a table with their Bibles open."]],
+    photos: [["study-books", "A desk piled with open books."], ["study-friends", "Friends around a table with their Bibles open."]],
     title: "Into the hard chapters",
     lines: ["I read theology books and watched a lot of teaching on YouTube.", "Christians more mature than me took the time to mentor me.", "Then three questions wouldn't leave me alone."],
     asks: ["Did God choose me?", "What about the people he didn't choose?", "Is my will really free?"],
@@ -61,7 +61,7 @@ const path = [
 
 const questions = [
   { id: "predestination", title: "Predestination",
-    photos: [["before", "Newborn stars and clouds of gas, seen by the James Webb Space Telescope."], ["creation", "The whole Earth in sunlight, seen from space."], ["life", "A newborn's hand wrapped around a grown-up's finger."]],
+    photos: [["before", "Newborn stars and clouds of gas, seen by the James Webb Space Telescope."], ["life", "A newborn's hand wrapped around a grown-up's finger."]],
     lines: ["Before the first star, God had already set his love on me.", "That's what the word means: chosen beforehand.", "There wasn't a me yet, so I can't take credit."],
     verse: ["he chose us in him before the foundation of the world", "Ephesians 1:4"], reply: "You knew me before there was a sky." },
   { id: "double", title: "Double predestination",
@@ -74,18 +74,20 @@ const questions = [
     verse: ["declaring the end from the beginning", "Isaiah 46:10"], reply: "You already know tomorrow. Walk me there." },
 ];
 
+/** Two pictures for the five letters. The shepherd arrives with the second one and stays, because four of the five are about being fetched. */
 const tulip = [
   { photo: "eden", name: "Total depravity", lines: ["Adam and Eve took the fruit. I'd like to think I'd have said no.", "But sin got into all of me: what I think, what I want, what I do.", "I couldn't let myself back into the garden."], verse: ["you were dead in the trespasses and sins", "Ephesians 2:1"], reply: "I can't fix me. You can." },
-  { photo: "chosen", name: "Unconditional election", lines: ["Jesus picks Matthew, a tax collector. \"Who, me?\"", "God didn't read my résumé either. He just chose me.", "An only child got taken into a very big family."], verse: ["he predestined us for adoption to himself as sons", "Ephesians 1:5"], reply: "You picked me, and you took me in." },
-  { photo: "shepherd", name: "Limited atonement", lines: ["Jesus died for his own sheep, and it worked.", "I'm one of them. He came out to get me."], verse: ["The good shepherd lays down his life for the sheep.", "John 10:11"], reply: "You paid for me by name." },
-  { photo: "stone-flower", name: "Irresistible grace", lines: ["Nobody dragged me in.", "God gave me a new heart, and then I wanted to come in."], verse: ["I will give you a new heart", "Ezekiel 36:26"], reply: "You called, and I ran." },
-  { photo: "apostles", name: "Perseverance of the saints", lines: ["That's Matthew again, with the other apostles behind him.", "They all ran the night Jesus was arrested. He went and got them back.", "I drift too. He doesn't let go."], verse: ["no one will snatch them out of my hand", "John 10:28"], reply: "Hold on to me when I forget to hold on to you." },
+  { photo: "shepherd", name: "Unconditional election", lines: ["Jesus picks Matthew, a tax collector. \"Who, me?\"", "God didn't read my résumé either. He just chose me.", "An only child got taken into a very big family."], verse: ["he predestined us for adoption to himself as sons", "Ephesians 1:5"], reply: "You picked me, and you took me in." },
+  { name: "Limited atonement", lines: ["Jesus died for his own sheep, and it worked.", "I'm one of them. He came out to get me."], verse: ["The good shepherd lays down his life for the sheep.", "John 10:11"], reply: "You paid for me by name." },
+  { name: "Irresistible grace", lines: ["Nobody dragged me in.", "God gave me a new heart, and then I wanted to come in."], verse: ["I will give you a new heart", "Ezekiel 36:26"], reply: "You called, and I ran." },
+  { name: "Perseverance of the saints", lines: ["The apostles all ran the night Jesus was arrested. He went and got them back.", "I drift too. He doesn't let go."], verse: ["no one will snatch them out of my hand", "John 10:28"], reply: "Hold on to me when I forget to hold on to you." },
 ];
 
+/** The present keeps its picture while the future slides over it. I can't see that one yet. */
 const eras = [
   { when: "Past", photo: "famicom", line: "I thought I was only playing.", dots: ["Family Computer", "MS-DOS", "Windows 95", "Hating math"] },
   { when: "Present", photo: "dots-now", line: "A game explains a lesson. A film explains a friend.", dots: ["Teaching", "Keynotes", "Quantum physics", "Liking calculus"] },
-  { when: "Future", photo: "dots-next", line: "I can't see these yet. If time travel ever works, I'll go and check.", dots: ["?", "?", "?"] },
+  { when: "Future", line: "I can't see these yet. If time travel ever works, I'll go and check.", dots: ["?", "?", "?"] },
 ];
 
 /** How I work through anything, in order. */
@@ -195,8 +197,8 @@ const machines = [
     <div class="reel-view">
       <ol class="reel-track">
         {eras.map(({ when, photo, line, dots }) => (
-          <li class={when.toLowerCase()}>
-            <Photo tall name={photo} />
+          <li class:list={[when.toLowerCase(), when === "Present" && "stays"]}>
+            {photo && <Photo tall name={photo} />}
             <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d={when === "Future" ? "M0 110C140 20 260 40 400 110S720 190 1000 30" : when === "Past" ? "M0 170C120 20 220 30 330 110S540 180 640 90 880 40 1000 110" : "M0 110C100 170 190 190 290 90S490 60 590 120 830 190 1000 110"} /></svg>
             <h3>{when}</h3>
             <ul>{dots.map((dot) => <li>{dot === "?" ? <><span aria-hidden="true">?</span><span class="unseen">A dot I can't see yet</span></> : dot}</li>)}</ul>
@@ -315,7 +317,6 @@ const machines = [
   <div class="world right reader hold">
     <div class="scene frames">
       <Photo tall name="read-shelf" alt="Shelves full of books." />
-      <Photo tall name="read-person" alt="Someone reading a book." />
       <Photo tall name="read-page" alt="The pages of an open book, close up." />
     </div>
     <div class="words">
@@ -442,8 +443,8 @@ const machines = [
     <div class="reel-view">
       <ol class="reel-track">
         {tulip.map(({ photo, name, lines, verse, reply }) => (
-          <li>
-            <Photo tall={photo === "chosen" ? false : photo === "apostles" ? "right" : true} name={photo} />
+          <li class:list={[photo === "shepherd" && "stays"]}>
+            {photo && <Photo tall name={photo} />}
             <b aria-hidden="true">{name[0]}</b>
             <div class="text"><h3>{name}</h3>{lines.map((text) => <p>{text}</p>)}<Verse at={verse[1]} link={false}>{verse[0]}</Verse><p class="reply">{reply}</p></div>
           </li>

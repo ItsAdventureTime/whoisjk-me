@@ -45,10 +45,9 @@
   .lineup span { font-size: max(1rem, 0.9vw); }
 }
 
-/* Stranger Things: the woods, the same woods underneath, and the Christmas lights that answer */
+/* Stranger Things: the woods, and the Christmas lights that answer */
 #stranger-things { --ground: #05070c; --focus: #ff4a3d; }
 #stranger-things .scene > .photo:first-child { opacity: 0.62; }
-.upside img { transform: scaleY(-1); }
 .scene > .bulbs { inset: 0 0 auto; height: 62svh; mix-blend-mode: screen; }
 /* Black adds nothing in screen mode, so the edge fades out without a mask. */
 .bulbs::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 60%, #000); }
@@ -257,8 +256,6 @@
     #touch h3 span:nth-child(4) { animation-range: entry 68% entry 98%; } #touch h3 span:nth-child(5) { animation-range: entry 74% entry 104%; }
     #stranger-things .scene > .photo:first-child img { animation: push-in both var(--even); animation-timeline: --world; }
     /* The frame slides in and the picture slides back by the same amount, so it looks like a wipe. The browser can do that without repainting. */
-    .upside { animation: wipe-frame both var(--even); animation-timeline: --world; animation-range: contain 20% contain 75%; }
-    .upside img { animation: wipe-back both var(--even); animation-timeline: --world; animation-range: contain 20% contain 75%; }
     .bulbs { animation: blinkers both var(--even); animation-timeline: --world; animation-range: entry 40% contain 60%; }
     #stranger-things h3 { animation: near-in both var(--even), near-out forwards var(--even), appear both var(--even); animation-timeline: --world, --world, --world; animation-range: entry 0% entry 100%, exit 0% exit 100%, entry 45% entry 100%; }
     .mirror .photo { animation: fold both var(--even); animation-timeline: --world; animation-range: entry 10% entry 100%; }
