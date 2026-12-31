@@ -17,10 +17,18 @@ export const prerender = true;
 
 const title = "Juan Karlo de Guzman | Nine games, thirteen shows, fifteen films";
 const description = "Hi, I'm Juan Karlo, from the Philippines. The games I grew up on, how I think and teach, my faith, and the shows and films I love, one channel at a time.";
+const picture = "https://whoisjk.me/share.jpg";
+/** The sitemap already says when the words last changed, so that date has one home. */
+const [sitemap] = Object.values(import.meta.glob<string>("/public/sitemap.xml", { query: "?raw", import: "default", eager: true }));
+const updated = sitemap.match(/<loc>https:\/\/whoisjk\.me\/<\/loc>\s*<lastmod>([^<]+)/)?.[1];
+/** The name Google can show above a result. */
+const website = { "@type": "WebSite", "@id": "https://whoisjk.me/#website", url: "https://whoisjk.me/", name: "Juan Karlo de Guzman", alternateName: ["Juan Karlo", "whoisjk.me"], inLanguage: "en-US" };
 /** Tells search engines whose page this is, in the words of schema.org. Keep it to what the page itself says. */
 const profile = {
-  "@context": "https://schema.org",
   "@type": "ProfilePage",
+  "@id": "https://whoisjk.me/#page",
+  isPartOf: { "@id": "https://whoisjk.me/#website" },
+  dateModified: updated,
   url: "https://whoisjk.me/",
   name: title,
   description,
@@ -48,17 +56,24 @@ const profile = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="max-image-preview:large" />
+    <meta property="og:site_name" content="Juan Karlo de Guzman" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://whoisjk.me/" />
+    <meta property="og:image" content={picture} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The first channel: a Family Computer level in big pixels, and the words Hi, I'm Juan Karlo de Guzman." />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#05060f" />
     <link rel="canonical" href="https://whoisjk.me/" />
     <link rel="alternate" type="text/markdown" href="/index.md" title="This page in Markdown" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {/* The three faces on the first screen, so my name never changes its lettering while you read it. */}
     {[textFont, nameFont, buttonFont].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(profile)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": [website, profile] })} />
   </head>
   <body>
     <a class="skip" href="#about">Skip to content</a>

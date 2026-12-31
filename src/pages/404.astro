@@ -1,0 +1,30 @@
+---
+import "../../app/globals.css";
+import "../../app/credits.css";
+import { channels } from "../lib/channels";
+
+export const prerender = true;
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nothing on this channel | Juan Karlo de Guzman</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#05060f" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="credits">
+      <h1>Nothing on this channel</h1>
+      <p>The address may have a typo, or I moved something. These all work:</p>
+      <section>
+        <h2><a href="/">All {channels.length} channels</a></h2>
+        <ul>
+          {channels.map(({ id, name }) => <li><a href={`/#${id}`}>{name}</a></li>)}
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

@@ -147,7 +147,8 @@ test("builds the personal site as a complete static document", async () => {
 test("the sitemap lists every page once, by its canonical address", async () => {
   const pages = [];
   for (const file of await readdir(new URL("../dist/client/", import.meta.url), { recursive: true })) {
-    if (file.endsWith(".html")) pages.push((await read(`../dist/client/${file}`)).match(/<link rel="canonical" href="([^"]+)"/)?.[1]);
+    // The page for a wrong address is the one page nobody should find.
+    if (file.endsWith(".html") && file !== "404.html") pages.push((await read(`../dist/client/${file}`)).match(/<link rel="canonical" href="([^"]+)"/)?.[1]);
   }
   const sitemap = await read("../dist/client/sitemap.xml");
   const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)];
@@ -155,6 +156,30 @@ test("the sitemap lists every page once, by its canonical address", async () => 
   // A day of slack, because the build server and the Philippines are not always on the same date.
   for (const [, url, date] of listed) assert.ok(Date.parse(date) < Date.now() + 86_400_000, `${url} has a date in the future`);
   assert.match(await read("../dist/client/robots.txt"), /^Sitemap: https:\/\/whoisjk\.me\/sitemap\.xml$/m);
+});
+
+test("search engines hear about a change, and links have a picture", async () => {
+  const { findKey, newest } = await import("../scripts/indexnow.mjs");
+  const key = await findKey();
+  assert.equal(await read(`../dist/client/${key}.txt`), key);
+  const entry = (path, date) => `<loc>https://whoisjk.me/${path}</loc>\n<lastmod>${date}</lastmod>`;
+  assert.deepEqual(newest(entry("", "2026-12-31") + entry("credits/", "2026-12-28")), ["https://whoisjk.me/"]);
+
+  const [html, credits, lost] = await Promise.all(["index", "credits/index", "404"].map((name) => read(`../dist/client/${name}.html`)));
+  const image = html.match(/<meta property="og:image" content="https:\/\/whoisjk\.me\/([^"]+)"/)[1];
+  assert.ok(credits.includes(image));
+  assert.ok((await readdir(new URL("../dist/client/", import.meta.url))).includes(image));
+  for (const page of [html, credits]) assert.doesNotMatch(page, /noindex/);
+  assert.match(lost, /<meta name="robots" content="noindex"/);
+});
+
+test("a scene shows two pictures at most", async () => {
+  const html = await read("../dist/client/index.html");
+  const pictures = (part) => part.match(/<picture/g)?.length ?? 0;
+  // Pictures that take turns while the scene stands still: the held scenes, the two strips, the film, and the pinned windows.
+  const scenes = [...html.matchAll(/<div class="(?:scene frames|film|cosmos|dream|sky)">(.*?)<\/div>/gs), ...html.matchAll(/<ol class="reel-track">(.*?)<\/ol>\s*<\/div>/gs)];
+  assert.ok(scenes.length >= 14, `found ${scenes.length} scenes`);
+  for (const [scene, inside] of scenes) assert.ok(pictures(inside) > 0 && pictures(inside) <= 2, `${pictures(inside)} pictures in ${scene.slice(0, 160)}`);
 });
 
 test("AI assistants get the same words as Markdown", async () => {
@@ -189,7 +214,9 @@ test("AI assistants get the same words as Markdown", async () => {
   }
 
   // What search engines are told is on the page as well.
-  const { mainEntity } = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  const [website, { mainEntity, dateModified }] = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])["@graph"];
+  assert.equal(website.name, "Juan Karlo de Guzman");
+  assert.ok(page.includes(`updated: ${dateModified}`));
   assert.equal(mainEntity.name, "Juan Karlo de Guzman");
   assert.deepEqual(Object.keys(mainEntity).sort(), ["@type", "alternateName", "homeLocation", "name", "sameAs", "url"]);
   for (const url of mainEntity.sameAs) assert.ok(html.includes(`href="${url}"`));
@@ -244,6 +271,13 @@ test("security headers and motion rules stay in step", async () => {
   assert.ok(built.match(/animation-timeline:/g).length > 20);
   assert.doesNotMatch(built, /url\("?data:/);
   assert.doesNotMatch(built, /animation:[^;}]* (?:view\(|--)/);
+});
+
+test("the build keeps the black hole in the middle", async () => {
+  const folder = new URL("../dist/client/_astro/", import.meta.url);
+  const built = (await Promise.all((await readdir(folder)).filter((name) => name.endsWith(".css")).map((name) => readFile(new URL(name, folder), "utf8")))).join("");
+  // The minifier drops translate from an element whose own rules also set transform.
+  assert.match(built, /\.gargantua\{[^}]*translate:-50% -50%/);
 });
 
 test("a motion name means one move on the whole page", async () => {

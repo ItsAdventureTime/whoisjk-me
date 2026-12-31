@@ -1,0 +1,4 @@
+# The address without its slash is the same page, for good. Without this file Cloudflare calls the move temporary.
+/credits /credits/ 301
+/index.html / 301
+/credits/index.html /credits/ 301
