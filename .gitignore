@@ -26,8 +26,8 @@ id_ed25519*
 # Words that must never be on the page. The test reads them from here.
 /private-words.txt
 
-# Files the site no longer uses wait here until Juan Karlo deletes them. The folder stays on his machine.
-/obsolete-for-deletion/
+# Files the site no longer uses wait here until Juan Karlo deletes them. Matches -v2 and later folders too.
+/obsolete-for-deletion*/
 
 # Tools, agents, and their notes on this machine
 .agents/

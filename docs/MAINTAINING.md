@@ -109,7 +109,9 @@ GitHub keeps the last one outside the repository. Upload it by hand in the repos
 
 ## Retire a file
 
-When nothing uses a file any more, move it to `obsolete-for-deletion/`. Git ignores that folder, so the file leaves the repository and stays on your machine until you delete it. Older versions are also in the Git history.
+When nothing uses a file any more, move it to `obsolete-for-deletion-v2/`. Git ignores that folder, so the file leaves the repository and stays on your machine until you delete it. Older versions are also in the Git history.
+
+Everything in `obsolete-for-deletion-v2/` can go. The older `obsolete-for-deletion/` holds one private settings file, so look at it before you delete that folder.
 
 Search for its name first, in the code and in the documents:
 
