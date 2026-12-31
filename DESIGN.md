@@ -29,17 +29,17 @@ typography:
     fontWeight: 400
     lineHeight: 1.4
   guide-group:
-    fontFamily: "Atkinson, sans-serif"
+    fontFamily: "Recursive, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 700
     lineHeight: 1.3
   body:
-    fontFamily: "Atkinson, sans-serif"
+    fontFamily: "Recursive, sans-serif"
     fontSize: "clamp(1.1875rem, min(1.44vw, 2.85svh), 1.875rem)"
     fontWeight: 400
     lineHeight: 1.55
   lead:
-    fontFamily: "Atkinson, sans-serif"
+    fontFamily: "Recursive, sans-serif"
     fontSize: "clamp(1.75rem, min(2.7vw, 5.4svh), 3.5rem)"
     fontWeight: 600
     lineHeight: 1.18
@@ -49,7 +49,7 @@ typography:
     fontWeight: 400
     lineHeight: 1.7
   hint:
-    fontFamily: "Atkinson, sans-serif"
+    fontFamily: "Recursive, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.2
@@ -133,7 +133,7 @@ There is no shared card, section header, or page accent. A new channel starts fr
 | Press Start lettering in phosphor green on the readout and in the guide | Title face, size, and position |
 | The guide dialog | Grid, containers, and photographs |
 | The three channel cuts, and the depth of a scene | Signature motion |
-| Atkinson as the default text face | A second text face, when the subject needs one |
+| Recursive as the default text face | A second text face, when the subject needs one |
 | Gutter, twelve columns, focus outline shape, 100svh minimum height | Focus outline color, through `--focus` |
 | The lead line and the facts line | The shade under the text, through `--ground` and `--scrim` |
 
@@ -220,14 +220,16 @@ The set uses few colors. The channels use many, and those stay inside their own 
 ## Typography
 
 **Set Font:** Press Start (with monospace)
-**Text Font:** Atkinson (with sans-serif)
-**His Own Lettering:** Bungee (with Atkinson)
+**Text Font:** Recursive Casual (with sans-serif)
+**His Own Lettering:** Bungee (with Recursive)
 
-The site ships 27 self-hosted font files. Atkinson Hyperlegible Next sets most running text. Press Start is the voice of the set and of the small labels on channel 01, and Jersey sets the name there. Those three are on the first screen, so they are the only preloaded faces. The other 24 load when a visitor gets near the channel that uses them, and most weigh under 4 KB. `remote.ts` asks for the title faces of the channels on either side, so a title doesn't change its lettering on screen.
+The site ships 28 self-hosted font files. Recursive sets most running text. Press Start is the voice of the set and of the small labels on channel 01, and Jersey sets the name there. Those three are on the first screen, so they are the only preloaded faces. The other 25 load when a visitor gets near the channel that uses them, and most weigh under 4 KB. `remote.ts` asks for the title faces of the channels on either side, so a title doesn't change its lettering on screen.
 
-Bungee is Juan Karlo's own lettering. David Jonathan Ross drew it for signs, and here it stands for the painted boards in a jeepney window. It sets his name on 02, the six boards, the last title on 38, the closing credits, and the titles of the two small pages. The rest of what he says is in Atkinson, so Bungee is what he paints and Atkinson is how he talks. It has capitals only, in one weight, and never sets a paragraph.
+Bungee is Juan Karlo's own lettering. David Jonathan Ross drew it for signs, and here it stands for the painted boards in a jeepney window. It sets his name on 02, the six boards, the last title on 38, the closing credits, and the titles of the two small pages. It has capitals only, in one weight, and never sets a paragraph.
 
-`Atkinson Stand-in` is Arial resized to the width of Atkinson. On a slow connection it can show up first, and the lines then break in nearly the same places. `font-synthesis-weight: none` keeps the browser from faking a weight that a file doesn't have.
+The rest of what he says is in [Recursive](https://www.recursive.design/) by Stephen Nixon, with its Casual axis all the way up. That end of the axis comes from [casual sign painting](https://www.recursive.design/process), letters made with single strokes of a brush, so it looks like the small lettering of the painter who did the boards. The shapes are simple enough for a paragraph on a phone. The file has weights 300 to 800. Its accents are in `recursive-accents.woff2`, which only the credits page needs.
+
+`Recursive Stand-in` is Arial resized to the width of Recursive. On a slow connection it can show up first, and the lines then break in nearly the same places. `font-synthesis-weight: none` keeps the browser from faking a weight that a file doesn't have.
 
 ### Hierarchy
 
@@ -246,7 +248,7 @@ The root size is the browser's own at every width. A desktop is read from farthe
 
 Paragraphs stop at 62ch, and the columns usually stop them sooner. Copy is set left.
 
-A channel may set running text in its own face when the subject calls for it. Hanken does this on 03 and 24, and Garamond sets the Bible quotations on 07. Those faces keep basic Latin in their files. A decorative title face never sets a paragraph.
+A channel may set running text in its own face when the subject calls for it. On 07 everything is in Garamond, because a brush would be too playful next to Scripture. Garamond has small letters, so `font-size-adjust` scales the plain lines up until they stand as tall as the text elsewhere. On 04, Andika sets the lesson of the day. Those faces keep basic Latin in their files. Hanken sets the titles on 03 and 24, and the lines under them are in Recursive. A decorative title face never sets a paragraph.
 
 ### Writing for people who scan
 
@@ -268,7 +270,7 @@ Every channel says how its subject connects to Juan Karlo, in the lead or in the
 
 **The Same Name Rule.** A title keeps its lettering wherever it appears. On the TV on 08, Touch, The Newsroom, and All That have no logo, so each name wears the face from its own channel. The four elements on 37 share the face of that title.
 
-**The Reuse Rule.** Two channels may use the same face when they are far apart and it does a different job. Atkinson, Hanken, Franklin, and Marcellus do this today.
+**The Reuse Rule.** Two channels may use the same face when they are far apart and it does a different job. Hanken, Franklin, and Marcellus do this today.
 
 ## Layout
 
