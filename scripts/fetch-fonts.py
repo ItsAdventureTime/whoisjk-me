@@ -41,7 +41,6 @@ FACES = {
     "plex": ("IBM Plex Sans:wght@600", PLAIN + "-"),
     "hanken": ("Hanken Grotesk:wght@300..600", LATIN),
     "andika": ("Andika", LATIN + IPA),
-    "jersey": ("Jersey 10", LATIN),
     "young": ("Young Serif", "The small stuff counts"),
     "franklin": ("Libre Franklin:wght@900", "\"One episode,\" I said. 2016 Born again"),
     "rokkitt": ("Rokkitt:wght@700..800", PLAIN + "&"),

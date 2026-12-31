@@ -19,9 +19,9 @@ typography:
     fontWeight: 400
     lineHeight: 0.8
   game-title:
-    fontFamily: "Jersey, monospace"
-    fontSize: "4.25rem"
-    fontWeight: 400
+    fontFamily: "Recursive, sans-serif"
+    fontSize: "clamp(2.5rem, min(4.25vw, 10svh), 8rem)"
+    fontWeight: 800
     lineHeight: 1
   guide-title:
     fontFamily: "Press Start, monospace"
@@ -143,7 +143,7 @@ Colors listed are the main ground. "Scroll" means the motion follows scroll posi
 
 | No. | Channel | Ground | Title | Picture and layout | Signature motion |
 | --- | --- | --- | --- | --- | --- |
-| 01 | Nine games | `#05060f` | Jersey, white and gold | Pixel canvas on one of three machines, three machine buttons with a photograph each, the full name, the A button, a cartridge menu | Loop: the games play at once and answer the A button. The Family Computer tank lights up the WELCOME sign |
+| 01 | Nine games | `#05060f` | Recursive 800, white and gold | Pixel canvas on one of three machines, three machine buttons with a photograph each, the full name, the A button, a cartridge menu | Loop: the games play at once and answer the A button. The Family Computer tank lights up the WELCOME sign |
 | 02 | Hello | `#100d16` | Cubao Free, yellow with a red drop shade | A Philippine city street with the name across it, then a porch with a plastic chair and six painted signboards | Scroll: one jeepney crosses behind the name and another in front of it, day turns to night, somebody drags the chair over, and the signs swing into place |
 | 03 | Connecting dots | `#000000` | Hanken 600 | A keynote, a strip with past, present, and future, the Acropolis in ruins and in a painting of its best days, then four photographs for how he gets to the bottom of things | Scroll: one line runs through every dot, then the ruins become the city |
 | 04 | Teaching | `#12241d` | Andika | A blackboard lesson, one very large word, then an empty classroom with five snapshots: chalk, notebooks, whiteboard, test, class record | Scroll: the word is sounded out in three parts, the snapshots are laid down one by one, and on desktops the words wait beside them |
@@ -223,7 +223,7 @@ The set uses few colors. The channels use many, and those stay inside their own 
 **Text Font:** Recursive Casual (with sans-serif)
 **His Own Lettering:** Cubao Free (with Recursive)
 
-The site ships 28 self-hosted font files. Recursive sets most running text. Press Start is the voice of the set and of the small labels on channel 01, and Jersey sets the name there. Those three are on the first screen, so they are the only preloaded faces. The other 25 load when a visitor gets near the channel that uses them, and most weigh under 4 KB. `remote.ts` asks for the title faces of the channels on either side, so a title doesn't change its lettering on screen.
+The site ships 27 self-hosted font files. Recursive sets most running text, and on channel 01 also the name and the menu. Press Start is the voice of the set. Those two are on the first screen, so they are the only preloaded faces. The other 25 load when a visitor gets near the channel that uses them, and most weigh under 4 KB. `remote.ts` asks for the title faces of the channels on either side, so a title doesn't change its lettering on screen.
 
 Cubao Free is Juan Karlo's own lettering. Aaron Amar, a Filipino designer, drew it from the signboards that jeepneys and buses carry. It sets his name on 02, the six boards, the last title on 38, the closing credits, and the titles of the two small pages. It is always in capitals, in one weight, and never sets a paragraph.
 
@@ -236,7 +236,7 @@ The rest of what he says is in [Recursive](https://www.recursive.design/) by Ste
 ### Hierarchy
 
 - **Channel title** (face and size per channel, a `clamp()` that follows both the width and the height of the window, from about 2.75rem on phones to between 5rem and 16rem on desktops. The five letters on 07 go higher): the largest type on its channel. Channel 01 has the only `h1`. The other channels about Juan Karlo and the two listings use `h2`. Each show and film uses `h3`.
-- **Game title** (Jersey 400, 1): "Hi, I'm Juan Karlo de Guzman" on channel 01. The name is white on black, on one line on desktops. Press Start was dropped here because the name was hard to read in it.
+- **Game title** (Recursive 800, 1): "Hi, I'm Juan Karlo de Guzman" on channel 01. The name is white on black, on one line on desktops and on two on phones. The menu beside it is in the same face at 700, from 1.1875rem to 2.25rem. Two pixel faces were dropped here, because Juan Karlo found the name and the menu hard to read in them. On channel 01, pixel lettering belongs inside the games.
 - **Lead** (600, `--lead`, 1.18. From 1.375rem on phones to 3.5rem on a large monitor): the first line of a story. It says what the title is about, or the one thing to take away.
 - **Body** (400, `--body`, 1.55): running text. It is 1.125rem on phones. On desktops it grows from 1.1875rem to 1.875rem, with the width and the height of the window.
 - **Guide title** (400, `clamp(0.95rem, 2.4vw, 1.5rem)`, 1.4): tile lettering at the top of the guide.

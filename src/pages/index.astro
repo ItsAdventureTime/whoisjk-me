@@ -1,7 +1,6 @@
 ---
 import "../../app/globals.css";
 import textFont from "../../app/fonts/recursive.woff2?url";
-import nameFont from "../../app/fonts/jersey.woff2?url";
 import buttonFont from "../../app/fonts/press-start.woff2?url";
 import Colophon from "../components/Colophon.astro";
 import Films from "../components/Films.astro";
@@ -68,7 +67,7 @@ const profile = {
     <link rel="alternate" type="text/markdown" href="/index.md" title="This page in Markdown" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {/* The three faces on the first screen, so my name never changes its lettering while you read it. */}
-    {[textFont, nameFont, buttonFont].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
+    {[textFont, buttonFont].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
     <script is:inline type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": [website, profile] })} />
   </head>
   <body>

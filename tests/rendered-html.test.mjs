@@ -346,7 +346,6 @@ test("every cut typeface has the letters it sets", async () => {
     cubao: signs.join(" ").toUpperCase(),
     // Greek, Hebrew, the phonetic letters, and the program on 25 have faces of their own.
     recursive: all(html.replace(/<pre.*?<\/pre>/gs, ""), /<body[^>]*>(.*)<\/body>/gs).replace(/<\/?[a-z][^>]*>/g, "").replace(/[\u0250-\u05ff\u1f00-\u1fff\u00a0]/g, ""),
-    jersey: titled("top"),
     young: titled("habits"),
     franklin: titled("shows"),
     rokkitt: titled("films"),
