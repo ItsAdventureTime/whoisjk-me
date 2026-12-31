@@ -24,7 +24,16 @@ HEBREW = "\u05d5\u05b7\u05d9\u05d4\u05d5\u05b8\u05d4 \u05d9\u05b7\u05d0\u05b7\u0
 
 CAPITALS = "".join(char for char in PLAIN if not char.islower() and char != "\u00e9")
 
+# Accents in the names on the credits page. They have a file of their own, so the main page doesn't load them.
+ACCENTS = "".join(chr(code) for code in range(0xC0, 0x100) if code != 0xE9)
+# No signs that only code needs. Recursive draws arrows and other joined shapes for them, which weigh 6 KB.
+SPEECH = "".join(char for char in LATIN if char not in "<=>\\^_`{|}~#*") + "\u00a9\u00ae"
+VOICE = "Recursive:slnt,wght,CASL,CRSV,MONO@0,300..800,1,0,0"
+
 FACES = {
+    # My speaking voice: Recursive with its Casual axis all the way up, which is built from strokes of a sign painter's brush.
+    "recursive": (VOICE, SPEECH),
+    "recursive-accents": (VOICE, ACCENTS),
     # My own lettering: my name, the painted boards, and the two endings. It was drawn for signs, and only ever set in capitals here.
     "bungee": ("Bungee", CAPITALS),
     "press-start": ("Press Start 2P", LATIN),

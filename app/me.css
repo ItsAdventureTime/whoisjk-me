@@ -50,11 +50,13 @@
 
 /* 07 Faith: a father and a son, a letter, a gift, five lines, a road with four stops and three questions, a synod, five letters, and Bach.
    EB Garamond is cut from the book types the Reformers printed with. Cinzel is the capitals of Roman stone, for the Latin.
-   It is a conversation: a verse is God's side, and the reply under it is mine. */
-#faith { --focus: #ffd98a; --mine: #ffd98a; background: #14100b; color: #fbf3e2; font-size: 1.0625em; }
+   It is a conversation: a verse is God's side, and the reply under it is mine.
+   Garamond has small letters, so the plain lines are scaled up until they stand as tall as the text on other channels. */
+#faith { --focus: #ffd98a; --mine: #ffd98a; background: #14100b; color: #fbf3e2; font: 500 1.0625em/1.45 "Garamond", serif; font-size-adjust: 0.52; }
+#faith :is(h2, h3, h4, .lead, .verse, .reply, .tongue, .years b, .sola, .gloria, .checklist, .when) { font-size-adjust: none; }
 #faith :is(h2, h3, h4, .lead, .verse, .reply) { font-family: "Garamond", serif; font-weight: 500; }
 #faith .verse { max-width: 40ch; font-size: 1.25em; line-height: 1.3; }
-#faith .verse :is(a, cite) { font: 700 0.75em/1.4 var(--text); }
+#faith .verse :is(a, cite) { font: 600 0.8125em/1.4 "Garamond", serif; }
 #faith .reply { color: var(--mine); font-size: 1.4em; line-height: 1.2; text-wrap: balance; }
 .grace { --ground: #120a06; }
 .letter { --ground: #050403; }
@@ -245,7 +247,7 @@
 .keynote { --ground: #000; }
 .keynote .scene img { object-position: 52% 40%; }
 #dots h2 { max-width: 13ch; font-size: clamp(2.5rem, 11vw, 4rem); font-weight: 600; line-height: 1; letter-spacing: -0.038em; }
-#dots .text p { max-width: 40ch; }
+#dots .text p { max-width: 40ch; font-family: var(--text); }
 @media (min-width: 60rem) {
   .keynote .scene .photo { left: 24%; }
   .keynote .scene .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #000, transparent 26%); }
@@ -264,7 +266,7 @@
 .eras .reel-track > li::after { content: ""; position: absolute; inset: 0; background: var(--shade); }
 .eras h3, .eras .lead { position: relative; z-index: 2; }
 .eras h3 { grid-row: 1; font-size: clamp(4rem, 20vw, 6.5rem); font-weight: 600; line-height: 0.9; letter-spacing: -0.05em; }
-.eras .lead { grid-row: 3; font-weight: 600; }
+.eras .lead { grid-row: 3; font-family: var(--text); font-weight: 600; }
 .eras svg { position: absolute; z-index: 1; top: 26svh; left: 0; width: 100%; height: 36svh; overflow: visible; fill: none; stroke: #ffd38a; stroke-width: 4; stroke-linecap: round; }
 .eras path { vector-effect: non-scaling-stroke; }
 .eras .future path { stroke-dasharray: 0.5 14; }
