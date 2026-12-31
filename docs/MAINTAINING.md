@@ -95,6 +95,18 @@ Three things to know, as of January 1, 2027:
 - The alerts for `css-what` and `domutils` stay open. They come with SVGO, which Astro installs and this site doesn't use, and SVGO has no version with the fix yet.
 - `pnpm-workspace.yaml` replaces `ws` 8.23.1 with 8.23.4. Wrangler and the Astro adapter use `ws` in their local test server and still ask for the older version, which has four known security problems. After an update of both, run `pnpm why ws` without the `overrides` lines. When it shows 8.23.4 or newer, leave them out for good.
 
+## Retake the screenshots
+
+When the look of a channel changes, check three places that show it:
+
+| Picture | Where people see it | Size |
+| --- | --- | --- |
+| `docs/images/` | The README. `preview.jpg` is the large one at the top | 1280 pixels wide, and 390 by 844 for phones |
+| `public/share.jpg` | A link to whoisjk.me in a message or a post | 1200 by 630 |
+| The social preview on GitHub | A link to the repository | 1280 by 640, a copy of `preview.jpg` |
+
+GitHub keeps the last one outside the repository. Upload it by hand in the repository's **Settings**, under **General**, then **Social preview**. Describe what each new picture shows in its `alt` text.
+
 ## Retire a file
 
 When nothing uses a file any more, move it to `obsolete-for-deletion/`. Git ignores that folder, so the file leaves the repository and stays on your machine until you delete it. Older versions are also in the Git history.

@@ -8,7 +8,7 @@ The rest has other owners or other terms.
 | --- | --- | --- |
 | The words, including the faith story | The text in `src/components/`, `src/pages/`, and the documents | © 2026 Juan Karlo de Guzman. All rights reserved |
 | The design as a whole, and the pixel art | The finished pages, `src/lib/sprites.ts`, `src/scripts/worlds.ts`, `public/favicon.svg` | © 2026 Juan Karlo de Guzman. All rights reserved |
-| The screenshot in the README | `docs/images/` | © 2026 Juan Karlo de Guzman. The three small photographs of computers in it follow [credits.json](src/photos/credits.json) |
+| The screenshots in the README | `docs/images/` | © 2026 Juan Karlo de Guzman. The photographs and logos in them keep their own terms, listed in [photo credits](src/photos/credits.json) and [logo credits](src/logos/credits.json) |
 | Photographs | `src/photos/` | Each one has its own license. [credits.json](src/photos/credits.json) names the author, license, source, and edits |
 | Title and brand logos | `src/logos/` | Listed in [credits.json](src/logos/credits.json). A free copyright license doesn't cover the trademark |
 | Social network marks | `src/components/Films.astro` | They belong to each company and follow its brand guide |

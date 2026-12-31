@@ -58,7 +58,7 @@ The photographs are resized copies without camera data or location tags. License
 
 The site needs no secrets or variables. Never put a credential in Git, in `wrangler.jsonc`, or in a build log.
 
-`.gitignore` keeps out `.env*`, `.dev.vars*`, key files, logs, the working folders of local tools, and `obsolete-for-deletion/`, where retired files wait. It only helps with files Git does not track yet, so read `git status` before each commit.
+`.gitignore` keeps out `.env*`, `.dev.vars*`, key files, logs, the private notes and working folders of local tools, and `obsolete-for-deletion/`, where retired files wait. It only helps with files Git does not track yet, so read `git status` before each commit.
 
 If a real credential reaches Git, revoke it first. Deleting the file does not remove it from the history. Rewriting history needs Juan Karlo's approval, because it affects every copy of the repository.
 

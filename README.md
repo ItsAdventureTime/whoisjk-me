@@ -8,6 +8,27 @@ The source code of [whoisjk.me](https://whoisjk.me), the personal website of Jua
 
 The site is a family TV with 38 channels. It covers the games he grew up on, how he thinks and teaches, his Reformed Christian faith, thirteen shows, and fifteen films. Each channel fills the screen with its own picture, typeface, colors, and motion, and a small remote in the corner moves between them.
 
+## A few channels
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/images/hello.jpg" alt="Channel 02: Juan Karlo de Guzman in yellow and white jeepney lettering, over a jeepney at night with purple lights inside."></td>
+    <td width="50%"><img src="docs/images/faith.jpg" alt="Channel 07: Rembrandt's painting of a father holding his returned son, beside the title Grace, from beginning to end, and Psalm 27:10 in Hebrew."></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/avatar.jpg" alt="Channel 11: photographs of ice, a rock tower, a volcano, and a mountain temple in a row, above the logo of Avatar: The Last Airbender."></td>
+    <td><img src="docs/images/interstellar.jpg" alt="Channel 31: a glowing orange black hole on a dark sky, above the title Interstellar."></td>
+  </tr>
+</table>
+
+On a phone, each channel is laid out again for the tall screen.
+
+<p>
+  <img src="docs/images/phone-games.jpg" width="250" alt="The first channel on a phone: the games on top, three machines to choose from, and the name in two lines.">
+  <img src="docs/images/phone-faith.jpg" width="250" alt="The faith channel on a phone: the painting fills the top half and the title sits under it.">
+  <img src="docs/images/phone-stranger-things.jpg" width="250" alt="The Stranger Things channel on a phone: colored lights in a dark forest, the red title, and a short story.">
+</p>
+
 ## What's inside
 
 - **Playable first screen.** Nine games on three machines, drawn as pixel art on a canvas. One button plays whatever is on.

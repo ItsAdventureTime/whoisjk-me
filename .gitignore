@@ -37,8 +37,14 @@ id_ed25519*
 /anti-slop/
 .openai/
 .codex/
-.claude/settings.local.json
+.claude/*.local.json
 .claude/worktrees/
+.claude/**/*.log
+.cc-writes/
+CLAUDE.local.md
+.playwright-mcp/
+.remember/
+.superpowers/
 /skills-lock.json
 
 # Logs, reports, and scratch work
