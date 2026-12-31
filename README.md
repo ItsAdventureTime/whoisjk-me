@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/ItsAdventureTime/whoisjk-me/actions/workflows/ci.yml/badge.svg)](https://github.com/ItsAdventureTime/whoisjk-me/actions/workflows/ci.yml)
 
-The source code of [whoisjk.me](https://whoisjk.me), the personal website of Juan Karlo de Guzman.
+The source code of [whoisjk.me](https://whoisjk.me), the personal website of Juan Karlo de Guzman. It is built with [Astro](https://astro.build) and [Vite](https://vite.dev), and runs on [Cloudflare Workers](https://workers.cloudflare.com).
 
 [![The first screen of whoisjk.me: six pixel-art games around the word WELCOME, then the name Juan Karlo de Guzman and a list of eight sections.](docs/images/preview.jpg)](https://whoisjk.me)
 
@@ -41,7 +41,9 @@ On a phone, each channel is laid out again for the tall screen.
 
 ## Built with
 
-[Astro](https://astro.build) 7, TypeScript 6, and plain CSS. Both pages are built ahead of time and served by [Cloudflare Workers](https://workers.cloudflare.com).
+Astro 7, TypeScript 6, and plain CSS. Vite 8 comes with Astro and bundles the files. Both pages are built ahead of time, and Cloudflare Workers serves them.
+
+GitHub's language bar puts CSS first, because the look and motion of 38 channels take the most code. The pages themselves are Astro components.
 
 ## Run it on your computer
 
