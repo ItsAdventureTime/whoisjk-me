@@ -241,8 +241,8 @@ The rest of what he says is in [Recursive](https://www.recursive.design/) by Ste
 - **Body** (400, `--body`, 1.55): running text. It is 1.125rem on phones. On desktops it grows from 1.1875rem to 1.875rem, with the width and the height of the window.
 - **Guide title** (400, `clamp(0.95rem, 2.4vw, 1.5rem)`, 1.4): tile lettering at the top of the guide.
 - **Guide group** (700, 1.25rem, 1.3): the label over each list in the guide.
-- **Readout** (400, 0.6875rem, 1.7): the channel number and name on the remote, 0.625rem on phones. This size is for the remote alone.
-- **Hint** (400, 0.8125rem, 1.2): "Open the guide" under the readout.
+- **Readout** (400, 0.6875rem, 1.7): the channel number and name on the remote. This size is for the remote alone. On phones only the number keeps the tile lettering, at 0.625rem. The name is in Recursive (700, 0.8125rem), which is narrower, so nearly every name fits between the buttons.
+- **Hint** (400, 0.8125rem, 1.2): "Open the guide" under the readout. At 23rem and below the channel name takes its line, and only screen readers get the hint.
 
 The root size is the browser's own at every width. A desktop is read from farther away than a phone, so its text is larger. The height of the window is part of each `clamp()`, which keeps a channel inside a short laptop screen.
 
@@ -360,13 +360,14 @@ The 01 sprites are character grids in `src/lib/sprites.ts`, painted at a whole-n
 
 ### Remote
 
-Black, plain, and always in the same place. It holds previous, readout, next, and pause. Buttons are at least 48px square with white 18px line icons.
+Black, plain, and always in the same place. It holds previous, readout, next, bottom, and pause. Buttons are at least 48px square with white 18px line icons.
 
 - Hover: `#23263a`.
 - Pressed: phosphor fill with a dark icon.
 - Disabled: `#5b5f78` icon on the first or last channel.
 - Focus: 3px phosphor outline, 3px away.
 - Readout: channel number and name in tile lettering, cut with an ellipsis when too long. The button opens the guide.
+- Bottom: an arrow that jumps to the last line of the closing credits. When the last credit is on screen, the arrow turns over and the button jumps to the top. Its label changes with it, so it carries no `aria-pressed`. From 72rem up the word "Bottom" or "Top" stands beside the arrow, and the button keeps one width for both. The arrow has a shaft, which sets it apart from the chevrons for one channel. It has no line under it, because that reads as a download.
 - Pause: carries `aria-pressed` and swaps its pause icon for a play icon.
 
 ### Guide
@@ -383,7 +384,7 @@ Each part of the set changes channel its own way, as a view transition. `cutTo()
 | Film | 22 to 37, the films | One frame is pulled out of the gate and the next one drops in |
 | Camera | 01 to 07 and 38 | You walk through the old picture into the new one |
 
-The film and camera cuts run backward when you go back. The remote stays out of every cut, and its readout rolls like a counter. A press within 600ms of the last one jumps with no cut, which prevents a string of flashes.
+The film and camera cuts run backward when you go back. The remote stays out of every cut, and its readout rolls like a counter. A press within 600ms of the last one jumps with no cut, which prevents a string of flashes. The jump to the bottom and back uses the camera cut too. The page is more than a hundred screens long, and scrolling past all of it would load every picture and make some people dizzy.
 
 ### A button and cartridge menu
 

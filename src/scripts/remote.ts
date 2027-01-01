@@ -10,7 +10,11 @@ export function setUpRemote() {
   const open = document.querySelector<HTMLButtonElement>("[data-open]");
   const guide = document.querySelector<HTMLDialogElement>("[data-guide]");
   const motion = document.querySelector<HTMLButtonElement>("[data-motion]");
-  if (!number || !name || !down || !up || !open || !guide || !motion) return;
+  const far = document.querySelector<HTMLButtonElement>("[data-far]");
+  const farWord = document.querySelector<HTMLElement>("[data-far-word]");
+  const credits = document.querySelector<HTMLElement>("footer");
+  const lastCredit = credits?.querySelector(".roll > :last-child");
+  if (!number || !name || !down || !up || !open || !guide || !motion || !far || !farWord || !credits || !lastCredit) return;
   const root = document.documentElement;
   let current = 0;
   let shown = 0;
@@ -55,9 +59,9 @@ export function setUpRemote() {
   // Skipped channels only have a guessed height, so a far jump draws them all, measures, and lands again.
   // Afterwards the far ones are skipped once more, or a phone would run out of memory.
   let known = 0;
-  const land = (index: number, far: boolean) => {
-    const settle = () => sections[index].scrollIntoView({ behavior: "instant" });
-    if (far && known !== innerWidth) {
+  const land = (index: number, skips: boolean, bottom = false) => {
+    const settle = () => (bottom ? credits.scrollIntoView({ behavior: "instant", block: "end" }) : sections[index].scrollIntoView({ behavior: "instant" }));
+    if (skips && known !== innerWidth) {
       known = innerWidth;
       root.classList.add("measured");
       const moved = new AbortController();
@@ -88,14 +92,14 @@ export function setUpRemote() {
   const final = sections.length - 1;
   const cutTo = (index: number) => (index < shows || index === final ? "camera" : index < films ? "tube" : "film");
 
-  const tune = (index: number, focus = false) => {
+  const tune = (index: number, { focus = false, bottom = false } = {}) => {
     const section = sections[index];
     if (!section) return;
     const next = index === current + 1;
     root.dataset.cut = cutTo(index);
     root.dataset.way = index < current ? "back" : "on";
     const go = () => {
-      land(index, !next);
+      land(index, bottom || !next, bottom);
       show(index);
     };
     history.replaceState(null, "", `#${section.id}`);
@@ -106,7 +110,7 @@ export function setUpRemote() {
     last = performance.now();
     const cut = rested && "startViewTransition" in document && !calmed() && !still();
     if (cut) {
-      const photo = section.querySelector<HTMLImageElement>(".photo img");
+      const photo = bottom ? null : section.querySelector<HTMLImageElement>(".photo img");
       const started = document.startViewTransition(async () => {
         go();
         if (!photo) return;
@@ -136,15 +140,24 @@ export function setUpRemote() {
     show(at < 0 ? sections.length - 1 : at);
   }, { rootMargin: "-50% 0px -50% 0px" });
   sections.forEach((section) => watcher.observe(section));
-  const credits = document.querySelector("footer");
-  if (credits) watcher.observe(credits);
+  watcher.observe(credits);
+
+  // With the last credit on screen there is nothing further down, so the same button leads back up.
+  let atEnd = false;
+  new IntersectionObserver((entries) => {
+    atEnd = entries.at(-1)?.isIntersecting ?? false;
+    far.classList.toggle("end", atEnd);
+    far.setAttribute("aria-label", `Go to the ${atEnd ? "top" : "bottom"} of the page`);
+    farWord.textContent = atEnd ? "Top" : "Bottom";
+  }).observe(lastCredit);
 
   down.addEventListener("click", () => tune(current - 1));
   up.addEventListener("click", () => tune(current + 1));
+  far.addEventListener("click", () => (atEnd ? tune(0) : tune(final, { bottom: true })));
   // During a cut the buttons are a picture, so the page gets the click instead.
   root.addEventListener("click", (event) => {
     if (!running || event.target !== root) return;
-    for (const button of [down, open, up, motion]) {
+    for (const button of [down, open, up, far, motion]) {
       const box = button.getBoundingClientRect();
       if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) continue;
       running.skipTransition();
@@ -163,7 +176,7 @@ export function setUpRemote() {
     if (index < 0) return;
     event.preventDefault();
     if (guide.open) guide.close();
-    tune(index, true);
+    tune(index, { focus: true });
   });
   const linked = sections.findIndex((section) => `#${section.id}` === location.hash);
   if (linked > 0) {
@@ -171,7 +184,7 @@ export function setUpRemote() {
     land(linked, true);
   }
   // Someone edits the address, or opens a second link, while the page is already up.
-  addEventListener("hashchange", () => tune(sections.findIndex((section) => `#${section.id}` === location.hash), true));
+  addEventListener("hashchange", () => tune(sections.findIndex((section) => `#${section.id}` === location.hash), { focus: true }));
   motion.addEventListener("click", () => {
     motion.setAttribute("aria-pressed", String(root.classList.toggle("still")));
     tellMotionChange();

@@ -233,6 +233,16 @@ test("has no contact form, endpoint, or mail binding", async () => {
   assert.equal(wrangler.ratelimits, undefined);
 });
 
+test("one button leads to the bottom of the page and back to the top", async () => {
+  const html = await read("../dist/client/index.html");
+  // Without JavaScript the page opens at the top, so the button starts out pointing down.
+  const [button] = html.match(/<button[^>]*data-far[\s>][\s\S]*?<\/button>/);
+  assert.match(button, /aria-label="Go to the bottom of the page"/);
+  assert.match(button, />Bottom</);
+  // The script turns the button over at the last credit, and does nothing without one.
+  assert.match(html, /<footer[\s\S]*<dl class="roll"/);
+});
+
 test("security headers and motion rules stay in step", async () => {
   const policy = /default-src 'none'; script-src 'self'[^"\n]*upgrade-insecure-requests/;
   const [middleware, staticHeaders] = await Promise.all(["../src/middleware.ts", "../public/_headers"].map(read));

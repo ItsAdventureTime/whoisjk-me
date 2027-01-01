@@ -182,13 +182,36 @@ html:not(.measured) .channel:not(#top) { content-visibility: auto; }
 .remote button:active svg { stroke: var(--screen); }
 .remote button:disabled { cursor: default; background: none; }
 .remote button:disabled svg { stroke: #5b5f78; }
-.remote .readout { flex: 1; width: 17.25rem; min-width: 0; padding: 0 0.875rem; justify-content: start; justify-items: start; text-align: left; }
+.remote .readout { flex: 1; width: 14.25rem; min-width: 0; padding: 0 0.875rem; justify-content: start; justify-items: start; text-align: left; }
 .osd { display: block; overflow: hidden; max-width: 100%; padding-top: 2px; font: 400 0.6875rem/1.7 "Press Start", monospace; color: var(--phosphor); text-overflow: ellipsis; white-space: nowrap; }
 .hint { font-size: 0.8125rem; line-height: 1.2; color: #d5d8e8; }
+/* From the top it goes to the bottom, and there it turns over. */
+.leap svg { transition: rotate var(--glide) var(--out); }
+.leap span { display: none; }
+.leap.end svg { rotate: -180deg; }
+.still .leap svg { transition: none; }
+@media (prefers-reduced-motion: reduce) { .leap svg { transition: none; } }
+/* The word keeps its width, so nothing beside it moves. Smaller screens need the room for the channel. */
+@media (min-width: 72rem) {
+  .remote .leap { grid-auto-flow: column; align-items: center; gap: 0.5rem; padding: 0 0.75rem; font-size: 0.9375rem; font-weight: 600; }
+  .leap span { display: inline; min-width: 3.5em; text-align: left; }
+  .remote .leap:active { color: var(--screen); }
+}
 .remote .play, .still .remote .pause { display: none; }
 .still .remote .play { display: block; fill: #fff; stroke: none; }
 
-@media (max-width: 40rem) { .remote { left: 1rem; right: 1rem; max-width: none; } .remote .readout { width: auto; } .osd { font-size: 0.625rem; } }
+@media (max-width: 40rem) {
+  .remote { left: 1rem; right: 1rem; max-width: none; }
+  .remote .readout { width: auto; padding: 0 0.5rem; }
+  .osd { font-size: 0.625rem; word-spacing: -0.5em; }
+  /* Tile letters are wide. In the text face nearly every channel name fits between the buttons. */
+  .osd [data-name] { font: 700 0.8125rem/1.3 var(--text); word-spacing: 0; }
+}
+/* On the narrowest phones the name takes the second line, and only screen readers still get the hint. */
+@media (max-width: 23rem) {
+  .osd [data-name] { display: block; overflow: hidden; text-overflow: ellipsis; }
+  .hint { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+}
 
 /* The guide */
 .guide { --gutter: clamp(1.25rem, 4vw, 3rem); width: min(72rem, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--screen); color: #fff; font-size: 1.125rem; overscroll-behavior: contain; }

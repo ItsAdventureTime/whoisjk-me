@@ -6,7 +6,7 @@ The source code of [whoisjk.me](https://whoisjk.me), the personal website of Jua
 
 [![The first screen of whoisjk.me: six pixel-art games around the word WELCOME, then the name Juan Karlo de Guzman and a list of eight sections.](docs/images/preview.jpg)](https://whoisjk.me)
 
-The site is a family TV with 38 channels. It covers the games he grew up on, how he thinks and teaches, his Reformed Christian faith, thirteen shows, and fifteen films. Each channel fills the screen with its own picture, typeface, colors, and motion, and a small remote in the corner moves between them.
+The site is a family TV with 38 channels. It covers the games he grew up on, how he thinks and teaches, his Reformed Christian faith, thirteen shows, and fifteen films. Each channel fills the screen with its own picture, typeface, colors, and motion, and a small remote in the corner moves between them. One of its buttons goes straight to the bottom of the page, and from there back to the top.
 
 ## A few channels
 

@@ -24,7 +24,7 @@ A personal website, closer to an autobiography than to a profile. It is not a fa
 
 - One prerendered `en-US` page, and a second page at `/credits/` for photo and logo credits. There is no form and no endpoint.
 - Astro on Cloudflare Workers. A push to `main` deploys to production through Workers Builds.
-- Visitors read top to bottom, change channel with the remote, or open the guide and pick one.
+- Visitors read top to bottom, change channel with the remote, or open the guide and pick one. One button on the remote goes to the bottom of the page and back to the top.
 
 ## Capabilities and Constraints
 
