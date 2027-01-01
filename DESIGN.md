@@ -300,7 +300,7 @@ Some channels split the window in two halves that both reach the edges: 08, 16, 
 
 The main breakpoint is 60rem. At 40rem and below, photographs switch to a portrait crop, and the remote stretches across the bottom of the screen. The guide changes from one column to three at 56rem.
 
-The remote is fixed at the bottom right and covers whatever is behind it, so text on the right ends above it. Check the last line of text at 320px wide.
+The remote is fixed at the bottom right and covers whatever is behind it, so text on the right ends above it. Check the last line of text at 320px wide. Links and buttons carry `scroll-margin-bottom: 6rem`, so a visitor who moves with the Tab key never ends up on one behind the remote (WCAG 2.4.11). Don't use `scroll-padding` on the page for this: the scroll animations would measure from it and shift.
 
 ### The faith timeline
 

@@ -243,6 +243,12 @@ test("one button leads to the bottom of the page and back to the top", async () 
   assert.match(html, /<footer[\s\S]*<dl class="roll"/);
 });
 
+test("the remote never hides the link a keyboard visitor is on", async () => {
+  const css = await read("../app/globals.css");
+  assert.match(css, /main :is\(a, button\), \.colophon a \{ scroll-margin-bottom: 6rem; \}/);
+  for (const name of ["globals", "me", "shows", "films", "motion"]) assert.doesNotMatch(await read(`../app/${name}.css`), /scroll-padding[\w-]*:/, `${name}.css would shift the scroll animations`);
+});
+
 test("security headers and motion rules stay in step", async () => {
   const policy = /default-src 'none'; script-src 'self'[^"\n]*upgrade-insecure-requests/;
   const [middleware, staticHeaders] = await Promise.all(["../src/middleware.ts", "../public/_headers"].map(read));

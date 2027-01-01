@@ -213,6 +213,10 @@ html:not(.measured) .channel:not(#top) { content-visibility: auto; }
   .hint { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
 }
 
+/* Someone who moves with the Tab key never lands on a link behind the remote.
+   Not scroll-padding on the page: the scroll animations would measure from there. */
+main :is(a, button), .colophon a { scroll-margin-bottom: 6rem; }
+
 /* The guide */
 .guide { --gutter: clamp(1.25rem, 4vw, 3rem); width: min(72rem, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0 0 0 auto; padding: 0; border: 0; background: var(--screen); color: #fff; font-size: 1.125rem; overscroll-behavior: contain; }
 .guide::backdrop { background: rgb(5 6 15 / 0.7); }
