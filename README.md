@@ -92,7 +92,6 @@ Open `http://localhost:4321`. The site needs no environment variables or account
 ## Documents
 
 - [Design](DESIGN.md): colors, type, layout, motion, and the rules that keep it light
-- [Product](PRODUCT.md): who the site is for and what it may say
 - [Maintaining the site](docs/MAINTAINING.md): how to change a channel, a photo, a typeface, or the sitemap
 - [Deployment](docs/DEPLOYMENT.md): how a change reaches the live site, and how to undo it
 - [Security and privacy](SECURITY.md): how to report a problem, and what is never published

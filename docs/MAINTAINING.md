@@ -1,6 +1,6 @@
 # Maintaining the site
 
-How to change the content without breaking the page. [DESIGN.md](../DESIGN.md) covers how it should look, and [PRODUCT.md](../PRODUCT.md) covers what it may say.
+How to change the content without breaking the page. [DESIGN.md](../DESIGN.md) covers how it should look, and [SECURITY.md](../SECURITY.md) lists what it never says.
 
 ## Change a channel
 

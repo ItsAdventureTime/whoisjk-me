@@ -310,7 +310,7 @@ It opens on Rembrandt's prodigal son with his life verse, Psalm 27:10, and its l
 
 After the 2020 stop come three scenes about predestination, double predestination, and free will. Their pictures come from creation: newborn stars, a newborn's hand, the moon, a river seen from a boat and then from above. Then the Synod of Dort, TULIP on a sideways strip with two photographs, and "Soli Deo gloria" over a page in Bach's own hand. The T is Rubens and Brueghel's garden of Eden, cropped at the waist. From the U on, a shepherd holds a lamb and stays in view behind the last four letters, because all four are about being held.
 
-A Bible verse sits under the claim it supports, in the ESV, in quotation marks, with a link to the passage. Read the passage before you quote it. The verse has to say in its own context what the page says beside it. The years and the order come from PRODUCT.md. Do not add an event or a reason that Juan Karlo has not named.
+A Bible verse sits under the claim it supports, in the ESV, in quotation marks, with a link to the passage. Read the passage before you quote it. The verse has to say in its own context what the page says beside it. The years and the order come from Juan Karlo. Do not add an event or a reason that Juan Karlo has not named.
 
 ### Adding a channel
 
@@ -491,7 +491,7 @@ A phone has little memory for pictures, and a hot phone slows down. Safari on an
 - Do let the photograph fill the window, and put large text on its quiet side.
 - Do keep the remote, tile lettering, and channel cuts as they are on every channel.
 - Do keep faith, Bible verses, and church words on channel 07. The film Angels & Demons may name places in its own story.
-- Do connect every show, film, and machine to a fact about Juan Karlo from PRODUCT.md: his personality, how he thinks, or something he has lived through. A channel that only explains its subject isn't finished.
+- Do connect every show, film, and machine to a fact about Juan Karlo: his personality, how he thinks, or something he has lived through. A channel that only explains its subject isn't finished.
 - Do leave `alt` empty on a photograph that only sets the mood, and describe one that carries meaning.
 - Do keep primary controls at 44px or more.
 - Do keep the faith channel reverent. It is never styled as a game or a joke.

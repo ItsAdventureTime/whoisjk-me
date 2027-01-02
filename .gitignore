@@ -55,32 +55,87 @@ private-words*
 # Files the site no longer uses wait here until Juan Karlo deletes them. Matches -v2 and later folders too.
 /obsolete-for-deletion*/
 
-# Tools, agents, and their notes on this machine. Saved approvals in these folders can hold a password.
+# AI tools: their settings, memory, logs, and chats. Based on github.com/github/gitignore, Global/Agents.gitignore.
+# GitHub leaves the shared ones to you. Here all of them stay out, because this is one person's public repository.
 .agents/
-.serena/
-.impeccable/
-.antislop-pixel/
-/anti-slop/
-.openai/
-.codex/
-.claude/
-.cc-writes/
-CLAUDE.local.md
-.cursor/
-.gemini/
-.antigravity/
-.opencode/
-.lean-ctx/
-.specstory/
 .aider*
+.amazonq/
+.antigravity/
+.augment/
+.cc-writes/
+.claude/
+.cline/
+.clinerules*
+.codeium/
+.codex/
+.continue/
+.continuerc.json
+.crush/
+.cursor/
+.cursor*
+.factory/
+.gemini/
+.gemini-clipboard/
+.goose*
+.junie/
+.kilocode*
+.kiro/
+.lean-ctx/
 .mcp.json
+.openai/
+.opencode/
+.openhands/
+.qwen/
+.remember/
+.roo/
+.roomodes
+.serena/
+.sisyphus/
+.specstory/
+.tabnine*
+.trae/
+.vibe/
+.warp/
+.windsurf*
+.zed/
+gemini-debug.log
+/opencode.json*
+/.github/copilot-instructions.md
+/.github/agents/
+/.github/chatmodes/
+/.github/instructions/
+/.github/prompts/
+/.github/skills/
+
+# Instructions, plans, and handoffs written for AI tools
+AGENTS*.md
+CLAUDE*.md
+CRUSH.md
+GEMINI.md
+QWEN.md
+WARP.md
+SKILL.md
+GATES.md
+HANDOFF*.md
+*_HANDOFF.md
+/PLAN.md
+/plans/
 /docs/agent/
 /docs/ai/
-/GATES.md
-.playwright-mcp/
-.remember/
-.superpowers/
+*.jsonl
+
+# Skills and plugins, and what they write into a project. DESIGN.md stays public: people who contribute need it.
+/skills/
+/plugins/
 /skills-lock.json
+.claude-plugin/
+.impeccable*
+/PRODUCT.md
+.antislop*
+/anti-slop/
+.sloptrim*
+.playwright-mcp/
+.superpowers/
 
 # Logs, reports, and scratch work
 *.log
