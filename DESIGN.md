@@ -367,7 +367,7 @@ Black, plain, and always in the same place. It holds previous, readout, next, bo
 - Disabled: `#5b5f78` icon on the first or last channel.
 - Focus: 3px phosphor outline, 3px away.
 - Readout: channel number and name in tile lettering, cut with an ellipsis when too long. The button opens the guide.
-- Bottom: an arrow that jumps to the last line of the closing credits. When the last credit is on screen, the arrow turns over and the button jumps to the top. Its label changes with it, so it carries no `aria-pressed`. From 72rem up the word "Bottom" or "Top" stands beside the arrow, and the button keeps one width for both. The arrow has a shaft, which sets it apart from the chevrons for one channel. It has no line under it, because that reads as a download.
+- Bottom: an arrow that jumps to the last line of the closing credits. When the last credit comes on screen, the arrow turns over and the button jumps to the top. It stays that way while the visitor scrolls up, and turns back once they are at the top again. Its label changes with it, so it carries no `aria-pressed`. From 72rem up the word "Bottom" or "Top" stands beside the arrow, and the button keeps one width for both. The arrow has a shaft, which sets it apart from the chevrons for one channel. It has no line under it, because that reads as a download.
 - Pause: carries `aria-pressed` and swaps its pause icon for a play icon.
 
 ### Guide

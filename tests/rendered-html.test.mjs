@@ -239,7 +239,8 @@ test("one button leads to the bottom of the page and back to the top", async () 
   const [button] = html.match(/<button[^>]*data-far[\s>][\s\S]*?<\/button>/);
   assert.match(button, /aria-label="Go to the bottom of the page"/);
   assert.match(button, />Bottom</);
-  // The script turns the button over at the last credit, and does nothing without one.
+  // The script turns the button over at the first picture and at the last credit, and does nothing without both.
+  assert.match(html, /<section[^>]*id="top"[^>]*>\s*<canvas/);
   assert.match(html, /<footer[\s\S]*<dl class="roll"/);
 });
 

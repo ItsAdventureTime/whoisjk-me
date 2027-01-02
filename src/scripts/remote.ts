@@ -14,7 +14,8 @@ export function setUpRemote() {
   const farWord = document.querySelector<HTMLElement>("[data-far-word]");
   const credits = document.querySelector<HTMLElement>("footer");
   const lastCredit = credits?.querySelector(".roll > :last-child");
-  if (!number || !name || !down || !up || !open || !guide || !motion || !far || !farWord || !credits || !lastCredit) return;
+  const firstPicture = sections[0]?.querySelector("canvas");
+  if (!number || !name || !down || !up || !open || !guide || !motion || !far || !farWord || !credits || !lastCredit || !firstPicture) return;
   const root = document.documentElement;
   let current = 0;
   let shown = 0;
@@ -142,18 +143,23 @@ export function setUpRemote() {
   sections.forEach((section) => watcher.observe(section));
   watcher.observe(credits);
 
-  // With the last credit on screen there is nothing further down, so the same button leads back up.
-  let atEnd = false;
-  new IntersectionObserver((entries) => {
-    atEnd = entries.at(-1)?.isIntersecting ?? false;
-    far.classList.toggle("end", atEnd);
-    far.setAttribute("aria-label", `Go to the ${atEnd ? "top" : "bottom"} of the page`);
-    farWord.textContent = atEnd ? "Top" : "Bottom";
-  }).observe(lastCredit);
+  // The button turns over only at the two ends of the page. In between it keeps its direction,
+  // so scrolling up a little from the bottom doesn't offer the bottom again.
+  let upward = false;
+  const ends = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting, intersectionRatio } of entries) {
+      if (target === lastCredit ? isIntersecting : intersectionRatio >= 0.95) upward = target === lastCredit;
+    }
+    far.classList.toggle("end", upward);
+    far.setAttribute("aria-label", `Go to the ${upward ? "top" : "bottom"} of the page`);
+    farWord.textContent = upward ? "Top" : "Bottom";
+  }, { threshold: [0, 0.95] });
+  ends.observe(firstPicture);
+  ends.observe(lastCredit);
 
   down.addEventListener("click", () => tune(current - 1));
   up.addEventListener("click", () => tune(current + 1));
-  far.addEventListener("click", () => (atEnd ? tune(0) : tune(final, { bottom: true })));
+  far.addEventListener("click", () => (upward ? tune(0) : tune(final, { bottom: true })));
   // During a cut the buttons are a picture, so the page gets the click instead.
   root.addEventListener("click", (event) => {
     if (!running || event.target !== root) return;
